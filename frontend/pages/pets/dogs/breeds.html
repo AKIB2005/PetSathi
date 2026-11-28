@@ -26,21 +26,46 @@
         --card-radius: 20px;
       }
 
-      body .fa-solid,
-      body .fa-solid::before {
+      @font-face {
+        font-family: "Font Awesome 6 Free";
+        font-style: normal;
+        font-weight: 900;
+        font-display: block;
+        src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+          url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+      }
+      @font-face {
+        font-family: "Font Awesome 6 Free";
+        font-style: normal;
+        font-weight: 400;
+        font-display: block;
+        src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2"),
+          url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.ttf") format("truetype");
+      }
+
+      body i,
+      body [class*="fa-"],
+      body [class*="fa-"]::before,
+      .fa-solid,
+      .fa-regular {
         font-family: "Font Awesome 6 Free" !important;
-        font-weight: 900 !important;
         font-style: normal !important;
+        font-variant: normal !important;
+        text-rendering: auto !important;
         line-height: 1 !important;
+      }
+      body .fa-solid,
+      .fa-solid,
+      body .fa-solid::before {
+        font-weight: 900 !important;
       }
       body .fa-regular,
+      .fa-regular,
       body .fa-regular::before {
-        font-family: "Font Awesome 6 Free" !important;
         font-weight: 400 !important;
-        font-style: normal !important;
-        line-height: 1 !important;
       }
       body .fa-brands,
+      .fa-brands,
       body .fa-brands::before {
         font-family: "Font Awesome 6 Brands" !important;
         font-weight: 400 !important;
@@ -173,18 +198,21 @@
       }
 
       /* Quick Navigation Hub */
+      /* Main Card Container */
       .guides-nav-strip {
         position: relative;
         background: #ffffff;
-        margin: 26px auto 40px;
-        max-width: 1200px;
-        width: calc(100% - 40px);
+        margin: 40px auto;
+        width: min(1160px, calc(100% - 48px));
+        max-width: 1160px;
         border: 1px solid #dceade;
         border-radius: 32px;
-        padding: 38px 36px 34px;
+        padding: 42px 36px 38px;
         box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
         overflow: hidden;
+        box-sizing: border-box;
       }
+      /* Corner Gradient Backgrounds & Decorative Paws */
       .quick-nav-decor {
         position: absolute;
         pointer-events: none;
@@ -245,18 +273,19 @@
         font-size: 28px;
         transform: rotate(15deg);
       }
+      /* Center Header */
       .quick-nav-header {
         position: relative;
         z-index: 1;
         text-align: center;
-        margin-bottom: 26px;
+        margin-bottom: 30px;
       }
       .quick-nav-eyebrow-wrap {
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 16px;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
       }
       .quick-nav-line {
         height: 1px;
@@ -271,24 +300,33 @@
         background: #f4faf5;
         border: 1px solid #b7deb8;
         border-radius: 9999px;
-        color: var(--green);
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif;
         font-size: 0.74rem;
         font-weight: 700;
         letter-spacing: 1.2px;
         text-transform: uppercase;
         box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
       }
+      .quick-nav-badge i {
+        font-size: 0.95rem;
+        line-height: 1;
+        color: #1e6f43;
+        flex-shrink: 0;
+      }
       .quick-nav-title {
         font-family: "Manrope", sans-serif;
-        font-size: clamp(1.4rem, 2.3vw, 1.85rem);
+        font-size: clamp(1.45rem, 2.4vw, 1.95rem);
         font-weight: 800;
-        color: var(--ink);
+        color: #1a251e;
         margin: 0;
         letter-spacing: -0.02em;
         line-height: 1.25;
+        text-align: center;
       }
       .quick-nav-title span {
-        color: var(--green);
+        color: #1e6f43;
+        font-weight: 800;
       }
       .guides-nav-search-wrap {
         position: relative;
@@ -330,72 +368,67 @@
       .guides-nav-search-input::placeholder {
         color: #7a8c80;
       }
+      /* Pill Grid */
       .guides-nav-grid {
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        grid-template-columns: repeat(6, 1fr);
         gap: 14px;
         margin: 0;
       }
+      /* Individual Pill Buttons */
       .guide-nav-item {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 9px 18px 9px 9px;
+        gap: 10px;
+        padding: 9px 16px 9px 9px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
         text-decoration: none;
-        cursor: pointer;
-        font-family: inherit;
-        width: 100%;
-        text-align: left;
         transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         min-width: 0;
+        cursor: pointer;
+        box-sizing: border-box;
+        font-family: inherit;
       }
-      .guide-nav-item:hover {
+      .guide-nav-item:hover,
+      .guide-nav-item.active,
+      .guide-nav-item.active-filter {
         background: #e4f4e8;
         border-color: #237847;
         transform: translateY(-2px);
         box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
       }
-      .guide-nav-item.active {
-        background: #237847;
-        border-color: #237847;
-        box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
-      }
+      /* Circular Icon Badge inside the Pill */
       .guide-nav-icon {
-        width: 42px;
-        height: 42px;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
         display: grid;
         place-items: center;
         flex-shrink: 0;
-        font-size: 1.15rem;
+        font-size: 1rem;
         line-height: 1;
         transition: background 0.2s ease, color 0.2s ease;
       }
-      .guide-nav-item:hover .guide-nav-icon {
+      .guide-nav-item:hover .guide-nav-icon,
+      .guide-nav-item.active .guide-nav-icon,
+      .guide-nav-item.active-filter .guide-nav-icon {
         background: #1e6f43;
         color: #ffffff;
       }
-      .guide-nav-item.active .guide-nav-icon {
-        background: #ffffff;
-        color: #237847;
-      }
       .guide-nav-label {
-        font-size: 0.9rem;
+        font-family: "DM Sans", "Manrope", sans-serif;
+        font-size: 0.88rem;
         font-weight: 700;
         color: #1c2b20;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-      }
-      .guide-nav-item.active .guide-nav-label {
-        color: #ffffff;
       }
 
       .dog-topics-heading {
@@ -1640,7 +1673,7 @@
             <span class="guide-nav-label">Medium Breeds</span>
           </button>
           <button type="button" class="guide-nav-item filter-btn" data-category="large" onclick="setBreedFilter('large', true)">
-            <span class="guide-nav-icon"><i class="fa-solid fa-shield-dog" aria-hidden="true"></i></span>
+            <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Large Breeds</span>
           </button>
           <a href="#categories" class="guide-nav-item">
@@ -3107,8 +3140,8 @@
           </p>
         </div>
         <div class="cta-actions">
-          <a class="button button-light" href="index.html">← Back to Dogs Landing Page</a>
-          <a class="button button-outline" href="../../walker/dogs.html">Find a Dog Walker ↗</a>
+          <a class="button button-light" href="index.html">Back to Dogs Landing Page →</a>
+          <a class="button button-outline" href="../../walker/dogs.html">Find a Dog Walker</a>
         </div>
       </section>
     </main>
