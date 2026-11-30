@@ -90,6 +90,13 @@
       position: relative;
     }
 
+    .hero.section-wrap {
+      width: min(1200px, calc(100% - 48px));
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 0 20px;
+    }
+
     .dog-badge-strip,
     .hero-badge-strip {
       display: inline-flex !important;
@@ -245,6 +252,15 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
+    .floating-card-icon {
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
     .floating-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 16px 36px rgba(30, 60, 42, 0.16);
@@ -282,12 +298,12 @@
     }
 
     /* -------------------------------------------------------------------------
-       Quick Navigation Strip (Exact Match to dogs/index.html & cats/index.html)
+       Quick Navigation Strip (Exact Match to Reference Design)
        ------------------------------------------------------------------------- */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 40px auto;
+      margin: 40px auto 35px;
       max-width: 1200px;
       width: calc(100% - 40px);
       border: 1px solid #dceade;
@@ -361,7 +377,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -403,78 +419,189 @@
     }
 
     .quick-nav-title {
-      font-family: "Manrope", sans-serif !important;
-      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-      font-weight: 800;
-      color: #1a251e;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+      font-weight: 700;
+      color: #1a2e22;
       margin: 0;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       line-height: 1.25;
       text-align: center;
     }
 
     .quick-nav-title span {
-      color: #1e6f43;
-      font-weight: 800;
+      color: #237847;
+      font-weight: 700;
     }
 
+    /* Quick Nav Search Input & Filter Styling */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-bar {
+      display: flex;
+      align-items: center;
+      background: #fbfdfc;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 8px 22px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1.05rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 4px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Navigation Pills Row - Exact Match to Reference Image */
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin: 0;
+      width: 100%;
     }
 
     .guide-nav-item {
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px 9px 9px;
+      padding: 5px 16px 5px 5px;
+      height: 54px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      min-width: 0;
       cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .guide-nav-item#hub-link-fish {
+      flex: 1.28;
+      padding-right: 14px;
     }
 
     .guide-nav-item:hover {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+      box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
+    }
+
+    .guide-nav-item.active {
+      background: #1e6f43;
+      border-color: #1e6f43;
+      box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
+    }
+
+    .guide-nav-item.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
     }
 
     .guide-nav-icon {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      font-size: 1rem;
+      font-size: 1.15rem;
       line-height: 1;
-      transition: background 0.2s ease, color 0.2s ease;
+      transition: all 0.22s ease;
     }
 
-    .guide-nav-item:hover .guide-nav-icon {
+    .guide-nav-icon i {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #1e6f43;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.93rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* -------------------------------------------------------------------------
@@ -1230,7 +1357,14 @@
        ------------------------------------------------------------------------- */
     @media (max-width: 1100px) {
       .guides-nav-grid {
-        grid-template-columns: repeat(3, 1fr);
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        flex: 1 1 calc(25% - 10px);
+        min-width: 135px;
       }
     }
 
@@ -1320,13 +1454,29 @@
       }
 
       .guides-nav-strip {
-        padding: 30px 20px 24px;
+        padding: 30px 18px 24px;
         border-radius: 24px;
       }
 
       .guides-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        flex: 1 1 calc(50% - 8px);
+        height: 50px;
+        padding: 4px 14px 4px 4px;
+      }
+
+      .guide-nav-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .guide-nav-label {
+        font-size: 0.88rem;
       }
 
       .dog-topics-heading {
@@ -1390,12 +1540,21 @@
     }
 
     @media (max-width: 640px) {
-      .guides-nav-grid {
-        grid-template-columns: 1fr;
+      .guides-nav-strip {
+        padding: 24px 14px 20px;
+        border-radius: 20px;
       }
 
-      .guides-nav-strip {
-        padding: 22px 18px;
+      .guides-nav-grid {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        flex: none;
+        height: 52px;
+        padding: 5px 16px 5px 5px;
       }
 
       .hero-photo {
@@ -1486,7 +1645,8 @@
             Find a Walker
           </a>
         </div>
-        <div class="hero-note">♥ &nbsp; Dedicated to happy paws and loving homes.</div>
+        <div class="hero-note"><i class="fa-solid fa-heart" style="color: #e25c80; margin-right: 6px;"
+            aria-hidden="true"></i> Dedicated to happy paws and loving homes.</div>
       </div>
 
       <div class="hero-visual">
@@ -1495,16 +1655,18 @@
           alt="Adorable golden retriever puppy sitting outdoors with a flower" class="hero-photo" id="hero-main-image"
           loading="eager" />
         <div class="floating-card card-top">
-          ☀️ <span><b>Happy Pets</b><small>Loving companions</small></span>
+          <i class="fa-solid fa-sun floating-card-icon" style="color: #f59e0b;" aria-hidden="true"></i>
+          <span><b>Happy Pets</b><small>Loving companions</small></span>
         </div>
         <div class="floating-card card-bottom">
-          🐾 <span><b>Walk. Wag. Repeat.</b><small>Every day is an adventure</small></span>
+          <i class="fa-solid fa-paw floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>Walk. Wag. Repeat.</b><small>Every day is an adventure</small></span>
         </div>
       </div>
     </section>
 
-    <!-- Quick Navigation Strip (Matching dogs/index.html & cats/index.html) -->
-    <div class="guides-nav-strip">
+    <!-- Quick Navigation Strip (Matching Reference Design) -->
+    <div class="guides-nav-strip" id="quick-navigation-hub">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
         <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
         <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
@@ -1520,7 +1682,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1529,7 +1691,25 @@
         </h3>
       </div>
 
+      <!-- Search Input Bar matching Reference -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-bar">
+          <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+          <input type="text" id="guide-search-box" class="guides-nav-search-input"
+            placeholder="Search pet species, care guides, feeding, wellness..."
+            aria-label="Search Pet Knowledge Guides">
+          <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="guides-nav-grid">
+        <a href="frontend/pages/pets/index.html" class="guide-nav-item active" id="hub-link-all">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Pets</span>
+        </a>
         <a href="frontend/pages/pets/dogs/index.html" class="guide-nav-item" id="hub-link-dogs">
           <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Dogs</span>
@@ -1546,9 +1726,9 @@
           <span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Rabbits</span>
         </a>
-        <a href="frontend/pages/pets/fish/index.html" class="guide-nav-item" id="hub-link-fish">
+        <a href="frontend/pages/pets/fish/fish.html" class="guide-nav-item" id="hub-link-fish">
           <span class="guide-nav-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Aquatic</span>
+          <span class="guide-nav-label">Aquarium Fish</span>
         </a>
         <a href="frontend/pages/pets/reptiles/reptiles.html" class="guide-nav-item" id="hub-link-reptiles">
           <span class="guide-nav-icon"><i class="fa-solid fa-dragon" aria-hidden="true"></i></span>
@@ -1978,6 +2158,77 @@
   <!-- Bottom Global Footer (Preserved) -->
   <div id="footer"></div>
   <script src="frontend/js/main.js"></script>
+  <script>
+    // Quick Navigation Search & Live Filter
+    (function () {
+      const searchBox = document.getElementById('guide-search-box');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const feedback = document.getElementById('search-feedback');
+      const navItems = document.querySelectorAll('.guides-nav-grid .guide-nav-item');
+      const petCards = document.querySelectorAll('#pets .card-grid .dog-card');
+
+      if (!searchBox) return;
+
+      function handleSearch() {
+        const query = searchBox.value.trim().toLowerCase();
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? 'block' : 'none';
+        }
+
+        if (!query) {
+          if (feedback) feedback.style.display = 'none';
+          navItems.forEach(item => item.style.display = '');
+          petCards.forEach(card => card.style.display = '');
+          return;
+        }
+
+        let matchCount = 0;
+
+        // Filter Quick Nav Items
+        navItems.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          const match = text.includes(query);
+          if (item.id === 'hub-link-all') {
+            item.style.display = '';
+          } else {
+            item.style.display = match ? 'inline-flex' : 'none';
+          }
+        });
+
+        // Filter Pet Cards in section below
+        petCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const match = text.includes(query);
+          if (match) {
+            card.style.display = '';
+            matchCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (feedback) {
+          feedback.style.display = 'block';
+          if (matchCount === 0) {
+            feedback.textContent = `No pet guides matching "${query}". Try searching "dog", "cat", "fish", or "care".`;
+          } else {
+            feedback.textContent = `Showing ${matchCount} matching pet guide${matchCount === 1 ? '' : 's'}.`;
+          }
+        }
+      }
+
+      searchBox.addEventListener('input', handleSearch);
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          searchBox.value = '';
+          handleSearch();
+          searchBox.focus();
+        });
+      }
+    })();
+  </script>
 </body>
 
 </html>
