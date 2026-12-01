@@ -10,63 +10,197 @@
   <link rel="stylesheet" href="../../../css/inner.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
-    .hero-copy .safety-intro, .safety-eyebrow {
-      display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px;
-      padding: .35rem .9rem; color: var(--green); background: #eaf2e9;
-      font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    .hero-copy .safety-intro {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border-radius: 999px;
+      margin: 0 0 1rem;
+      padding: .375rem .875rem;
+      background: #eaf2e9;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
     .safety-hero { color: var(--green); }
     .safety-photo { object-position: center 60%; }
-    .safety-nav, .safety-heading, .safety-cta {
-      text-align: center; padding: clamp(1.2rem, 4vw, 3rem);
-      border: 1px solid #d7e6d6; border-radius: 28px; background: #f6f9f2;
+
+    .safety-nav {
+      max-width: 1200px;
+      width: calc(100% - 40px);
+      margin: 2.5rem auto;
+      padding: clamp(1.25rem, 3.5vw, 2.625rem) clamp(1rem, 3vw, 2.25rem);
+      border: 1px solid #dceade;
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse at 0 0, #eaf5ed, transparent 28%),
+        radial-gradient(ellipse at 100% 100%, #eaf5ed, transparent 28%),
+        white;
+      box-shadow: 0 4px 24px rgb(35 80 50 / .04);
+      text-align: center;
     }
-    .safety-nav { background: white; box-shadow: var(--shadow); }
-    .safety-heading, .safety-cta {
-      background: radial-gradient(ellipse at top left, #eaf2e4, transparent 55%),
-        radial-gradient(ellipse at bottom right, #eaf2e4, transparent 55%), #f6f9f2;
+    .safety-nav-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.5rem, 2vw, 1rem);
+      margin-bottom: .875rem;
     }
-    .safety-nav h2, .safety-heading h2, .safety-cta h2 {
-      margin: .7rem 0 0; font-size: clamp(1.45rem, 4vw, 2.35rem); line-height: 1.2;
+    .safety-nav-label::before, .safety-nav-label::after {
+      content: "";
+      flex: 0 1 110px;
+      height: 1px;
+      background: #d6ead9;
     }
-    .safety-nav h2 span, .safety-heading h2 span { color: var(--green); }
+    .safety-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      border: 1px solid #dcebc9;
+      border-radius: 999px;
+      padding: .375rem .875rem;
+      background: #edf6df;
+      color: #246b43;
+      font: 700 .78rem/1.4 "DM Sans", Manrope, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .safety-nav .safety-eyebrow {
+      flex: 0 0 auto;
+      border-color: #b7deb8;
+      background: #f4faf5;
+      color: #1e6f43;
+    }
+    .safety-nav h2 {
+      margin: 0 0 1.5rem;
+      color: #1a251e;
+      font: 800 clamp(1.45rem, 2.4vw, 1.95rem)/1.25 Manrope, sans-serif;
+      letter-spacing: -.02em;
+    }
+    .safety-nav h2 span, .safety-heading h2 span { color: #28764a; }
     .safety-search {
-      display: flex; align-items: center; gap: .65rem; max-width: 44rem; margin: 1rem auto;
-      padding: .2rem 1rem; border: 1px solid #c6dbc8; border-radius: 999px;
-      background: #f6f9f2; color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      max-width: 44rem;
+      margin: 0 auto 1.125rem;
+      padding: .25rem 1.125rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: var(--muted);
+      box-shadow: 0 4px 16px rgb(35 75 45 / .03);
     }
     .safety-search input {
-      width: 100%; min-width: 0; padding: .55rem 0; background: transparent;
-      border: 0; color: var(--ink); font: inherit;
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      padding: .25rem 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 .92rem/1.4 "DM Sans", Manrope, sans-serif;
     }
     .safety-search:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
     .safety-search input:focus { outline: none; }
-    .safety-links { display: flex; justify-content: center; gap: .65rem; flex-wrap: wrap; margin-top: 1rem; }
-    .safety-links .button {
-      display: inline-flex; align-items: center; gap: .65rem; padding: .5rem .95rem .5rem .5rem;
-      background: #eaf5ec; color: var(--ink); min-height: 44px;
+    .safety-links {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: .875rem;
     }
-    .safety-links .button i {
-      display: grid; place-items: center; width: 2rem; height: 2rem; flex: 0 0 2rem;
-      border-radius: 50%; background: #d4eddb; color: var(--green);
+    .safety-links > :is(a, button) {
+      display: flex;
+      align-items: center;
+      gap: .625rem;
+      min-width: 0;
+      min-height: 48px;
+      padding: .5rem .625rem;
+      border: 1px solid #cce4d2;
+      border-radius: 999px;
+      background: #edf7f0;
+      color: #1c2b20;
+      font: 700 .875rem/1.2 "DM Sans", Manrope, sans-serif;
+      text-align: left;
+      cursor: pointer;
     }
-    .safety-links .button:hover, .safety-links .button:focus-visible,
-    .safety-links .button[data-unfiltered="true"] { background: var(--green); color: white; }
-    .safety-links .button:hover i, .safety-links .button:focus-visible i,
-    .safety-links .button[data-unfiltered="true"] i { background: white; }
+    .safety-links i {
+      display: grid;
+      flex: 0 0 2.375rem;
+      place-items: center;
+      height: 2.375rem;
+      border-radius: 50%;
+      background: #d1ecda;
+      color: #1e6f43;
+    }
+    .safety-links > :is(a, button):hover,
+    .safety-links > :is(a, button):focus-visible,
+    .safety-links [data-unfiltered="true"] {
+      border-color: #237847;
+      background: #e4f4e8;
+      box-shadow: 0 6px 18px rgb(35 100 55 / .12);
+    }
+    .safety-links > :is(a, button):focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    .safety-links > :is(a, button):hover i,
+    .safety-links > :is(a, button):focus-visible i,
+    .safety-links [data-unfiltered="true"] i {
+      background: #1e6f43;
+      color: white;
+    }
     .safety-results { margin: .75rem 0 0; }
+    .safety-results:empty { margin: 0; }
     .safety-nav [hidden], .safety-section[hidden] { display: none; }
+
     .safety-section { margin-block: clamp(2.5rem, 7vw, 5rem); scroll-margin-top: 8rem; }
-    .safety-heading { margin-bottom: 1.1rem; }
-    .safety-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1rem; }
-    .safety-cta p { margin-top: .5rem; }
+    .safety-heading {
+      margin-bottom: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2.25rem);
+      border: 1px solid #dcebc9;
+      border-radius: 35px;
+      background:
+        radial-gradient(ellipse at 0 0, #e3efdb, transparent 32%),
+        radial-gradient(ellipse at 100% 100%, #e3efdb, transparent 32%),
+        #fafcf7;
+      box-shadow: 0 4px 24px rgb(35 75 45 / .04);
+      text-align: center;
+    }
+    .safety-heading h2 {
+      margin: .875rem 0 0;
+      color: #263b30;
+      font: 700 clamp(1.5rem, 3.2vw, 2.25rem)/1.2 Georgia, serif;
+    }
+    .safety-cards .service-card {
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgb(35 75 45 / .05);
+    }
     .safety-cards .service-card > span { color: var(--green); }
     .safety-cards .service-card:hover { transform: none; }
     .safety-checklist { line-height: 1.75; padding-inline-start: 1.5rem; }
     .safety-checklist li + li { margin-top: .45rem; }
     .safety-sources { margin-top: 1rem; }
     .safety-sources a { text-decoration: underline; text-underline-offset: .15em; }
-    .safety-cta { margin-bottom: clamp(2rem, 5vw, 4rem); }
+
+    .safety-cta .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .75rem;
+    }
+    .safety-cta .cta-actions .button { margin: 0; }
+    @media (max-width: 1100px) {
+      .safety-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .safety-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+      .safety-links > :is(a, button) { gap: .4rem; padding: .375rem; }
+      .safety-links i { flex-basis: 1.875rem; height: 1.875rem; }
+      .safety-cta .cta-actions { margin-top: 1rem; }
+    }
     @media (min-width: 621px) and (max-width: 900px) {
       .safety-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -78,7 +212,7 @@
     <section class="hero section-wrap" aria-labelledby="reptile-safety-title">
       <div class="hero-copy">
         <p class="safety-intro"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PetSathi Reptile Care</p>
-        <h1 id="reptile-safety-title">Reptile Safety Guide</h1>
+        <h1 id="reptile-safety-title">Reptile <em>Safety Guide</em></h1>
         <p>Keep your reptile safe and comfortable with a secure enclosure, careful handling, and habits that protect everyone in your home.</p>
         <div class="hero-actions">
           <a class="button" href="#essential-tips">Read the safety tips</a>
@@ -100,7 +234,9 @@
     </section>
 
     <nav id="guide-navigation" class="safety-nav section-wrap" aria-labelledby="guide-navigation-title">
-      <span class="safety-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick Navigation &amp; Filter</span>
+      <div class="safety-nav-label">
+        <span class="safety-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick Navigation</span>
+      </div>
       <h2 id="guide-navigation-title">Explore <span>Reptile Safety Topics</span></h2>
       <div class="safety-search" hidden>
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
@@ -111,7 +247,7 @@
           <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All topics
         </button>
         <a class="button button-outline" href="#essential-tips"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Essential tips</a>
-        <a class="button button-outline" href="#household-hazards"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Household hazards</a>
+        <a class="button button-outline" href="#household-hazards"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Hazards</a>
         <a class="button button-outline" href="#safe-handling"><i class="fa-solid fa-hand" aria-hidden="true"></i> Handling</a>
         <a class="button button-outline" href="#habitat-safety"><i class="fa-solid fa-house" aria-hidden="true"></i> Habitat</a>
         <a class="button button-outline" href="#hygiene"><i class="fa-solid fa-hands-bubbles" aria-hidden="true"></i> Hygiene</a>
@@ -285,15 +421,15 @@
       </div>
     </section>
 
-    <section class="section-wrap" aria-labelledby="safety-cta-title">
-      <div class="safety-cta">
-        <span class="safety-eyebrow"><i class="fa-solid fa-heart" aria-hidden="true"></i> Keep exploring</span>
-        <h2 id="safety-cta-title">Build a safer reptile routine</h2>
+    <section class="cta section-wrap safety-cta" aria-labelledby="safety-cta-title">
+      <div>
+        <p class="eyebrow">Keep exploring</p>
+        <h2 id="safety-cta-title">Build a <em>safer reptile routine</em></h2>
         <p>Review the habitat and feeding needs of your species as your reptile grows.</p>
-        <div class="safety-cta-actions">
-          <a class="button" href="nutrition.html">Reptile Nutrition Guide</a>
-          <a class="button button-outline" href="care.html">Reptile Care Guide</a>
-        </div>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="nutrition.html">Reptile Nutrition Guide</a>
+        <a class="button button-outline" href="care.html">Reptile Care Guide</a>
       </div>
     </section>
   </main>
