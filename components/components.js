@@ -85,17 +85,18 @@
         <a href="frontend/pages/services/index.html">Services
           <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-services">
-          <a href="frontend/pages/services/dog-walking.html">Dog Walking</a><a
-            href="frontend/pages/services/cat-care.html">Cat Care</a><a href="frontend/pages/services/pet-care.html">Pet
-            Care</a>
+          <a href="frontend/pages/pets/dogs/walking.html">Dog Walking</a><a
+            href="frontend/pages/services/pet-care.html">Pet Care</a><a
+            href="frontend/pages/services/guidance.html">Wellness Guidance</a>
         </div>
       </div>
       <div class="nav-item">
         <a href="frontend/pages/walker/index.html">Find a Walker
           <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-walker">
-          <a href="frontend/pages/walker/dogs.html">Search Walkers</a><a href="frontend/pages/walker/cats.html">Walker
-            Profiles</a><a href="frontend/pages/walker/index.html#bookings">My Bookings</a>
+          <a href="frontend/pages/services/walker.html">Search Walker</a><a
+            href="frontend/pages/services/walker-profile.html">Walker Profile</a><a
+            href="frontend/pages/services/booking.html">My Booking</a>
         </div>
       </div>
       <a href="frontend/pages/about.html">About Us</a><a href="frontend/pages/auth/login.html">Log in</a><a
