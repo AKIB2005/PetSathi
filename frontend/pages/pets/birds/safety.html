@@ -489,8 +489,9 @@
       }
 
       .quick-nav-title {
-        font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-        font-weight: 800;
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 700;
         color: #1a251e;
         margin: 0;
         letter-spacing: -0.02em;
@@ -500,14 +501,128 @@
 
       .quick-nav-title span {
         color: #1e6f43;
-        font-weight: 800;
+        font-weight: 700;
+      }
+
+      /* Quick Nav Search & Reset Row (Matching Dog Food reference) */
+      .dog-search-filter-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .dog-search-bar {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        background: #fafcf7;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        padding: 6px 18px;
+        box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+        transition: all 0.25s ease;
+      }
+
+      .dog-search-bar:focus-within {
+        border-color: #237847;
+        background: #ffffff;
+        box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+      }
+
+      .dog-search-bar .search-icon {
+        color: #237847;
+        font-size: 1rem;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .safety-search-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.95rem;
+        color: #1a251e;
+        padding: 8px 0;
+      }
+
+      .safety-search-input::placeholder {
+        color: #7a8c80;
+      }
+
+      .search-clear-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #eaf2e9;
+        border: none;
+        color: #1e6f43;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-left: 8px;
+        flex-shrink: 0;
+      }
+
+      .search-clear-btn.visible {
+        display: inline-flex;
+      }
+
+      .dog-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        background: #edf7f0;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .dog-filter-btn:hover {
+        background: #237847;
+        color: #ffffff;
+        border-color: #237847;
+        box-shadow: 0 4px 14px rgba(35, 100, 55, 0.14);
+      }
+
+      .safety-search-feedback {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #1e6f43;
+        margin: -12px auto 22px;
+        display: none;
+      }
+
+      .safety-search-feedback.visible {
+        display: block;
       }
 
       .guides-nav-grid {
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
         gap: 14px;
         margin: 0;
       }
@@ -538,6 +653,12 @@
         box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
       }
 
+      .guide-nav-item.active {
+        background: #237847;
+        border-color: #237847;
+        box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+      }
+
       .guide-nav-icon {
         width: 42px;
         height: 42px;
@@ -565,12 +686,21 @@
         color: #ffffff;
       }
 
+      .guide-nav-item.active .guide-nav-icon {
+        background: #ffffff;
+        color: #237847;
+      }
+
       .guide-nav-label {
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         font-weight: 700;
         color: #1c2b20;
         white-space: normal;
         overflow-wrap: anywhere;
+      }
+
+      .guide-nav-item.active .guide-nav-label {
+        color: #ffffff;
       }      @media (max-width: 768px) {
         .safety-heading {
           margin: 25px 0;
@@ -852,6 +982,8 @@
 
     @media (max-width: 640px) {
       .safety-grid, .safety-columns, .guides-nav-grid { grid-template-columns: 1fr; }
+      .dog-search-filter-wrap { flex-direction: column; align-items: stretch; }
+      .dog-filter-btn { width: 100%; }
       .guides-nav-strip {
         width: calc(100% - 34px);
         padding: 24px 18px;
@@ -945,10 +1077,10 @@
             <span class="quick-nav-line"></span>
             <div class="quick-nav-badge">
               <i
-                class="fa-solid fa-compass quick-nav-badge-icon"
+                class="fa-regular fa-compass quick-nav-badge-icon"
                 aria-hidden="true"
               ></i>
-              <span>QUICK NAVIGATION</span>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
             </div>
             <span class="quick-nav-line"></span>
           </div>
@@ -956,15 +1088,38 @@
             Explore Dedicated <span>Bird Safety Guides</span>
           </h2>
         </div>
+
+        <div class="dog-search-filter-wrap">
+          <div class="dog-search-bar">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="safety-search-input"
+              class="safety-search-input"
+              placeholder="Search hazards, kitchen safety, toxic foods, emergency tips..."
+              aria-label="Search Bird Safety Guide">
+            <button
+              type="button"
+              id="safety-search-clear"
+              class="search-clear-btn"
+              aria-label="Clear search input">&times;</button>
+          </div>
+          <button type="button" class="dog-filter-btn" id="safety-reset-btn">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filters
+          </button>
+        </div>
+        <div id="safety-search-feedback" class="safety-search-feedback" role="status" aria-live="polite"></div>
+
         <div class="guides-nav-grid">
-          <a class="guide-nav-item" href="#household-hazards"><span class="guide-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="guide-nav-label">Household Hazards</span></a>
-          <a class="guide-nav-item" href="#kitchen-safety"><span class="guide-nav-icon"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span><span class="guide-nav-label">Kitchen Safety</span></a>
-          <a class="guide-nav-item" href="#air-quality"><span class="guide-nav-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></span><span class="guide-nav-label">Air Quality</span></a>
-          <a class="guide-nav-item" href="#windows-fans"><span class="guide-nav-icon"><i class="fa-solid fa-fan" aria-hidden="true"></i></span><span class="guide-nav-label">Windows &amp; Fans</span></a>
-          <a class="guide-nav-item" href="#toxic-foods"><span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span><span class="guide-nav-label">Toxic Foods</span></a>
-          <a class="guide-nav-item" href="#safe-toys"><span class="guide-nav-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span><span class="guide-nav-label">Safe Toys</span></a>
-          <a class="guide-nav-item" href="#outdoor-safety"><span class="guide-nav-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span><span class="guide-nav-label">Outdoor Safety</span></a>
-          <a class="guide-nav-item" href="#emergency"><span class="guide-nav-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span><span class="guide-nav-label">Emergency Preparedness</span></a>
+          <a class="guide-nav-item active" href="#household-hazards" id="safety-nav-all" data-filter="all"><span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="guide-nav-label">All Topics</span></a>
+          <a class="guide-nav-item" href="#household-hazards" data-filter="household-hazards"><span class="guide-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="guide-nav-label">Household Hazards</span></a>
+          <a class="guide-nav-item" href="#kitchen-safety" data-filter="kitchen-safety"><span class="guide-nav-icon"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span><span class="guide-nav-label">Kitchen Safety</span></a>
+          <a class="guide-nav-item" href="#air-quality" data-filter="air-quality"><span class="guide-nav-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></span><span class="guide-nav-label">Air Quality</span></a>
+          <a class="guide-nav-item" href="#windows-fans" data-filter="windows-fans"><span class="guide-nav-icon"><i class="fa-solid fa-fan" aria-hidden="true"></i></span><span class="guide-nav-label">Windows &amp; Fans</span></a>
+          <a class="guide-nav-item" href="#toxic-foods" data-filter="toxic-foods"><span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span><span class="guide-nav-label">Toxic Foods</span></a>
+          <a class="guide-nav-item" href="#safe-toys" data-filter="safe-toys"><span class="guide-nav-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span><span class="guide-nav-label">Safe Toys</span></a>
+          <a class="guide-nav-item" href="#outdoor-safety" data-filter="outdoor-safety"><span class="guide-nav-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span><span class="guide-nav-label">Outdoor Safety</span></a>
+          <a class="guide-nav-item" href="#emergency" data-filter="emergency"><span class="guide-nav-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span><span class="guide-nav-label">Emergency Preparedness</span></a>
         </div>
     </nav>
 
@@ -1649,6 +1804,77 @@
             top: 0,
             behavior: reducedMotion ? "auto" : "smooth",
           });
+        });
+      }
+
+      /* Quick Navigation Search, Filter & Reset */
+      const searchInput = document.getElementById("safety-search-input");
+      const clearBtn = document.getElementById("safety-search-clear");
+      const resetBtn = document.getElementById("safety-reset-btn");
+      const feedbackEl = document.getElementById("safety-search-feedback");
+      const navPills = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const allTopicsPill = document.getElementById("safety-nav-all");
+      const safetySections = Array.from(document.querySelectorAll("section.safety-section"));
+
+      function applySearch() {
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        if (clearBtn) {
+          clearBtn.classList.toggle("visible", query.length > 0);
+        }
+        if (!query) {
+          safetySections.forEach((sec) => { sec.style.display = ""; });
+          if (feedbackEl) {
+            feedbackEl.textContent = "";
+            feedbackEl.classList.remove("visible");
+          }
+          return;
+        }
+        let matchCount = 0;
+        safetySections.forEach((sec) => {
+          const matched = sec.textContent.toLowerCase().includes(query);
+          sec.style.display = matched ? "" : "none";
+          if (matched) matchCount++;
+        });
+        if (feedbackEl) {
+          feedbackEl.textContent = matchCount > 0
+            ? `Showing ${matchCount} matching ${matchCount === 1 ? "section" : "sections"} for "${searchInput.value.trim()}"`
+            : `No matching safety tips found for "${searchInput.value.trim()}". Click Reset Filters to view all sections.`;
+          feedbackEl.classList.add("visible");
+        }
+      }
+
+      navPills.forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          navPills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          if (pill.getAttribute("data-filter") === "all") {
+            e.preventDefault();
+            if (searchInput) searchInput.value = "";
+            applySearch();
+          }
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          applySearch();
+          searchInput.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          applySearch();
+          if (allTopicsPill) {
+            navPills.forEach((p) => p.classList.remove("active"));
+            allTopicsPill.classList.add("active");
+          }
         });
       }
     });
