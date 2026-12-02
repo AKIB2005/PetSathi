@@ -448,27 +448,25 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
       margin: 0;
     }
 
     .guide-nav-item {
-      flex: 1 0 auto;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 9px;
-      padding: 7px 14px 7px 7px;
+      gap: 12px;
+      width: 100%;
+      padding: 9px 18px 9px 9px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-align: left;
       text-decoration: none;
       font-family: inherit;
+      min-width: 0;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
@@ -491,15 +489,15 @@
     }
 
     .guide-nav-icon {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.98rem;
+      font-size: 1.15rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -521,7 +519,7 @@
 
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.86rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
@@ -1432,13 +1430,8 @@
        ======================================================== */
     @media (max-width: 1120px) {
       .guides-nav-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .guide-nav-item {
-        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
       }
     }
 
@@ -1727,7 +1720,7 @@
           <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
         </div>
 
-        <!-- Quick Navigation Filter Pills in one non-truncating row -->
+        <!-- Quick Navigation Filter Pills matching Food Reference Design -->
         <div class="guides-nav-grid" role="group" aria-label="Filter topics by category">
           <button type="button" class="guide-nav-item filter-pill active" data-category="all" aria-pressed="true">
             <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
@@ -1741,10 +1734,6 @@
             <span class="guide-nav-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Basics</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="puppy" aria-pressed="false">
-            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Puppy</span>
-          </button>
           <button type="button" class="guide-nav-item filter-pill" data-category="house" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
             <span class="guide-nav-label">House</span>
@@ -1756,10 +1745,6 @@
           <button type="button" class="guide-nav-item filter-pill" data-category="problems" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Problems</span>
-          </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="advanced" aria-pressed="false">
-            <span class="guide-nav-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Advanced</span>
           </button>
         </div>
       </div>
