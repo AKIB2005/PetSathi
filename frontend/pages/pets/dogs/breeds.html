@@ -394,7 +394,6 @@
         font-family: inherit;
       }
       .guide-nav-item:hover,
-      .guide-nav-item.active,
       .guide-nav-item.active-filter {
         background: #e4f4e8;
         border-color: #237847;
@@ -416,7 +415,6 @@
         transition: background 0.2s ease, color 0.2s ease;
       }
       .guide-nav-item:hover .guide-nav-icon,
-      .guide-nav-item.active .guide-nav-icon,
       .guide-nav-item.active-filter .guide-nav-icon {
         background: #1e6f43;
         color: #ffffff;
@@ -752,51 +750,7 @@
         color: var(--muted);
         pointer-events: none;
       }
-      .filter-pills {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .filter-btn {
-        background: #ffffff;
-        border: 1px solid #dcebc9;
-        padding: 7px 12px;
-        border-radius: 999px;
-        font-size: 0.8rem;
-        font-weight: 600;
-        color: var(--green);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        white-space: nowrap;
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .filter-btn:hover {
-        background: #eaf2e9;
-        color: var(--dark);
-      }
-      .filter-btn.active {
-        background: var(--green);
-        color: white;
-        border-color: var(--green);
-        box-shadow: 0 4px 12px rgba(40, 104, 73, 0.16);
-      }
-      .filter-btn i,
-      .filter-title i {
-        color: currentColor;
-      }
-      .filter-count-badge {
-        font-size: 0.72rem;
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: #eaf2e9;
-        font-weight: 700;
-      }
-      .filter-btn.active .filter-count-badge {
-        background: rgba(255, 255, 255, 0.25);
-        color: white;
-      }
+      
 
       .breeds-grid {
         display: grid;
@@ -1504,75 +1458,7 @@
     </style>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="../../../../index.html" aria-label="PetSathi home"
-        ><svg
-          class="brand-mark"
-          aria-hidden="true"
-          viewBox="0 0 40 40"
-          role="img"
-          focusable="false"
-        >
-          <circle cx="12" cy="12" r="4" fill="currentColor" />
-          <circle cx="21" cy="8" r="4" fill="currentColor" />
-          <circle cx="30" cy="12" r="4" fill="currentColor" />
-          <path
-            d="M20 17c-6 0-11 5-11 11 0 4 3 6 6 6 2 0 3-2 5-2s3 2 5 2c4 0 6-2 6-6 0-6-5-11-11-11Z"
-            fill="currentColor"
-          /></svg
-        ><span>Pet<span>Sathi</span></span></a
-      >
-      <button
-        class="menu-toggle"
-        aria-label="Toggle navigation"
-        aria-expanded="false"
-      >
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </button>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a href="../../../../index.html">Home</a>
-        <div class="nav-item">
-          <a href="../index.html"
-            >Explore Pets
-            <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a
-          >
-          <div class="dropdown dropdown-explore">
-            <a href="index.html">Dogs</a><a href="../cats/index.html">Cats</a
-            ><a href="../birds/index.html">Birds</a
-            ><a href="../rabbits/index.html">Rabbits</a
-            ><a href="../other/fish.html">Aquarium Fish</a
-            ><a href="../other/reptiles.html">Reptiles</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="../../services/index.html"
-            >Services
-            <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a
-          >
-          <div class="dropdown dropdown-services">
-            <a href="../../services/dog-walking.html">Dog Walking</a
-            ><a href="../../services/cat-care.html">Cat Care</a
-            ><a href="../../services/pet-care.html">Pet Care</a>
-          </div>
-        </div>
-        <div class="nav-item">
-          <a href="../../walker/index.html"
-            >Find a Walker
-            <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a
-          >
-          <div class="dropdown dropdown-walker">
-            <a href="../../walker/dogs.html">Search Walkers</a
-            ><a href="../../walker/cats.html">Walker Profiles</a
-            ><a href="../../walker/index.html#bookings">My Bookings</a>
-          </div>
-        </div>
-        <a href="../../about.html">About Us</a
-        ><a href="../../auth/login.html">Log in</a
-        ><a class="button button-small" href="../../auth/register.html"
-          >Get Started</a
-        >
-      </nav>
-    </header>
+    <div id="header"></div>
 
     <main>
       <section class="hero section-wrap" id="dog-breed-hero">
@@ -1660,19 +1546,19 @@
           </div>
         </div>
         <div class="guides-nav-grid">
-          <button type="button" class="guide-nav-item filter-btn active" data-category="all" onclick="setBreedFilter('all', true)">
+          <button type="button" class="guide-nav-item active-filter" data-category="all" onclick="setBreedFilter('all', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
             <span class="guide-nav-label">All Breeds</span>
           </button>
-          <button type="button" class="guide-nav-item filter-btn" data-category="small" onclick="setBreedFilter('small', true)">
+          <button type="button" class="guide-nav-item" data-category="small" onclick="setBreedFilter('small', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Small Breeds</span>
           </button>
-          <button type="button" class="guide-nav-item filter-btn" data-category="medium" onclick="setBreedFilter('medium', true)">
+          <button type="button" class="guide-nav-item" data-category="medium" onclick="setBreedFilter('medium', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Medium Breeds</span>
           </button>
-          <button type="button" class="guide-nav-item filter-btn" data-category="large" onclick="setBreedFilter('large', true)">
+          <button type="button" class="guide-nav-item" data-category="large" onclick="setBreedFilter('large', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Large Breeds</span>
           </button>
@@ -3166,7 +3052,7 @@
       function setBreedFilter(category, shouldScroll) {
         currentCategory = category;
 
-        document.querySelectorAll(".filter-btn").forEach((btn) => {
+        document.querySelectorAll(".guide-nav-item[data-category]").forEach((btn) => {
           if (btn.getAttribute("data-category") === category) {
             btn.classList.add("active");
           } else {
