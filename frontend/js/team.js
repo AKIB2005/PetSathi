@@ -162,7 +162,7 @@
     }
   ];
 
-  let contributorsList = FALLBACK_CONTRIBUTORS.slice();
+  let contributorsList = FALLBACK_CONTRIBUTORS.slice(0, 5);
   let activeFilter = "all";
   let searchQuery = "";
 
@@ -361,11 +361,13 @@
             details: known.details || "Open-source contributions to PetSathi features, UI fixes, and companion guides."
           };
         })
-        .sort((a, b) => (b.contributions || 0) - (a.contributions || 0));
+        .sort((a, b) => (b.contributions || 0) - (a.contributions || 0))
+        .slice(0, 5);
     } else {
       contributorsList = Array.from(metaMap.values())
         .filter((item) => !isExcludedAdminOrBot(item))
-        .sort((a, b) => (b.contributions || 0) - (a.contributions || 0));
+        .sort((a, b) => (b.contributions || 0) - (a.contributions || 0))
+        .slice(0, 5);
     }
 
     renderContributors(contributorsList);
