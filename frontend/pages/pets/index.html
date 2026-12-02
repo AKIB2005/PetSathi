@@ -678,7 +678,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -714,6 +714,10 @@
       box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
     }
 
+    .quick-nav-badge span {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+    }
+
     .quick-nav-badge i {
       font-size: 0.95rem;
       line-height: 1;
@@ -722,9 +726,9 @@
     }
 
     .quick-nav-title {
-      font-family: "Manrope", sans-serif !important;
-      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
       color: #1a251e;
       margin: 0;
       letter-spacing: -0.02em;
@@ -734,27 +738,161 @@
 
     .quick-nav-title span {
       color: #1e6f43;
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-weight: 700;
+    }
+
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
       margin: 0;
     }
 
     .guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 16px 9px 9px;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 12px 8px 8px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
+      text-align: left;
       text-decoration: none;
+      font-family: inherit;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
@@ -764,24 +902,30 @@
       cursor: pointer;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item.active-filter {
+    .guide-nav-item:hover {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
+    .guide-nav-item.active,
+    .guide-nav-item.active-filter {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
     .guide-nav-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
       line-height: 1;
       transition:
         background 0.2s ease,
@@ -793,20 +937,28 @@
       line-height: 1;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item.active-filter .guide-nav-icon {
+    .guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    .guide-nav-item.active .guide-nav-icon,
+    .guide-nav-item.active-filter .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .guide-nav-item.active .guide-nav-label,
+    .guide-nav-item.active-filter .guide-nav-label {
+      color: #ffffff;
     }
 
     .guides-nav-strip i,
@@ -861,99 +1013,44 @@
       color: white;
     }
 
-    .cat-search-filter-wrap {
-      max-width: 1200px;
-      width: calc(100% - 40px);
-      margin: 0 auto 35px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: nowrap;
-    }
-
-    .cat-search-bar {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 6px 6px 18px;
-      box-shadow: 0 4px 16px rgba(35, 75, 45, 0.03);
-      transition:
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
-    }
-
-    .cat-search-bar:focus-within {
-      border-color: var(--green);
-      box-shadow: 0 6px 20px rgba(35, 75, 45, 0.08);
-    }
-
-    .cat-search-bar i {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-right: 10px;
-    }
-
-    .cat-search-bar input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: "DM Sans", sans-serif;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .cat-search-bar input::placeholder {
-      color: #8a9a90;
-    }
-
-    .cat-filter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      background: #edf7f0;
-      border: 1px solid #cce4d2;
-      border-radius: 999px;
-      color: var(--green);
-      font-family: "DM Sans", sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .cat-filter-btn:hover,
-    .cat-filter-btn.active-filter-btn {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green);
-      box-shadow: 0 4px 14px rgba(35, 100, 55, 0.12);
-    }
-
     .no-results {
       display: none;
       margin: 34px auto 0;
-      padding: 18px 24px;
+      padding: 32px 24px;
       max-width: 620px;
       text-align: center;
       color: var(--muted);
-      background: #f4f8f2;
+      background: #ffffff;
       border: 1px dashed #cce4d2;
-      border-radius: 16px;
+      border-radius: 24px;
     }
 
     .no-results.is-visible {
       display: block;
     }
 
-    @media (max-width: 1100px) {
+    .no-results-icon {
+      font-size: 2rem;
+      color: #237847;
+      margin-bottom: 10px;
+    }
+
+    .no-results h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 1.2rem;
+    }
+
+    .no-results p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1180px) {
       .guides-nav-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
       }
     }
 
@@ -973,16 +1070,7 @@
       }
 
       .guides-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .cat-search-filter-wrap {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .cat-filter-btn {
-        justify-content: center;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1018,10 +1106,34 @@
 
       .guides-nav-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
       }
 
       .guides-nav-strip {
-        padding: 22px 18px;
+        width: calc(100% - 32px);
+        padding: 26px 16px;
+        border-radius: 24px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
       }
 
       .quick-nav-line {
@@ -1095,75 +1207,97 @@
       </div>
     </section>
 
-    <!-- 2. Quick Navigation Strip -->
-    <div class="guides-nav-strip">
-      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
-        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
-      </div>
+    <!-- 2. Quick Navigation & Filter Strip -->
+    <div id="pets-search-filter" aria-label="Search and Filter Pet Categories">
+      <div class="guides-nav-strip" id="filter-controls-area">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
 
-      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
-        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
-      </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
 
-      <div class="quick-nav-header">
-        <div class="quick-nav-eyebrow-wrap">
-          <span class="quick-nav-line"></span>
-          <div class="quick-nav-badge">
-            <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK CATEGORY NAV</span>
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
           </div>
-          <span class="quick-nav-line"></span>
+          <h3 class="quick-nav-title">
+            Explore Dedicated <span>Pet Category Guides</span>
+          </h3>
         </div>
-        <h3 class="quick-nav-title">
-          Explore Dedicated <span>Pet Category Guides</span>
-        </h3>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="petSearchInput" class="guides-nav-search-input"
+                placeholder="Search pet categories, breeds, care, nutrition, habitats..."
+                aria-label="Search pet categories, breeds, and care topics" autocomplete="off" />
+              <button type="button" id="search-clear-btn" class="guides-nav-clear-btn" aria-label="Clear search input">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" id="resetFilterBtn" class="guides-nav-reset-btn"
+              aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="guides-nav-grid" role="group" aria-label="Filter pet categories">
+          <button type="button" class="guide-nav-item filter-trigger active" data-filter="all" id="hub-link-all"
+            aria-pressed="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">All Topics</span>
+          </button>
+
+          <button type="button" class="guide-nav-item filter-trigger" data-filter="dogs" id="hub-link-dogs"
+            aria-pressed="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Dogs</span>
+          </button>
+
+          <button type="button" class="guide-nav-item filter-trigger" data-filter="cats" id="hub-link-cats"
+            aria-pressed="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Cats</span>
+          </button>
+
+          <button type="button" class="guide-nav-item filter-trigger" data-filter="birds" id="hub-link-birds"
+            aria-pressed="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Birds</span>
+          </button>
+
+          <button type="button" class="guide-nav-item filter-trigger" data-filter="rabbits" id="hub-link-rabbits"
+            aria-pressed="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Rabbits</span>
+          </button>
+
+          <button type="button" class="guide-nav-item filter-trigger" data-filter="reptiles" id="hub-link-reptiles"
+            aria-pressed="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Reptiles</span>
+          </button>
+
+          <button type="button" class="guide-nav-item filter-trigger" data-filter="other" id="hub-link-other"
+            aria-pressed="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Other Pets</span>
+          </button>
+        </div>
       </div>
-
-      <div class="guides-nav-grid">
-        <div class="guide-nav-item filter-trigger" data-filter="dogs" id="hub-link-dogs">
-          <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Dogs</span>
-        </div>
-
-        <div class="guide-nav-item filter-trigger" data-filter="cats" id="hub-link-cats">
-          <span class="guide-nav-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Cats</span>
-        </div>
-
-        <div class="guide-nav-item filter-trigger" data-filter="birds" id="hub-link-birds">
-          <span class="guide-nav-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Birds</span>
-        </div>
-
-        <div class="guide-nav-item filter-trigger" data-filter="rabbits" id="hub-link-rabbits">
-          <span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Rabbits</span>
-        </div>
-
-        <div class="guide-nav-item filter-trigger" data-filter="reptiles" id="hub-link-reptiles">
-          <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Reptiles</span>
-        </div>
-
-        <div class="guide-nav-item filter-trigger" data-filter="other" id="hub-link-other">
-          <span class="guide-nav-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Other Pets</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. Search & Filter Bar -->
-    <div class="cat-search-filter-wrap">
-      <div class="cat-search-bar">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="text" id="petSearchInput"
-          placeholder="Search pet categories, breeds, care, nutrition, habitats..." />
-      </div>
-      <button class="cat-filter-btn" id="resetFilterBtn" type="button">
-        <i class="fa-solid fa-filter" aria-hidden="true"></i> Reset Filters
-      </button>
     </div>
 
     <!-- 4. Pet Categories Section -->
@@ -1314,7 +1448,8 @@
               care.
             </p>
             <div class="cat-card-footer">
-              <a class="cat-card-link" href="reptiles/reptiles.html" id="link-card-reptiles">Explore Reptiles Guide ↗</a>
+              <a class="cat-card-link" href="reptiles/reptiles.html" id="link-card-reptiles">Explore Reptiles Guide
+                ↗</a>
             </div>
           </div>
         </article>
@@ -1343,10 +1478,15 @@
         </article>
       </div>
 
-      <p class="no-results" id="noResults" role="status">
-        No pet categories match your search. Try a different keyword or press
-        <strong>Reset Filters</strong>.
-      </p>
+      <div class="no-results" id="noResults" role="status" aria-live="polite">
+        <i class="fa-solid fa-paw no-results-icon" aria-hidden="true"></i>
+        <h3>No pet categories found</h3>
+        <p>
+          No pet categories match your search. Try a different keyword or press
+          <strong>Reset Filters</strong>.
+        </p>
+        <button type="button" class="button button-small" id="noResultsResetBtn">Reset All Filters</button>
+      </div>
     </section>
 
     <!-- 5. Quick Information for Pet Parents Section -->
@@ -1514,76 +1654,118 @@
     }
 
     const searchInput = document.getElementById("petSearchInput");
-    const petCards = document.querySelectorAll(".cat-card");
-    const filterTriggers = document.querySelectorAll(".filter-trigger");
+    const clearSearchBtn = document.getElementById("search-clear-btn");
     const resetFilterBtn = document.getElementById("resetFilterBtn");
+    const noResultsResetBtn = document.getElementById("noResultsResetBtn");
+    const searchFeedback = document.getElementById("search-feedback");
+    const filterTriggers = document.querySelectorAll(".filter-trigger");
+    const petCards = document.querySelectorAll(".cat-card");
     const noResults = document.getElementById("noResults");
 
-    function updateNoResults() {
-      if (!noResults) return;
-      const visible = Array.from(petCards).some(
-        (card) => card.style.display !== "none"
-      );
-      noResults.classList.toggle("is-visible", !visible);
-    }
+    let currentCategory = "all";
+    let currentQuery = "";
 
-    function filterCards(category) {
+    function applyFilters() {
+      const query = currentQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
       petCards.forEach((card) => {
-        const cardCat = card.getAttribute("data-category");
-        if (!category || cardCat === category) {
+        const cardCat = card.getAttribute("data-category") || "";
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const description = card.querySelector("p").textContent.toLowerCase();
+
+        const matchesCategory = currentCategory === "all" || cardCat === currentCategory;
+        const matchesSearch = !query || title.includes(query) || description.includes(query);
+
+        if (matchesCategory && matchesSearch) {
           card.style.display = "flex";
+          visibleCount++;
         } else {
           card.style.display = "none";
         }
       });
-      updateNoResults();
+
+      if (noResults) {
+        noResults.classList.toggle("is-visible", visibleCount === 0);
+      }
+
+      if (clearSearchBtn) {
+        clearSearchBtn.style.display = query.length > 0 ? "block" : "none";
+      }
+
+      if (resetFilterBtn) {
+        resetFilterBtn.classList.toggle("has-filters", query.length > 0 || currentCategory !== "all");
+      }
+
+      if (searchFeedback) {
+        if (query || currentCategory !== "all") {
+          searchFeedback.style.display = "block";
+          if (visibleCount === 0) {
+            searchFeedback.textContent = `No categories found matching "${query || currentCategory}". Try a different keyword.`;
+          } else {
+            searchFeedback.textContent = `Showing ${visibleCount} matching pet ${visibleCount === 1 ? "category" : "categories"}.`;
+          }
+        } else {
+          searchFeedback.style.display = "none";
+          searchFeedback.textContent = "";
+        }
+      }
     }
 
     if (searchInput) {
       searchInput.addEventListener("input", (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        filterTriggers.forEach((t) => t.classList.remove("active-filter"));
+        currentQuery = e.target.value;
+        applyFilters();
+      });
+    }
 
-        petCards.forEach((card) => {
-          const title = card.querySelector("h3").textContent.toLowerCase();
-          const description = card
-            .querySelector("p")
-            .textContent.toLowerCase();
-          if (!query || title.includes(query) || description.includes(query)) {
-            card.style.display = "flex";
-          } else {
-            card.style.display = "none";
-          }
-        });
-        updateNoResults();
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener("click", () => {
+        if (searchInput) {
+          searchInput.value = "";
+          searchInput.focus();
+        }
+        currentQuery = "";
+        applyFilters();
       });
     }
 
     filterTriggers.forEach((trigger) => {
       trigger.addEventListener("click", (e) => {
         e.preventDefault();
-        const category = trigger.getAttribute("data-filter");
+        currentCategory = trigger.getAttribute("data-filter") || "all";
 
-        filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-        trigger.classList.add("active-filter");
+        filterTriggers.forEach((t) => {
+          const isMatch = t === trigger;
+          t.classList.toggle("active", isMatch);
+          t.setAttribute("aria-pressed", String(isMatch));
+        });
 
-        if (searchInput) searchInput.value = "";
-        filterCards(category);
+        applyFilters();
 
-        const topicsSection = document.getElementById("pet-categories");
-        if (topicsSection) {
-          topicsSection.scrollIntoView({ behavior: "smooth" });
+        if (currentCategory !== "all") {
+          const topicsSection = document.getElementById("pet-categories");
+          if (topicsSection) {
+            topicsSection.scrollIntoView({ behavior: "smooth" });
+          }
         }
       });
     });
 
-    if (resetFilterBtn) {
-      resetFilterBtn.addEventListener("click", () => {
-        if (searchInput) searchInput.value = "";
-        filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-        filterCards(null);
+    function resetAllFilters() {
+      currentCategory = "all";
+      currentQuery = "";
+      if (searchInput) searchInput.value = "";
+      filterTriggers.forEach((t) => {
+        const isAll = t.getAttribute("data-filter") === "all";
+        t.classList.toggle("active", isAll);
+        t.setAttribute("aria-pressed", String(isAll));
       });
+      applyFilters();
     }
+
+    if (resetFilterBtn) resetFilterBtn.addEventListener("click", resetAllFilters);
+    if (noResultsResetBtn) noResultsResetBtn.addEventListener("click", resetAllFilters);
   </script>
   <script src="../../js/main.js"></script>
 </body>
