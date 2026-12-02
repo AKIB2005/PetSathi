@@ -117,7 +117,18 @@
     }
 
     #dog-training-hero {
-      padding-block: 52px 64px;
+      min-height: clamp(560px, calc(100vh - 84px), 780px);
+      padding-block: clamp(32px, 5vh, 60px);
+      align-items: center;
+    }
+
+    #dog-training-hero .hero-photo {
+      height: clamp(370px, 48vh, 430px);
+    }
+
+    #dog-training-hero .dog-badge-strip i {
+      color: var(--green);
+      font-size: 0.9rem;
     }
 
     #dog-training-hero h1 em {
@@ -141,23 +152,29 @@
       color: var(--muted);
     }
 
+    #dog-training-hero .floating-card i {
+      color: var(--green);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
     #dog-training-hero .floating-card b,
     #dog-training-hero .floating-card small {
       font-family: "DM Sans", "Manrope", sans-serif !important;
     }
 
     /* ========================================================
-       QUICK NAVIGATION & SEARCH (Matching cats/index.html)
+       QUICK NAVIGATION & FILTER (Matching Dog Food Reference)
        ======================================================== */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 16px auto 22px;
-      max-width: 1160px;
-      width: calc(100% - 48px);
+      margin: 40px auto 35px;
+      max-width: 1200px;
+      width: calc(100% - 40px);
       border: 1px solid #dceade;
       border-radius: 32px;
-      padding: 38px 34px 34px;
+      padding: 42px 36px 38px;
       box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
     }
@@ -234,7 +251,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -247,8 +264,7 @@
 
     .quick-nav-line {
       height: 1px;
-      flex: 1;
-      max-width: 110px;
+      width: 110px;
       background: #d6ead9;
     }
 
@@ -275,16 +291,16 @@
     }
 
     .quick-nav-badge i {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       line-height: 1;
       color: #1e6f43;
       flex-shrink: 0;
     }
 
     .quick-nav-title {
-      font-family: "Manrope", "DM Sans", sans-serif !important;
-      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
       color: #1a251e;
       margin: 0;
       letter-spacing: -0.02em;
@@ -294,17 +310,83 @@
 
     .quick-nav-title span {
       color: #1e6f43;
-      font-family: "Manrope", "DM Sans", sans-serif !important;
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-weight: 700;
     }
 
-    .quick-nav-subtitle {
-      max-width: 620px;
-      margin: 10px auto 0;
-      color: var(--dog-muted);
+    /* Quick Nav Search Input & Filter Pill Styling matching Food Page */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-bar {
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-grid {
@@ -312,21 +394,22 @@
       z-index: 1;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       margin: 0;
     }
 
     .guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      padding: 8px 14px 8px 8px;
+      padding: 9px 18px 9px 9px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-align: left;
       text-decoration: none;
+      font-family: inherit;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
@@ -336,24 +419,29 @@
       cursor: pointer;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item.active {
+    .guide-nav-item:hover {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
     .guide-nav-icon {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -363,20 +451,28 @@
       line-height: 1;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item.active .guide-nav-icon {
+    .guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.86rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* Compact Search & Filter Bar (Matching cats/index.html) */
@@ -1285,6 +1381,15 @@
     }
 
     @media (max-width: 960px) {
+      #dog-training-hero {
+        min-height: auto;
+        padding-block: 32px 44px;
+      }
+
+      #dog-training-hero .hero-photo {
+        height: 300px;
+      }
+
       .training-grid-3,
       .tips-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1386,8 +1491,14 @@
 
       .guides-nav-strip {
         width: calc(100% - 32px);
-        padding: 24px 18px 22px;
+        padding: 26px 16px;
         border-radius: 24px;
+      }
+
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
       }
 
       .guides-nav-grid {
@@ -1457,7 +1568,7 @@
          ======================================================== -->
     <section class="hero section-wrap" id="dog-training-hero">
       <div class="hero-copy">
-        <div class="dog-badge-strip">🐾 PetSathi • Canine Training & Behaviour Guide</div>
+        <div class="dog-badge-strip"><i class="fa-solid fa-paw" aria-hidden="true"></i> PetSathi • Canine Training &amp; Behaviour Guide</div>
         <h1>Train Better, <em>Live Happier!</em></h1>
         <p>
           Build a stronger bond with your dog through positive training, clear communication, and consistent practice.
@@ -1475,19 +1586,21 @@
           alt="Attentive dog focused on trainer during positive reinforcement training" class="hero-photo"
           id="hero-dog-image">
         <div class="floating-card card-top">
-          🐕 <span><b>Positive Reinforcement</b><small>Reward good behaviour</small></span>
+          <i class="fa-solid fa-dog" aria-hidden="true"></i>
+          <span><b>Positive Reinforcement</b><small>Reward good behaviour</small></span>
         </div>
         <div class="floating-card card-bottom">
-          🤝 <span><b>Lifelong Bond</b><small>Trust & clear communication</small></span>
+          <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+          <span><b>Lifelong Bond</b><small>Trust &amp; clear communication</small></span>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         SECTION 2: QUICK NAVIGATION & SEARCH (Matching cats/index.html)
+         SECTION 2: QUICK NAVIGATION & FILTER (Matching Dog Food Page)
          ======================================================== -->
     <div id="training-search-filter" aria-label="Search and Filter Training Topics">
-      <div class="guides-nav-strip">
+      <div class="guides-nav-strip" id="filter-controls-area">
         <div class="quick-nav-decor decor-top-left" aria-hidden="true">
           <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
           <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
@@ -1502,73 +1615,64 @@
           <div class="quick-nav-eyebrow-wrap">
             <span class="quick-nav-line"></span>
             <div class="quick-nav-badge">
-              <i class="fa-regular fa-compass" aria-hidden="true"></i>
-              <span>QUICK NAVIGATION</span>
+              <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
             </div>
             <span class="quick-nav-line"></span>
           </div>
-          <h3 class="quick-nav-title">Explore <span>Dog Training Guides</span></h3>
-          <p class="quick-nav-subtitle">
-            Search by command, behaviour challenge, puppy skill, or filter by category to find instant practical advice.
-          </p>
+          <h3 class="quick-nav-title">Explore Canine <span>Training &amp; Behaviour Guide</span></h3>
         </div>
 
-        <!-- Quick Navigation Filter Pills (7 required categories + All) -->
+        <!-- Search Input Bar matching Food Reference Design -->
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="training-search-input" class="guides-nav-search-input"
+              placeholder="Search topics (e.g., sit, barking, leash pulling, puppy, crate)..."
+              aria-label="Search dog training topics, commands, and behaviour tips"
+              autocomplete="off">
+            <button type="button" id="search-clear-btn" class="guides-nav-clear-btn" aria-label="Clear search input">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Quick Navigation Filter Pills matching Food Reference Design -->
         <div class="guides-nav-grid" role="group" aria-label="Filter topics by category">
-          <button type="button" class="guide-nav-item filter-pill active" data-category="all">
-            <span class="guide-nav-icon"><i class="fa-solid fa-border-all" aria-hidden="true"></i></span>
+          <button type="button" class="guide-nav-item filter-pill active" data-category="all" aria-pressed="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
             <span class="guide-nav-label">All Topics</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="behaviour">
+          <button type="button" class="guide-nav-item filter-pill" data-category="behaviour" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Dog Behaviour</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="basic">
+          <button type="button" class="guide-nav-item filter-pill" data-category="basic" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Basic Training</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="puppy">
+          <button type="button" class="guide-nav-item filter-pill" data-category="puppy" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Puppy Training</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="house">
+          <button type="button" class="guide-nav-item filter-pill" data-category="house" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
             <span class="guide-nav-label">House Training</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="leash">
+          <button type="button" class="guide-nav-item filter-pill" data-category="leash" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Leash Training</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="problems">
+          <button type="button" class="guide-nav-item filter-pill" data-category="problems" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Behavioural Problems</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="advanced">
+          <button type="button" class="guide-nav-item filter-pill" data-category="advanced" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Advanced Training</span>
           </button>
         </div>
-      </div>
-
-      <!-- Compact Search & Reset Row (Matching cats/index.html) -->
-      <div class="dog-search-filter-wrap">
-        <div class="dog-search-bar">
-          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-          <input type="search" id="training-search-input" class="training-search-input"
-            placeholder="Search topics (e.g., sit, barking, leash pulling, puppy, crate)..."
-            aria-label="Search dog training topics, commands, and behaviour tips">
-          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input">×</button>
-        </div>
-        <button type="button" class="dog-filter-btn" id="reset-all-btn">
-          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filters
-        </button>
-      </div>
-
-      <!-- Live Results Count -->
-      <div class="search-status-bar">
-        <span class="results-count-text" id="results-count-text" aria-live="polite">
-          Showing all <b>67</b> training topics & insights
-        </span>
       </div>
 
       <!-- Empty Results Message -->
@@ -2289,7 +2393,7 @@
     <!-- ========================================================
          SECTION 8: POSITIVE REINFORCEMENT TRAINING
          ======================================================== -->
-    <section class="section section-wrap" id="section-reinforcement">
+    <section class="section section-wrap training-section" id="section-reinforcement" data-section-category="basic">
       <div class="dog-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -2943,7 +3047,7 @@
     <!-- ========================================================
          SECTION 13: WHEN TO SEEK PROFESSIONAL HELP (7 Items + Note)
          ======================================================== -->
-    <section class="section section-wrap" id="section-pro-help">
+    <section class="section section-wrap training-section" id="section-pro-help" data-section-category="problems">
       <div class="dog-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -3300,9 +3404,8 @@
          ======================================================== */
       const searchInput = document.getElementById("training-search-input");
       const clearSearchBtn = document.getElementById("search-clear-btn");
+      const searchFeedback = document.getElementById("search-feedback");
       const filterPills = document.querySelectorAll(".filter-pill");
-      const resultsCountText = document.getElementById("results-count-text");
-      const resetAllBtn = document.getElementById("reset-all-btn");
       const noResultsBox = document.getElementById("no-results-box");
       const noResultsResetBtn = document.getElementById("no-results-reset-btn");
       const trainingCards = document.querySelectorAll(".training-card");
@@ -3310,7 +3413,6 @@
 
       let currentCategory = "all";
       let currentQuery = "";
-      const totalCards = trainingCards.length;
 
       function filterContent() {
         let visibleCount = 0;
@@ -3357,12 +3459,18 @@
           }
         });
 
-        // Update live results count
-        if (resultsCountText) {
-          if (visibleCount === totalCards) {
-            resultsCountText.innerHTML = `Showing all <b>${totalCards}</b> training topics & insights`;
+        // Update search feedback matching Food page
+        if (searchFeedback) {
+          if (normalizedQuery || currentCategory !== "all") {
+            searchFeedback.style.display = "block";
+            if (visibleCount === 0) {
+              searchFeedback.textContent = `No items found matching "${normalizedQuery || currentCategory}". Try a different keyword.`;
+            } else {
+              searchFeedback.textContent = `Showing ${visibleCount} matching training topic${visibleCount === 1 ? "" : "s"}.`;
+            }
           } else {
-            resultsCountText.innerHTML = `Showing <b>${visibleCount}</b> of <b>${totalCards}</b> training topics`;
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
           }
         }
 
@@ -3375,11 +3483,7 @@
 
         // Toggle clear search button visibility
         if (clearSearchBtn) {
-          if (normalizedQuery.length > 0) {
-            clearSearchBtn.classList.add("visible");
-          } else {
-            clearSearchBtn.classList.remove("visible");
-          }
+          clearSearchBtn.style.display = normalizedQuery.length > 0 ? "block" : "none";
         }
       }
 
@@ -3406,10 +3510,23 @@
       // Filter pills clicking
       filterPills.forEach(pill => {
         pill.addEventListener("click", () => {
-          filterPills.forEach(p => p.classList.remove("active"));
+          filterPills.forEach(p => {
+            p.classList.remove("active");
+            p.setAttribute("aria-pressed", "false");
+          });
           pill.classList.add("active");
+          pill.setAttribute("aria-pressed", "true");
           currentCategory = pill.getAttribute("data-category") || "all";
           filterContent();
+
+          if (currentCategory !== "all") {
+            const firstVisibleSection = Array.from(trainingSections).find(
+              section => section.style.display !== "none"
+            );
+            if (firstVisibleSection) {
+              firstVisibleSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
         });
       });
 
@@ -3419,16 +3536,13 @@
         currentQuery = "";
         if (searchInput) searchInput.value = "";
         filterPills.forEach(p => {
-          if (p.getAttribute("data-category") === "all") {
-            p.classList.add("active");
-          } else {
-            p.classList.remove("active");
-          }
+          const isAll = p.getAttribute("data-category") === "all";
+          p.classList.toggle("active", isAll);
+          p.setAttribute("aria-pressed", String(isAll));
         });
         filterContent();
       }
 
-      if (resetAllBtn) resetAllBtn.addEventListener("click", resetFilters);
       if (noResultsResetBtn) noResultsResetBtn.addEventListener("click", resetFilters);
 
       /* ========================================================
