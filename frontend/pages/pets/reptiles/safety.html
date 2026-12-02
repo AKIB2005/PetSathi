@@ -28,19 +28,44 @@
     .safety-photo { object-position: center 60%; }
 
     .safety-nav {
+      position: relative;
       max-width: 1200px;
       width: calc(100% - 40px);
-      margin: 2.5rem auto;
-      padding: clamp(1.25rem, 3.5vw, 2.625rem) clamp(1rem, 3vw, 2.25rem);
+      margin: 40px auto 35px;
+      padding: 42px 36px 38px;
       border: 1px solid #dceade;
       border-radius: 32px;
-      background:
-        radial-gradient(ellipse at 0 0, #eaf5ed, transparent 28%),
-        radial-gradient(ellipse at 100% 100%, #eaf5ed, transparent 28%),
-        white;
+      background: #fff;
       box-shadow: 0 4px 24px rgb(35 80 50 / .04);
       text-align: center;
+      overflow: hidden;
     }
+    .safety-nav > :not(.safety-decoration) { position: relative; z-index: 1; }
+    .safety-decoration {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      color: #cde4d3;
+      opacity: .55;
+      pointer-events: none;
+    }
+    .safety-decoration i { position: absolute; }
+    .safety-decoration--start {
+      top: -8px;
+      left: -8px;
+      border-radius: 0 0 100% 0;
+      background: radial-gradient(circle at 10% 10%, #eaf5ed, transparent 70%);
+    }
+    .safety-decoration--end {
+      bottom: -8px;
+      right: -8px;
+      border-radius: 100% 0 0 0;
+      background: radial-gradient(circle at 90% 90%, #eaf5ed, transparent 70%);
+    }
+    .safety-decoration--start i:first-child { top: 14px; left: 28px; font-size: 28px; rotate: -15deg; }
+    .safety-decoration--start i:last-child { top: 38px; left: 12px; font-size: 19px; rotate: 20deg; }
+    .safety-decoration--end i:first-child { bottom: 36px; right: 14px; font-size: 19px; rotate: -25deg; }
+    .safety-decoration--end i:last-child { bottom: 14px; right: 28px; font-size: 28px; rotate: 15deg; }
     .safety-nav-label {
       display: flex;
       align-items: center;
@@ -73,51 +98,65 @@
       border-color: #b7deb8;
       background: #f4faf5;
       color: #1e6f43;
+      box-shadow: 0 2px 8px rgb(35 100 55 / .04);
     }
     .safety-nav h2 {
-      margin: 0 0 1.5rem;
-      color: #1a251e;
-      font: 800 clamp(1.45rem, 2.4vw, 1.95rem)/1.25 Manrope, sans-serif;
-      letter-spacing: -.02em;
+      margin: 0 0 24px;
+      color: #1a2e22;
+      font: 700 clamp(1.65rem, 2.6vw, 2.25rem)/1.25 Georgia, "Times New Roman", serif;
+      letter-spacing: -.01em;
+    }
+    #main-content :is(.safety-nav, .safety-heading) :is(h2, h2 span) {
+      font-family: Georgia, "Times New Roman", serif !important;
+    }
+    #main-content :is(.safety-eyebrow, .safety-search input, .safety-links > :is(a, button), .safety-results,
+      .safety-cta :is(.eyebrow, p, .button)) {
+      font-family: "DM Sans", Manrope, sans-serif !important;
     }
     .safety-nav h2 span, .safety-heading h2 span { color: #28764a; }
     .safety-search {
       display: flex;
       align-items: center;
       gap: .65rem;
-      max-width: 44rem;
-      margin: 0 auto 1.125rem;
-      padding: .25rem 1.125rem;
-      border: 1px solid var(--line);
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 8px 22px;
+      border: 1.5px solid #cce4d2;
       border-radius: 999px;
-      background: white;
+      background: #fbfdfc;
       color: var(--muted);
-      box-shadow: 0 4px 16px rgb(35 75 45 / .03);
+      box-shadow: 0 2px 10px rgb(35 80 50 / .04);
     }
     .safety-search input {
       width: 100%;
       min-width: 0;
-      min-height: 38px;
+      min-height: 26px;
       padding: .25rem 0;
       border: 0;
       background: transparent;
       color: var(--ink);
       font: 400 .92rem/1.4 "DM Sans", Manrope, sans-serif;
     }
-    .safety-search:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+    .safety-search:focus-within {
+      outline: 2px solid #237847;
+      outline-offset: 2px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgb(35 120 71 / .16);
+    }
     .safety-search input:focus { outline: none; }
     .safety-links {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: .875rem;
+      gap: 12px;
     }
     .safety-links > :is(a, button) {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: .625rem;
       min-width: 0;
-      min-height: 48px;
-      padding: .5rem .625rem;
+      min-height: 54px;
+      padding: 4px 12px 4px 5px;
       border: 1px solid #cce4d2;
       border-radius: 999px;
       background: #edf7f0;
@@ -128,52 +167,90 @@
     }
     .safety-links i {
       display: grid;
-      flex: 0 0 2.375rem;
+      flex: 0 0 40px;
       place-items: center;
-      height: 2.375rem;
+      height: 40px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
     }
     .safety-links > :is(a, button):hover,
-    .safety-links > :is(a, button):focus-visible,
-    .safety-links [data-unfiltered="true"] {
+    .safety-links > :is(a, button):focus-visible {
       border-color: #237847;
       background: #e4f4e8;
       box-shadow: 0 6px 18px rgb(35 100 55 / .12);
+    }
+    .safety-links #safety-reset[data-unfiltered="true"] {
+      border-color: #1e6f43;
+      background: #1e6f43;
+      color: #fff;
     }
     .safety-links > :is(a, button):focus-visible {
       outline: 2px solid var(--green);
       outline-offset: 2px;
     }
     .safety-links > :is(a, button):hover i,
-    .safety-links > :is(a, button):focus-visible i,
-    .safety-links [data-unfiltered="true"] i {
+    .safety-links > :is(a, button):focus-visible i {
       background: #1e6f43;
       color: white;
     }
-    .safety-results { margin: .75rem 0 0; }
+    .safety-links #safety-reset[data-unfiltered="true"] i { background: #fff; color: #1e6f43; }
+    .safety-results { margin: 10px 0 0; color: #246b43; font-size: .88rem; font-weight: 600; }
     .safety-results:empty { margin: 0; }
     .safety-nav [hidden], .safety-section[hidden] { display: none; }
 
     .safety-section { margin-block: clamp(2.5rem, 7vw, 5rem); scroll-margin-top: 8rem; }
     .safety-heading {
-      margin-bottom: 1.5rem;
-      padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1rem, 3vw, 2.25rem);
+      position: relative;
+      margin: 0 auto 35px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
       border: 1px solid #dcebc9;
       border-radius: 35px;
-      background:
-        radial-gradient(ellipse at 0 0, #e3efdb, transparent 32%),
-        radial-gradient(ellipse at 100% 100%, #e3efdb, transparent 32%),
-        #fafcf7;
+      background: #fafcf7;
       box-shadow: 0 4px 24px rgb(35 75 45 / .04);
       text-align: center;
     }
-    .safety-heading h2 {
-      margin: .875rem 0 0;
-      color: #263b30;
-      font: 700 clamp(1.5rem, 3.2vw, 2.25rem)/1.2 Georgia, serif;
+    .safety-heading::before, .safety-heading::after {
+      content: "";
+      position: absolute;
+      width: min(220px, 38%);
+      height: min(130px, 75%);
+      pointer-events: none;
     }
+    .safety-heading::before {
+      top: 0;
+      left: 0;
+      border-radius: 0 0 100% 0;
+      background: radial-gradient(ellipse at top left, #e3efdb, transparent 80%);
+    }
+    .safety-heading::after {
+      bottom: 0;
+      right: 0;
+      border-radius: 100% 0 0 0;
+      background: radial-gradient(ellipse at bottom right, #e3efdb, transparent 80%);
+    }
+    .safety-heading > :is(.safety-eyebrow, h2) { position: relative; z-index: 1; }
+    .safety-heading .safety-eyebrow { margin-bottom: 16px; padding: 7px 20px; }
+    .safety-heading h2 {
+      margin: 0;
+      color: #263b30;
+      font: 700 clamp(24px, 3.2vw, 36px)/1.2 Georgia, serif;
+    }
+    .safety-heading h2::before, .safety-heading h2::after {
+      content: "";
+      display: inline-block;
+      width: .65em;
+      height: .65em;
+      background:
+        linear-gradient(34deg, transparent 39%, #60a872 42% 55%, transparent 58%) top right / 80% 43%,
+        linear-gradient(#60a872, #60a872) center right / 100% 12%,
+        linear-gradient(-34deg, transparent 39%, #60a872 42% 55%, transparent 58%) bottom right / 80% 43%;
+      background-repeat: no-repeat;
+      margin-inline: .3em;
+      vertical-align: .04em;
+    }
+    .safety-heading h2::after { transform: scaleX(-1); }
     .safety-cards .service-card {
       border-radius: 20px;
       box-shadow: 0 4px 20px rgb(35 75 45 / .05);
@@ -185,21 +262,72 @@
     .safety-sources { margin-top: 1rem; }
     .safety-sources a { text-decoration: underline; text-underline-offset: .15em; }
 
-    .safety-cta .cta-actions {
+    main .safety-cta {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: .75rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      margin: 30px auto 85px;
+      padding: 48px 56px;
+      border: 1px solid #e6d7c3;
+      border-radius: 30px;
+      background: #f2e8d9;
+      box-shadow: 0 10px 30px rgb(70 50 20 / .05);
+      text-align: left;
     }
-    .safety-cta .cta-actions .button { margin: 0; }
+    main .safety-cta .eyebrow {
+      display: block;
+      margin: 0 0 12px;
+      color: #286849;
+      font: 700 .76rem/1.4 "DM Sans", Manrope, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    main .safety-cta h2 {
+      margin: 0 0 14px;
+      color: #1a2e22;
+      font: 700 clamp(1.8rem, 3vw, 2.5rem)/1.2 Georgia, "Times New Roman", serif;
+      text-align: left;
+    }
+    #main-content .safety-cta :is(h2, h2 em) { font-family: Georgia, "Times New Roman", serif !important; }
+    main .safety-cta h2 em { color: #286849; font-style: normal; }
+    main .safety-cta p { max-width: 620px; margin: 0; color: #4a5c51; font-size: .98rem; line-height: 1.7; }
+    main .safety-cta .cta-actions {
+      display: flex;
+      flex-shrink: 0;
+      gap: 14px;
+    }
+    main .safety-cta .cta-actions .button {
+      justify-content: center;
+      margin: 0;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font: 700 .92rem/1.4 "DM Sans", Manrope, sans-serif;
+    }
+    main .safety-cta .button-light { border: 1px solid rgb(0 0 0 / .08); background: #fff; color: #1a2e22; }
+    main .safety-cta .button-outline { border: 1.5px solid #286849; background: transparent; color: #286849; }
+    main .safety-cta .button-outline:hover { background: #286849; color: #fff; }
+    main .safety-cta .button:focus-visible { outline: 2px solid #286849; outline-offset: 3px; }
     @media (max-width: 1100px) {
       .safety-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
+    @media (max-width: 992px) {
+      main .safety-cta { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
+      main .safety-cta .cta-actions { width: 100%; flex-wrap: wrap; }
+    }
+    @media (max-width: 768px) {
+      .safety-nav { padding: 30px 18px 24px; border-radius: 24px; }
+      .safety-heading { padding: 35px 16px 30px; border-radius: 24px; margin-bottom: 30px; }
+      .safety-heading h2 { font-size: clamp(20px, 5vw, 26px); }
+      .safety-heading .safety-eyebrow { padding: 6px 14px; font-size: 11px; }
+    }
     @media (max-width: 640px) {
-      .safety-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
-      .safety-links > :is(a, button) { gap: .4rem; padding: .375rem; }
-      .safety-links i { flex-basis: 1.875rem; height: 1.875rem; }
-      .safety-cta .cta-actions { margin-top: 1rem; }
+      .safety-nav { padding: 24px 14px 20px; border-radius: 20px; }
+      .safety-links { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .safety-links > :is(a, button) { min-height: 52px; }
+      main .safety-cta { padding: 32px 20px; }
+      main .safety-cta .cta-actions { flex-direction: column; }
+      main .safety-cta .cta-actions .button { width: 100%; }
     }
     @media (min-width: 621px) and (max-width: 900px) {
       .safety-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -215,7 +343,7 @@
         <h1 id="reptile-safety-title">Reptile <em>Safety Guide</em></h1>
         <p>Keep your reptile safe and comfortable with a secure enclosure, careful handling, and habits that protect everyone in your home.</p>
         <div class="hero-actions">
-          <a class="button" href="#essential-tips">Read the safety tips</a>
+          <a class="button" href="#essential-tips">Read the safety tips <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-outline" href="index.html">Back to Reptile Guides</a>
         </div>
       </div>
@@ -234,6 +362,12 @@
     </section>
 
     <nav id="guide-navigation" class="safety-nav section-wrap" aria-labelledby="guide-navigation-title">
+      <span class="safety-decoration safety-decoration--start" aria-hidden="true">
+        <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+      </span>
+      <span class="safety-decoration safety-decoration--end" aria-hidden="true">
+        <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+      </span>
       <div class="safety-nav-label">
         <span class="safety-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick Navigation</span>
       </div>
