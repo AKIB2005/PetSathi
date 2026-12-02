@@ -253,11 +253,20 @@
     .guides-nav-search-wrap {
       position: relative;
       z-index: 1;
-      max-width: 640px;
+      max-width: 760px;
       margin: 0 auto 28px;
     }
 
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
       display: flex;
       align-items: center;
       background: #fafcf7;
@@ -266,6 +275,83 @@
       padding: 6px 18px;
       box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
       transition: all 0.25s ease;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-search-bar:focus-within {
@@ -570,8 +656,8 @@
        ======================================================== */
     .rep-grid-4 {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
       margin-bottom: 45px;
     }
 
@@ -861,6 +947,21 @@
         padding: 26px 18px;
       }
 
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
       .cta-actions {
         width: 100%;
         flex-direction: column;
@@ -960,16 +1061,36 @@
       </div>
 
       <div class="guides-nav-search-wrap">
-        <div class="guides-nav-search-bar">
-          <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
-          <input
-            type="search"
-            id="reptileCareSearch"
-            class="guides-nav-search-input"
-            placeholder="Search habitat setup, UVB, temperature, feeding, health..."
-            aria-label="Search Reptile Care Guide"
-          />
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="reptileCareSearch"
+              class="guides-nav-search-input"
+              placeholder="Search habitat setup, UVB, temperature, feeding, health..."
+              aria-label="Search Reptile Care Guide"
+            />
+            <button
+              id="clear-search-btn"
+              class="guides-nav-clear-btn"
+              aria-label="Clear search input"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            id="reset-filters-btn"
+            class="guides-nav-reset-btn"
+            type="button"
+            aria-label="Reset search and filters"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
         </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
       </div>
 
       <div class="guides-nav-grid">
@@ -1485,17 +1606,83 @@
   <script>
     (function () {
       const searchInput = document.getElementById("reptileCareSearch");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const searchFeedback = document.getElementById("search-feedback");
       const cards = document.querySelectorAll(".care-card, .rep-image-card");
       const navPills = document.querySelectorAll(".guide-nav-item");
 
-      if (searchInput) {
-        searchInput.addEventListener("input", function (e) {
-          const query = e.target.value.toLowerCase().trim();
-          cards.forEach((card) => {
-            const text = card.textContent.toLowerCase();
-            card.style.display = !query || text.includes(query) ? "flex" : "none";
-          });
+      function isDefaultPillActive() {
+        const activePill = document.querySelector(".guide-nav-item.active");
+        return !activePill || activePill.getAttribute("data-target") === "all";
+      }
+
+      function applySearch() {
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
+        let matchedCount = 0;
+
+        cards.forEach((card) => {
+          const text = card.textContent.toLowerCase();
+          const matches = !query || text.includes(query);
+          card.style.display = matches ? "" : "none";
+          if (matches) matchedCount++;
         });
+
+        if (searchFeedback) {
+          if (query) {
+            searchFeedback.style.display = "block";
+            if (matchedCount === 0) {
+              searchFeedback.textContent = `No care items found matching "${searchInput.value.trim()}". Try a different keyword or reset filters.`;
+            } else {
+              searchFeedback.textContent = `Showing ${matchedCount} matching care item${matchedCount === 1 ? "" : "s"}.`;
+            }
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query) || !isDefaultPillActive());
+        }
+      }
+
+      function resetAllFilters() {
+        if (searchInput) {
+          searchInput.value = "";
+        }
+
+        navPills.forEach((p) => {
+          p.classList.toggle("active", p.getAttribute("data-target") === "all");
+        });
+
+        cards.forEach((card) => {
+          card.style.display = "";
+        });
+
+        applySearch();
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchInput) {
+            searchInput.value = "";
+            applySearch();
+            searchInput.focus();
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAllFilters);
       }
 
       navPills.forEach((pill) => {
@@ -1503,10 +1690,9 @@
           navPills.forEach((p) => p.classList.remove("active"));
           this.classList.add("active");
           if (this.getAttribute("data-target") === "all") {
-            if (searchInput) searchInput.value = "";
-            cards.forEach((card) => {
-              card.style.display = "flex";
-            });
+            resetAllFilters();
+          } else {
+            applySearch();
           }
         });
       });
