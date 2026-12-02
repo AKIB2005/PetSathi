@@ -345,20 +345,359 @@
         text-overflow: ellipsis;
       }
 
-      .section-title-wrap {
+      /* Quick Nav Search Input & Filter Pill Styling */
+      .guides-nav-search-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 640px;
+        margin: 0 auto 28px;
+      }
+
+      .guides-nav-search-bar {
+        display: flex;
+        align-items: center;
+        background: #fafcf7;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        padding: 6px 18px;
+        box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+        transition: all 0.25s ease;
+      }
+
+      .guides-nav-search-bar:focus-within {
+        background: #ffffff;
+        border-color: #237847;
+        box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+      }
+
+      .guides-nav-search-icon {
+        color: #237847;
+        font-size: 1rem;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .guides-nav-search-input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        outline: none;
+        font-family: "DM Sans", "Manrope", sans-serif;
+        font-size: 0.95rem;
+        color: #1a251e;
+        padding: 8px 0;
+      }
+
+      .guides-nav-search-input::placeholder {
+        color: #7a8c80;
+      }
+
+      .guides-nav-clear-btn {
+        background: none;
+        border: none;
+        color: #8fa094;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 4px 8px;
+        margin-left: 6px;
+        border-radius: 50%;
+        display: none;
+        transition: color 0.2s ease;
+      }
+
+      .guides-nav-clear-btn:hover {
+        color: #237847;
+      }
+
+      /* UPDATED: Quick Navigation uses a clean search-to-scroll interaction. */
+      .guides-nav-search-bar {
+        position: relative;
+        z-index: 1;
+      }
+
+      .guides-nav-search-input {
+        appearance: none;
+        -webkit-appearance: none;
+      }
+
+      .guides-nav-search-submit,
+      .guides-nav-clear-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #237847;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+      .guides-nav-search-submit:hover,
+      .guides-nav-clear-btn:hover {
+        background: #e5f3e9;
+        color: #174f37;
+      }
+
+      .guides-nav-clear-btn {
+        display: none;
+        color: #8fa094;
+        margin-left: 4px;
+      }
+
+      .guides-nav-clear-btn.is-visible {
+       display: inline-flex;
+      }
+
+      .quick-search-suggestions.is-open {
+        display: block;
+      }
+
+      .quick-search-suggestion {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 11px 13px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: #263b30;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.18s ease;
+      }
+
+      .quick-search-suggestion:hover,
+      .quick-search-suggestion:focus-visible {
+        background: #edf7ef;
+        outline: none;
+      }
+
+      .quick-search-suggestion-icon {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        border-radius: 50%;
+        background: #e2f2e7;
+        color: #237847;
+      }
+
+      .quick-search-suggestion-copy {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+
+      .quick-search-suggestion-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+      }
+
+      .quick-search-suggestion-description {
+        color: #718078;
+        font-size: 0.76rem;
+      }
+
+      .quick-search-suggestion-type {
+        color: #718078;
+        font-size: 0.7rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .quick-search-empty {
+        padding: 12px 14px;
+        color: #718078;
+        font-size: 0.86rem;
         text-align: center;
-        max-width: 720px;
-        margin: 0 auto 40px;
       }
+
+      .quick-search-highlight {
+        position: relative;
+        z-index: 1;
+        outline: 3px solid #69b77d !important;
+        outline-offset: 4px;
+        box-shadow: 0 0 0 7px rgba(105, 183, 125, 0.16) !important;
+        transition:
+          outline 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .search-feedback-text {
+        text-align: center;
+        font-size: 0.88rem;
+        color: #246b43;
+        font-weight: 600;
+        margin-top: 10px;
+        display: none;
+      }
+
+      .section-title-wrap {
+        position: relative;
+        max-width: 1400px;
+        margin: 45px auto 35px;
+        padding: 44px 35px 38px;
+        overflow: hidden;
+        text-align: center;
+        border-radius: 35px;
+        border: 1px solid #dcebc9;
+        background: #fafcf7;
+        box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+      }
+
+      .corner-wave {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .wave-tl {
+        top: 0;
+        left: 0;
+        width: 220px;
+        height: 130px;
+      }
+      .wave-br {
+        bottom: 0;
+        right: 0;
+        width: 220px;
+        height: 130px;
+      }
+
       .section-title-wrap h2 {
-        margin: 8px 0 14px;
+        color: #263b30;
+        font-family: Georgia, serif;
+        font-size: clamp(24px, 3.2vw, 36px);
+        font-weight: 700;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
       }
+
+      .section-title-wrap h2 span {
+        color: #28764a;
+      }
+
       .section-title-wrap p {
-        margin: 0;
-        font-size: 0.98rem;
+        max-width: 720px;
+        margin: 0 auto;
+        color: #64736a;
+        font-size: 15px;
+        line-height: 1.65;
       }
-      .section-title-wrap .eyebrow {
-        margin-bottom: 8px;
+      .section-title-wrap .heading-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 20px;
+        margin-bottom: 16px;
+        border-radius: 50px;
+        background: #edf6df;
+        border: 1px solid #dcebc9;
+        color: #246b43;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      .heading-burst {
+        display: inline-block;
+        position: relative;
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        vertical-align: middle;
+      }
+      .heading-burst span {
+        position: absolute;
+        background: #60a872;
+        border-radius: 9999px;
+      }
+      .heading-burst.left span {
+        right: 0;
+        transform-origin: right center;
+      }
+      .heading-burst.left span:nth-child(1) {
+        top: 3px;
+        width: 14px;
+        height: 2.8px;
+        transform: rotate(35deg);
+      }
+      .heading-burst.left span:nth-child(2) {
+        top: 11px;
+        width: 18px;
+        height: 2.8px;
+      }
+      .heading-burst.left span:nth-child(3) {
+        bottom: 3px;
+        width: 14px;
+        height: 2.8px;
+        transform: rotate(-35deg);
+      }
+      .heading-burst.right span {
+        left: 0;
+        transform-origin: left center;
+      }
+      .heading-burst.right span:nth-child(1) {
+        top: 3px;
+        width: 14px;
+        height: 2.8px;
+        transform: rotate(-35deg);
+      }
+      .heading-burst.right span:nth-child(2) {
+        top: 11px;
+        width: 18px;
+        height: 2.8px;
+      }
+      .heading-burst.right span:nth-child(3) {
+        bottom: 3px;
+        width: 14px;
+        height: 2.8px;
+        transform: rotate(35deg);
+      }
+
+      .paw {
+        position: absolute;
+        color: rgba(115, 173, 91, 0.28);
+        z-index: 1;
+        pointer-events: none;
+      }
+      .paw-left-1 {
+        top: 66px;
+        left: 108px;
+        font-size: 58px;
+        transform: rotate(20deg);
+      }
+      .paw-left-2 {
+        bottom: 24px;
+        left: 82px;
+        font-size: 38px;
+        transform: rotate(-15deg);
+      }
+      .paw-right-1 {
+        top: 60px;
+        right: 75px;
+        font-size: 56px;
+        transform: rotate(18deg);
+      }
+      .paw-right-2 {
+        bottom: 35px;
+        right: 140px;
+        font-size: 38px;
+        transform: rotate(-15deg);
       }
 
       .categories-grid {
@@ -583,6 +922,7 @@
           box-shadow 0.28s ease,
           border-color 0.28s ease;
       }
+
       .breed-card:hover {
         transform: translateY(-6px);
         box-shadow: var(--shadow);
@@ -604,6 +944,35 @@
         object-position: center 22%;
         transition: transform 0.4s ease;
       }
+      /* Individual breed image positioning */
+      .breed-card[data-name="Golden Retriever"] .breed-image {
+        object-position: center 22%;
+      }
+
+      .breed-card[data-name="Labrador Retriever"] .breed-image {
+        object-position: center 35%;
+      }
+
+      .breed-card[data-name="German Shepherd"] .breed-image {
+        object-position: center 40%;
+      }
+
+      .breed-card[data-name="Beagle"] .breed-image {
+        object-position: center 35%;
+      }
+
+      .breed-card[data-name="Pomeranian"] .breed-image {
+        object-position: center 45%;
+      }
+
+      .breed-card[data-name="Shih Tzu"] .breed-image {
+        object-position: center 40%;
+      }
+
+      .breed-card[data-name="Pug"] .breed-image {
+        object-position: center 65%;
+      }
+
       .breed-card:hover .breed-image {
         transform: scale(1.05);
       }
@@ -909,45 +1278,6 @@
         background: #f1f4ed;
         color: var(--dark);
       }
-
-      .dog-care-cta {
-        background: #f4faf5;
-        border: 1px solid #dcebc9;
-        border-radius: 26px;
-        padding: 50px 45px;
-        margin: 80px auto;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        gap: 36px;
-        position: relative;
-        overflow: hidden;
-      }
-      .dog-care-cta::after {
-        content: none;
-      }
-      .dog-care-cta h2 {
-        margin: 0 0 12px;
-        color: var(--ink);
-        font-size: clamp(1.8rem, 3.2vw, 2.4rem);
-      }
-      .dog-care-cta p {
-        margin: 0;
-        max-width: 620px;
-        color: var(--muted);
-        font-size: 1rem;
-        line-height: 1.7;
-      }
-      .dog-cta-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-width: 220px;
-      }
-      .dog-cta-actions .button {
-        white-space: nowrap;
-      }
-
       .no-results-msg {
         grid-column: 1 / -1;
         text-align: center;
@@ -963,14 +1293,16 @@
         .dog-care-cta {
           grid-template-columns: 1fr;
           padding: 36px 28px;
-          text-align: center;
+          text-align: left;
         }
+
         .dog-care-cta p {
-          margin: 0 auto;
+          margin: 0;
         }
+
         .dog-cta-actions {
+          justify-content: flex-start;
           flex-direction: row;
-          justify-content: center;
           flex-wrap: wrap;
         }
         .hero {
@@ -1010,7 +1342,7 @@
           grid-template-columns: 1fr;
         }
         .hero h1 {
-          font-size: 2.9rem;
+          font-size: 2.3rem;
         }
         .hero-visual {
           min-height: 340px;
@@ -1032,88 +1364,379 @@
           border-radius: 24px;
         }
       }
+
       @media (max-width: 600px) {
         .dog-cta-actions .button {
           width: 100%;
         }
       }
 
-      .footer {
-        background: #f0f3eb;
-        padding-top: 48px;
+      .cta {
+        margin-top: 0;
+        margin-bottom: 92px;
+        border: 1px solid #e6d6c6;
       }
-      .footer-grid {
-        display: grid;
-        grid-template-columns: 1.5fr 1fr 1fr 1fr;
-        gap: 35px;
-        padding-bottom: 35px;
-      }
-      .footer-grid > div {
+
+      .cta-actions {
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 9px;
-        font-size: 0.84rem;
-        color: var(--muted);
+        gap: 14px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
       }
-      .footer-grid p {
-        max-width: 260px;
-        margin: 0;
-        line-height: 1.6;
-      }
-      .footer-grid b {
-        color: var(--ink);
-        font-weight: 700;
-        margin-bottom: 2px;
-      }
-      .footer-grid a {
-        color: var(--muted);
-        text-decoration: none;
-        transition: color 0.2s ease;
-      }
-      .footer-grid a:hover {
+
+      .cta .button-outline {
+        background: transparent;
         color: var(--green);
+        border-color: var(--green);
       }
-      .footer-grid .brand {
-        color: var(--ink);
-        margin-bottom: 4px;
+
+      .cta .button-outline:hover {
+        background: var(--green);
+        color: white;
       }
-      .footer-grid .brand span {
-        color: var(--green);
+
+      .cta > div:first-child {
+        text-align: left;
       }
-      .footer-bottom {
+
+      .cta > div:first-child .eyebrow,
+      .cta > div:first-child h2,
+      .cta > div:first-child p {
+        text-align: left;
+      }
+
+      @media (max-width: 640px) {
+        .cta-actions {
+          width: 100%;
+          flex-direction: column;
+          margin-top: 18px;
+        }
+
+        .cta-actions .button {
+          width: 100%;
+        }
+
+        .filter-header {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .filter-search-wrap {
+          max-width: none;
+        }
+
+        .filter-section {
+          padding: 18px;
+        }
+      }
+
+      /* Dog Breeds CTA - matching Cats CTA */
+      .cta.section-wrap {
         display: flex;
-        justify-content: space-between;
         align-items: center;
-        padding: 17px 0;
-        border-top: 1px solid #dfe5dc;
-        font-size: 0.74rem;
-        color: #839087;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 48px 64px;
+        margin: 0 auto 92px;
+        background: #f4e8d8;
+        border: 1px solid #e6d6c6;
+        border-radius: 35px;
+        box-sizing: border-box;
+      }
+
+      .cta > div:first-child {
+        flex: 1;
+        max-width: 560px;
+        text-align: left;
+      }
+
+      .cta > div:first-child h2 {
+        font-size: clamp(28px, 3vw, 40px);
+        line-height: 1.2;
+        margin: 12px 0 16px;
+      }
+
+      .cta > div:first-child p {
+        font-size: 16px;
+        line-height: 1.8;
+        margin: 0;
+      }
+
+      .cta-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 14px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+
+      .cta-actions .button {
+        white-space: nowrap;
+      }
+
+      .cta .button-light {
+        background: #246b4b;
+        color: white;
+        border: 1px solid #246b4b;
+        border-radius: 999px;
+      }
+
+      .cta .button-light:hover {
+        background: #174f37;
+        color: white;
+      }
+
+      .cta .button-outline {
+        background: transparent;
+        color: #246b4b;
+        border: 1px solid #246b4b;
+        border-radius: 999px;
+      }
+
+      .cta .button-outline:hover {
+        background: #246b4b;
+        color: white;
+      }
+
+      @media (max-width: 768px) {
+        .cta.section-wrap {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 32px 24px;
+          gap: 24px;
+        }
+
+        .cta-actions {
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .cta-actions .button {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .cta.section-wrap {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 32px 24px;
+          gap: 24px;
+        }
+
+        .cta-actions {
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .cta-actions .button {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      /* Final Dog Breeds CTA corrections */
+      .cta.section-wrap {
+        background: #f4e8d8 !important;
+        border: 1px solid #e6d6c6 !important;
+        border-radius: 35px !important;
+      }
+
+      /* First button - solid green */
+      .cta .button-light {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 26px;
+        background: #246b4b !important;
+        color: #ffffff !important;
+        border: 1px solid #246b4b !important;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+
+      .cta .button-light:hover {
+        background: #174f37 !important;
+        color: #ffffff !important;
+      }
+
+      /* Second button - outlined */
+      .cta .button-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 15px 26px;
+        background: transparent !important;
+        color: #246b4b !important;
+        border: 1px solid #246b4b !important;
+        border-radius: 999px;
+        text-decoration: none;
+      }
+
+      /* =========================================================
+         UPDATED: Dog Breeds Quick Navigation & Filter styling
+         ========================================================= */
+      .quick-nav-badge {
+        white-space: nowrap;
+      }
+
+      .guides-nav-search-wrap {
+        max-width: 800px;
+        margin: 0 auto 28px;
+      }
+
+      .guides-nav-search-bar {
+        min-height: 58px;
+        padding: 7px 20px;
+      }
+
+      .guides-nav-search-input {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .guides-nav-clear-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        flex: 0 0 30px;
+      }
+
+      .guides-nav-clear-btn.is-visible {
+        display: inline-flex;
+      }
+
+       #categories,
+      #popular-breeds,
+      #comparison {
+       scroll-margin-top: 96px;
+       }
+
+      /* Three pill-shaped section links, matching the supplied reference. */
+      .guides-nav-grid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .guide-nav-item {
+        flex: 1 1 190px;
+        max-width: 245px;
+        min-height: 60px;
+        padding: 9px 18px 9px 10px;
+      }
+
+      .guide-nav-item:first-child {
+        background: #237849;
+        border-color: #237849;
+        box-shadow: 0 8px 20px rgba(35, 120, 73, 0.16);
+      }
+
+      .guide-nav-item:first-child .guide-nav-icon {
+        background: #ffffff;
+        color: #237849;
+      }
+
+      .guide-nav-item:first-child .guide-nav-label {
+        color: #ffffff;
+      }
+
+      .guide-nav-item:first-child:hover {
+        background: #1d653d;
+        border-color: #1d653d;
+      }
+
+      .guide-nav-item:not(:first-child):hover {
+        background: #e4f4e8;
+      }
+
+      /* Reset Filters button - aligned with the existing filter controls. */
+      .filter-reset-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 18px;
+        border: 1px solid #286849;
+        border-radius: 999px;
+        background: #286849;
+        color: #ffffff;
+        font:
+          700 0.86rem "DM Sans",
+          sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .filter-reset-btn:hover {
+        background: #1d5039;
+        border-color: #1d5039;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(40, 104, 73, 0.16);
+      }
+
+      .filter-reset-btn:focus-visible,
+      .guides-nav-clear-btn:focus-visible {
+        outline: 3px solid #b7deb8;
+        outline-offset: 3px;
       }
 
       @media (max-width: 900px) {
-        .footer-grid {
-          grid-template-columns: 1.4fr 1fr 1fr;
+        .guides-nav-grid {
+          display: flex;
+          grid-template-columns: none;
         }
-        .footer-grid > div:last-child {
-          grid-column: 1 / -1;
+
+        .guide-nav-item {
+          flex: 1 1 220px;
+          max-width: none;
         }
       }
 
       @media (max-width: 620px) {
-        .footer-grid {
-          grid-template-columns: 1fr 1fr;
+        .quick-nav-eyebrow-wrap {
+          gap: 8px;
         }
-        .footer-grid > div:first-child {
-          grid-column: 1 / -1;
+
+        .quick-nav-line {
+          width: 34px;
         }
-        .footer-bottom {
-          display: block;
-          text-align: center;
+
+        .quick-nav-badge {
+          padding: 7px 12px;
+          font-size: 0.66rem;
+          letter-spacing: 0.8px;
         }
-        .footer-bottom span {
-          display: block;
-          margin-top: 5px;
+
+        .guides-nav-search-wrap {
+          margin-bottom: 20px;
+        }
+
+        .guides-nav-search-bar {
+          min-height: 52px;
+          padding-inline: 14px;
+        }
+
+        .guide-nav-item {
+          flex: 1 1 100%;
+          max-width: none;
+        }
+
+        .filter-reset-btn {
+          width: 100%;
         }
       }
     </style>
@@ -1262,6 +1885,37 @@
             Explore Canine <span>Breeds Hub</span>
           </h3>
         </div>
+
+        <!--UPDATED: Quick navigation search now filters the dog breed cards, category and topic -->
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-bar">
+           <button
+              type="button"
+              id="quickBreedSearchSubmit"
+              class="guides-nav-search-submit"
+              aria-label="Go to matching section"
+            >
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+           </button>
+            <input
+              type="text"
+              id="quickBreedSearchInput"
+              class="guides-nav-search-input"
+              placeholder="Search breed categories, popular breeds, or comparison..."
+              aria-label="Search page sections"
+              autocomplete="off"
+            />
+            <button
+              id="clearQuickBreedSearchBtn"
+              class="guides-nav-clear-btn"
+              aria-label="Clear quick navigation search"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
         <div class="guides-nav-grid">
           <a href="#categories" class="guide-nav-item">
             <span class="guide-nav-icon"
@@ -1286,8 +1940,67 @@
 
       <section class="section section-wrap" id="categories">
         <div class="section-title-wrap">
-          <div class="eyebrow">Classification &amp; Lifestyle</div>
-          <h2>Dog Breed <em>Categories</em></h2>
+          <svg
+            class="corner-wave wave-tl"
+            viewBox="0 0 220 130"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z"
+              fill="#d8e8ce"
+              opacity="0.7"
+            />
+            <path
+              d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
+              fill="#edf6e6"
+              opacity="0.95"
+            />
+          </svg>
+          <svg
+            class="corner-wave wave-br"
+            viewBox="0 0 220 130"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z"
+              fill="#d8e8ce"
+              opacity="0.7"
+            />
+            <path
+              d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
+              fill="#edf6e6"
+              opacity="0.95"
+            />
+          </svg>
+          <div class="paw paw-left-1">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-left-2">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-right-1">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-right-2">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <span class="heading-label">
+            <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+            Classification &amp; Lifestyle</span
+          >
+          <h2>
+            <span class="heading-burst left" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+            Dog Breed <span>Categories</span>
+            <span class="heading-burst right" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+          </h2>
           <p>
             Dogs come in a wide range of coat types, activity styles, and home
             preferences. Explore these categories to understand what makes each
@@ -1453,8 +2166,69 @@
 
       <section class="section section-wrap" id="popular-breeds">
         <div class="section-title-wrap">
-          <div class="eyebrow">Canine Directory</div>
-          <h2>Popular <em>Dog Breeds</em></h2>
+          <svg
+            class="corner-wave wave-tl"
+            viewBox="0 0 220 130"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z"
+              fill="#d8e8ce"
+              opacity="0.7"
+            />
+            <path
+              d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
+              fill="#edf6e6"
+              opacity="0.95"
+            />
+          </svg>
+          <svg
+            class="corner-wave wave-br"
+            viewBox="0 0 220 130"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z"
+              fill="#d8e8ce"
+              opacity="0.7"
+            />
+            <path
+              d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
+              fill="#edf6e6"
+              opacity="0.95"
+            />
+          </svg>
+          <div class="paw paw-left-1">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-left-2">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-right-1">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-right-2">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <span class="heading-label">
+            <i class="fa-solid fa-dog" aria-hidden="true"></i>
+            Canine Directory</span
+          >
+
+          <h2>
+            <span class="heading-burst left" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+            Popular <span>Dog Breeds</span>
+            <span class="heading-burst right" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+          </h2>
+
           <p>
             Explore in-depth profiles of 10 popular dog breeds with physical
             characteristics, temperaments, lifespans, and grooming routines.
@@ -1480,6 +2254,15 @@
                 aria-label="Search dog breeds"
               />
             </div>
+            <!--UPDATED: Reset button clears category and text filters. -->
+            <button
+              type="button"
+              class="filter-reset-btn"
+              onclick="resetFilters()"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              Reset Filters
+            </button>
           </div>
 
           <div class="filter-pills" role="tablist">
@@ -1617,7 +2400,7 @@
           >
             <div class="breed-image-wrap">
               <img
-                src="https://images.unsplash.com/photo-1587402092301-725e37c70fd8?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1564694202779-bc908c327862?auto=format&fit=crop&w=800&q=80"
                 alt="Labrador Retriever"
                 class="breed-image"
                 loading="lazy"
@@ -1764,7 +2547,7 @@
           >
             <div class="breed-image-wrap">
               <img
-                src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1756995509988-84b5e5126031?auto=format&fit=crop&w=800&q=80"
                 alt="Beagle"
                 class="breed-image"
                 loading="lazy"
@@ -1838,7 +2621,7 @@
           >
             <div class="breed-image-wrap">
               <img
-                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1558236714-d1a6333fce68?auto=format&fit=crop&w=800&q=80"
                 alt="Pomeranian"
                 class="breed-image"
                 loading="lazy"
@@ -2288,8 +3071,67 @@
 
       <section class="section section-wrap" id="comparison">
         <div class="section-title-wrap">
-          <div class="eyebrow">Side-by-Side Analysis</div>
-          <h2>Dog Breed <em>Comparison</em></h2>
+          <svg
+            class="corner-wave wave-tl"
+            viewBox="0 0 220 130"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z"
+              fill="#d8e8ce"
+              opacity="0.7"
+            />
+            <path
+              d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
+              fill="#edf6e6"
+              opacity="0.95"
+            />
+          </svg>
+          <svg
+            class="corner-wave wave-br"
+            viewBox="0 0 220 130"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z"
+              fill="#d8e8ce"
+              opacity="0.7"
+            />
+            <path
+              d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
+              fill="#edf6e6"
+              opacity="0.95"
+            />
+          </svg>
+          <div class="paw paw-left-1">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-left-2">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-right-1">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="paw paw-right-2">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <span class="heading-label">
+            <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+            Side-by-Side Analysis</span
+          >
+          <h2>
+            <span class="heading-burst left" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+            Dog Breed <span>Comparison</span>
+            <span class="heading-burst right" aria-hidden="true"
+              ><span></span><span></span><span></span
+            ></span>
+          </h2>
           <p>
             Compare general size, origin, energy levels, grooming commitments,
             and temperaments across all 10 breeds to find the right fit for your
@@ -2374,7 +3216,7 @@
                   <td>
                     <div class="table-breed-cell">
                       <img
-                        src="https://images.unsplash.com/photo-1587402092301-725e37c70fd8?auto=format&fit=crop&w=120&q=80"
+                        src="https://images.unsplash.com/photo-1564694202779-bc908c327862?auto=format&fit=crop&w=120&q=80"
                         alt="Labrador Retriever"
                         class="table-breed-img"
                       />
@@ -2456,7 +3298,7 @@
                   <td>
                     <div class="table-breed-cell">
                       <img
-                        src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&w=120&q=80"
+                        src="https://images.unsplash.com/photo-1756995509988-84b5e5126031?auto=format&fit=crop&w=120&q=80"
                         alt="Beagle"
                         class="table-breed-img"
                       />
@@ -2499,7 +3341,7 @@
                   <td>
                     <div class="table-breed-cell">
                       <img
-                        src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=120&q=80"
+                        src="https://images.unsplash.com/photo-1558236714-d1a6333fce68?auto=format&fit=crop&w=120&q=80"
                         alt="Pomeranian"
                         class="table-breed-img"
                       />
@@ -2756,101 +3598,30 @@
         </div>
       </section>
 
-      <section class="section-wrap">
-        <div class="dog-care-cta">
-          <div>
-            <div class="eyebrow">Canine Wellness &amp; Exercise</div>
-            <h2>Ready to Explore <em>Dog Care &amp; Walking?</em></h2>
-            <p>
-              Understanding breed characteristics is only the first step. Keep
-              your canine companion vibrant and healthy with daily walks,
-              balanced care routines, and trusted walker support.
-            </p>
-          </div>
-          <div class="dog-cta-actions">
-            <a class="button" href="index.html">← Back to Dogs Landing Page</a>
-            <a class="button button-outline" href="../../walker/dogs.html"
-              >Find a Dog Walker ↗</a
-            >
-          </div>
+      <section class="cta section-wrap">
+        <div>
+          <div class="eyebrow">CANINE WELLNESS &amp; EXERCISE</div>
+          <h2>Every Paw Deserves a <em>Loving Home.</em></h2>
+          <p>
+            Understanding your dog's needs is the first step toward a happy,
+            healthy life. PetSathi is here to guide you with trusted care
+            advice, daily exercise tips, and loving support every step of the
+            way.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a class="button button-light" href="../index.html">
+            Explore Dog Care Guide ↗
+          </a>
+          <a class="button button-outline" href="../../walker/dogs.html">
+            Find a Dog Walker
+          </a>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="section-wrap footer-grid">
-        <div>
-          <a
-            class="brand"
-            href="../../../../index.html"
-            aria-label="PetSathi home"
-            ><svg
-              class="brand-mark"
-              aria-hidden="true"
-              viewBox="0 0 40 40"
-              role="img"
-              focusable="false"
-            >
-              <circle cx="12" cy="12" r="4" fill="currentColor" />
-              <circle cx="21" cy="8" r="4" fill="currentColor" />
-              <circle cx="30" cy="12" r="4" fill="currentColor" />
-              <path
-                d="M20 17c-6 0-11 5-11 11 0 4 3 6 6 6 2 0 3-2 5-2s3 2 5 2c4 0 6-2 6-6 0-6-5-11-11-11Z"
-                fill="currentColor"
-              /></svg
-            ><span>Pet<span>Sathi</span></span></a
-          >
-          <p>
-            Your pet's trusted companion. Making pet care easier, one paw at a
-            time.
-          </p>
-        </div>
-        <div>
-          <b>Explore</b><a href="../../../../index.html#home">Home</a
-          ><a href="../index.html">Explore Pets</a
-          ><a href="../../services/index.html">Services</a
-          ><a href="../../walker/index.html">Find a Walker</a>
-        </div>
-        <div>
-          <b>Information</b><a href="../../about.html">About Us</a
-          ><a href="../../contact.html">Contact Us</a
-          ><a href="../../faq.html">FAQ / Help Center</a
-          ><a href="../../community-guidelines.html">Community Guidelines</a
-          ><a href="#privacy">Privacy Policy</a
-          ><a href="#terms">Terms &amp; Conditions</a
-          ><a href="../../disclaimer.html">Disclaimer</a>
-        </div>
-        <div>
-          <b>Connect With Us</b
-          ><a
-            href="https://github.com/Riya-Kharade/PetSathi"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          ><a
-            href="https://www.linkedin.com/in/riyakharade/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          ><a
-            href="https://petsathi-nsoc.netlify.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Live Website</a
-          >
-        </div>
-      </div>
-      <div class="section-wrap footer-bottom">
-        <span>&copy; 2026 PetSathi. All rights reserved.</span
-        ><span>Made with &hearts; for pets.</span
-        ><span
-          >&#x0924;&#x0941;&#x092E;&#x091A;&#x094D;&#x092F;&#x093E; Pet
-          &#x091A;&#x093E;
-          &#x0935;&#x093F;&#x0936;&#x094D;&#x0935;&#x093E;&#x0938;&#x0942;
-          &#x0938;&#x093E;&#x0925;&#x0940;!</span
-        >
-      </div>
-    </footer>
+    <div id="footer"></div>
 
     <script src="../../../js/main.js"></script>
     <script>
@@ -2923,15 +3694,133 @@
         }
       }
 
-      function resetFilters() {
-        const searchInput = document.getElementById("breedSearchInput");
-        if (searchInput) searchInput.value = "";
-        setBreedFilter("all");
+      /*UPDATED: Quick Navigation maps search keywords to the three page sections.*/
+      const quickBreedSearchInput = document.getElementById(
+        "quickBreedSearchInput",
+      );
+      const clearQuickBreedSearchBtn = document.getElementById(
+        "clearQuickBreedSearchBtn",
+      );
+      const quickBreedSearchSubmit = document.getElementById(
+        "quickBreedSearchSubmit",
+      );
+
+      function updateQuickSearchClearButton() {
+        if (!quickBreedSearchInput || !clearQuickBreedSearchBtn) return;
+
+        clearQuickBreedSearchBtn.classList.toggle(
+          "is-visible",
+          quickBreedSearchInput.value.trim().length > 0,
+        );
+      }
+      function scrollToQuickNavSection(sectionId) {
+        const target = document.getElementById(sectionId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
-      document
-        .getElementById("breedSearchInput")
-        ?.addEventListener("input", applyFilters);
+      function navigateQuickSearch() {
+        const query = (quickBreedSearchInput?.value || "").trim().toLowerCase();
+        if (!query) return;
+
+        const categoryKeywords = [
+          "categor",
+          "classification",
+          "small",
+          "medium",
+          "large",
+          "indian",
+          "family",
+          "breed type",
+          "breed group",
+          "size group",
+        ];
+        const comparisonKeywords = [
+          "compar",
+          "compare",
+          "analysis",
+          "origin",
+          "country",
+          "countries",
+          "trait",
+          "temperament",
+          "personality",
+          "behavior",
+          "behaviour",
+          "lifespan",
+          "life span",
+          "groom",
+          "coat",
+          "weight",
+          "height",
+          "size comparison",
+        ];
+        const popularBreedKeywords = ["popular", "breed", "dog", "directory"];
+        const matchesBreedName = Array.from(
+          document.querySelectorAll(".breed-card"),
+        ).some((card) => {
+          const breedName = (card.dataset.name || "").toLowerCase();
+          return breedName.includes(query) || query.includes(breedName);
+        });
+
+        // Category-related searches always go to the Breed Categories section.
+        if (categoryKeywords.some((keyword) => query.includes(keyword))) {
+          scrollToQuickNavSection("categories");
+          return;
+        }
+
+        //Breed information and comparison criteria go to Compare Breeds.
+        if (comparisonKeywords.some((keyword) => query.includes(keyword))) {
+          scrollToQuickNavSection("comparison");
+          return;
+        }
+
+        // Breed names and general breed searches go to the Popular Breeds directory.
+        if (
+          matchesBreedName ||
+          popularBreedKeywords.some((keyword) => query.includes(keyword))
+        ) {
+          scrollToQuickNavSection("popular-breeds");
+        }
+      }
+
+      //UPDATED: Enter and the search icon both navigate; typing never opens a dropdown.
+      quickBreedSearchInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          navigateQuickSearch();
+        }
+      });
+
+      quickBreedSearchInput?.addEventListener(
+        "input",
+        updateQuickSearchClearButton,
+      );
+      quickBreedSearchSubmit?.addEventListener("click", navigateQuickSearch);
+      breedSearchInput?.addEventListener("input", applyFilters);
+      clearQuickBreedSearchBtn?.addEventListener("click", () => {
+        if (quickBreedSearchInput) quickBreedSearchInput.value = "";
+        updateQuickSearchClearButton();
+        quickBreedSearchInput?.focus();
+      });
+
+      //UPDATED: Reset clears the breed filters and the Quick Navigation query.
+      function resetFilters() {
+        const breedSearchInput = document.getElementById("breedSearchInput");
+        if (breedSearchInput) breedSearchInput.value = "";
+        if (quickBreedSearchInput) quickBreedSearchInput.value = "";
+
+        currentCategory = "all";
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.toggle(
+            "active",
+            btn.getAttribute("data-category") === "all",
+          );
+        });
+        updateQuickSearchClearButton();
+        applyFilters();
+      }
+      updateQuickSearchClearButton();
 
       document
         .getElementById("tableFilterInput")
