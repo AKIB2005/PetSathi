@@ -212,6 +212,23 @@ function initAboutSearchAndReset() {
       ".purpose-card, .value-card, .help-card, .feature-item-card, .faq-item"
     )
   );
+  const navPills = Array.from(
+    document.querySelectorAll(".guides-nav-grid .guide-nav-item")
+  );
+  const allTopicsPill = document.getElementById("nav-link-all");
+
+  navPills.forEach((pill) => {
+    pill.addEventListener("click", (e) => {
+      navPills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+
+      if (pill.getAttribute("data-filter") === "all") {
+        e.preventDefault();
+        searchInput.value = "";
+        applyFilter();
+      }
+    });
+  });
 
   function applyFilter() {
     const query = searchInput.value.trim().toLowerCase();
@@ -251,6 +268,11 @@ function initAboutSearchAndReset() {
   function resetAll() {
     searchInput.value = "";
     applyFilter();
+
+    if (allTopicsPill) {
+      navPills.forEach((p) => p.classList.remove("active"));
+      allTopicsPill.classList.add("active");
+    }
 
     const defaultTabBtn = document.querySelector('.tab-btn[data-tab="owners"]');
     if (defaultTabBtn) {
