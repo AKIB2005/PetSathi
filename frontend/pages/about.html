@@ -268,6 +268,151 @@
       text-overflow: ellipsis;
     }
 
+    /* Quick Nav Search & Reset Row (Matching Dog pages) */
+    .dog-search-filter-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dog-search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1px solid #cce4d2;
+      border-radius: 999px;
+      padding: 6px 12px 6px 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dog-search-bar:focus-within {
+      border-color: #1e6f43;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(35, 100, 55, 0.1);
+    }
+
+    .dog-search-bar .search-icon {
+      color: #1e6f43;
+      font-size: 0.95rem;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .about-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.92rem;
+      color: #1c2b20;
+      padding: 6px 0;
+    }
+
+    .about-search-input::placeholder {
+      color: #7c8c81;
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eaf2e9;
+      border: none;
+      color: #1e6f43;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .dog-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      background: #edf7f0;
+      border: 1px solid #cce4d2;
+      border-radius: 999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dog-filter-btn:hover {
+      background: #1e6f43;
+      color: #ffffff;
+      border-color: #1e6f43;
+    }
+
+    .about-search-feedback {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #1e6f43;
+      margin: -10px auto 20px;
+      min-height: 1.2em;
+      display: none;
+    }
+
+    .about-search-feedback.visible {
+      display: block;
+    }
+
+    /* Contributors / Open Source Callout Contrast Fix */
+    #contributors-callout .community-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #e2f4e7;
+      margin-bottom: 14px;
+    }
+
+    #contributors-callout h2 em {
+      color: #a9deb9 !important;
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .dog-search-filter-wrap {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .dog-filter-btn {
+        width: 100%;
+      }
+    }
+
     .dog-topics-heading {
       position: relative;
       max-width: 1400px;
@@ -1153,34 +1298,12 @@
 
 <body>
   <div id="header"></div>
-  <!-- Sub-Header Navigation Tabs for About Us Section -->
-  <nav class="about-nav-tabs-wrap" aria-label="About Us Navigation">
-    <div class="about-nav-tabs">
-      <a href="about.html" class="about-tab-item active" aria-current="page">
-        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-        <span>About PetSathi</span>
-      </a>
-      <a href="team.html" class="about-tab-item">
-        <i class="fa-solid fa-users" aria-hidden="true"></i>
-        <span>Core Team</span>
-      </a>
-      <a href="contributors.html" class="about-tab-item">
-        <i class="fa-solid fa-code-fork" aria-hidden="true"></i>
-        <span>Contributors (NSoC 2026)</span>
-      </a>
-      <a href="certificate.html" class="about-tab-item">
-        <i class="fa-solid fa-award" aria-hidden="true"></i>
-        <span>Certificate Portal</span>
-      </a>
-    </div>
-  </nav>
-
 
   <main>
     <section class="about-hero section-wrap">
       <div class="about-hero-copy">
         <div class="hero-pill-tag">
-          <span>🐾</span> ABOUT PETSATHI • NSoC '26
+          <i class="fa-solid fa-paw" aria-hidden="true"></i> ABOUT PETSATHI • NSoC '26
         </div>
         <h1>
           Empowering every paw with <em>love, companionship & care.</em>
@@ -1212,14 +1335,18 @@
           <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=85"
             alt="Two happy dogs running in nature" class="about-hero-photo" />
           <div class="floating-badge badge-top">
-            <div class="floating-icon">🌱</div>
+            <div class="floating-icon">
+              <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+            </div>
             <div class="floating-text">
               <b>NSoC Winter Edition</b>
               <small>Open-source initiative</small>
             </div>
           </div>
           <div class="floating-badge badge-bottom">
-            <div class="floating-icon">🐾</div>
+            <div class="floating-icon">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            </div>
             <div class="floating-text">
               <b>Happy Walks & Tails</b>
               <small>Because they're family</small>
@@ -1252,6 +1379,21 @@
           Explore About <span>PetSathi Chapters</span>
         </h2>
       </div>
+
+      <div class="dog-search-filter-wrap">
+        <div class="dog-search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+          <input type="search" id="about-search-input" class="about-search-input"
+            placeholder="Search about PetSathi (e.g., walkers, values, NSoC, guides)..."
+            aria-label="Search About PetSathi sections and features" />
+          <button type="button" id="about-search-clear" class="search-clear-btn"
+            aria-label="Clear search input">&times;</button>
+        </div>
+        <button type="button" class="dog-filter-btn" id="about-reset-btn">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filters
+        </button>
+      </div>
+      <div id="about-search-feedback" class="about-search-feedback" role="status" aria-live="polite"></div>
 
       <div class="guides-nav-grid" aria-label="About Page Quick Links">
         <a href="#our-story" class="guide-nav-item" id="nav-link-our-story">
@@ -1477,11 +1619,6 @@
                 rel="noopener noreferrer" aria-label="Visit Riya Kharade's LinkedIn profile">
                 <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
                 <span>LinkedIn</span>
-              </a>
-              <a class="admin-social-link" href="https://www.instagram.com/riiyyyaaaa16/" target="_blank"
-                rel="noopener noreferrer" aria-label="Visit Riya Kharade's Instagram profile">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                <span>Instagram</span>
               </a>
             </div>
           </div>
@@ -2308,8 +2445,9 @@
     <section class="section about-community-section section-wrap" id="contributors-callout" style="padding: 60px 0;">
       <div style="background: linear-gradient(135deg, #1c4d36 0%, #286849 100%); border-radius: 28px; padding: 48px 56px; color: #ffffff; display: flex; justify-content: space-between; align-items: center; gap: 40px; box-shadow: 0 16px 40px rgba(28, 77, 54, 0.18); flex-wrap: wrap;">
         <div style="max-width: 620px;">
-          <div style="text-transform: uppercase; letter-spacing: 1.2px; font-size: 0.82rem; font-weight: 700; color: #a9deb9; margin-bottom: 8px;">
-            <i class="fa-solid fa-code-branch"></i> Open Source Community • NSoC 2026
+          <div class="community-eyebrow">
+            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+            <span>Open Source Community &bull; NSoC 2026</span>
           </div>
           <h2 style="font-family: Georgia, serif; font-size: 2rem; color: #ffffff; margin: 0 0 12px;">Driven by Passionate <em>Contributors</em></h2>
           <p style="color: #d2e7d8; font-size: 1.05rem; line-height: 1.6; margin: 0;">

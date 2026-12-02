@@ -182,10 +182,17 @@
   height: 40px;
   border-radius: 12px;
   background: var(--soft);
+  color: var(--green);
   display: grid;
   place-items: center;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   flex-shrink: 0;
+}
+
+.hero-pill-tag i,
+.floating-icon i {
+  color: var(--green);
+  line-height: 1;
 }
 
 .floating-text {
@@ -327,9 +334,10 @@
 /* Purpose Highlights */
 .purpose-cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 45px;
+  align-items: stretch;
 }
 
 .purpose-card {
@@ -338,6 +346,11 @@
   border-radius: 20px;
   padding: 28px 24px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -347,25 +360,30 @@
 }
 
 .purpose-card .card-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
   background: #edf4ec;
-  font-size: 1.6rem;
+  color: var(--green);
+  font-size: 1.45rem;
   display: grid;
   place-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  flex-shrink: 0;
 }
 
 .purpose-card h3 {
   font-size: 1.15rem;
   margin: 0 0 10px;
   color: var(--ink);
+  text-align: center;
 }
 
 .purpose-card p {
   font-size: 0.9rem;
   line-height: 1.65;
+  text-align: center;
+  margin: 0;
   margin: 0;
 }
 
@@ -788,22 +806,40 @@
 
 .values-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 .value-card {
   background: white;
   border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 24px 20px;
+  border-radius: 20px;
+  padding: 28px 24px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .value-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.05);
+}
+
+.value-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #eaf2e9;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  margin-bottom: 16px;
+  flex-shrink: 0;
 }
 
 .value-icon {
@@ -813,17 +849,19 @@
 }
 
 .value-card h4 {
-  font-size: 1.05rem;
-  margin: 0 0 8px;
+  font-size: 1.15rem;
+  margin: 0 0 10px;
   font-family: Manrope, sans-serif;
   color: var(--ink);
+  text-align: center;
 }
 
 .value-card p {
-  font-size: 0.84rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.65;
   margin: 0;
   color: var(--muted);
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -880,13 +918,17 @@
 
 .help-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: stretch;
 }
 
 .help-card {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
   background: white;
   padding: 28px 24px;
   border: 1px solid var(--line);
@@ -900,21 +942,31 @@
 }
 
 .help-card-icon {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 16px;
   background: #eaf2e9;
+  color: var(--green);
   display: grid;
   place-items: center;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
+  margin-bottom: 16px;
   flex-shrink: 0;
+}
+
+.help-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .help-card-content h4 {
   font-size: 1.15rem;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--ink);
   font-family: Manrope, sans-serif;
+  text-align: center;
 }
 
 .help-card-content p {
@@ -922,6 +974,7 @@
   line-height: 1.65;
   margin: 0;
   color: #516257;
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -934,17 +987,21 @@
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+  align-items: stretch;
 }
 
 .feature-item-card {
   background: white;
   border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 30px 26px;
+  border-radius: 20px;
+  padding: 28px 24px;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   position: relative;
 }
@@ -956,19 +1013,22 @@
 
 .feature-top {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18px;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .feature-icon-circle {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 16px;
   background: #edf4ec;
+  color: var(--green);
   display: grid;
   place-items: center;
-  font-size: 1.6rem;
+  font-size: 1.45rem;
 }
 
 .feature-tag {
@@ -983,17 +1043,19 @@
 }
 
 .feature-item-card h3 {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   margin: 0 0 10px;
   color: var(--ink);
+  text-align: center;
 }
 
 .feature-item-card p {
   font-size: 0.9rem;
   line-height: 1.65;
   color: #57685d;
-  margin: 0 0 20px;
+  margin: 0 0 18px;
   flex-grow: 1;
+  text-align: center;
 }
 
 .feature-link {
@@ -1391,12 +1453,10 @@
     grid-template-columns: 1fr;
   }
 
-  .values-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .values-grid,
+  .help-grid,
   .features-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .gallery-grid {
