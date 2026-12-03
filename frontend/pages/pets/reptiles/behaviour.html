@@ -484,11 +484,20 @@
       .guides-nav-search-wrap {
         position: relative;
         z-index: 1;
-        max-width: 640px;
+        max-width: 760px;
         margin: 0 auto 28px;
       }
 
+      .guides-nav-search-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
       .guides-nav-search-bar {
+        flex: 1;
+        min-width: 0;
+        min-height: 50px;
         display: flex;
         align-items: center;
         background: #fafcf7;
@@ -497,6 +506,57 @@
         padding: 6px 18px;
         box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
         transition: all 0.25s ease;
+      }
+
+      .guides-nav-reset-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 50px;
+        padding: 0 20px;
+        background: #edf7f0;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: none;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          background 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .guides-nav-reset-btn:hover {
+        background: #237847;
+        border-color: #237847;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: none;
+      }
+
+      .guides-nav-reset-btn.has-filters {
+        background: #237847;
+        border-color: #237847;
+        color: #ffffff;
+        box-shadow: none;
+      }
+
+      .guides-nav-reset-btn.has-filters:hover {
+        background: #1a5b35;
+        border-color: #1a5b35;
+      }
+
+      .guides-nav-reset-btn:focus-visible,
+      .guides-nav-clear-btn:focus-visible {
+        outline: 3px solid #b7deb8;
+        outline-offset: 2px;
       }
 
       .guides-nav-search-bar:focus-within {
@@ -565,17 +625,17 @@
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
         margin: 0;
       }
 
       button.guide-nav-item {
         display: flex;
         align-items: center;
-        gap: 9px;
+        gap: 12px;
         min-width: 0;
-        padding: 7px 14px 7px 7px;
+        padding: 9px 18px 9px 9px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
@@ -607,8 +667,8 @@
       }
 
       .guide-nav-icon {
-        width: 36px;
-        height: 36px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
@@ -616,7 +676,7 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        font-size: 0.98rem;
+        font-size: 1.15rem;
         line-height: 1;
         transition:
           background 0.2s ease,
@@ -642,7 +702,7 @@
 
       .guide-nav-label {
         font-family: "DM Sans", "Manrope", sans-serif !important;
-        font-size: 0.85rem;
+        font-size: 0.95rem;
         font-weight: 700;
         color: #1c2b20;
         white-space: nowrap;
@@ -978,6 +1038,21 @@
           padding: 24px 18px;
         }
 
+        .guides-nav-search-wrap {
+          margin-bottom: 20px;
+        }
+
+        .guides-nav-search-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+
+        .guides-nav-reset-btn {
+          width: 100%;
+          min-height: 46px;
+        }
+
         .guides-nav-grid {
           grid-template-columns: 1fr;
         }
@@ -1171,24 +1246,35 @@
           <h3 class="quick-nav-title">Explore Reptile <span>Behaviour Guide</span></h3>
         </div>
 
-        <!-- Search Bar with Live Feedback -->
+        <!-- Search Bar with Live Feedback & Reset -->
         <div class="guides-nav-search-wrap">
-          <div class="guides-nav-search-bar">
-            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
-            <input
-              type="text"
-              id="beh-search-box"
-              class="guides-nav-search-input"
-              placeholder="Search behaviours, body language, instincts, stress signs..."
-              aria-label="Search Reptile Behaviour Guide"
-            />
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="beh-search-box"
+                class="guides-nav-search-input"
+                placeholder="Search behaviours, body language, instincts, stress signs..."
+                aria-label="Search Reptile Behaviour Guide"
+              />
+              <button
+                id="clear-search-btn"
+                class="guides-nav-clear-btn"
+                aria-label="Clear search input"
+                type="button"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
             <button
-              id="clear-search-btn"
-              class="guides-nav-clear-btn"
-              aria-label="Clear search input"
+              id="reset-filters-btn"
+              class="guides-nav-reset-btn"
               type="button"
+              aria-label="Reset search and filters"
             >
-              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
             </button>
           </div>
           <div
@@ -1201,27 +1287,27 @@
 
         <!-- Filter Topic Buttons -->
         <div class="guides-nav-grid">
-          <button class="guide-nav-item filter-btn active" data-filter="all" type="button">
+          <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
             <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
             <span class="guide-nav-label">All Topics</span>
           </button>
-          <button class="guide-nav-item filter-btn" data-filter="understanding-behaviour" type="button">
+          <button class="guide-nav-item filter-btn" data-filter="understanding-behaviour" type="button" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Core Concepts</span>
           </button>
-          <button class="guide-nav-item filter-btn" data-filter="behaviour-signs" type="button">
+          <button class="guide-nav-item filter-btn" data-filter="behaviour-signs" type="button" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Common Signs</span>
           </button>
-          <button class="guide-nav-item filter-btn" data-filter="stress-discomfort" type="button">
+          <button class="guide-nav-item filter-btn" data-filter="stress-discomfort" type="button" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Stress &amp; Distress</span>
           </button>
-          <button class="guide-nav-item filter-btn" data-filter="comfortable-environment" type="button">
+          <button class="guide-nav-item filter-btn" data-filter="comfortable-environment" type="button" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Environment</span>
           </button>
-          <button class="guide-nav-item filter-btn" data-filter="safe-handling" type="button">
+          <button class="guide-nav-item filter-btn" data-filter="safe-handling" type="button" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Safe Handling</span>
           </button>
@@ -2091,6 +2177,7 @@
         // 2. Search & Filter
         const searchBox = document.getElementById("beh-search-box");
         const clearBtn = document.getElementById("clear-search-btn");
+        const resetBtn = document.getElementById("reset-filters-btn");
         const filterButtons = document.querySelectorAll(".filter-btn");
         const searchableSections = document.querySelectorAll(".searchable-section");
         const searchableItems = document.querySelectorAll(".searchable-item");
@@ -2151,7 +2238,7 @@
           if (query || currentFilter !== "all") {
             searchFeedback.style.display = "block";
             if (matchedItemsCount === 0) {
-              searchFeedback.textContent = `No items found matching "${query || currentFilter}". Try a different keyword.`;
+              searchFeedback.textContent = `No items found matching "${query || currentFilter}". Try a different keyword or reset filters.`;
             } else {
               searchFeedback.textContent = `Showing ${matchedItemsCount} matching behaviour topic${matchedItemsCount === 1 ? "" : "s"}.`;
             }
@@ -2164,6 +2251,36 @@
           if (clearBtn) {
             clearBtn.style.display = query ? "inline-flex" : "none";
           }
+
+          // Highlight reset button when search or category filter is active
+          if (resetBtn) {
+            resetBtn.classList.toggle("has-filters", Boolean(query) || currentFilter !== "all");
+          }
+        }
+
+        function resetAllFilters() {
+          currentFilter = "all";
+          searchQuery = "";
+
+          if (searchBox) {
+            searchBox.value = "";
+          }
+
+          filterButtons.forEach((btn) => {
+            const isAll = btn.getAttribute("data-filter") === "all";
+            btn.classList.toggle("active", isAll);
+            btn.setAttribute("aria-pressed", String(isAll));
+          });
+
+          searchableItems.forEach((item) => {
+            item.style.display = "";
+          });
+
+          searchableSections.forEach((section) => {
+            section.style.display = "";
+          });
+
+          applyFilters();
         }
 
         if (searchBox) {
@@ -2182,10 +2299,18 @@
           });
         }
 
+        if (resetBtn) {
+          resetBtn.addEventListener("click", resetAllFilters);
+        }
+
         filterButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
-            filterButtons.forEach((b) => b.classList.remove("active"));
+            filterButtons.forEach((b) => {
+              b.classList.remove("active");
+              b.setAttribute("aria-pressed", "false");
+            });
             btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
             currentFilter = btn.getAttribute("data-filter");
             applyFilters();
 
