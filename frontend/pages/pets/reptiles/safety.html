@@ -1,13 +1,645 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=care.html">
-    <title>Redirecting to Reptile Care & Safety Guide | PetSathi</title>
-    <link rel="canonical" href="care.html">
-    <script>window.location.replace("care.html");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical reptile safety tips for handling, household hazards, enclosure care, and hygiene.">
+  <title>Reptile Safety Guide | PetSathi</title>
+  <link rel="stylesheet" href="../../../css/global.css">
+  <link rel="stylesheet" href="../../../css/home.css">
+  <link rel="stylesheet" href="../../../css/inner.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    .hero-copy .safety-intro {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border-radius: 999px;
+      margin: 0 0 1rem;
+      padding: .375rem .875rem;
+      background: #eaf2e9;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .safety-hero { color: var(--green); }
+    .safety-photo { object-position: center 60%; }
+
+    .safety-nav {
+      position: relative;
+      max-width: 1200px;
+      width: calc(100% - 40px);
+      margin: 40px auto 35px;
+      padding: 42px 36px 38px;
+      border: 1px solid #dceade;
+      border-radius: 32px;
+      background: #fff;
+      box-shadow: 0 4px 24px rgb(35 80 50 / .04);
+      text-align: center;
+      overflow: hidden;
+    }
+    .safety-nav > :not(.safety-decoration) { position: relative; z-index: 1; }
+    .safety-decoration {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      color: #cde4d3;
+      opacity: .55;
+      pointer-events: none;
+    }
+    .safety-decoration i { position: absolute; }
+    .safety-decoration--start {
+      top: -8px;
+      left: -8px;
+      border-radius: 0 0 100% 0;
+      background: radial-gradient(circle at 10% 10%, #eaf5ed, transparent 70%);
+    }
+    .safety-decoration--end {
+      bottom: -8px;
+      right: -8px;
+      border-radius: 100% 0 0 0;
+      background: radial-gradient(circle at 90% 90%, #eaf5ed, transparent 70%);
+    }
+    .safety-decoration--start i:first-child { top: 14px; left: 28px; font-size: 28px; rotate: -15deg; }
+    .safety-decoration--start i:last-child { top: 38px; left: 12px; font-size: 19px; rotate: 20deg; }
+    .safety-decoration--end i:first-child { bottom: 36px; right: 14px; font-size: 19px; rotate: -25deg; }
+    .safety-decoration--end i:last-child { bottom: 14px; right: 28px; font-size: 28px; rotate: 15deg; }
+    .safety-nav-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.5rem, 2vw, 1rem);
+      margin-bottom: .875rem;
+    }
+    .safety-nav-label::before, .safety-nav-label::after {
+      content: "";
+      flex: 0 1 110px;
+      height: 1px;
+      background: #d6ead9;
+    }
+    .safety-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      border: 1px solid #dcebc9;
+      border-radius: 999px;
+      padding: .375rem .875rem;
+      background: #edf6df;
+      color: #246b43;
+      font: 700 .78rem/1.4 "DM Sans", Manrope, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .safety-nav .safety-eyebrow {
+      flex: 0 0 auto;
+      border-color: #b7deb8;
+      background: #f4faf5;
+      color: #1e6f43;
+      box-shadow: 0 2px 8px rgb(35 100 55 / .04);
+    }
+    .safety-nav h2 {
+      margin: 0 0 24px;
+      color: #1a2e22;
+      font: 700 clamp(1.65rem, 2.6vw, 2.25rem)/1.25 Georgia, "Times New Roman", serif;
+      letter-spacing: -.01em;
+    }
+    #main-content :is(.safety-nav, .safety-heading) :is(h2, h2 span) {
+      font-family: Georgia, "Times New Roman", serif !important;
+    }
+    #main-content :is(.safety-eyebrow, .safety-search input, .safety-links > :is(a, button), .safety-results,
+      .safety-cta :is(.eyebrow, p, .button)) {
+      font-family: "DM Sans", Manrope, sans-serif !important;
+    }
+    .safety-nav h2 span, .safety-heading h2 span { color: #28764a; }
+    .safety-search {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 8px 22px;
+      border: 1.5px solid #cce4d2;
+      border-radius: 999px;
+      background: #fbfdfc;
+      color: var(--muted);
+      box-shadow: 0 2px 10px rgb(35 80 50 / .04);
+    }
+    .safety-search input {
+      width: 100%;
+      min-width: 0;
+      min-height: 26px;
+      padding: .25rem 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 400 .92rem/1.4 "DM Sans", Manrope, sans-serif;
+    }
+    .safety-search:focus-within {
+      outline: 2px solid #237847;
+      outline-offset: 2px;
+      background: #fff;
+      box-shadow: 0 4px 18px rgb(35 120 71 / .16);
+    }
+    .safety-search input:focus { outline: none; }
+    .safety-links {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .safety-links > :is(a, button) {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: .625rem;
+      min-width: 0;
+      min-height: 54px;
+      padding: 4px 12px 4px 5px;
+      border: 1px solid #cce4d2;
+      border-radius: 999px;
+      background: #edf7f0;
+      color: #1c2b20;
+      font: 700 .875rem/1.2 "DM Sans", Manrope, sans-serif;
+      text-align: left;
+      cursor: pointer;
+    }
+    .safety-links i {
+      display: grid;
+      flex: 0 0 40px;
+      place-items: center;
+      height: 40px;
+      border-radius: 50%;
+      background: #d1ecda;
+      color: #1e6f43;
+    }
+    .safety-links > :is(a, button):hover,
+    .safety-links > :is(a, button):focus-visible {
+      border-color: #237847;
+      background: #e4f4e8;
+      box-shadow: 0 6px 18px rgb(35 100 55 / .12);
+    }
+    .safety-links #safety-reset[data-unfiltered="true"] {
+      border-color: #1e6f43;
+      background: #1e6f43;
+      color: #fff;
+    }
+    .safety-links > :is(a, button):focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+    }
+    .safety-links > :is(a, button):hover i,
+    .safety-links > :is(a, button):focus-visible i {
+      background: #1e6f43;
+      color: white;
+    }
+    .safety-links #safety-reset[data-unfiltered="true"] i { background: #fff; color: #1e6f43; }
+    .safety-results { margin: 10px 0 0; color: #246b43; font-size: .88rem; font-weight: 600; }
+    .safety-results:empty { margin: 0; }
+    .safety-nav [hidden], .safety-section[hidden] { display: none; }
+
+    .safety-section { margin-block: clamp(2.5rem, 7vw, 5rem); scroll-margin-top: 8rem; }
+    .safety-heading {
+      position: relative;
+      margin: 0 auto 35px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      border: 1px solid #dcebc9;
+      border-radius: 35px;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgb(35 75 45 / .04);
+      text-align: center;
+    }
+    .safety-heading::before, .safety-heading::after {
+      content: "";
+      position: absolute;
+      width: min(220px, 38%);
+      height: min(130px, 75%);
+      pointer-events: none;
+    }
+    .safety-heading::before {
+      top: 0;
+      left: 0;
+      border-radius: 0 0 100% 0;
+      background: radial-gradient(ellipse at top left, #e3efdb, transparent 80%);
+    }
+    .safety-heading::after {
+      bottom: 0;
+      right: 0;
+      border-radius: 100% 0 0 0;
+      background: radial-gradient(ellipse at bottom right, #e3efdb, transparent 80%);
+    }
+    .safety-heading-paws i {
+      position: absolute;
+      color: rgb(115 173 91 / .28);
+      pointer-events: none;
+    }
+    .safety-heading-paws i:nth-child(1) { top: 66px; left: 108px; font-size: 58px; rotate: 20deg; }
+    .safety-heading-paws i:nth-child(2) { bottom: 24px; left: 82px; font-size: 38px; rotate: -15deg; }
+    .safety-heading-paws i:nth-child(3) { top: 60px; right: 75px; font-size: 56px; rotate: 18deg; }
+    .safety-heading-paws i:nth-child(4) { bottom: 35px; right: 140px; font-size: 38px; rotate: -15deg; }
+    .safety-heading > :is(.safety-eyebrow, h2) { position: relative; z-index: 1; }
+    .safety-heading .safety-eyebrow { margin-bottom: 16px; padding: 7px 20px; }
+    .safety-heading h2 {
+      margin: 0;
+      color: #263b30;
+      font: 700 clamp(24px, 3.2vw, 36px)/1.2 Georgia, serif;
+    }
+    .safety-heading h2::before, .safety-heading h2::after {
+      content: "";
+      display: inline-block;
+      width: .65em;
+      height: .65em;
+      background:
+        linear-gradient(34deg, transparent 39%, #60a872 42% 55%, transparent 58%) top right / 80% 43%,
+        linear-gradient(#60a872, #60a872) center right / 100% 12%,
+        linear-gradient(-34deg, transparent 39%, #60a872 42% 55%, transparent 58%) bottom right / 80% 43%;
+      background-repeat: no-repeat;
+      margin-inline: .3em;
+      vertical-align: .04em;
+    }
+    .safety-heading h2::after { transform: scaleX(-1); }
+    .safety-cards .service-card {
+      border-radius: 20px;
+      box-shadow: 0 4px 20px rgb(35 75 45 / .05);
+    }
+    .safety-cards .service-card > span { color: var(--green); }
+    .safety-cards .service-card:hover { transform: none; }
+    .safety-checklist { line-height: 1.75; padding-inline-start: 1.5rem; }
+    .safety-checklist li + li { margin-top: .45rem; }
+    .safety-sources { margin-top: 1rem; }
+    .safety-sources a { text-decoration: underline; text-underline-offset: .15em; }
+
+    main .safety-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      margin: 30px auto 85px;
+      padding: 48px 56px;
+      border: 1px solid #e6d7c3;
+      border-radius: 30px;
+      background: #f2e8d9;
+      box-shadow: 0 10px 30px rgb(70 50 20 / .05);
+      text-align: left;
+    }
+    main .safety-cta .eyebrow {
+      display: block;
+      margin: 0 0 12px;
+      color: #286849;
+      font: 700 .76rem/1.4 "DM Sans", Manrope, sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    main .safety-cta h2 {
+      margin: 0 0 14px;
+      color: #1a2e22;
+      font: 700 clamp(1.8rem, 3vw, 2.5rem)/1.2 Georgia, "Times New Roman", serif;
+      text-align: left;
+    }
+    #main-content .safety-cta :is(h2, h2 em) { font-family: Georgia, "Times New Roman", serif !important; }
+    main .safety-cta h2 em { color: #286849; font-style: normal; }
+    main .safety-cta p { max-width: 620px; margin: 0; color: #4a5c51; font-size: .98rem; line-height: 1.7; }
+    main .safety-cta .cta-actions {
+      display: flex;
+      flex-shrink: 0;
+      gap: 14px;
+    }
+    main .safety-cta .cta-actions .button {
+      justify-content: center;
+      margin: 0;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font: 700 .92rem/1.4 "DM Sans", Manrope, sans-serif;
+    }
+    main .safety-cta .button-light { border: 1px solid rgb(0 0 0 / .08); background: #fff; color: #1a2e22; }
+    main .safety-cta .button-outline { border: 1.5px solid #286849; background: transparent; color: #286849; }
+    main .safety-cta .button-outline:hover { background: #286849; color: #fff; }
+    main .safety-cta .button:focus-visible { outline: 2px solid #286849; outline-offset: 3px; }
+    @media (max-width: 1100px) {
+      .safety-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 992px) {
+      main .safety-cta { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
+      main .safety-cta .cta-actions { width: 100%; flex-wrap: wrap; }
+    }
+    @media (max-width: 768px) {
+      .safety-nav { padding: 30px 18px 24px; border-radius: 24px; }
+      .safety-heading { padding: 35px 16px 30px; border-radius: 24px; margin-bottom: 30px; }
+      .safety-heading-paws i:nth-child(1) { top: 25px; left: 35px; font-size: 34px; }
+      .safety-heading-paws i:nth-child(2) { bottom: 14px; left: 18px; font-size: 24px; }
+      .safety-heading-paws i:nth-child(3) { top: 25px; right: 25px; font-size: 34px; }
+      .safety-heading-paws i:nth-child(4) { bottom: 14px; right: 35px; font-size: 24px; }
+      .safety-heading h2 { font-size: clamp(20px, 5vw, 26px); }
+      .safety-heading .safety-eyebrow { padding: 6px 14px; font-size: 11px; }
+    }
+    @media (max-width: 640px) {
+      .safety-nav { padding: 24px 14px 20px; border-radius: 20px; }
+      .safety-links { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .safety-links > :is(a, button) { min-height: 52px; }
+      main .safety-cta { padding: 32px 20px; }
+      main .safety-cta .cta-actions { flex-direction: column; }
+      main .safety-cta .cta-actions .button { width: 100%; }
+    }
+    @media (min-width: 621px) and (max-width: 900px) {
+      .safety-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 50px;">
-    <p>Redirecting to <a href="care.html">Reptile Care & Safety Guide</a>...</p>
+<body>
+  <div id="header"></div>
+  <main id="main-content">
+    <section class="hero section-wrap" aria-labelledby="reptile-safety-title">
+      <div class="hero-copy">
+        <p class="safety-intro"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> PetSathi Reptile Care</p>
+        <h1 id="reptile-safety-title">Reptile <em>Safety Guide</em></h1>
+        <p>Keep your reptile safe and comfortable with a secure enclosure, careful handling, and habits that protect everyone in your home.</p>
+        <div class="hero-actions">
+          <a class="button" href="#essential-tips">Read the safety tips <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="index.html">Back to Reptile Guides</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img class="hero-photo safety-photo" src="../../../assets/images/reptiles/bearded-dragon.jpg" alt="Bearded dragon resting in its enclosure">
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-lock safety-hero" aria-hidden="true"></i>
+          <span><b>Secure enclosure</b><small>Check latches and heating</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-heart safety-hero" aria-hidden="true"></i>
+          <span><b>Species-specific care</b><small>Start with your reptile’s needs</small></span>
+        </div>
+      </div>
+    </section>
+
+    <nav id="guide-navigation" class="safety-nav section-wrap" aria-labelledby="guide-navigation-title">
+      <span class="safety-decoration safety-decoration--start" aria-hidden="true">
+        <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+      </span>
+      <span class="safety-decoration safety-decoration--end" aria-hidden="true">
+        <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+      </span>
+      <div class="safety-nav-label">
+        <span class="safety-eyebrow"><i class="fa-solid fa-compass" aria-hidden="true"></i> Quick Navigation</span>
+      </div>
+      <h2 id="guide-navigation-title">Explore <span>Reptile Safety Topics</span></h2>
+      <div class="safety-search" hidden>
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="safety-search" aria-label="Filter safety topics" placeholder="Search handling, heat, hygiene…">
+      </div>
+      <div class="safety-links">
+        <button type="button" class="button button-outline" id="safety-reset" hidden>
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All topics
+        </button>
+        <a class="button button-outline" href="#essential-tips"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Essential tips</a>
+        <a class="button button-outline" href="#household-hazards"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Hazards</a>
+        <a class="button button-outline" href="#safe-handling"><i class="fa-solid fa-hand" aria-hidden="true"></i> Handling</a>
+        <a class="button button-outline" href="#habitat-safety"><i class="fa-solid fa-house" aria-hidden="true"></i> Habitat</a>
+        <a class="button button-outline" href="#hygiene"><i class="fa-solid fa-hands-bubbles" aria-hidden="true"></i> Hygiene</a>
+      </div>
+      <p class="safety-results" role="status"></p>
+    </nav>
+
+    <section id="essential-tips" class="section-wrap safety-section" aria-labelledby="essential-tips-title">
+      <header class="safety-heading">
+        <div class="safety-heading-paws" aria-hidden="true">
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+        </div>
+        <span class="safety-eyebrow"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Everyday safety</span>
+        <h2 id="essential-tips-title">Essential Reptile <span>Safety Tips</span></h2>
+      </header>
+      <div class="service-grid safety-cards">
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-hand"></i></span>
+          <h3>Safe Handling</h3>
+          <p>Learn how your species tolerates handling. Move slowly, support the body, and let the reptile retreat when it needs a break.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-hands-bubbles"></i></span>
+          <h3>Hand Hygiene</h3>
+          <p>Wash with soap and running water before and after handling your reptile or its supplies.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+          <h3>Enclosure Safety</h3>
+          <p>Close latches after every use and check that doors, lids, and cable openings are secure.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-temperature-half"></i></span>
+          <h3>Temperature Control</h3>
+          <p>Use thermostat-controlled heating and check the warm and cool areas against the requirements for your species.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-sun"></i></span>
+          <h3>Lighting Safety</h3>
+          <p>Use species-appropriate lighting. If your reptile needs UVB, follow the bulb maker’s placement and replacement guidance.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-mountain"></i></span>
+          <h3>Safe Decorations</h3>
+          <p>Choose smooth, sturdy décor. Secure heavy pieces so they cannot shift or fall.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-droplet"></i></span>
+          <h3>Clean Water</h3>
+          <p>Offer fresh water in a species-appropriate setup and clean bowls or water features regularly.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-eye"></i></span>
+          <h3>Supervision</h3>
+          <p>Keep other pets away during handling. Children under five should avoid contact with reptiles and their habitats.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="household-hazards" class="section-wrap safety-section" aria-labelledby="household-hazards-title">
+      <header class="safety-heading">
+        <div class="safety-heading-paws" aria-hidden="true">
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+        </div>
+        <span class="safety-eyebrow"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> At home</span>
+        <h2 id="household-hazards-title">Common <span>Household Hazards</span></h2>
+      </header>
+      <div class="service-grid safety-cards">
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-flask"></i></span>
+          <h3>Toxic Substances</h3>
+          <p>Store cleaners, sprays, and other chemicals away from the enclosure. Keep animals away while using them.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
+          <h3>Unsafe Plants</h3>
+          <p>Check that any plant in reach is safe for your species. Remove unidentified or treated plants.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-plug"></i></span>
+          <h3>Electrical Cables</h3>
+          <p>Route cords outside the enclosure and keep water away from plugs and power strips.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-thermometer"></i></span>
+          <h3>Extreme Temperatures</h3>
+          <p>Keep the enclosure away from direct sun, radiators, and drafts. Recheck temperatures during seasonal changes.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span>
+          <h3>Small Objects</h3>
+          <p>Remove loose pieces that could be swallowed or trap a foot or tail.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <h3>Other Pets</h3>
+          <p>Use a closed room or secure barrier during handling. Keep dogs and cats away from the reptile and its enclosure.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="safe-handling" class="section-wrap safety-section" aria-labelledby="handling-title">
+      <header class="safety-heading">
+        <div class="safety-heading-paws" aria-hidden="true">
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+        </div>
+        <span class="safety-eyebrow"><i class="fa-solid fa-hand" aria-hidden="true"></i> Gentle handling</span>
+        <h2 id="handling-title">Safe Reptile <span>Handling</span></h2>
+      </header>
+      <div class="service-card">
+        <ul class="safety-checklist">
+          <li>Approach calmly where the reptile can see you. Avoid sudden movements or grabbing from above.</li>
+          <li>Support its body with both hands when appropriate for the species. Never lift or pull it by the tail.</li>
+          <li>Keep sessions brief. Let the animal settle after a move or feeding, and stop if it tries to escape or shows distress.</li>
+          <li>If you are unsure how to handle your species safely, ask a veterinarian experienced with reptiles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="habitat-safety" class="section-wrap safety-section" aria-labelledby="habitat-safety-title">
+      <header class="safety-heading">
+        <div class="safety-heading-paws" aria-hidden="true">
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+        </div>
+        <span class="safety-eyebrow"><i class="fa-solid fa-house" aria-hidden="true"></i> Enclosure care</span>
+        <h2 id="habitat-safety-title">Enclosure and <span>Habitat Safety</span></h2>
+      </header>
+      <div class="service-grid safety-cards">
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+          <h3>Secure Doors and Lids</h3>
+          <p>Check latches, hinges, and lid clips regularly. Repair gaps before returning your reptile to the enclosure.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-wind"></i></span>
+          <h3>Proper Ventilation</h3>
+          <p>Keep vents clear and choose ventilation suited to the species and humidity needs.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-fire"></i></span>
+          <h3>Guarded Heat Sources</h3>
+          <p>Mount heaters securely, use a thermostat, and prevent contact with hot bulbs or surfaces.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+          <h3>Suitable Substrate</h3>
+          <p>Choose bedding for the species, age, and health of your reptile. Ask your reptile vet if you are unsure.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-mountain"></i></span>
+          <h3>Stable Décor</h3>
+          <p>Check that branches, rocks, and hideouts cannot tip, collapse, or snag the animal.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-broom"></i></span>
+          <h3>Regular Cleaning</h3>
+          <p>Remove waste and soiled bedding promptly. Clean equipment away from kitchens and food preparation.</p>
+        </article>
+        <article class="service-card">
+          <span aria-hidden="true"><i class="fa-solid fa-gauge"></i></span>
+          <h3>Temperature and Humidity</h3>
+          <p>Check the habitat with appropriate meters. Compare the readings with guidance for your species.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="hygiene" class="section-wrap safety-section" aria-labelledby="hygiene-title">
+      <header class="safety-heading">
+        <div class="safety-heading-paws" aria-hidden="true">
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+          <i class="fa-solid fa-paw"></i><i class="fa-solid fa-paw"></i>
+        </div>
+        <span class="safety-eyebrow"><i class="fa-solid fa-hands-bubbles" aria-hidden="true"></i> Clean routines</span>
+        <h2 id="hygiene-title">Hygiene and <span>Disease Prevention</span></h2>
+      </header>
+      <div class="service-card">
+        <ul class="safety-checklist">
+          <li>Wash your hands with soap and running water after handling the reptile, cleaning its habitat, or touching food, water, and equipment.</li>
+          <li>Clean reptile equipment outdoors when possible. Keep it out of food preparation areas and use dedicated tubs and tools.</li>
+          <li>Follow the label for any disinfectant approved for the equipment. Keep the reptile away during cleaning and follow rinsing and drying instructions.</li>
+          <li>Clean food and water containers regularly. Keep reptile supplies separate from household dishes and utensils.</li>
+        </ul>
+        <p class="safety-sources">
+          <a href="https://www.cdc.gov/healthy-pets/about/reptiles-and-amphibians.html">CDC reptile hygiene guidance</a>
+          and <a href="https://www.rspca.org.uk/adviceandwelfare/pets/other/beardeddragon">RSPCA bearded dragon care guidance</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="cta section-wrap safety-cta" aria-labelledby="safety-cta-title">
+      <div>
+        <p class="eyebrow">Keep exploring</p>
+        <h2 id="safety-cta-title">Build a <em>safer reptile routine</em></h2>
+        <p>Review the habitat and feeding needs of your species as your reptile grows.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="nutrition.html">Reptile Nutrition Guide</a>
+        <a class="button button-outline" href="care.html">Reptile Care Guide</a>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script src="../../../js/main.js"></script>
+  <script>
+    (() => {
+      const search = document.querySelector('#safety-search');
+      const reset = document.querySelector('#safety-reset');
+      const form = search.parentElement;
+      const status = document.querySelector('.safety-results');
+      const links = [...document.querySelectorAll('.safety-links a')];
+      const topics = links.map(link => {
+        const section = document.getElementById(link.hash.slice(1));
+        return { link, section, text: section.textContent.toLowerCase() };
+      });
+
+      function applyFilter() {
+        const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        reset.dataset.unfiltered = String(terms.length === 0);
+        let matches = 0;
+        for (const { link, section, text } of topics) {
+          const shown = terms.every(term => text.includes(term));
+          link.hidden = section.hidden = !shown;
+          if (shown) matches++;
+        }
+        status.textContent = !terms.length ? '' : matches
+          ? `${matches} matching ${matches === 1 ? 'topic' : 'topics'}.`
+          : 'No matching topics. Try a different search or clear the field.';
+      }
+
+      search.addEventListener('input', applyFilter);
+      function resetFilter() {
+        search.value = '';
+        applyFilter();
+      }
+      reset.addEventListener('click', resetFilter);
+      // Keep the hero's jump link usable even when a search hid its target.
+      document.querySelector('.hero-actions a[href="#essential-tips"]').addEventListener('click', resetFilter);
+      form.hidden = false;
+      reset.hidden = false;
+      applyFilter();
+    })();
+  </script>
 </body>
 </html>
