@@ -13,14 +13,211 @@
   <link rel="stylesheet" href="../../../css/inner.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
+      /* Font Awesome protection matching PetSathi dog & bird pages */
+      @font-face {
+        font-family: "Font Awesome 6 Free";
+        font-style: normal;
+        font-weight: 900;
+        font-display: block;
+        src:
+          url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+          url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+      }
+
+      body i,
+      body [class*="fa-"],
+      body [class*="fa-"]::before,
+      .fa-solid,
+      .fa-regular,
+      .fa-brands {
+        font-family: "Font Awesome 6 Free" !important;
+        font-style: normal !important;
+        font-variant: normal !important;
+        text-rendering: auto !important;
+        line-height: 1 !important;
+      }
+
+      body .fa-solid,
+      .fa-solid {
+        font-weight: 900 !important;
+      }
+
+      body .fa-regular,
+      .fa-regular {
+        font-weight: 400 !important;
+      }
+
+      body,
+      main {
+        background: #ffffff !important;
+      }
+
+      /* =========================================
+         HERO (Matches birds/care.html & dogs/food.html)
+      ========================================= */
+      #bird-safety-hero {
+        min-height: 580px;
+        padding-block: 55px 75px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 40px;
+        background: #ffffff !important;
+      }
+
+      #bird-safety-hero h1 {
+        max-width: 600px;
+        margin: 0 0 20px;
+        font-size: clamp(3rem, 5.4vw, 5rem);
+        letter-spacing: -3px;
+        line-height: 1.15;
+      }
+
+      #bird-safety-hero h1 em {
+        color: var(--green);
+        font-style: normal;
+      }
+
+      .bird-badge-strip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        margin-bottom: 16px;
+        border-radius: 999px;
+        background: #eaf2e9;
+        color: var(--green);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      .bird-badge-strip i {
+        font-size: 0.85rem;
+        color: var(--green);
+      }
+
+      #bird-safety-hero .hero-copy > p {
+        max-width: 550px;
+        margin: 0 0 26px;
+        font-size: 1.05rem;
+        line-height: 1.85;
+        color: #53675a;
+      }
+
+      #bird-safety-hero .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        flex-wrap: wrap;
+        margin-top: 27px;
+      }
+
+      #bird-safety-hero .hero-actions .button-outline {
+        background: transparent;
+        color: var(--green);
+        border: 1.5px solid var(--green);
+      }
+
+      #bird-safety-hero .hero-actions .button-outline:hover {
+        background: var(--green);
+        color: #ffffff;
+      }
+
+      #bird-safety-hero .hero-note {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 24px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      #bird-safety-hero .hero-visual {
+        min-height: 430px;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+
+      #bird-safety-hero .hero-blob {
+        position: absolute;
+        width: 85%;
+        height: 88%;
+        background: #e8f0e4;
+        border-radius: 48% 52% 42% 58%;
+        z-index: 0;
+      }
+
+      #bird-safety-hero .hero-photo {
+        position: relative;
+        z-index: 1;
+        width: 78%;
+        height: 370px;
+        object-fit: cover;
+        object-position: 55% 58%;
+        border-radius: 48% 48% 24px 24px;
+        box-shadow: var(--shadow);
+      }
+
+      #bird-safety-hero .floating-card {
+        position: absolute;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #ffffff;
+        padding: 13px 17px;
+        border-radius: 15px;
+        box-shadow: var(--shadow);
+        font-size: 1.15rem;
+      }
+
+      #bird-safety-hero .floating-card i {
+        color: var(--green);
+        font-size: 1.05rem;
+        flex-shrink: 0;
+      }
+
+      #bird-safety-hero .floating-card span {
+        display: grid;
+        text-align: left;
+      }
+
+      #bird-safety-hero .floating-card b {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      #bird-safety-hero .floating-card small {
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+
+      #bird-safety-hero .floating-card.card-top {
+        top: 48px;
+        right: 0;
+      }
+
+      #bird-safety-hero .floating-card.card-bottom {
+        bottom: 30px;
+        left: 0;
+      }
+
+      /* =========================================
+         SECTION HEADING BANNERS
+      ========================================= */
       .safety-heading {
         position: relative;
-        max-width: 1400px;
-        margin: 45px auto 35px;
+        max-width: 100%;
+        margin: 0 auto 38px;
         padding: 44px 35px 38px;
         overflow: hidden;
         text-align: center;
-        border-radius: 35px;
+        border-radius: 32px;
         border: 1px solid #dcebc9;
         background: #fafcf7;
         box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
@@ -292,8 +489,9 @@
       }
 
       .quick-nav-title {
-        font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-        font-weight: 800;
+        font-family: Georgia, "Times New Roman", serif !important;
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 700;
         color: #1a251e;
         margin: 0;
         letter-spacing: -0.02em;
@@ -303,14 +501,128 @@
 
       .quick-nav-title span {
         color: #1e6f43;
-        font-weight: 800;
+        font-weight: 700;
+      }
+
+      /* Quick Nav Search & Reset Row (Matching Dog Food reference) */
+      .dog-search-filter-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .dog-search-bar {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        background: #fafcf7;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        padding: 6px 18px;
+        box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+        transition: all 0.25s ease;
+      }
+
+      .dog-search-bar:focus-within {
+        border-color: #237847;
+        background: #ffffff;
+        box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+      }
+
+      .dog-search-bar .search-icon {
+        color: #237847;
+        font-size: 1rem;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .safety-search-input {
+        flex: 1;
+        min-width: 0;
+        border: none;
+        outline: none;
+        background: transparent;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.95rem;
+        color: #1a251e;
+        padding: 8px 0;
+      }
+
+      .safety-search-input::placeholder {
+        color: #7a8c80;
+      }
+
+      .search-clear-btn {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #eaf2e9;
+        border: none;
+        color: #1e6f43;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        margin-left: 8px;
+        flex-shrink: 0;
+      }
+
+      .search-clear-btn.visible {
+        display: inline-flex;
+      }
+
+      .dog-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        background: #edf7f0;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .dog-filter-btn:hover {
+        background: #237847;
+        color: #ffffff;
+        border-color: #237847;
+        box-shadow: 0 4px 14px rgba(35, 100, 55, 0.14);
+      }
+
+      .safety-search-feedback {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #1e6f43;
+        margin: -12px auto 22px;
+        display: none;
+      }
+
+      .safety-search-feedback.visible {
+        display: block;
       }
 
       .guides-nav-grid {
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
         gap: 14px;
         margin: 0;
       }
@@ -318,8 +630,8 @@
       .guide-nav-item {
         display: flex;
         align-items: center;
-        gap: 10px;
-        padding: 9px 16px 9px 9px;
+        gap: 12px;
+        padding: 9px 18px 9px 9px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
@@ -341,16 +653,22 @@
         box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
       }
 
+      .guide-nav-item.active {
+        background: #237847;
+        border-color: #237847;
+        box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+      }
+
       .guide-nav-icon {
-        width: 38px;
-        height: 38px;
+        width: 42px;
+        height: 42px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
         display: grid;
         place-items: center;
         flex-shrink: 0;
-        font-size: 1rem;
+        font-size: 1.05rem;
         line-height: 1;
         transition:
           background 0.2s ease,
@@ -368,12 +686,21 @@
         color: #ffffff;
       }
 
+      .guide-nav-item.active .guide-nav-icon {
+        background: #ffffff;
+        color: #237847;
+      }
+
       .guide-nav-label {
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         font-weight: 700;
         color: #1c2b20;
         white-space: normal;
         overflow-wrap: anywhere;
+      }
+
+      .guide-nav-item.active .guide-nav-label {
+        color: #ffffff;
       }      @media (max-width: 768px) {
         .safety-heading {
           margin: 25px 0;
@@ -439,68 +766,298 @@
           width: 13px;
         }
       }    .safety-page :focus-visible { outline: 3px solid #286849; outline-offset: 4px; }
-    .safety-hero { min-height: 0; }
-    .safety-hero .hero-visual { min-height: 360px; }
-    .safety-hero img { width: 100%; max-width: 500px; height: auto; display: block; border-radius: 48% 48% 24px 24px; box-shadow: var(--shadow); }
-    .safety-hero .eyebrow { margin-bottom: 15px; }
-    .safety-section { scroll-margin-top: 100px; }
-    .safety-soft { background: #fbfbf8; }
+    .safety-section { scroll-margin-top: 100px; padding: 56px 0 66px; }
+    .safety-soft { background: #fbfbf8; border-top: 1px solid #eef1ea; border-bottom: 1px solid #eef1ea; }
     .safety-page .safety-soft > .section-wrap { background: transparent !important; }
     .safety-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .safety-card, .safety-panel { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 30px; }
-    .safety-card { display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
-    .safety-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .safety-card, .safety-panel { background: #ffffff; border: 1px solid var(--line); border-radius: 20px; padding: 30px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03); }
+    .safety-card { display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .safety-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #cbd9ce; }
     .safety-card > i { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 16px; margin-bottom: 18px; background: #eaf2e9; color: var(--green); font-size: 1.4rem; }
     .safety-card h3, .safety-panel h3 { margin: 0 0 12px; font-size: 1.25rem; color: var(--ink); }
-    .safety-card p { margin: 0 0 16px; font-size: .9rem; line-height: 1.65; color: var(--muted); }
-    .safety-panel { max-width: 850px; margin: auto; }
+    .safety-card p { margin: 0; font-size: .92rem; line-height: 1.65; color: var(--muted); }
+    .safety-panel { max-width: 880px; margin: 0 auto; }
     .safety-panel ul { margin: 0; padding-left: 1.3rem; }
-    .safety-panel li { margin: 0 0 10px; font-size: .85rem; line-height: 1.5; }
+    .safety-panel li { margin: 0 0 12px; font-size: .94rem; line-height: 1.65; color: var(--ink); }
     .safety-panel li:last-child { margin-bottom: 0; }
-    .safety-panel p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+    .safety-panel p { font-size: .92rem; color: var(--muted); line-height: 1.65; margin: 16px 0 0; }
     .safety-panel p:last-child { margin-bottom: 0; }
     .safety-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .safety-columns .safety-panel { width: 100%; height: 100%; }
+    .safety-columns .safety-panel { width: 100%; max-width: none; height: 100%; }
     .safety-checklist fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-    .safety-checklist legend { font-weight: 700; margin-bottom: 14px; }
-    .safety-checklist label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; line-height: 1.5; cursor: pointer; }
+    .safety-checklist legend { font-weight: 700; font-size: 1.02rem; color: var(--ink); margin-bottom: 14px; }
+    .safety-checklist label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; line-height: 1.5; cursor: pointer; font-size: 0.95rem; }
     .safety-checklist label:has(input:checked) { color: var(--dark); font-weight: 700; }
     .safety-checklist input { width: 19px; height: 19px; flex: none; accent-color: var(--green); margin-top: 3px; }
     #emergency .safety-panel li:last-child { color: var(--dark); font-weight: 700; }
     .safety-checklist button { margin-top: 18px; cursor: pointer; }
-    .safety-cta { width: 85%; max-width: 1350px; margin: 0 auto 75px; padding: 48px 56px; text-align: center; }
-    .safety-page .safety-cta { background: #f9e9e8 !important; }
-    .safety-cta h2 { margin: 0 0 8px; }
-    .safety-cta p { margin: 0 auto; max-width: 600px; }
-    .safety-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
-    .safety-actions .button-outline { border: 1px solid var(--green); color: var(--dark); background: transparent; }
-    .safety-actions .button-outline:hover { background: var(--green); color: white; }
-    @media (max-width: 1100px) { .guides-nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 960px) { .safety-grid, .guides-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    /* =========================================
+       FINAL CTA (Matches birds/care.html & dogs/food.html)
+    ========================================= */
+    .cta,
+    main > section.cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px 40px;
+      margin-top: 12px;
+      margin-bottom: 92px;
+      border: 1px solid #ecd9d2;
+      border-radius: 28px;
+      padding: 44px 48px;
+      background: #f9eae6 !important;
+      text-align: left;
+    }
+
+    main > section.cta > div:first-child {
+      flex: 1 1 520px;
+      min-width: 0;
+      max-width: 680px;
+      text-align: left;
+    }
+
+    main > section.cta .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--green) !important;
+      text-transform: uppercase;
+      text-align: left !important;
+      margin-bottom: 12px;
+    }
+
+    .cta h2,
+    main > section.cta h2 {
+      font-size: clamp(2rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: #263b30 !important;
+      text-align: left !important;
+    }
+
+    main > section.cta h2 em {
+      color: var(--green) !important;
+      font-style: italic;
+    }
+
+    main > section.cta p,
+    main > section.cta > div > p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 1rem !important;
+      line-height: 1.65 !important;
+      color: var(--ink) !important;
+      margin: 0 !important;
+      max-width: 640px;
+      text-align: left !important;
+    }
+
+    main > section.cta .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    main > section.cta .cta-actions .button {
+      margin: 0 !important;
+      padding: 13px 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    main > section.cta .button-light {
+      background: #ffffff !important;
+      border: 1.5px solid #ffffff !important;
+      color: var(--dark) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    }
+
+    main > section.cta .button-light:hover {
+      background: #edf3ec !important;
+      border-color: #edf3ec !important;
+      color: var(--dark) !important;
+      transform: translateY(-2px);
+    }
+
+    main > section.cta .button-outline {
+      background: transparent !important;
+      color: var(--green) !important;
+      border: 1.5px solid var(--green) !important;
+    }
+
+    main > section.cta .button-outline:hover {
+      background: var(--green) !important;
+      color: #ffffff !important;
+      border-color: var(--green) !important;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       BACK TO TOP
+    ========================================= */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: none;
+      border-radius: 50%;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(35, 57, 43, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--dark);
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 1100px) {
+      .guides-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 960px) {
+      #bird-safety-hero {
+        min-height: 0;
+        padding-block: 36px 52px;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      #bird-safety-hero .hero-visual {
+        min-height: 360px;
+      }
+
+      .safety-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .cta,
+      main > section.cta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+        padding: 40px 32px;
+      }
+
+      main > section.cta > div:first-child {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+      }
+
+      main > section.cta .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
     @media (max-width: 640px) {
       .safety-grid, .safety-columns, .guides-nav-grid { grid-template-columns: 1fr; }
-      .guides-nav-strip { padding: 22px 18px; }
-      .safety-actions { flex-direction: column; }
-      .safety-actions .button { width: 100%; }
+      .dog-search-filter-wrap { flex-direction: column; align-items: stretch; }
+      .dog-filter-btn { width: 100%; }
+      .guides-nav-strip {
+        width: calc(100% - 34px);
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
+      .quick-nav-line { width: 34px; }
+      .quick-nav-badge { padding: 6px 12px; font-size: 0.68rem; letter-spacing: 1px; }
+      #bird-safety-hero .floating-card { display: none; }
+      #bird-safety-hero .hero-visual { min-height: 0; }
+      #bird-safety-hero .hero-photo { width: 100%; height: 280px; }
+      .safety-section { padding: 44px 0 52px; }
+      .cta,
+      main > section.cta {
+        width: calc(100% - 34px);
+        max-width: none;
+        padding: 30px 22px;
+        margin-bottom: 60px;
+        gap: 22px;
+      }
+      .cta .cta-actions { flex-direction: column; align-items: stretch; }
+      .cta .cta-actions .button { width: 100%; }
+      .back-to-top { right: 17px; bottom: 17px; }
     }
-    @media (max-width: 620px) { .safety-hero .hero-visual { min-height: 0; } }
-    @media (min-width: 601px) and (max-width: 1000px) { .safety-cta { width: calc(100% - 64px); } }
-    @media (max-width: 600px) { .safety-cta { width: calc(100% - 34px); max-width: none; padding: 34px 24px; margin-bottom: 65px; } }
+
     @media (prefers-reduced-motion: reduce) { .safety-page *, .safety-page *::before, .safety-page *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
   <div id="header"></div>
   <main class="safety-page">
-    <section class="hero section-wrap safety-hero">
+    <section class="hero section-wrap" id="bird-safety-hero">
       <div class="hero-copy">
-        <div class="eyebrow">PETSATHI &bull; BIRD SAFETY GUIDE</div>
+        <div class="bird-badge-strip">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          PetSathi &bull; Bird Safety Guide
+        </div>
         <h1>A Safe Home for Every <em>Feathered Friend</em></h1>
         <p>Small changes can make a big difference. Learn how to spot everyday hazards and give your bird a safer place to explore.</p>
-        <div class="hero-actions"><a class="button" href="#household-hazards">Explore safety tips</a></div>
+        <div class="hero-actions">
+          <a class="button" href="#household-hazards">
+            Explore safety tips <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="care.html">
+            Bird Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="hero-note">
+          &hearts; &nbsp; Dedicated to safe perches and happy wings.
+        </div>
       </div>
       <div class="hero-visual">
-        <img src="../../../assets/images/birds/bird-perching.png" alt="A small bird perched on a tree branch" width="2048" height="1362" fetchpriority="high" decoding="async">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img
+          class="hero-photo"
+          src="../../../assets/images/birds/bird-perching.png"
+          alt="A small bird perched on a tree branch"
+          width="2048"
+          height="1362"
+          fetchpriority="high"
+          decoding="async">
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-house-chimney-medical" aria-hidden="true"></i>
+          <span>
+            <b>Home Safety</b>
+            <small>Spot everyday hazards early</small>
+          </span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
+          <span>
+            <b>Emergency Ready</b>
+            <small>Keep avian vet details handy</small>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -520,10 +1077,10 @@
             <span class="quick-nav-line"></span>
             <div class="quick-nav-badge">
               <i
-                class="fa-solid fa-compass quick-nav-badge-icon"
+                class="fa-regular fa-compass quick-nav-badge-icon"
                 aria-hidden="true"
               ></i>
-              <span>QUICK NAVIGATION</span>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
             </div>
             <span class="quick-nav-line"></span>
           </div>
@@ -531,15 +1088,38 @@
             Explore Dedicated <span>Bird Safety Guides</span>
           </h2>
         </div>
+
+        <div class="dog-search-filter-wrap">
+          <div class="dog-search-bar">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="safety-search-input"
+              class="safety-search-input"
+              placeholder="Search hazards, kitchen safety, toxic foods, emergency tips..."
+              aria-label="Search Bird Safety Guide">
+            <button
+              type="button"
+              id="safety-search-clear"
+              class="search-clear-btn"
+              aria-label="Clear search input">&times;</button>
+          </div>
+          <button type="button" class="dog-filter-btn" id="safety-reset-btn">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filters
+          </button>
+        </div>
+        <div id="safety-search-feedback" class="safety-search-feedback" role="status" aria-live="polite"></div>
+
         <div class="guides-nav-grid">
-          <a class="guide-nav-item" href="#household-hazards"><span class="guide-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="guide-nav-label">Household Hazards</span></a>
-          <a class="guide-nav-item" href="#kitchen-safety"><span class="guide-nav-icon"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span><span class="guide-nav-label">Kitchen Safety</span></a>
-          <a class="guide-nav-item" href="#air-quality"><span class="guide-nav-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></span><span class="guide-nav-label">Air Quality</span></a>
-          <a class="guide-nav-item" href="#windows-fans"><span class="guide-nav-icon"><i class="fa-solid fa-fan" aria-hidden="true"></i></span><span class="guide-nav-label">Windows &amp; Fans</span></a>
-          <a class="guide-nav-item" href="#toxic-foods"><span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span><span class="guide-nav-label">Toxic Foods</span></a>
-          <a class="guide-nav-item" href="#safe-toys"><span class="guide-nav-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span><span class="guide-nav-label">Safe Toys</span></a>
-          <a class="guide-nav-item" href="#outdoor-safety"><span class="guide-nav-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span><span class="guide-nav-label">Outdoor Safety</span></a>
-          <a class="guide-nav-item" href="#emergency"><span class="guide-nav-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span><span class="guide-nav-label">Emergency Preparedness</span></a>
+          <a class="guide-nav-item active" href="#household-hazards" id="safety-nav-all" data-filter="all"><span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="guide-nav-label">All Topics</span></a>
+          <a class="guide-nav-item" href="#household-hazards" data-filter="household-hazards"><span class="guide-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="guide-nav-label">Household Hazards</span></a>
+          <a class="guide-nav-item" href="#kitchen-safety" data-filter="kitchen-safety"><span class="guide-nav-icon"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span><span class="guide-nav-label">Kitchen Safety</span></a>
+          <a class="guide-nav-item" href="#air-quality" data-filter="air-quality"><span class="guide-nav-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></span><span class="guide-nav-label">Air Quality</span></a>
+          <a class="guide-nav-item" href="#windows-fans" data-filter="windows-fans"><span class="guide-nav-icon"><i class="fa-solid fa-fan" aria-hidden="true"></i></span><span class="guide-nav-label">Windows &amp; Fans</span></a>
+          <a class="guide-nav-item" href="#toxic-foods" data-filter="toxic-foods"><span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span><span class="guide-nav-label">Toxic Foods</span></a>
+          <a class="guide-nav-item" href="#safe-toys" data-filter="safe-toys"><span class="guide-nav-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span><span class="guide-nav-label">Safe Toys</span></a>
+          <a class="guide-nav-item" href="#outdoor-safety" data-filter="outdoor-safety"><span class="guide-nav-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span><span class="guide-nav-label">Outdoor Safety</span></a>
+          <a class="guide-nav-item" href="#emergency" data-filter="emergency"><span class="guide-nav-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span><span class="guide-nav-label">Emergency Preparedness</span></a>
         </div>
     </nav>
 
@@ -1188,16 +1768,116 @@
         </form>
       </div>
     </section>
-    <section class="safety-cta">
-      <h2>Keep Your Birds Safe, Healthy &amp; Happy</h2>
-      <p>Explore more practical guidance to help your feathered companion thrive.</p>
-      <div class="safety-actions">
-        <a class="button" href="care.html">Bird Care</a>
+    <section class="cta section-wrap" id="bird-safety-cta">
+      <div>
+        <div class="eyebrow">STAY SAFE</div>
+        <h2>Keep Your Birds Safe, <em>Healthy &amp; Happy</em></h2>
+        <p>Explore more practical guidance to help your feathered companion thrive.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="care.html">Bird Care ↗</a>
         <a class="button button-outline" href="care.html#health">Bird Health &amp; Wellness</a>
       </div>
     </section>
   </main>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+  </button>
+
   <div id="footer"></div>
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const backToTop = document.getElementById("backToTop");
+      if (backToTop) {
+        window.addEventListener(
+          "scroll",
+          () => {
+            backToTop.classList.toggle("visible", window.scrollY > 450);
+          },
+          { passive: true }
+        );
+        backToTop.addEventListener("click", () => {
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "auto" : "smooth",
+          });
+        });
+      }
+
+      /* Quick Navigation Search, Filter & Reset */
+      const searchInput = document.getElementById("safety-search-input");
+      const clearBtn = document.getElementById("safety-search-clear");
+      const resetBtn = document.getElementById("safety-reset-btn");
+      const feedbackEl = document.getElementById("safety-search-feedback");
+      const navPills = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const allTopicsPill = document.getElementById("safety-nav-all");
+      const safetySections = Array.from(document.querySelectorAll("section.safety-section"));
+
+      function applySearch() {
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        if (clearBtn) {
+          clearBtn.classList.toggle("visible", query.length > 0);
+        }
+        if (!query) {
+          safetySections.forEach((sec) => { sec.style.display = ""; });
+          if (feedbackEl) {
+            feedbackEl.textContent = "";
+            feedbackEl.classList.remove("visible");
+          }
+          return;
+        }
+        let matchCount = 0;
+        safetySections.forEach((sec) => {
+          const matched = sec.textContent.toLowerCase().includes(query);
+          sec.style.display = matched ? "" : "none";
+          if (matched) matchCount++;
+        });
+        if (feedbackEl) {
+          feedbackEl.textContent = matchCount > 0
+            ? `Showing ${matchCount} matching ${matchCount === 1 ? "section" : "sections"} for "${searchInput.value.trim()}"`
+            : `No matching safety tips found for "${searchInput.value.trim()}". Click Reset Filters to view all sections.`;
+          feedbackEl.classList.add("visible");
+        }
+      }
+
+      navPills.forEach((pill) => {
+        pill.addEventListener("click", (e) => {
+          navPills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          if (pill.getAttribute("data-filter") === "all") {
+            e.preventDefault();
+            if (searchInput) searchInput.value = "";
+            applySearch();
+          }
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+      }
+
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          applySearch();
+          searchInput.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          applySearch();
+          if (allTopicsPill) {
+            navPills.forEach((p) => p.classList.remove("active"));
+            allTopicsPill.classList.add("active");
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
