@@ -77,27 +77,35 @@
           <a href="frontend/pages/pets/cats/index.html"><i class="fa-solid fa-cat" aria-hidden="true"></i> <span>Cats</span></a>
           <a href="frontend/pages/pets/birds/index.html"><i class="fa-solid fa-dove" aria-hidden="true"></i> <span>Birds</span></a>
           <a href="frontend/pages/pets/rabbits/index.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> <span>Rabbits</span></a>
-          <a href="frontend/pages/pets/other/fish.html"><i class="fa-solid fa-fish" aria-hidden="true"></i> <span>Aquarium Fish</span></a>
-          <a href="frontend/pages/pets/other/reptiles.html"><i class="fa-solid fa-dragon" aria-hidden="true"></i> <span>Reptiles</span></a>
+          <a href="frontend/pages/pets/fish/fish.html"><i class="fa-solid fa-fish" aria-hidden="true"></i> <span>Aquarium Fish</span></a>
+          <a href="frontend/pages/pets/reptiles/reptiles.html"><i class="fa-solid fa-dragon" aria-hidden="true"></i> <span>Reptiles</span></a>
         </div>
       </div>
       <div class="nav-item">
         <a href="frontend/pages/services/index.html">Services <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-services">
-          <a href="frontend/pages/services/dog-walking.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> <span>Dog Walking</span></a>
-          <a href="frontend/pages/services/cat-care.html"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i> <span>Cat Care</span></a>
-          <a href="frontend/pages/services/pet-care.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> <span>Pet Care</span></a>
+          <a href="frontend/pages/pets/dogs/walking.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> <span>Dog Walking</span></a>
+          <a href="frontend/pages/services/pet-care.html"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i> <span>Pet Care</span></a>
+          <a href="frontend/pages/services/guidance.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> <span>Wellness Guidance</span></a>
         </div>
       </div>
       <div class="nav-item">
         <a href="frontend/pages/walker/index.html">Find a Walker <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-walker">
-          <a href="frontend/pages/walker/dogs.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span>Search Walkers</span></a>
-          <a href="frontend/pages/walker/cats.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> <span>Walker Profiles</span></a>
-          <a href="frontend/pages/walker/index.html#bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span>My Bookings</span></a>
+          <a href="frontend/pages/services/walker.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span>Search Walker</span></a>
+          <a href="frontend/pages/services/walker-profile.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> <span>Walker Profile</span></a>
+          <a href="frontend/pages/services/booking.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span>My Booking</span></a>
         </div>
       </div>
-      <a href="frontend/pages/about.html">About Us</a>
+      <div class="nav-item">
+        <a href="frontend/pages/about.html">About Us <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
+        <div class="dropdown dropdown-about">
+          <a href="frontend/pages/about.html"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span>About PetSathi</span></a>
+          <a href="frontend/pages/team.html"><i class="fa-solid fa-users" aria-hidden="true"></i> <span>Our Team</span></a>
+          <a href="frontend/pages/contributors.html"><i class="fa-solid fa-code-fork" aria-hidden="true"></i> <span>Contributors</span></a>
+          <a href="frontend/pages/certificate.html"><i class="fa-solid fa-award" aria-hidden="true"></i> <span>Certificates</span></a>
+        </div>
+      </div>
       <a href="frontend/pages/auth/login.html">Log in</a>
       <a class="button button-small" href="frontend/pages/auth/register.html">Get Started</a>
     </nav>

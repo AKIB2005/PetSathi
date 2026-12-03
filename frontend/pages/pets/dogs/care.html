@@ -82,11 +82,17 @@
       color: white;
     }
 
-    /* Quick Navigation Strip matching Cat Index */
+    .floating-card > i {
+      color: var(--green);
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Quick Navigation & Filter Strip matching Dog Food Reference */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 40px auto;
+      margin: 40px auto 35px;
       max-width: 1200px;
       width: calc(100% - 40px);
       border: 1px solid #dceade;
@@ -168,7 +174,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -210,9 +216,9 @@
     }
 
     .quick-nav-title {
-      font-family: "Manrope", sans-serif !important;
-      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
       color: #1a251e;
       margin: 0;
       letter-spacing: -0.02em;
@@ -222,42 +228,181 @@
 
     .quick-nav-title span {
       color: #1e6f43;
-      font-weight: 800;
+      font-weight: 700;
+    }
+
+    /* Quick Nav Search Input & Filter Pill Styling matching Food Page */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
       margin: 0;
     }
 
-    .guide-nav-item {
+    button.guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 16px 9px 9px;
+      gap: 9px;
+      padding: 8px 14px 8px 8px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      text-align: left;
+      min-width: 0;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
         border-color 0.2s ease,
         background 0.2s ease;
-      min-width: 0;
-      cursor: pointer;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item.active-filter {
+    button.guide-nav-item:hover {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    button.guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
@@ -276,20 +421,33 @@
         color 0.2s ease;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item.active-filter .guide-nav-icon {
+    .guide-nav-icon i {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    button.guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    button.guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    button.guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* Search & Filter Section matching Cat Index styling */
@@ -714,6 +872,40 @@
       flex-shrink: 0;
     }
 
+      .cta {
+        margin-top: 0;
+        margin-bottom: 92px;
+        border: 1px solid #e6d6c6;
+      }
+
+      .cta-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+
+      .cta .button-outline {
+        background: transparent;
+        color: var(--green);
+        border-color: var(--green);
+      }
+
+      .cta .button-outline:hover {
+        background: var(--green);
+        color: white;
+      }
+
+      .cta > div:first-child {
+        text-align: left;
+      }
+
+      .cta > div:first-child .eyebrow,
+      .cta > div:first-child h2,
+      .cta > div:first-child p {
+        text-align: left;
+      }
+
     /* Responsive Adjustments */
     @media (max-width: 1100px) {
       .guides-nav-grid {
@@ -801,6 +993,13 @@
       }
     }
 
+    @media (max-width: 1100px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+        gap: 12px;
+      }
+    }
+
     @media (max-width: 640px) {
       .care-card-grid {
         grid-template-columns: 1fr;
@@ -812,8 +1011,38 @@
       }
 
       .guides-nav-strip {
-        padding: 24px 18px;
+        padding: 26px 16px;
         border-radius: 24px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .quick-nav-eyebrow-wrap {
+        gap: 10px;
+      }
+
+      .quick-nav-line {
+        width: 40px;
+      }
+
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
+        white-space: nowrap;
       }
 
       .care-search-filter-wrap,
@@ -823,6 +1052,16 @@
 
       .care-section {
         margin-bottom: 45px;
+      }
+
+      .cta-actions {
+        width: 100%;
+        flex-direction: column;
+        margin-top: 18px;
+      }
+
+      .cta-actions .button {
+        width: 100%;
       }
     }
 
@@ -883,25 +1122,19 @@
         id="hero-dog-image"
         fetchpriority="high"
       />
-      <div class="floating-card card-top">
-        ☀️
-        <span>
-          <b>Everyday Wellness</b>
-          <small>Small habits matter</small>
-        </span>
-      </div>
+      <div class="floating-card card-top"> 
+        <i class="fa-solid fa-sun" aria-hidden="true"></i><span>
+          <b>Everyday Wellness</b><small>Small habits matter</small></span>
+        </div>
       <div class="floating-card card-bottom">
-        🐾
-        <span>
-          <b>Care with Confidence</b>
-          <small>Happy, healthy companion</small>
-        </span>
-      </div>
+        <i class="fa-solid fa-paw" aria-hidden="true"></i><span>
+          <b>Care with Confidence</b><small>Happy, healthy companion</small></span>
+        </div>
     </div>
   </section>
 
-  <!-- Quick Navigation matching Cat Index Layout -->
-  <nav class="guides-nav-strip" aria-label="Explore Dedicated Dog Care Chapters">
+  <!-- Quick Guide Navigation & Care Filter Strip matching Dog Food Page -->
+  <div class="guides-nav-strip" id="filter-controls-area">
     <div class="quick-nav-decor decor-top-left" aria-hidden="true">
       <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
       <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
@@ -916,101 +1149,92 @@
         <span class="quick-nav-line"></span>
         <div class="quick-nav-badge">
           <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-          <span>QUICK NAVIGATION</span>
+          <span>QUICK NAVIGATION &amp; FILTER</span>
         </div>
         <span class="quick-nav-line"></span>
       </div>
-      <h2 class="quick-nav-title">
-        Explore Dedicated <span>Dog Care Chapters</span>
-      </h2>
+      <h3 class="quick-nav-title">
+        Explore Canine <span>Daily Care &amp; Wellness</span>
+      </h3>
     </div>
 
-    <div class="guides-nav-grid">
-      <a class="guide-nav-item" href="#daily-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>
+    <!-- Search Input & Reset Controls -->
+    <div class="guides-nav-search-wrap">
+      <div class="guides-nav-search-row">
+        <div class="guides-nav-search-bar">
+          <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="careSearch"
+            class="guides-nav-search-input"
+            placeholder="Search dog care topics, grooming, dental, puppy care..."
+            aria-label="Search Dog Care and Wellness Guide"
+            autocomplete="off"
+          >
+          <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset Filters</span>
+        </button>
+      </div>
+      <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Quick Filter Navigation Pills matching Food Reference Design -->
+    <div class="guides-nav-grid" role="group" aria-label="Filter dog care topics by category">
+      <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+        </span>
+        <span class="guide-nav-label">All Topics</span>
+      </button>
+
+      <button class="guide-nav-item filter-btn" data-filter="Daily Care" type="button" aria-pressed="false">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </span>
         <span class="guide-nav-label">Daily Care</span>
-      </a>
-      <a class="guide-nav-item" href="#bathing">
-        <span class="guide-nav-icon"><i class="fa-solid fa-soap" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Bathing</span>
-      </a>
-      <a class="guide-nav-item" href="#coat-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-brush" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Coat Care</span>
-      </a>
-      <a class="guide-nav-item" href="#dental-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Dental Care</span>
-      </a>
-      <a class="guide-nav-item" href="#paw-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Paw Care</span>
-      </a>
-      <a class="guide-nav-item" href="#ear-eye-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Ear &amp; Eye</span>
-      </a>
-      <a class="guide-nav-item" href="#seasonal-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Seasonal</span>
-      </a>
-      <a class="guide-nav-item" href="#puppy-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
+      </button>
+
+      <button class="guide-nav-item filter-btn" data-filter="Grooming" type="button" aria-pressed="false">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-bath" aria-hidden="true"></i>
+        </span>
+        <span class="guide-nav-label">Grooming</span>
+      </button>
+
+      <button class="guide-nav-item filter-btn" data-filter="Health" type="button" aria-pressed="false">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+        </span>
+        <span class="guide-nav-label">Health Care</span>
+      </button>
+
+      <button class="guide-nav-item filter-btn" data-filter="Puppy Care" type="button" aria-pressed="false">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-dog" aria-hidden="true"></i>
+        </span>
         <span class="guide-nav-label">Puppy Care</span>
-      </a>
-      <a class="guide-nav-item" href="#senior-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+      </button>
+
+      <button class="guide-nav-item filter-btn" data-filter="Senior Dog Care" type="button" aria-pressed="false">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        </span>
         <span class="guide-nav-label">Senior Care</span>
-      </a>
-      <a class="guide-nav-item" href="#safety">
-        <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+      </button>
+
+      <button class="guide-nav-item filter-btn" data-filter="Safety" type="button" aria-pressed="false">
+        <span class="guide-nav-icon">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        </span>
         <span class="guide-nav-label">Dog Safety</span>
-      </a>
-      <a class="guide-nav-item" href="#vet-care">
-        <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
-        <span class="guide-nav-label">Vet Care</span>
-      </a>
-    </div>
-  </nav>
-
-  <!-- Search & Filter Section matching Cat Index Styling -->
-  <section class="care-search-filter-wrap cat-search-filter-wrap" aria-label="Search and filter dog care topics">
-    <div class="care-search-bar cat-search-bar">
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input
-        type="search"
-        id="careSearch"
-        placeholder="Search dog topics, feeding, grooming, puppy care..."
-        autocomplete="off"
-      />
-    </div>
-
-    <div class="care-filter-list" role="group" aria-label="Filter dog care topics">
-      <button class="care-filter-btn active-filter-btn" type="button" data-category="all" aria-pressed="true" id="resetFilterBtn">
-        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> All Topics
-      </button>
-      <button class="care-filter-btn" type="button" data-category="Daily Care" aria-pressed="false">
-        <i class="fa-solid fa-sun" aria-hidden="true"></i> Daily Care
-      </button>
-      <button class="care-filter-btn" type="button" data-category="Grooming" aria-pressed="false">
-        <i class="fa-solid fa-soap" aria-hidden="true"></i> Grooming
-      </button>
-      <button class="care-filter-btn" type="button" data-category="Health" aria-pressed="false">
-        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health
-      </button>
-      <button class="care-filter-btn" type="button" data-category="Safety" aria-pressed="false">
-        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Safety
-      </button>
-      <button class="care-filter-btn" type="button" data-category="Puppy Care" aria-pressed="false">
-        <i class="fa-solid fa-dog" aria-hidden="true"></i> Puppy Care
-      </button>
-      <button class="care-filter-btn" type="button" data-category="Senior Dog Care" aria-pressed="false">
-        <i class="fa-solid fa-heart" aria-hidden="true"></i> Senior Care
       </button>
     </div>
-
-    <p class="care-results" id="careResults" role="status" aria-live="polite"></p>
-  </section>
+  </div>
 
   <!-- Care Sections Container -->
   <div class="care-sections section-wrap" id="careSections"></div>
@@ -1023,6 +1247,28 @@
       <span>Every dog is unique. Ask your veterinarian for personalized care advice tailored to your dog's age, breed, lifestyle, and medical history.</span>
     </aside>
   </div>
+
+  <section class="cta section-wrap">
+  <div>
+    <div class="eyebrow">START YOUR CANINE JOURNEY</div>
+    <h2>Every Dog Deserves a <em>Happy, Healthy Life.</em></h2>
+    <p>
+      Whether you are welcoming a playful puppy or caring for a loyal senior
+      dog, PetSathi is here to guide you with practical care tips, expert
+      advice, and everything you need to keep your furry companion happy
+      and healthy.
+    </p>
+  </div>
+  <div class="cta-actions">
+    <a class="button button-light" href="care.html" id="cta-care-guide">
+      Explore Dog Care Guide ↗
+    </a>
+    <a class="button button-outline" href="breeds.html" id="cta-breeds">
+      Browse Dog Breeds
+    </a>
+  </div>
+</section>
+
 </main>
 
 <!-- Standard PetSathi Footer -->
@@ -1163,9 +1409,11 @@
 
   const sectionsContainer = document.getElementById("careSections");
   const searchInput = document.getElementById("careSearch");
-  const resultCount = document.getElementById("careResults");
+  const clearBtn = document.getElementById("clear-search-btn");
+  const resetBtn = document.getElementById("reset-filters-btn");
+  const searchFeedback = document.getElementById("search-feedback");
   const noResults = document.getElementById("careNoResults");
-  const filterButtons = [...document.querySelectorAll(".care-filter-btn")];
+  const filterButtons = [...document.querySelectorAll(".filter-btn")];
   let activeCategory = "all";
 
   function createCareCard(card) {
@@ -1289,21 +1537,83 @@
       section.hidden = !section.querySelector(".care-card:not([hidden])");
     });
 
-    noResults.hidden = visibleCount > 0;
-    resultCount.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "topic" : "topics"}`;
+    if (noResults) {
+      noResults.hidden = visibleCount > 0;
+    }
+
+    if (searchFeedback) {
+      if (query || activeCategory !== "all") {
+        searchFeedback.style.display = "block";
+        if (visibleCount === 0) {
+          searchFeedback.textContent = `No items found matching "${query || activeCategory}". Try a different keyword.`;
+        } else {
+          searchFeedback.textContent = `Showing ${visibleCount} matching care topic${visibleCount === 1 ? "" : "s"}.`;
+        }
+      } else {
+        searchFeedback.style.display = "none";
+        searchFeedback.textContent = "";
+      }
+    }
+
+    if (clearBtn) {
+      clearBtn.style.display = query ? "block" : "none";
+    }
+
+    if (resetBtn) {
+      resetBtn.classList.toggle("has-filters", Boolean(query) || activeCategory !== "all");
+    }
+  }
+
+  function resetAllFilters() {
+    activeCategory = "all";
+    searchInput.value = "";
+
+    filterButtons.forEach((filter) => {
+      const isAll = (filter.getAttribute("data-filter") || "all") === "all";
+      filter.setAttribute("aria-pressed", String(isAll));
+      filter.classList.toggle("active", isAll);
+    });
+
+    document.querySelectorAll(".care-card").forEach((card) => {
+      card.hidden = false;
+    });
+    document.querySelectorAll(".care-section").forEach((section) => {
+      section.hidden = false;
+    });
+
+    updateCareResults();
   }
 
   searchInput.addEventListener("input", updateCareResults);
 
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      updateCareResults();
+      searchInput.focus();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", resetAllFilters);
+  }
+
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      activeCategory = button.dataset.category;
+      activeCategory = button.getAttribute("data-filter") || "all";
       filterButtons.forEach((filter) => {
-        const isActive = filter.dataset.category === activeCategory;
+        const isActive = (filter.getAttribute("data-filter") || "all") === activeCategory;
         filter.setAttribute("aria-pressed", String(isActive));
-        filter.classList.toggle("active-filter-btn", isActive);
+        filter.classList.toggle("active", isActive);
       });
       updateCareResults();
+
+      if (activeCategory !== "all") {
+        const firstVisibleSection = document.querySelector(".care-section:not([hidden])");
+        if (firstVisibleSection) {
+          firstVisibleSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     });
   });
 
@@ -1318,9 +1628,9 @@
       searchInput.value = "";
       activeCategory = "all";
       filterButtons.forEach((button) => {
-        const isAll = button.dataset.category === "all";
+        const isAll = button.getAttribute("data-filter") === "all";
         button.setAttribute("aria-pressed", String(isAll));
-        button.classList.toggle("active-filter-btn", isAll);
+        button.classList.toggle("active", isAll);
       });
       updateCareResults();
     }
