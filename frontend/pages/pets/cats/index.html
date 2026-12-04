@@ -728,12 +728,12 @@
         position: relative;
         z-index: 1;
         display: grid;
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
         gap: 14px;
         margin: 0;
       }
 
-      .guide-nav-item {
+      button.guide-nav-item {
         display: flex;
         align-items: center;
         gap: 10px;
@@ -742,6 +742,9 @@
         border: 1px solid #cce4d2;
         border-radius: 9999px;
         text-decoration: none;
+        font-family: inherit;
+        width: 100%;
+        text-align: left;
         transition:
           transform 0.2s ease,
           box-shadow 0.2s ease,
@@ -751,12 +754,17 @@
         cursor: pointer;
       }
 
-      .guide-nav-item:hover,
-      .guide-nav-item.active-filter {
+      button.guide-nav-item:hover {
         background: #e4f4e8;
         border-color: #237847;
         transform: translateY(-2px);
         box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+      }
+
+      button.guide-nav-item.active-filter {
+        background: #237847;
+        border-color: #237847;
+        box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
       }
 
       .guide-nav-icon {
@@ -780,10 +788,14 @@
         line-height: 1;
       }
 
-      .guide-nav-item:hover .guide-nav-icon,
-      .guide-nav-item.active-filter .guide-nav-icon {
+      button.guide-nav-item:hover .guide-nav-icon {
         background: #1e6f43;
         color: #ffffff;
+      }
+
+      button.guide-nav-item.active-filter .guide-nav-icon {
+        background: #ffffff;
+        color: #237847;
       }
 
       .guide-nav-label {
@@ -794,6 +806,10 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+      }
+
+      button.guide-nav-item.active-filter .guide-nav-label {
+        color: #ffffff;
       }
 
       .guides-nav-strip i,
@@ -859,38 +875,50 @@
       }
 
       .cat-search-filter-wrap {
-        max-width: 1200px;
-        width: calc(100% - 40px);
-        margin: 0 auto 35px;
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cat-search-filter-row {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 14px;
         flex-wrap: nowrap;
       }
 
       .cat-search-bar {
         flex: 1;
+        min-width: 0;
+        min-height: 50px;
         display: flex;
         align-items: center;
-        background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 6px 6px 6px 18px;
-        box-shadow: 0 4px 16px rgba(35, 75, 45, 0.03);
+        background: #fafcf7;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        padding: 6px 18px;
+        box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
         transition:
-          border-color 0.2s ease,
-          box-shadow 0.2s ease;
+          border-color 0.25s ease,
+          box-shadow 0.25s ease,
+          background 0.25s ease;
       }
 
       .cat-search-bar:focus-within {
-        border-color: var(--green);
-        box-shadow: 0 6px 20px rgba(35, 75, 45, 0.08);
+        background: #ffffff;
+        border-color: #237847;
+        box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
       }
 
-      .cat-search-bar i {
-        color: var(--muted);
-        font-size: 0.95rem;
-        margin-right: 10px;
+      .cat-search-bar > i {
+        color: #237847;
+        font-size: 1rem;
+        margin-right: 12px;
+        flex-shrink: 0;
       }
 
       .cat-search-bar input {
@@ -898,38 +926,82 @@
         border: none;
         outline: none;
         background: transparent;
-        font-family: "DM Sans", sans-serif;
-        font-size: 0.92rem;
-        color: var(--ink);
+        font-family: "DM Sans", "Manrope", sans-serif;
+        font-size: 0.95rem;
+        color: #1a251e;
+        padding: 8px 0;
       }
 
       .cat-search-bar input::placeholder {
-        color: #8a9a90;
+        color: #7a8c80;
+      }
+
+      .cat-search-clear-btn {
+        background: none;
+        border: none;
+        color: #8fa094;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 4px 8px;
+        margin-left: 6px;
+        border-radius: 50%;
+        display: none;
+        transition: color 0.2s ease;
+      }
+
+      .cat-search-clear-btn:hover {
+        color: #237847;
       }
 
       .cat-filter-btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
-        padding: 12px 22px;
+        min-height: 50px;
+        padding: 0 20px;
         background: #edf7f0;
-        border: 1px solid #cce4d2;
-        border-radius: 999px;
-        color: var(--green);
-        font-family: "DM Sans", sans-serif;
-        font-size: 0.92rem;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.9rem;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.2s ease;
         white-space: nowrap;
+        flex-shrink: 0;
       }
 
       .cat-filter-btn:hover,
-      .cat-filter-btn.active-filter-btn {
-        background: var(--green);
+      .cat-filter-btn.has-filters {
+        background: #237847;
         color: #ffffff;
-        border-color: var(--green);
-        box-shadow: 0 4px 14px rgba(35, 100, 55, 0.12);
+        border-color: #237847;
+      }
+
+      .cat-filter-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .cat-filter-btn.has-filters:hover {
+        background: #1a5b35;
+        border-color: #1a5b35;
+      }
+
+      .cat-filter-btn:focus-visible,
+      .cat-search-clear-btn:focus-visible,
+      button.guide-nav-item:focus-visible {
+        outline: 3px solid #b7deb8;
+        outline-offset: 2px;
+      }
+
+      .cat-search-feedback {
+        text-align: center;
+        font-size: 0.88rem;
+        color: #246b43;
+        font-weight: 600;
+        display: none;
       }
 
       @media (max-width: 1100px) {
@@ -947,12 +1019,13 @@
           grid-template-columns: repeat(2, 1fr);
         }
 
-        .cat-search-filter-wrap {
+        .cat-search-filter-row {
           flex-direction: column;
           align-items: stretch;
         }
 
         .cat-filter-btn {
+          width: 100%;
           justify-content: center;
         }
       }
@@ -1097,7 +1170,7 @@
                 class="fa-regular fa-compass quick-nav-badge-icon"
                 aria-hidden="true"
               ></i>
-              <span>QUICK NAVIGATION</span>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
             </div>
             <span class="quick-nav-line"></span>
           </div>
@@ -1106,87 +1179,135 @@
           </h3>
         </div>
 
-        <div class="guides-nav-grid">
+        <div class="cat-search-filter-wrap">
+          <div class="cat-search-filter-row">
+            <div class="cat-search-bar">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="catSearchInput"
+                placeholder="Search cat topics, nutrition, grooming, health..."
+                aria-label="Search cat topics"
+              />
+              <button
+                type="button"
+                id="clearCatSearchBtn"
+                class="cat-search-clear-btn"
+                aria-label="Clear search input"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button
+              class="cat-filter-btn"
+              id="resetFilterBtn"
+              type="button"
+              aria-label="Reset search and filters"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
           <div
+            id="catSearchFeedback"
+            class="cat-search-feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </div>
+
+        <div class="guides-nav-grid">
+          <button
+            class="guide-nav-item filter-trigger active-filter"
+            data-filter="all"
+            id="hub-link-all"
+            type="button"
+            aria-pressed="true"
+          >
+            <span class="guide-nav-icon"
+              ><i class="fa-solid fa-layer-group" aria-hidden="true"></i
+            ></span>
+            <span class="guide-nav-label">All Topics</span>
+          </button>
+
+          <button
             class="guide-nav-item filter-trigger"
             data-filter="breeds"
             id="hub-link-breeds"
+            type="button"
+            aria-pressed="false"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-cat" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Breeds</span>
-          </div>
+          </button>
 
-          <div
+          <button
             class="guide-nav-item filter-trigger"
             data-filter="grooming"
             id="hub-link-care"
+            type="button"
+            aria-pressed="false"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Grooming</span>
-          </div>
+          </button>
 
-          <div
+          <button
             class="guide-nav-item filter-trigger"
             data-filter="nutrition"
             id="hub-link-food"
+            type="button"
+            aria-pressed="false"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-bowl-food" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Nutrition</span>
-          </div>
+          </button>
 
-          <div
+          <button
             class="guide-nav-item filter-trigger"
             data-filter="health"
             id="hub-link-health"
+            type="button"
+            aria-pressed="false"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-stethoscope" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Health</span>
-          </div>
+          </button>
 
-          <div
+          <button
             class="guide-nav-item filter-trigger"
             data-filter="behaviour"
             id="hub-link-behaviour"
+            type="button"
+            aria-pressed="false"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-brain" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Behaviour</span>
-          </div>
+          </button>
 
-          <div
+          <button
             class="guide-nav-item filter-trigger"
             data-filter="safety"
             id="hub-link-safety"
+            type="button"
+            aria-pressed="false"
           >
             <span class="guide-nav-icon"
               ><i class="fa-solid fa-shield-cat" aria-hidden="true"></i
             ></span>
             <span class="guide-nav-label">Safety</span>
-          </div>
+          </button>
         </div>
-      </div>
-
-      <div class="cat-search-filter-wrap">
-        <div class="cat-search-bar">
-          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-          <input
-            type="text"
-            id="catSearchInput"
-            placeholder="Search cat topics, nutrition, grooming, health..."
-          />
-        </div>
-        <button class="cat-filter-btn" id="resetFilterBtn" type="button">
-          <i class="fa-solid fa-filter" aria-hidden="true"></i> Reset Filters
-        </button>
       </div>
 
       <section class="section section-wrap" id="cat-topics">
@@ -1635,54 +1756,95 @@
       }
 
       const searchInput = document.getElementById("catSearchInput");
+      const clearCatSearchBtn = document.getElementById("clearCatSearchBtn");
       const catCards = document.querySelectorAll(".cat-card");
       const filterTriggers = document.querySelectorAll(".filter-trigger");
       const resetFilterBtn = document.getElementById("resetFilterBtn");
+      const catSearchFeedback = document.getElementById("catSearchFeedback");
 
-      function filterCards(category) {
+      let activeCategory = "all";
+      let searchQuery = "";
+
+      function applyCatFilters() {
+        const query = searchQuery.trim().toLowerCase();
+        let visibleCount = 0;
+
         catCards.forEach((card) => {
-          const cardCat = card.getAttribute("data-category");
-          if (!category || cardCat === category) {
+          const cardCat = card.getAttribute("data-category") || "";
+          const title = (card.querySelector("h3")?.textContent || "").toLowerCase();
+          const description = (card.querySelector("p")?.textContent || "").toLowerCase();
+
+          const matchesCategory = activeCategory === "all" || cardCat === activeCategory;
+          const matchesQuery = !query || title.includes(query) || description.includes(query);
+
+          if (matchesCategory && matchesQuery) {
             card.style.display = "flex";
+            visibleCount++;
           } else {
             card.style.display = "none";
           }
         });
+
+        if (catSearchFeedback) {
+          if (query || activeCategory !== "all") {
+            catSearchFeedback.style.display = "block";
+            if (visibleCount === 0) {
+              catSearchFeedback.textContent = `No topics found matching "${query || activeCategory}". Try a different keyword or reset filters.`;
+            } else {
+              catSearchFeedback.textContent = `Showing ${visibleCount} matching cat topic${visibleCount === 1 ? "" : "s"}.`;
+            }
+          } else {
+            catSearchFeedback.style.display = "none";
+            catSearchFeedback.textContent = "";
+          }
+        }
+
+        if (clearCatSearchBtn) {
+          clearCatSearchBtn.style.display = query ? "inline-block" : "none";
+        }
+
+        if (resetFilterBtn) {
+          resetFilterBtn.classList.toggle("has-filters", Boolean(query) || activeCategory !== "all");
+        }
       }
 
       if (searchInput) {
         searchInput.addEventListener("input", (e) => {
-          const query = e.target.value.toLowerCase().trim();
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
+          searchQuery = e.target.value;
+          applyCatFilters();
+        });
+      }
 
-          catCards.forEach((card) => {
-            const title = card.querySelector("h3").textContent.toLowerCase();
-            const description = card
-              .querySelector("p")
-              .textContent.toLowerCase();
-            if (title.includes(query) || description.includes(query)) {
-              card.style.display = "flex";
-            } else {
-              card.style.display = "none";
-            }
-          });
+      if (clearCatSearchBtn) {
+        clearCatSearchBtn.addEventListener("click", () => {
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          searchQuery = "";
+          applyCatFilters();
         });
       }
 
       filterTriggers.forEach((trigger) => {
         trigger.addEventListener("click", (e) => {
           e.preventDefault();
-          const category = trigger.getAttribute("data-filter");
+          const category = trigger.getAttribute("data-filter") || "all";
+          activeCategory = category;
 
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-          trigger.classList.add("active-filter");
+          filterTriggers.forEach((t) => {
+            const isActive = t === trigger;
+            t.classList.toggle("active-filter", isActive);
+            t.setAttribute("aria-pressed", String(isActive));
+          });
 
-          if (searchInput) searchInput.value = "";
-          filterCards(category);
+          applyCatFilters();
 
-          const topicsSection = document.getElementById("cat-topics");
-          if (topicsSection) {
-            topicsSection.scrollIntoView({ behavior: "smooth" });
+          if (category !== "all") {
+            const topicsSection = document.getElementById("cat-topics");
+            if (topicsSection) {
+              topicsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           }
         });
       });
@@ -1690,8 +1852,14 @@
       if (resetFilterBtn) {
         resetFilterBtn.addEventListener("click", () => {
           if (searchInput) searchInput.value = "";
-          filterTriggers.forEach((t) => t.classList.remove("active-filter"));
-          filterCards(null);
+          searchQuery = "";
+          activeCategory = "all";
+          filterTriggers.forEach((t) => {
+            const isAll = t.getAttribute("data-filter") === "all";
+            t.classList.toggle("active-filter", isAll);
+            t.setAttribute("aria-pressed", String(isAll));
+          });
+          applyCatFilters();
         });
       }
     </script>
