@@ -174,7 +174,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -231,26 +231,161 @@
       font-weight: 800;
     }
 
+    /* Quick Nav Search & Reset Controls (Matches Dog Food Reference) */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin: 0;
+      width: 100%;
     }
 
     .guide-nav-item {
-      display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 54px;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px 9px 9px;
+      padding: 5px 16px 5px 5px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      min-width: 0;
+      font-family: inherit;
+      text-align: left;
+      box-sizing: border-box;
       cursor: pointer;
     }
 
@@ -261,33 +396,85 @@
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
     .guide-nav-icon {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       font-size: 1rem;
-      transition: transform 0.2s ease, background 0.2s ease;
+      line-height: 1 !important;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .guide-nav-item:hover .guide-nav-icon {
-      transform: scale(1.08);
-      background: #c3e6ce;
+      background: #1e6f43;
+      color: #ffffff;
+    }
+
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
     }
 
     .guide-nav-label {
+      display: inline-flex;
+      align-items: center;
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      line-height: 1.15 !important;
       color: #1d3326;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex-grow: 1;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
+    }
+
+    .nutrition-section-container {
+      scroll-margin-top: 90px;
+    }
+
+    .rabbit-empty-results {
+      display: none;
+      text-align: center;
+      padding: 44px 24px;
+      margin: 24px auto;
+      max-width: 620px;
+      background: #ffffff;
+      border: 1px dashed #b7deb8;
+      border-radius: 24px;
+      color: #2c4033;
+    }
+
+    .rabbit-empty-results i {
+      font-size: 2rem;
+      color: #237847;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .rabbit-empty-results h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #1a251e;
+    }
+
+    .rabbit-empty-results p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: #55665c;
     }
 
     /* --------------------------------------------------------------------------
@@ -301,8 +488,8 @@
     .rabbit-topics-heading {
       position: relative;
       max-width: 1400px;
-      margin: 25px auto 35px;
-      padding: 42px 35px 36px;
+      margin: 45px auto 35px;
+      padding: 44px 35px 38px;
       overflow: hidden;
       text-align: center;
       border-radius: 35px;
@@ -951,7 +1138,13 @@
        -------------------------------------------------------------------------- */
     @media (max-width: 1080px) {
       .guides-nav-grid {
-        grid-template-columns: repeat(4, 1fr);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
       }
 
       .diet-ratio-grid,
@@ -974,18 +1167,71 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .rabbit-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin: 25px auto 30px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      .paw-left-1 {
+        left: 35px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-left-2 {
+        left: 18px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+
+      .paw-right-1 {
+        right: 25px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-right-2 {
+        right: 35px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+    }
+
     @media (max-width: 640px) {
 
       .nutrition-card-grid,
       .guides-nav-grid,
       .diet-ratio-grid,
       .resources-grid {
+        display: grid;
         grid-template-columns: 1fr;
       }
 
       .guides-nav-strip {
-        padding: 24px 18px;
+        padding: 26px 16px;
         margin: 25px auto 15px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
       }
 
       .rabbit-topics-heading {
@@ -1039,7 +1285,7 @@
           </a>
         </div>
         <div class="hero-note">
-          ♥ &nbsp; Dedicated to healthy digestion and thriving bunnies.
+          <i class="fa-solid fa-heart" style="color: #e25563;" aria-hidden="true"></i> Dedicated to healthy digestion and thriving bunnies.
         </div>
       </div>
 
@@ -1068,9 +1314,9 @@
     </section>
 
     <!-- ========================================================================
-         2. QUICK NAVIGATION HUB (Positioned immediately after the Hero)
+         2. QUICK NAVIGATION & FILTER (Matches Dog Food Reference)
          ======================================================================== -->
-    <nav class="guides-nav-strip section-wrap" aria-label="Rabbit Nutrition Quick Navigation">
+    <section class="guides-nav-strip section-wrap" id="quick-nav" aria-label="Rabbit Nutrition Quick Navigation and Filter">
       <div class="quick-nav-decor decor-top-left"></div>
       <div class="quick-nav-decor decor-bottom-right"></div>
       <span class="quick-nav-decor decor-paw decor-paw-1"><i class="fa-solid fa-paw"></i></span>
@@ -1082,8 +1328,8 @@
         <div class="quick-nav-eyebrow-wrap">
           <div class="quick-nav-line"></div>
           <span class="quick-nav-badge">
-            <i class="fa-solid fa-compass" aria-hidden="true"></i>
-            QUICK NAVIGATION HUB
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            QUICK NAVIGATION &amp; FILTER
           </span>
           <div class="quick-nav-line"></div>
         </div>
@@ -1092,77 +1338,75 @@
         </h2>
       </div>
 
-      <div class="guides-nav-grid">
-        <!-- 1. Nutrition Basics -->
-        <a href="#nutrition-basics" class="guide-nav-item" id="hub-link-basics">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Nutrition Basics</span>
-        </a>
-
-        <!-- 2. Hay & Grass -->
-        <a href="#hay-grass" class="guide-nav-item" id="hub-link-hay">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Hay &amp; Grass</span>
-        </a>
-
-        <!-- 3. Fresh Vegetables -->
-        <a href="#vegetables" class="guide-nav-item" id="hub-link-vegetables">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-carrot" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Fresh Vegetables</span>
-        </a>
-
-        <!-- 4. Pellets -->
-        <a href="#pellets" class="guide-nav-item" id="hub-link-pellets">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Pellets</span>
-        </a>
-
-        <!-- 5. Fruits & Treats -->
-        <a href="#treats" class="guide-nav-item" id="hub-link-treats">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-apple-whole" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Fruits &amp; Treats</span>
-        </a>
-
-        <!-- 6. Foods to Avoid -->
-        <a href="#foods-to-avoid" class="guide-nav-item" id="hub-link-avoid">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-ban" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Foods to Avoid</span>
-        </a>
-
-        <!-- 7. Feeding Guide -->
-        <a href="#feeding-guide" class="guide-nav-item" id="hub-link-guide">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Feeding Guide</span>
-        </a>
-
-        <!-- 8. Fresh Water -->
-        <a href="#fresh-water" class="guide-nav-item" id="hub-link-water">
-          <span class="guide-nav-icon">
-            <i class="fa-solid fa-droplet" aria-hidden="true"></i>
-          </span>
-          <span class="guide-nav-label">Fresh Water</span>
-        </a>
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="rabbit-nutrition-search-box" class="guides-nav-search-input"
+              placeholder="Search hay, leafy greens, pellets, treats, foods to avoid..."
+              aria-label="Search Rabbit Nutrition Guide">
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
       </div>
-    </nav>
+
+      <div class="guides-nav-grid">
+        <button type="button" class="guide-nav-item filter-btn active" data-filter="all" aria-pressed="true" id="hub-link-all">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+
+        <button type="button" class="guide-nav-item filter-btn" data-filter="basics" aria-pressed="false" id="hub-link-basics">
+          <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Basics &amp; Water</span>
+        </button>
+
+        <button type="button" class="guide-nav-item filter-btn" data-filter="hay-grass" aria-pressed="false" id="hub-link-hay">
+          <span class="guide-nav-icon"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Hay &amp; Grass</span>
+        </button>
+
+        <button type="button" class="guide-nav-item filter-btn" data-filter="vegetables" aria-pressed="false" id="hub-link-vegetables">
+          <span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Fresh Vegetables</span>
+        </button>
+
+        <button type="button" class="guide-nav-item filter-btn" data-filter="pellets" aria-pressed="false" id="hub-link-pellets">
+          <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pellets</span>
+        </button>
+
+        <button type="button" class="guide-nav-item filter-btn" data-filter="treats" aria-pressed="false" id="hub-link-treats">
+          <span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Fruits &amp; Treats</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="section-wrap">
+      <div class="rabbit-empty-results" id="empty-results-box" role="status" aria-live="polite">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <h3>No matching nutrition guides found</h3>
+        <p>Try searching a keyword like timothy hay, romaine, pellets, apple, or chocolate.</p>
+        <button type="button" class="guides-nav-reset-btn has-filters" id="empty-reset-btn">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset All Filters</span>
+        </button>
+      </div>
+    </div>
 
     <!-- ========================================================================
          3. NUTRITION BASICS SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="nutrition-basics">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="nutrition-basics" data-category="basics">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -1320,7 +1564,7 @@
     <!-- ========================================================================
          4. HAY & GRASS SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="hay-grass">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="hay-grass" data-category="hay-grass">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -1477,7 +1721,7 @@
     <!-- ========================================================================
          5. FRESH VEGETABLES & LEAFY GREENS SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="vegetables">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="vegetables" data-category="vegetables">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -1628,7 +1872,7 @@
     <!-- ========================================================================
          6. RABBIT PELLETS SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="pellets">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="pellets" data-category="pellets">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -1758,7 +2002,7 @@
     <!-- ========================================================================
          7. FRUITS & HEALTHY TREATS SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="treats">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="treats" data-category="treats">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -1914,7 +2158,7 @@
     <!-- ========================================================================
          8. FOODS TO AVOID SECTION (PetSathi Standard Signature Themed)
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="foods-to-avoid">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="foods-to-avoid" data-category="avoid">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -2071,7 +2315,7 @@
     <!-- ========================================================================
          9. FEEDING GUIDE & DAILY ROUTINE SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="feeding-guide">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="feeding-guide" data-category="feeding">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -2162,7 +2406,7 @@
     <!-- ========================================================================
          10. FRESH WATER & HYDRATION SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="fresh-water">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="fresh-water" data-category="basics">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -2248,7 +2492,7 @@
     <!-- ========================================================================
          11. NUTRITION FAQS SECTION (Accordion Expand/Collapse)
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="nutrition-faq">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="nutrition-faq" data-category="feeding">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -2393,7 +2637,7 @@
     <!-- ========================================================================
          12. TRUSTED NUTRITION RESOURCES SECTION
          ======================================================================== -->
-    <section class="section section-wrap nutrition-section-container" id="resources">
+    <section class="section section-wrap nutrition-section-container searchable-section" id="resources" data-category="feeding">
       <div class="rabbit-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
           aria-hidden="true">
@@ -2538,6 +2782,128 @@
           });
         });
       }
+
+      // 3. Quick Navigation Search, Category Filters & Reset Functionality
+      const searchBox = document.getElementById("rabbit-nutrition-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const emptyResetBtn = document.getElementById("empty-reset-btn");
+      const emptyBox = document.getElementById("empty-results-box");
+      const searchFeedback = document.getElementById("search-feedback");
+      const filterBtns = document.querySelectorAll("#quick-nav .filter-btn");
+      const searchableSections = document.querySelectorAll(".searchable-section");
+
+      let currentFilter = "all";
+      let searchQuery = "";
+
+      function applyNutritionFilters() {
+        const query = searchQuery.trim().toLowerCase();
+        let matchedItems = 0;
+
+        searchableSections.forEach(function (sec) {
+          const cat = (sec.getAttribute("data-category") || "").toLowerCase();
+          const catMatch = currentFilter === "all" || cat === currentFilter;
+
+          if (!catMatch) {
+            sec.style.display = "none";
+            return;
+          }
+
+          const items = sec.querySelectorAll(".nutrition-card, .routine-card, .nutrition-faq-item, .resource-card");
+          if (items.length === 0) {
+            const ok = !query || sec.textContent.toLowerCase().includes(query);
+            sec.style.display = ok ? "" : "none";
+            if (ok) matchedItems++;
+            return;
+          }
+
+          let secCount = 0;
+          items.forEach(function (item) {
+            const ok = !query || item.textContent.toLowerCase().includes(query);
+            item.style.display = ok ? "" : "none";
+            if (ok) {
+              secCount++;
+              matchedItems++;
+            }
+          });
+          sec.style.display = secCount > 0 ? "" : "none";
+        });
+
+        if (emptyBox) {
+          emptyBox.style.display = matchedItems === 0 ? "block" : "none";
+        }
+
+        if (searchFeedback) {
+          if (query || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            searchFeedback.textContent = matchedItems === 0
+              ? `No nutrition topics found matching "${query || currentFilter}". Try another keyword or reset filters.`
+              : `Showing ${matchedItems} matching rabbit nutrition item${matchedItems === 1 ? "" : "s"}.`;
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query) || currentFilter !== "all");
+        }
+      }
+
+      function resetAllNutritionFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+        if (searchBox) searchBox.value = "";
+        filterBtns.forEach(function (b) {
+          const isAll = b.getAttribute("data-filter") === "all";
+          b.classList.toggle("active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        });
+        applyNutritionFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener("input", function (e) {
+          searchQuery = e.target.value;
+          applyNutritionFilters();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          searchBox.value = "";
+          searchQuery = "";
+          applyNutritionFilters();
+          searchBox.focus();
+        });
+      }
+
+      if (resetBtn) resetBtn.addEventListener("click", resetAllNutritionFilters);
+      if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllNutritionFilters);
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          currentFilter = btn.getAttribute("data-filter") || "all";
+          applyNutritionFilters();
+
+          if (currentFilter !== "all") {
+            const firstMatch = document.querySelector(`.searchable-section[data-category="${currentFilter}"]`);
+            if (firstMatch) {
+              firstMatch.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
     });
   </script>
 </body>

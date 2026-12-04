@@ -317,7 +317,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -330,9 +330,9 @@
 
     .quick-nav-line {
       display: inline-block;
-      width: 44px;
+      width: 110px;
       height: 1px;
-      background: #c8dfcf;
+      background: #d6ead9;
     }
 
     .quick-nav-badge {
@@ -340,18 +340,18 @@
       align-items: center;
       gap: 8px;
       padding: 6px 16px;
-      background: #edf7f0;
-      border: 1px solid #cce4d2;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
       border-radius: 9999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       color: #1e6f43;
       text-transform: uppercase;
     }
 
     .quick-nav-badge-icon {
-      font-size: 13px;
+      font-size: 0.95rem;
       color: #1e6f43;
     }
 
@@ -371,11 +371,139 @@
       font-weight: 800;
     }
 
+    /* Quick Nav Search & Reset Controls */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 14px;
       margin: 0;
     }
@@ -391,28 +519,36 @@
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       min-width: 0;
+      width: 100%;
+      font-family: inherit;
+      text-align: left;
       cursor: pointer;
     }
 
     .guide-nav-item:hover {
       transform: translateY(-2px);
-      background: #e2f2e6;
-      border-color: #a8d5b4;
-      box-shadow: 0 6px 16px rgba(30, 111, 67, 0.12);
+      background: #e4f4e8;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
       border-radius: 9999px;
-      background: #ffffff;
+      background: #d1ecda;
       color: #1e6f43;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      font-size: 1rem;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -421,14 +557,52 @@
       color: #ffffff;
     }
 
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
-      font-size: 0.84rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: #1a251e;
+      color: #1c2b20;
       letter-spacing: -0.01em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
+    }
+
+    .rabbit-empty-results {
+      display: none;
+      text-align: center;
+      padding: 44px 24px;
+      margin: 24px auto;
+      max-width: 620px;
+      background: #ffffff;
+      border: 1px dashed #b7deb8;
+      border-radius: 24px;
+      color: #2c4033;
+    }
+
+    .rabbit-empty-results i {
+      font-size: 2rem;
+      color: #237847;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .rabbit-empty-results h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: #1a251e;
+    }
+
+    .rabbit-empty-results p {
+      margin: 0 0 18px;
+      font-size: 0.92rem;
+      color: #55665c;
     }
 
     /* ========================================================
@@ -1386,7 +1560,22 @@
 
     @media (max-width: 640px) {
       .guides-nav-strip {
-        padding: 28px 18px;
+        padding: 26px 16px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
       }
 
       .guides-nav-grid {
@@ -1415,7 +1604,38 @@
       }
 
       .rabbit-topics-heading {
-        padding: 34px 20px 28px;
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin: 25px auto 30px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      .paw-left-1 {
+        left: 35px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-left-2 {
+        left: 18px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+
+      .paw-right-1 {
+        right: 25px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-right-2 {
+        right: 35px;
+        bottom: 14px;
+        font-size: 24px;
       }
 
       .size-group-header {
@@ -1465,20 +1685,20 @@
           alt="Adorable domestic rabbit enjoying a safe, loving environment"
         />
         <div class="floating-card card-top">
-          ✨
+          <i class="fa-solid fa-wand-magic-sparkles" style="color: #246b43; font-size: 1.35rem;" aria-hidden="true"></i>
           <span><b>Gentle &amp; Curious</b><small>Loving indoor companions</small></span>
         </div>
         <div class="floating-card card-bottom">
-          🐾
+          <i class="fa-solid fa-paw" style="color: #246b43; font-size: 1.35rem;" aria-hidden="true"></i>
           <span><b>Playful &amp; Unique</b><small>Distinct breeds &amp; care</small></span>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         2. QUICK NAVIGATION HUB (Matching Dog Index & Cat Index)
+         2. QUICK NAVIGATION & FILTER (Matches Dog Food Reference)
          ======================================================== -->
-    <section class="guides-nav-strip section-wrap" id="quick-nav" aria-label="Quick Navigation Hub">
+    <section class="guides-nav-strip section-wrap" id="quick-nav" aria-label="Quick Navigation and Filter">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
         <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
         <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
@@ -1494,7 +1714,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1503,33 +1723,65 @@
         </h2>
       </div>
 
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="rabbit-breeds-search-box" class="guides-nav-search-input"
+              placeholder="Search breeds, sizes, lop ears, coat grooming, temperament..."
+              aria-label="Search Rabbit Breeds Guide">
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="guides-nav-grid">
-        <a href="#popular-breeds" class="guide-nav-item">
-          <span class="guide-nav-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Popular Breeds</span>
-        </a>
-        <a href="#small-breeds" class="guide-nav-item">
+        <button type="button" class="guide-nav-item filter-btn active" data-filter="all" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="small" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Small Breeds</span>
-        </a>
-        <a href="#medium-breeds" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="medium" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Medium Breeds</span>
-        </a>
-        <a href="#large-breeds" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="large" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Large Breeds</span>
-        </a>
-        <a href="#coat-types" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="coat" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Coat &amp; Grooming</span>
-        </a>
-        <a href="#breed-comparison" class="guide-nav-item">
+          <span class="guide-nav-label">Coat &amp; Care</span>
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="compare" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-table-list" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Breed Comparison</span>
-        </a>
+          <span class="guide-nav-label">Compare</span>
+        </button>
       </div>
     </section>
+
+    <div class="section-wrap">
+      <div class="rabbit-empty-results" id="empty-results-box" role="status" aria-live="polite">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <h3>No matching rabbit breeds found</h3>
+        <p>Try searching a breed name, coat type (velvet, wool), or size category.</p>
+        <button type="button" class="guides-nav-reset-btn has-filters" id="empty-reset-btn">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset All Filters</span>
+        </button>
+      </div>
+    </div>
 
     <!-- ========================================================
          3. EXPLORE POPULAR RABBIT BREEDS (8 Cards + Filter Toolbar)
@@ -1578,10 +1830,11 @@
           <input type="text" id="breedSearchInput" placeholder="Search by name, size or coat type..." autocomplete="off">
         </div>
         <div class="filter-chips-wrap">
-          <button class="filter-chip active" data-filter="all">All Sizes</button>
-          <button class="filter-chip" data-filter="small">Small / Dwarf</button>
-          <button class="filter-chip" data-filter="medium">Medium</button>
-          <button class="filter-chip" data-filter="large">Large / Giant</button>
+          <button class="filter-chip active" data-filter="all" type="button">All Sizes</button>
+          <button class="filter-chip" data-filter="small" type="button">Small / Dwarf</button>
+          <button class="filter-chip" data-filter="medium" type="button">Medium</button>
+          <button class="filter-chip" data-filter="large" type="button">Large / Giant</button>
+          <button class="filter-chip reset-chip" id="toolbarResetBtn" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button>
         </div>
       </div>
 
@@ -1610,7 +1863,7 @@
         <!-- 2. Netherland Dwarf -->
         <article class="rabbit-breed-card" data-size="small" data-name="netherland dwarf">
           <div class="rabbit-card-media">
-            <img src="https://images.unsplash.com/photo-1577741314755-048d8525d31e?auto=format&fit=crop&w=800&q=80" alt="Netherland Dwarf rabbit with short upright ears" loading="lazy">
+            <img src="https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Netherland Dwarf rabbit with short upright ears" loading="lazy">
             <span class="rabbit-size-tag">Dwarf • Upright Ears</span>
           </div>
           <div class="rabbit-card-content">
@@ -1630,7 +1883,7 @@
         <!-- 3. Mini Rex -->
         <article class="rabbit-breed-card" data-size="small" data-name="mini rex">
           <div class="rabbit-card-media">
-            <img src="https://images.unsplash.com/photo-1591382696684-38c427c7547a?auto=format&fit=crop&w=800&q=80" alt="Mini Rex rabbit with velvety plush coat" loading="lazy">
+            <img src="https://images.pexels.com/photos/326012/pexels-photo-326012.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mini Rex rabbit with velvety plush coat" loading="lazy">
             <span class="rabbit-size-tag">Small • Rex Plush</span>
           </div>
           <div class="rabbit-card-content">
@@ -1710,7 +1963,7 @@
         <!-- 7. Flemish Giant -->
         <article class="rabbit-breed-card" data-size="large" data-name="flemish giant">
           <div class="rabbit-card-media">
-            <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=800&q=80" alt="Flemish Giant rabbit with large powerful build" loading="lazy">
+            <img src="https://plus.unsplash.com/premium_photo-1661832480567-68a86cb46f34?q=80&w=871&auto=format&fit=crop" alt="Flemish Giant rabbit with large powerful build" loading="lazy">
             <span class="rabbit-size-tag">Giant • King of Rabbits</span>
           </div>
           <div class="rabbit-card-content">
@@ -1800,7 +2053,7 @@
         <div class="rabbit-cards-grid">
           <article class="rabbit-breed-card">
             <div class="rabbit-card-media">
-              <img src="https://images.unsplash.com/photo-1577741314755-048d8525d31e?auto=format&fit=crop&w=800&q=80" alt="Netherland Dwarf rabbit" loading="lazy">
+              <img src="https://images.pexels.com/photos/372166/pexels-photo-372166.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Netherland Dwarf rabbit" loading="lazy">
               <span class="rabbit-size-tag">Dwarf • ~0.5–1.1 kg</span>
             </div>
             <div class="rabbit-card-content">
@@ -1832,7 +2085,7 @@
 
           <article class="rabbit-breed-card">
             <div class="rabbit-card-media">
-              <img src="https://images.unsplash.com/photo-1591382696684-38c427c7547a?auto=format&fit=crop&w=800&q=80" alt="Mini Rex rabbit" loading="lazy">
+              <img src="https://images.pexels.com/photos/326012/pexels-photo-326012.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Mini Rex rabbit" loading="lazy">
               <span class="rabbit-size-tag">Small • ~1.4–2.0 kg</span>
             </div>
             <div class="rabbit-card-content">
@@ -1891,7 +2144,7 @@
 
           <article class="rabbit-breed-card">
             <div class="rabbit-card-media">
-              <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80" alt="English Spot rabbit" loading="lazy">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/EnglishSpotRabbitChocolate1%28cropped%29.jpg" alt="English Spot rabbit" loading="lazy">
               <span class="rabbit-size-tag">Medium • ~2.3–3.6 kg</span>
             </div>
             <div class="rabbit-card-content">
@@ -1918,7 +2171,7 @@
         <div class="rabbit-cards-grid">
           <article class="rabbit-breed-card">
             <div class="rabbit-card-media">
-              <img src="https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=800&q=80" alt="Flemish Giant rabbit" loading="lazy">
+              <img src="https://plus.unsplash.com/premium_photo-1661832480567-68a86cb46f34?q=80&w=871&auto=format&fit=crop" alt="Flemish Giant rabbit" loading="lazy">
               <span class="rabbit-size-tag">Giant • ~6.0–10.0+ kg</span>
             </div>
             <div class="rabbit-card-content">
@@ -1950,7 +2203,7 @@
 
           <article class="rabbit-breed-card">
             <div class="rabbit-card-media">
-              <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=800&q=80" alt="Checkered Giant rabbit" loading="lazy">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/Nemecky_oborovity_strakos.jpg" alt="Checkered Giant rabbit" loading="lazy">
               <span class="rabbit-size-tag">Giant • ~5.0–6.5 kg</span>
             </div>
             <div class="rabbit-card-content">
@@ -1994,7 +2247,7 @@
         </div>
         <div class="heading-content">
           <span class="heading-label">
-            <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Fur Care & Textures
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Fur Care &amp; Textures
           </span>
           <h2>
             <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -2469,44 +2722,230 @@
         updateComparison();
       }
 
-      // 2. Interactive Search and Filter Functionality
+      // 2. Unified Quick Nav + Toolbar Search, Category Filters & Reset Functionality
+      const navSearchInput = document.getElementById("rabbit-breeds-search-box");
       const searchInput = document.getElementById("breedSearchInput");
-      const filterChips = document.querySelectorAll(".filter-chip");
-      const breedCards = document.querySelectorAll("#popularCardsGrid .rabbit-breed-card");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const emptyResetBtn = document.getElementById("empty-reset-btn");
+      const toolbarResetBtn = document.getElementById("toolbarResetBtn");
+      const searchFeedback = document.getElementById("search-feedback");
+      const emptyBox = document.getElementById("empty-results-box");
+      const navFilterBtns = document.querySelectorAll("#quick-nav .filter-btn");
+      const filterChips = document.querySelectorAll(".filter-chip:not(.reset-chip)");
+
+      const popularSection = document.getElementById("popular-breeds");
+      const sizeSection = document.getElementById("breeds-by-size");
+      const sizeGroups = {
+        small: document.getElementById("small-breeds"),
+        medium: document.getElementById("medium-breeds"),
+        large: document.getElementById("large-breeds")
+      };
+      const coatSection = document.getElementById("coat-types");
+      const choosingSection = document.getElementById("choosing-guide");
+      const comparisonSection = document.getElementById("breed-comparison");
+
+      const popularCards = document.querySelectorAll("#popularCardsGrid .rabbit-breed-card");
+      const sizeCards = document.querySelectorAll("#breeds-by-size .rabbit-breed-card");
+      const coatCards = document.querySelectorAll("#coat-types .coat-card");
+      const choosingCards = document.querySelectorAll("#choosing-guide .choosing-card");
 
       let currentFilter = "all";
       let currentQuery = "";
 
-      function filterCards() {
-        breedCards.forEach((card) => {
-          const cardSize = card.getAttribute("data-size");
-          const cardName = card.getAttribute("data-name");
+      function syncInputs(value) {
+        if (navSearchInput && navSearchInput.value !== value) navSearchInput.value = value;
+        if (searchInput && searchInput.value !== value) searchInput.value = value;
+      }
+
+      function syncButtons(filter) {
+        navFilterBtns.forEach((b) => {
+          const active = b.getAttribute("data-filter") === filter;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+
+        const sizeFilter = ["all", "small", "medium", "large"].includes(filter) ? filter : "all";
+        filterChips.forEach((c) => {
+          c.classList.toggle("active", c.getAttribute("data-filter") === sizeFilter);
+        });
+      }
+
+      function applyAllFilters() {
+        const query = currentQuery.trim().toLowerCase();
+        const isSizeFilter = ["small", "medium", "large"].includes(currentFilter);
+        let totalMatched = 0;
+
+        // Filter Popular Breeds
+        let popularMatched = 0;
+        popularCards.forEach((card) => {
+          const cardSize = card.getAttribute("data-size") || "";
+          const cardName = (card.getAttribute("data-name") || "").toLowerCase();
           const cardText = card.textContent.toLowerCase();
-
-          const matchesFilter = (currentFilter === "all") || (cardSize === currentFilter);
-          const matchesQuery = !currentQuery || cardText.includes(currentQuery) || cardName.includes(currentQuery);
-
-          if (matchesFilter && matchesQuery) {
-            card.style.display = "flex";
-          } else {
-            card.style.display = "none";
+          const okSize = !isSizeFilter || cardSize === currentFilter;
+          const okSection = currentFilter === "all" || isSizeFilter;
+          const okQuery = !query || cardText.includes(query) || cardName.includes(query);
+          const show = (okSection || Boolean(query)) && okSize && okQuery;
+          card.style.display = show ? "flex" : "none";
+          if (show) {
+            popularMatched++;
+            totalMatched++;
           }
+        });
+        if (popularSection) {
+          popularSection.style.display = (currentFilter === "coat" || currentFilter === "compare") && !query
+            ? "none"
+            : (popularMatched > 0 || !query ? "" : "none");
+        }
+
+        // Filter Breeds by Size groups
+        let anySizeGroupVisible = false;
+        Object.entries(sizeGroups).forEach(([sz, grp]) => {
+          if (!grp) return;
+          const cards = grp.querySelectorAll(".rabbit-breed-card");
+          let grpMatched = 0;
+          cards.forEach((card) => {
+            const okSection = currentFilter === "all" || currentFilter === sz;
+            const okQuery = !query || card.textContent.toLowerCase().includes(query);
+            const show = okSection && okQuery;
+            card.style.display = show ? "flex" : "none";
+            if (show) {
+              grpMatched++;
+              totalMatched++;
+            }
+          });
+          grp.style.display = grpMatched > 0 ? "" : "none";
+          if (grpMatched > 0) anySizeGroupVisible = true;
+        });
+        if (sizeSection) {
+          sizeSection.style.display = anySizeGroupVisible ? "" : "none";
+        }
+
+        // Filter Coat Types
+        let coatMatched = 0;
+        coatCards.forEach((card) => {
+          const okSection = currentFilter === "all" || currentFilter === "coat";
+          const okQuery = !query || card.textContent.toLowerCase().includes(query);
+          const show = (okSection || Boolean(query && currentFilter === "all")) && okQuery;
+          card.style.display = show ? "" : "none";
+          if (show) {
+            coatMatched++;
+            totalMatched++;
+          }
+        });
+        if (coatSection) {
+          coatSection.style.display = (coatMatched > 0 && (currentFilter === "all" || currentFilter === "coat" || Boolean(query))) ? "" : "none";
+        }
+
+        // Filter Choosing Guide & Breed Comparison
+        let choosingMatched = 0;
+        choosingCards.forEach((card) => {
+          const okSection = currentFilter === "all" || currentFilter === "compare";
+          const okQuery = !query || card.textContent.toLowerCase().includes(query);
+          const show = okSection && okQuery;
+          card.style.display = show ? "" : "none";
+          if (show) {
+            choosingMatched++;
+            totalMatched++;
+          }
+        });
+        if (choosingSection) {
+          choosingSection.style.display = (choosingMatched > 0 && (currentFilter === "all" || currentFilter === "compare" || Boolean(query))) ? "" : "none";
+        }
+        if (comparisonSection) {
+          const showCompare = currentFilter === "all" || currentFilter === "compare" ||
+            (Boolean(query) && comparisonSection.textContent.toLowerCase().includes(query));
+          comparisonSection.style.display = showCompare ? "" : "none";
+          if (showCompare && currentFilter === "compare") totalMatched++;
+        }
+
+        if (emptyBox) {
+          emptyBox.style.display = totalMatched === 0 ? "block" : "none";
+        }
+
+        if (searchFeedback) {
+          if (query || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            searchFeedback.textContent = totalMatched === 0
+              ? `No breed entries found matching "${query || currentFilter}". Try a different keyword or reset filters.`
+              : `Showing ${totalMatched} matching breed guide item${totalMatched === 1 ? "" : "s"}.`;
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query) || currentFilter !== "all");
+        }
+      }
+
+      function resetAllFilters() {
+        currentFilter = "all";
+        currentQuery = "";
+        syncInputs("");
+        syncButtons("all");
+        applyAllFilters();
+      }
+
+      if (navSearchInput) {
+        navSearchInput.addEventListener("input", function (e) {
+          currentQuery = e.target.value;
+          syncInputs(currentQuery);
+          applyAllFilters();
         });
       }
 
       if (searchInput) {
         searchInput.addEventListener("input", function (e) {
-          currentQuery = e.target.value.trim().toLowerCase();
-          filterCards();
+          currentQuery = e.target.value;
+          syncInputs(currentQuery);
+          applyAllFilters();
         });
       }
 
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          currentQuery = "";
+          syncInputs("");
+          applyAllFilters();
+          if (navSearchInput) navSearchInput.focus();
+        });
+      }
+
+      [resetBtn, emptyResetBtn, toolbarResetBtn].forEach((btn) => {
+        if (btn) btn.addEventListener("click", resetAllFilters);
+      });
+
+      navFilterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          currentFilter = this.getAttribute("data-filter") || "all";
+          syncButtons(currentFilter);
+          applyAllFilters();
+
+          const scrollTargets = {
+            small: popularSection,
+            medium: popularSection,
+            large: popularSection,
+            coat: coatSection,
+            compare: comparisonSection
+          };
+          const target = scrollTargets[currentFilter];
+          if (target && currentFilter !== "all") {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
       filterChips.forEach((chip) => {
         chip.addEventListener("click", function () {
-          filterChips.forEach((c) => c.classList.remove("active"));
-          this.classList.add("active");
-          currentFilter = this.getAttribute("data-filter");
-          filterCards();
+          currentFilter = this.getAttribute("data-filter") || "all";
+          syncButtons(currentFilter);
+          applyAllFilters();
         });
       });
 
