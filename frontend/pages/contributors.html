@@ -192,12 +192,19 @@
       position: relative;
       z-index: 2;
       width: 82%;
-      height: 390px;
+      height: clamp(360px, 46vh, 430px);
       object-fit: cover;
       border-radius: 48% 48% 28px 28px;
       border: 4px solid #ffffff;
       box-shadow: 0 20px 48px rgba(30, 60, 42, 0.14);
       transition: transform 0.35s ease;
+    }
+
+    .contrib-hero-band {
+      background:
+        radial-gradient(circle at 84% 18%, rgba(215, 237, 219, 0.5), transparent 48%),
+        radial-gradient(circle at 12% 82%, rgba(237, 246, 223, 0.55), transparent 44%),
+        linear-gradient(180deg, #fafcf7, #fcfaf5);
     }
 
     .hero-photo:hover {
@@ -220,8 +227,13 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .floating-card-icon {
-      font-size: 1.35rem;
+    .floating-card .floating-card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: #eaf4ec;
+      color: #286849;
+      font-size: 1rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -263,12 +275,6 @@
     .card-bottom {
       bottom: 30px;
       left: 5px;
-    }
-
-    .hero-photo {
-      object-fit: contain;
-      padding: 32px;
-      background: #f5faf7;
     }
 
     /* Metrics Strip */
@@ -313,6 +319,13 @@
       color: #617367;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+    }
+
+    .contribution-source {
+      margin: 12px 0 0;
+      text-align: center;
+      color: #506256;
+      font-size: 0.9rem;
     }
 
     /* Search & Filter Bar */
@@ -410,8 +423,9 @@
       position: absolute;
       bottom: -2px;
       right: -2px;
-      width: 28px;
-      height: 28px;
+      min-width: 30px;
+      height: 30px;
+      padding-inline: 4px;
       border-radius: 50%;
       background: #286849;
       color: #ffffff;
@@ -420,6 +434,10 @@
       font-size: 0.78rem;
       border: 2px solid #ffffff;
     }
+
+    .contrib-badge-rank[data-rank="1"] { background: #f6d47c; color: #543900; }
+    .contrib-badge-rank[data-rank="2"] { background: #dce3ec; color: #303b4c; }
+    .contrib-badge-rank[data-rank="3"] { background: #eab992; color: #5a321c; }
 
     .contrib-name {
       font-family: Georgia, serif;
@@ -962,54 +980,56 @@
   <div id="header"></div>
 
   <main>
-    <section class="hero section-wrap" aria-labelledby="contrib-title">
-      <div class="hero-copy">
-        <div class="hero-badge-strip">
-          <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-          Nexus Spring of Code 2026 &bull; Winter Edition
+    <div class="contrib-hero-band">
+      <section class="hero section-wrap" aria-labelledby="contrib-title">
+        <div class="hero-copy">
+          <div class="hero-badge-strip">
+            <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+            Nexus Spring of Code 2026 &bull; Winter Edition
+          </div>
+          <h1 id="contrib-title">Celebrating Our Amazing <em>Contributors</em></h1>
+          <p>
+            PetSathi thrives thanks to the passion, code, and care of our open-source community.
+            Meet the builders shaping every guide, feature, and companion experience.
+          </p>
+          <div class="hero-actions">
+            <a href="#contributors-section" class="button">
+              Explore Contributors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/Riya-Kharade/PetSathi" target="_blank" rel="noopener noreferrer" class="button button-outline">
+              <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository
+            </a>
+          </div>
+          <div class="hero-note"><i class="fa-solid fa-heart" style="color: #e25c80;" aria-hidden="true"></i>
+            Built by volunteers who care about pets.
+          </div>
         </div>
-        <h1 id="contrib-title">Celebrating Our Amazing <em>Contributors</em></h1>
-        <p>
-          PetSathi thrives thanks to the passion, code, and care of our open-source community.
-          Meet the builders shaping every guide, feature, and companion experience.
-        </p>
-        <div class="hero-actions">
-          <a href="#contributors-section" class="button">
-            Explore Contributors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-          <a href="https://github.com/Riya-Kharade/PetSathi" target="_blank" rel="noopener noreferrer" class="button button-outline">
-            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository
-          </a>
+        <div class="hero-visual">
+          <div class="hero-blob" aria-hidden="true"></div>
+          <img src="../assets/images/cats/cat-safety-indoor.png"
+            alt="Ginger cat resting in a wooden indoor hideaway" class="hero-photo" />
+          <div class="floating-card card-top">
+            <span class="floating-card-icon"><i class="fa-solid fa-code-pull-request" aria-hidden="true"></i></span>
+            <span><b>Open Collaboration</b><small>Code, design &amp; care guides</small></span>
+          </div>
+          <div class="floating-card card-bottom">
+            <span class="floating-card-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span><b>PetSathi Community</b><small>Building better pet care together</small></span>
+          </div>
         </div>
-        <div class="hero-note"><i class="fa-solid fa-heart" style="color: #e25c80;" aria-hidden="true"></i>
-          Built by volunteers who care about pets.
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-blob" aria-hidden="true"></div>
-        <img src="../assets/images/nsoc/nsoc-winter-logo-clean-transparent.png"
-          alt="Nexus Spring of Code Winter Edition logo" class="hero-photo" />
-        <div class="floating-card card-top">
-          <i class="fa-solid fa-code-pull-request floating-card-icon" style="color: #c8973e;" aria-hidden="true"></i>
-          <span><b>Open Collaboration</b><small>Code, design &amp; care guides</small></span>
-        </div>
-        <div class="floating-card card-bottom">
-          <i class="fa-solid fa-paw floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
-          <span><b>PetSathi Community</b><small>Building better pet care together</small></span>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- Metrics Strip -->
     <div class="contrib-stats-strip">
       <div class="stats-card-grid">
         <div class="stat-item">
-          <div class="stat-val" id="total-contribs-count">19</div>
-          <div class="stat-lbl">Active Contributors</div>
+          <div class="stat-val" id="total-contribs-count">&mdash;</div>
+          <div class="stat-lbl">Repository Contributors</div>
         </div>
         <div class="stat-item">
-          <div class="stat-val">350+</div>
-          <div class="stat-lbl">Commits &amp; Enhancements</div>
+          <div class="stat-val" id="total-contributions">&mdash;</div>
+          <div class="stat-lbl">Repository Contributions</div>
         </div>
         <div class="stat-item">
           <div class="stat-val">NSoC '26</div>
@@ -1020,6 +1040,7 @@
           <div class="stat-lbl">Open Source &amp; Free</div>
         </div>
       </div>
+      <p id="contribution-source" class="contribution-source" role="status"></p>
     </div>
 
     <!-- Search Controls -->
@@ -1029,7 +1050,7 @@
         <input type="text" id="contrib-search" aria-label="Search contributors by name, role, or GitHub username" placeholder="Search contributors by name, role, or GitHub username..." />
       </div>
       <div style="font-size: 0.9rem; color: #506256; font-weight: 600;">
-        Showing <span id="visible-count">19</span> people
+        Showing <span id="visible-count">0</span> people
       </div>
     </div>
 
@@ -1118,7 +1139,7 @@
         </div>
       </div>
       <div class="contributors-grid" id="contributors-container">
-        <!-- Rendered dynamically via JavaScript from contributors.json with static fallback -->
+        <!-- Rendered from the complete GitHub list or the last verified repository snapshot. -->
       </div>
     </section>
 
@@ -1144,237 +1165,30 @@
   <div id="footer"></div>
 
   <script src="../js/main.js"></script>
-  <script>
-    // Embedded initial contributor dataset (fallback for file:// offline browsing)
-    const INITIAL_CONTRIBUTORS = [
-      {
-        "username": "Riya-Kharade",
-        "name": "Riya Kharade",
-        "contributions": 134,
-        "avatar_url": "https://avatars.githubusercontent.com/u/191875350?v=4",
-        "profile_url": "https://github.com/Riya-Kharade",
-        "role": "Project Admin & Maintainer"
-      },
-      {
-        "username": "darshansahare",
-        "name": "Darshan Sahare",
-        "contributions": 59,
-        "avatar_url": "https://avatars.githubusercontent.com/u/239850930?v=4",
-        "profile_url": "https://github.com/darshansahare",
-        "role": "Contributor"
-      },
-      {
-        "username": "ankitkr104",
-        "name": "Ankit Kumar",
-        "contributions": 24,
-        "avatar_url": "https://avatars.githubusercontent.com/u/179861827?v=4",
-        "profile_url": "https://github.com/ankitkr104",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "sutanjoyb",
-        "name": "Sutanjoy Bhattacharjee",
-        "contributions": 18,
-        "avatar_url": "https://avatars.githubusercontent.com/u/220499057?v=4",
-        "profile_url": "https://github.com/sutanjoyb",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "Khushi-agarwal1401",
-        "name": "Khushi Agarwal",
-        "contributions": 17,
-        "avatar_url": "https://avatars.githubusercontent.com/u/233539105?v=4",
-        "profile_url": "https://github.com/Khushi-agarwal1401",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "Babin123456",
-        "name": "Babin Bid",
-        "contributions": 14,
-        "avatar_url": "https://avatars.githubusercontent.com/u/265290994?v=4",
-        "profile_url": "https://github.com/Babin123456",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "srushtib03",
-        "name": "Srushti Banugade",
-        "contributions": 14,
-        "avatar_url": "https://avatars.githubusercontent.com/u/182391751?v=4",
-        "profile_url": "https://github.com/srushtib03",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "Suvanwita",
-        "name": "Suvanwita",
-        "contributions": 13,
-        "avatar_url": "https://avatars.githubusercontent.com/u/65910761?v=4",
-        "profile_url": "https://github.com/Suvanwita",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "kunal-yelgate",
-        "name": "Kunal Yelgate",
-        "contributions": 11,
-        "avatar_url": "https://avatars.githubusercontent.com/u/263134241?v=4",
-        "profile_url": "https://github.com/kunal-yelgate",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "Riya-Jain-here",
-        "name": "Riya Jain",
-        "contributions": 8,
-        "avatar_url": "https://avatars.githubusercontent.com/u/120404043?v=4",
-        "profile_url": "https://github.com/Riya-Jain-here",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "divyanshAgarwal123",
-        "name": "Divyansh Agarwal",
-        "contributions": 6,
-        "avatar_url": "https://avatars.githubusercontent.com/u/85987665?v=4",
-        "profile_url": "https://github.com/divyanshAgarwal123",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "shahkhushi0307",
-        "name": "Khushi Shah",
-        "contributions": 6,
-        "avatar_url": "https://avatars.githubusercontent.com/u/247197666?v=4",
-        "profile_url": "https://github.com/shahkhushi0307",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "sujitkr268",
-        "name": "Sujit Kumar",
-        "contributions": 6,
-        "avatar_url": "https://avatars.githubusercontent.com/u/290832690?v=4",
-        "profile_url": "https://github.com/sujitkr268",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "AKIB2005",
-        "name": "AkibOnStack",
-        "contributions": 5,
-        "avatar_url": "https://avatars.githubusercontent.com/u/71378420?v=4",
-        "profile_url": "https://github.com/AKIB2005",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "Aryamuh-ynah",
-        "name": "Humayra Afia",
-        "contributions": 4,
-        "avatar_url": "https://avatars.githubusercontent.com/u/115579731?v=4",
-        "profile_url": "https://github.com/Aryamuh-ynah",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "nilesh0199",
-        "name": "Nilesh Thipe",
-        "contributions": 4,
-        "avatar_url": "https://avatars.githubusercontent.com/u/205056958?v=4",
-        "profile_url": "https://github.com/nilesh0199",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "suryansh24-coder",
-        "name": "Suryansh Tiwari",
-        "contributions": 3,
-        "avatar_url": "https://avatars.githubusercontent.com/u/262996511?v=4",
-        "profile_url": "https://github.com/suryansh24-coder",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "aryanmanral062-bit",
-        "name": "Aryan Manral",
-        "contributions": 1,
-        "avatar_url": "https://avatars.githubusercontent.com/u/227388051?v=4",
-        "profile_url": "https://github.com/aryanmanral062-bit",
-        "role": "Open Source Contributor"
-      },
-      {
-        "username": "nxn0",
-        "name": "Nandana",
-        "contributions": 1,
-        "avatar_url": "https://avatars.githubusercontent.com/u/182074518?v=4",
-        "profile_url": "https://github.com/nxn0",
-        "role": "Open Source Contributor"
-      }
-    ];
-
-    let currentContributors = INITIAL_CONTRIBUTORS;
-
-    function renderContributors(list) {
-      const cards = list.map((c, idx) => {
-        const isAdmin = (c.role || "").includes("Admin");
-        const roleClass = isAdmin ? "role-admin" : "role-contributor";
-        const roleIcon = isAdmin ? '<i class="fa-solid fa-shield-halved"></i>' : '<i class="fa-solid fa-code"></i>';
-        const rankIcon = idx === 0 ? '<i class="fa-solid fa-crown" style="color: #ffd700;"></i>' :
-                         idx === 1 ? '<i class="fa-solid fa-medal" style="color: #c0c0c0;"></i>' :
-                         idx === 2 ? '<i class="fa-solid fa-medal" style="color: #cd7f32;"></i>' :
-                         `#${idx + 1}`;
-
-        return `
-          <div class="contrib-card" data-search="${(c.name + ' ' + c.username + ' ' + c.role).toLowerCase()}">
-            <div class="contrib-avatar-wrap">
-              <img src="${c.avatar_url}" alt="${c.name}" class="contrib-avatar" loading="lazy" onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(c.name)}&background=286849&color=ffffff';" />
-              <div class="contrib-badge-rank">${rankIcon}</div>
-            </div>
-            <h3 class="contrib-name">${c.name}</h3>
-            <div class="contrib-username">@${c.username}</div>
-            <div class="contrib-role-pill ${roleClass}">${roleIcon} ${c.role}</div>
-            <div class="contrib-meta">
-              <i class="fa-solid fa-code-commit" style="color: #286849;"></i>
-              <span>${c.contributions} contribution${c.contributions === 1 ? '' : 's'}</span>
-            </div>
-            <div class="contrib-actions">
-              <a href="${c.profile_url}" target="_blank" rel="noopener noreferrer" class="btn-github">
-                <i class="fa-brands fa-github"></i> Profile
-              </a>
-              <a href="certificate.html" class="btn-cert-link" title="Verify Certificate for ${c.name}" aria-label="Verify certificate for ${c.name}">
-                <i class="fa-solid fa-award"></i>
-              </a>
-            </div>
-          </div>
-        `;
-      });
-      const isAdmin = c => (c.username || "").toLowerCase() === "riya-kharade";
-      document.getElementById("admin-container").innerHTML = cards.filter((_, i) => isAdmin(list[i])).join("");
-      document.getElementById("contributors-container").innerHTML = cards.filter((_, i) => !isAdmin(list[i])).join("");
-      document.getElementById("admin-section").hidden = !list.some(isAdmin);
-      document.getElementById("contributors-section").hidden = !list.some(c => !isAdmin(c));
-      document.getElementById("empty-results").hidden = list.length > 0;
-      document.getElementById("visible-count").textContent = list.length;
-    }
-
-    // Live search filter
-    function applySearch() {
-      const term = document.getElementById("contrib-search").value.trim().toLowerCase();
-      const filtered = currentContributors.filter(c => {
-        return (c.name || "").toLowerCase().includes(term) ||
-               (c.username || "").toLowerCase().includes(term) ||
-               (c.role || "").toLowerCase().includes(term);
-      });
-      renderContributors(filtered);
-    }
-    document.getElementById("contrib-search").addEventListener("input", applySearch);
-
-    // Try fetching external JSON if available
-    fetch("../data/contributors.json")
-      .then(res => res.json())
-      .then(data => {
-        if (data && data.contributors && data.contributors.length > 0) {
-          currentContributors = data.contributors;
-          document.getElementById("total-contribs-count").textContent = data.contributors.length;
-          applySearch();
-        }
-      })
-      .catch(() => {
-        // Fallback already rendered
-      });
-
-    // Initial render
-    renderContributors(INITIAL_CONTRIBUTORS);
-  </script>
+  <template id="contributor-card-template">
+    <article class="contrib-card">
+      <div class="contrib-avatar-wrap">
+        <img alt="" class="contrib-avatar" loading="lazy" width="90" height="90" />
+        <span class="contrib-badge-rank"></span>
+      </div>
+      <h3 class="contrib-name"></h3>
+      <div class="contrib-username"></div>
+      <div class="contrib-role-pill"></div>
+      <div class="contrib-meta">
+        <i class="fa-solid fa-code-commit" aria-hidden="true"></i>
+        <span></span>
+      </div>
+      <div class="contrib-actions">
+        <a target="_blank" rel="noopener noreferrer" class="btn-github">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Profile
+        </a>
+        <a href="certificate.html" class="btn-cert-link">
+          <i class="fa-solid fa-award" aria-hidden="true"></i>
+        </a>
+      </div>
+    </article>
+  </template>
+  <script src="../js/contributors.js"></script>
 </body>
 
 </html>
