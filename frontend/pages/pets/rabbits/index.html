@@ -760,29 +760,35 @@
       display: none;
     }
 
-    /* Filter Navigation Pills Grid */
+    /* Filter Navigation Pills Row - Aligned with index.html */
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin: 0;
+      width: 100%;
     }
 
     .guide-nav-item {
-      display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 54px;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      padding: 9px 18px 9px 9px;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 5px 18px 5px 5px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      width: 100%;
       text-align: left;
+      box-sizing: border-box;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
@@ -805,17 +811,22 @@
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
-      line-height: 1;
+      font-size: 1.1rem;
+      line-height: 1 !important;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .guide-nav-icon i {
-      display: inline-block;
-      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
     }
 
     .guide-nav-item:hover .guide-nav-icon {
@@ -829,11 +840,16 @@
     }
 
     .guide-nav-label {
+      display: inline-flex;
+      align-items: center;
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       font-weight: 700;
+      line-height: 1.15 !important;
       color: #1c2b20;
       white-space: nowrap;
+      margin: 0;
+      padding: 0;
     }
 
     .guide-nav-item.active .guide-nav-label {
@@ -1162,6 +1178,20 @@
       }
     }
 
+    @media (max-width: 1080px) {
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 640px) {
       .rabbit-info-grid {
         grid-template-columns: 1fr;
@@ -1193,7 +1223,13 @@
       }
 
       .guides-nav-grid {
+        display: grid;
         grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
       }
 
       .guides-nav-strip {

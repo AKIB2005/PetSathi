@@ -98,38 +98,27 @@
     }
 
     /* ========================================================
-       PAGE DESIGN SYSTEM & COLOR PALETTE
+       PAGE DESIGN SYSTEM & GLOBAL.CSS ALIGNMENT
        ======================================================== */
     :root {
-      --rab-green-dark: #1b3d2b;
+      --rab-green-dark: #1d5039;
       --rab-green-primary: #286849;
-      --rab-green-hover: #1e5239;
+      --rab-green-hover: #1d5039;
       --rab-green-light: #edf7f0;
       --rab-green-soft: #f4faf6;
       --rab-border-green: #cce4d2;
-      --rab-cream: #fafcf7;
+      --rab-cream: #fcfaf5;
       --rab-white: #ffffff;
-      --rab-ink: #1a251e;
-      --rab-muted: #55665c;
-      --rab-line: #e2eddc;
-      --rab-card-shadow: 0 4px 20px rgba(35, 75, 45, 0.05);
-      --rab-hover-shadow: 0 14px 34px rgba(35, 75, 45, 0.12);
-      --rab-pink-bg: #fdf2f4;
-      --rab-pink-border: #f6d5db;
-      --rab-pink-accent: #b8334a;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      --rab-ink: #26372e;
+      --rab-muted: #718078;
+      --rab-line: #e8ebe4;
+      --rab-card-shadow: 0 4px 20px rgba(35, 57, 43, 0.05);
+      --rab-hover-shadow: 0 18px 50px rgba(35, 57, 43, 0.08);
     }
 
     body {
-      background-color: var(--rab-cream);
-      color: var(--rab-ink);
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       overflow-x: hidden;
-      margin: 0;
-      padding: 0;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     /* Skip Link */
@@ -137,7 +126,7 @@
       position: absolute;
       top: -40px;
       left: 20px;
-      background: var(--rab-green-primary);
+      background: var(--green, #286849);
       color: #fff;
       padding: 8px 16px;
       border-radius: 6px;
@@ -151,257 +140,95 @@
       top: 15px;
     }
 
-    /* Section Wrapper */
+    /* Section Wrapper uses global.css .section-wrap (1160px standard) */
     .rab-section-wrap {
-      width: min(1280px, calc(100% - 48px));
-      margin: 0 auto;
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto 24px;
+      scroll-margin-top: 90px;
     }
 
     /* ========================================================
-       1. HERO SECTION (Understand Every Hop, Binky & Bunny Behaviour)
+       1. HERO SECTION (Matching index.html / home.css Standard)
        ======================================================== */
-    .rab-hero {
-      width: min(1280px, calc(100% - 48px));
-      margin: 30px auto 45px;
-      padding: 60px 6%;
-      min-height: 480px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      align-items: center;
-      gap: 50px;
-      background: linear-gradient(135deg, #f7faf4 0%, #edf6ee 100%);
-      border: 1px solid var(--rab-line);
-      border-radius: 32px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 6px 24px rgba(35, 75, 45, 0.04);
-      box-sizing: border-box;
-    }
-
-    .rab-hero-copy {
-      min-width: 0;
-      z-index: 2;
-    }
-
-    .rab-badge-strip {
+    .rabbit-badge-strip {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 18px;
-      background: #eaf3df;
-      color: var(--rab-green-primary);
-      border: 1px solid var(--rab-border-green);
+      padding: 6px 14px;
+      background: #eaf2e9;
+      color: var(--green, #286849);
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 1.2px;
+      font-weight: 700;
+      letter-spacing: 1px;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
-    .rab-hero-copy h1 {
+    .rabbit-badge-strip i {
+      color: var(--green, #286849);
+      font-size: 0.85rem;
+    }
+
+    #rabbit-hero.hero {
+      min-height: 540px;
+      padding-block: 45px 60px;
+      gap: 48px;
+    }
+
+    #rabbit-hero.hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 4.3vw, 3.7rem);
+      line-height: 1.14;
+      letter-spacing: -0.8px;
+      color: #1a2e22;
       margin: 0 0 20px;
-      color: #22372a;
-      font-family: Georgia, "Playfair Display", serif;
-      font-size: clamp(2.3rem, 4.2vw, 3.8rem);
-      line-height: 1.15;
-      letter-spacing: -1.2px;
+      max-width: 600px;
     }
 
-    .rab-hero-copy h1 em {
-      color: var(--rab-green-primary);
+    #rabbit-hero.hero h1 em {
+      color: var(--green, #286849);
       font-style: normal;
     }
 
-    .rab-hero-copy p {
-      max-width: 550px;
+    #rabbit-hero .hero-copy > p {
+      max-width: 540px;
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: var(--muted, #718078);
       margin: 0 0 28px;
-      color: var(--rab-muted);
-      font-size: 1.02rem;
-      line-height: 1.75;
     }
 
-    .rab-hero-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .rab-hero-actions .button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      background: var(--rab-green-primary);
-      color: #ffffff;
-      border: 1px solid var(--rab-green-primary);
-      border-radius: 50px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.25);
-    }
-
-    .rab-hero-actions .button:hover {
-      background: var(--rab-green-hover);
-      border-color: var(--rab-green-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.35);
-    }
-
-    .rab-hero-actions .button-outline {
-      background: #ffffff;
-      color: var(--rab-green-primary);
-      border: 1px solid var(--rab-border-green);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .rab-hero-actions .button-outline:hover {
-      background: var(--rab-green-light);
-      border-color: var(--rab-green-primary);
-      color: var(--rab-green-dark);
-    }
-
-    .rab-hero-note {
-      font-size: 0.85rem;
-      color: var(--rab-muted);
+    #rabbit-hero .hero-note {
+      margin-top: 22px;
+      color: var(--muted, #718078);
+      font-size: 0.86rem;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .rab-hero-note i {
-      color: var(--rab-green-primary);
-    }
-
-    /* Hero Visual */
-    .rab-hero-visual {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      min-height: 380px;
-      display: flex;
+    #rabbit-hero .floating-card i {
+      color: var(--green, #286849);
+      font-size: 1.25rem;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .rab-hero-blob {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(206, 235, 214, 0.65) 0%, rgba(206, 235, 214, 0) 70%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .rab-hero-frame {
-      position: relative;
-      width: 100%;
-      max-width: 440px;
-      height: 380px;
-      border-radius: 40px;
-      overflow: hidden;
-      background: #d8e8dc;
-      box-shadow: 0 20px 48px rgba(35, 75, 45, 0.14);
-      z-index: 2;
-      border: 4px solid #ffffff;
-    }
-
-    .rab-hero-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-
-    .rab-hero-frame:hover img {
-      transform: scale(1.04);
-    }
-
-    /* Floating Hero Badges */
-    .rab-floating-badge {
-      position: absolute;
-      z-index: 3;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border: 1px solid #dce8dd;
-      border-radius: 18px;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 24px rgba(35, 75, 45, 0.1);
-      animation: floatBadge 3.5s ease-in-out infinite alternate;
-    }
-
-    .badge-top-left {
-      top: 15px;
-      left: -20px;
-    }
-
-    .badge-bottom-right {
-      bottom: 20px;
-      right: -15px;
-      animation-delay: 1.5s;
-    }
-
-    @keyframes floatBadge {
-      0% {
-        transform: translateY(0);
-      }
-
-      100% {
-        transform: translateY(-8px);
-      }
-    }
-
-    .rab-badge-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--rab-green-light);
-      color: var(--rab-green-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
       flex-shrink: 0;
     }
 
-    .rab-badge-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .rab-badge-text strong {
-      font-size: 0.85rem;
-      color: var(--rab-ink);
-      line-height: 1.2;
-    }
-
-    .rab-badge-text small {
-      font-size: 0.74rem;
-      color: var(--rab-muted);
-    }
-
     /* ========================================================
-       2. QUICK NAVIGATION HUB (8 Buttons)
+       2. QUICK NAVIGATION HUB (Aligned to .section-wrap width)
        ======================================================== */
     .guides-nav-strip {
       position: relative;
-      background: var(--rab-white);
-      margin: 40px auto 60px;
-      max-width: 1280px;
+      background: #ffffff;
+      margin: 24px auto 48px;
+      max-width: 1160px;
       width: calc(100% - 48px);
-      border: 1px solid var(--rab-border-green);
+      border: 1px solid #dceade;
       border-radius: 32px;
-      padding: 42px 36px 38px;
+      padding: 40px 34px 36px;
       box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
       box-sizing: border-box;
@@ -664,12 +491,13 @@
     }
 
     .guide-nav-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px 9px 9px;
+      height: 54px;
+      padding: 5px 16px 5px 5px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       color: #1c2b20;
       text-decoration: none;
@@ -678,26 +506,40 @@
       font-family: inherit;
       width: 100%;
       text-align: left;
+      box-sizing: border-box;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       justify-content: flex-start;
       cursor: pointer;
     }
 
     .guide-nav-icon {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.98rem;
+      font-size: 1rem;
+      line-height: 1 !important;
       flex-shrink: 0;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    .guide-nav-icon i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+    }
+
     .guide-nav-label {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.15 !important;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1229,17 +1071,16 @@
     }
 
     /* ========================================================
-       12. FINAL CTA SECTION (Matching Cat, Dog, & Rabbit Index)
+       12. FINAL CTA SECTION (Aligned with global.css & index.html)
        ======================================================== */
     main > .cta,
     .cta {
       display: flex !important;
       align-items: center !important;
       justify-content: space-between !important;
-      gap: 25px !important;
-      width: 85% !important;
-      max-width: 1350px !important;
-      margin: 60px auto 92px !important;
+      gap: 32px !important;
+      width: min(1160px, calc(100% - 48px)) !important;
+      margin: 40px auto 85px !important;
       margin-inline: auto !important;
       padding: 48px 56px !important;
       border: 1px solid #e6d6c6 !important;
@@ -1257,16 +1098,16 @@
 
     .cta .eyebrow {
       display: block !important;
-      margin: 0 0 14px 0 !important;
+      margin: 0 0 12px 0 !important;
       padding: 0 !important;
       background: none !important;
       background-color: transparent !important;
       border: none !important;
       border-radius: 0 !important;
       color: #286849 !important;
-      font-size: 13px !important;
+      font-size: 0.76rem !important;
       font-weight: 700 !important;
-      letter-spacing: 1.2px !important;
+      letter-spacing: 1.6px !important;
       text-transform: uppercase !important;
       text-align: left !important;
       width: auto !important;
@@ -1274,13 +1115,13 @@
 
     .cta h2 {
       display: block !important;
-      margin: 0 0 8px 0 !important;
+      margin: 0 0 10px 0 !important;
       font-family: Georgia, 'Times New Roman', serif !important;
-      font-size: clamp(24px, 3.2vw, 36px) !important;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
       font-weight: 700 !important;
       line-height: 1.2 !important;
       letter-spacing: normal !important;
-      color: #263b30 !important;
+      color: #1a2e22 !important;
       text-align: left !important;
     }
 
@@ -1294,11 +1135,12 @@
     .cta p {
       display: block !important;
       margin: 0 !important;
-      color: #26372e !important;
+      color: #4a5c51 !important;
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 15px !important;
+      font-size: 0.98rem !important;
       font-weight: 400 !important;
-      line-height: 1.65 !important;
+      line-height: 1.7 !important;
+      max-width: 620px !important;
       text-align: left !important;
     }
 
@@ -1312,16 +1154,17 @@
 
     .cta-actions .button-light {
       background: #ffffff !important;
-      border: 1px solid #ffffff !important;
-      color: #1b3d2b !important;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      color: #1a2e22 !important;
       font-weight: 700 !important;
-      padding: 12px 24px !important;
-      border-radius: 12px !important;
+      padding: 13px 26px !important;
+      border-radius: 9999px !important;
       text-decoration: none !important;
       display: inline-flex !important;
       align-items: center !important;
       gap: 8px !important;
       transition: all 0.2s ease !important;
+      white-space: nowrap !important;
     }
 
     .cta-actions .button-light:hover {
@@ -1336,13 +1179,14 @@
       border: 1.5px solid #286849 !important;
       color: #286849 !important;
       font-weight: 700 !important;
-      padding: 12px 24px !important;
-      border-radius: 12px !important;
+      padding: 13px 24px !important;
+      border-radius: 9999px !important;
       text-decoration: none !important;
       display: inline-flex !important;
       align-items: center !important;
       gap: 8px !important;
       transition: all 0.2s ease !important;
+      white-space: nowrap !important;
     }
 
     .cta-actions .button-outline:hover {
@@ -1400,51 +1244,38 @@
     }
 
     @media (max-width: 900px) {
-      .rab-hero {
+      #rabbit-hero.hero {
         grid-template-columns: 1fr;
-        padding: 45px 5%;
-        gap: 36px;
+        padding-top: 32px;
+        gap: 32px;
         text-align: center;
       }
 
-      .rab-hero-copy {
+      #rabbit-hero .hero-copy {
         display: flex;
         flex-direction: column;
         align-items: center;
       }
 
-      .rab-hero-actions {
+      #rabbit-hero .hero-actions,
+      #rabbit-hero .hero-note {
         justify-content: center;
       }
 
-      .rab-hero-note {
-        justify-content: center;
-      }
-
-      .rab-hero-visual {
-        min-height: 320px;
-      }
-
-      .rab-hero-frame {
-        height: 320px;
+      #rabbit-hero .hero-visual {
+        min-height: 360px;
       }
     }
 
     @media (max-width: 680px) {
-      .rab-hero {
+      .rab-section-wrap,
+      .guides-nav-strip {
         width: calc(100% - 24px);
-        padding: 36px 20px;
-        margin: 20px auto 35px;
-      }
-
-      .rab-floating-badge {
-        display: none;
       }
 
       .guides-nav-strip {
-        width: calc(100% - 24px);
         padding: 26px 16px;
-        margin: 30px auto 45px;
+        margin: 24px auto 40px;
       }
 
       .guides-nav-search-wrap {
@@ -1489,7 +1320,7 @@
         flex-direction: column !important;
         align-items: flex-start !important;
         padding: 34px 24px !important;
-        width: calc(100% - 32px) !important;
+        width: calc(100% - 24px) !important;
       }
 
       .cta-actions {
@@ -1506,13 +1337,13 @@
         justify-content: center !important;
       }
 
-      .rab-hero-actions {
+      #rabbit-hero .hero-actions {
         width: 100%;
         flex-direction: column;
       }
 
-      .rab-hero-actions .button,
-      .rab-hero-actions .button-outline {
+      #rabbit-hero .hero-actions .button,
+      #rabbit-hero .hero-actions .button-outline {
         width: 100%;
         justify-content: center;
       }
@@ -1529,11 +1360,11 @@
 
   <main id="main-content">
     <!-- ========================================================
-         1. HERO SECTION (Understand Every Hop, Binky & Bunny Behaviour)
+         1. HERO SECTION (Matches PetSathi index.html & home.css)
          ======================================================== -->
-    <section class="rab-hero" id="rabbit-hero">
-      <div class="rab-hero-copy">
-        <div class="rab-badge-strip">
+    <section class="hero section-wrap" id="rabbit-hero">
+      <div class="hero-copy">
+        <div class="rabbit-badge-strip">
           <i class="fa-solid fa-heart" aria-hidden="true"></i> PetSathi • Rabbit Psychology &amp; Language
         </div>
         <h1>Understand Every Hop, Binky &amp; <em>Bunny Behaviour</em></h1>
@@ -1542,44 +1373,27 @@
           joyful hops, and quiet sounds. From acrobatic mid-air binkies and contented tooth-purring to protective warning
           thumps, decode your bunny's world to build lifelong trust, companionship, and enrichment.
         </p>
-        <div class="rab-hero-actions">
-          <a class="button" href="#understanding" id="hero-cta-explore">
-            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Explore Behaviour
-          </a>
-          <a class="button button-outline" href="index.html" id="hero-cta-home">
-            <i class="fa-solid fa-house" aria-hidden="true"></i> Rabbits Home
-          </a>
+        <div class="hero-actions">
+          <a class="button" href="#understanding" id="hero-cta-explore">Explore Behaviour ↓</a>
+          <a class="button button-outline" href="index.html" id="hero-cta-home">Rabbits Home</a>
         </div>
-        <div class="rab-hero-note">
-          <i class="fa-solid fa-circle-check" aria-hidden="true"></i> Evidence-based lagomorph behavioral science &amp; enrichment.
+        <div class="hero-note">
+          <i class="fa-solid fa-heart" style="color: #e25563;" aria-hidden="true"></i> Evidence-based lagomorph behavioral science &amp; enrichment.
         </div>
       </div>
 
-      <div class="rab-hero-visual">
-        <div class="rab-hero-blob" aria-hidden="true"></div>
-        <div class="rab-hero-frame">
-          <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=85"
-            alt="Gentle domestic pet rabbit displaying natural curious behavior" id="hero-rabbit-image">
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img class="hero-photo"
+          src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=85"
+          alt="Gentle domestic pet rabbit displaying natural curious behavior" id="hero-rabbit-image">
+        <div class="floating-card card-top" id="hero-behaviour-binky-card">
+          <i class="fa-solid fa-wind" aria-hidden="true"></i>
+          <span><b>Joyful Binkies</b><small>Pure happiness in motion</small></span>
         </div>
-
-        <div class="rab-floating-badge badge-top-left">
-          <div class="rab-badge-icon">
-            <i class="fa-solid fa-wind" aria-hidden="true"></i>
-          </div>
-          <div class="rab-badge-text">
-            <strong>Joyful Binkies</strong>
-            <small>Pure happiness in motion</small>
-          </div>
-        </div>
-
-        <div class="rab-floating-badge badge-bottom-right">
-          <div class="rab-badge-icon">
-            <i class="fa-solid fa-comments" aria-hidden="true"></i>
-          </div>
-          <div class="rab-badge-text">
-            <strong>Subtle Language</strong>
-            <small>Prey instincts &amp; gentle trust</small>
-          </div>
+        <div class="floating-card card-bottom" id="hero-behaviour-lang-card">
+          <i class="fa-solid fa-comments" aria-hidden="true"></i>
+          <span><b>Subtle Language</b><small>Prey instincts &amp; gentle trust</small></span>
         </div>
       </div>
     </section>
