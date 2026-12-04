@@ -3,8 +3,7 @@
 
   const endpoint = "https://api.github.com/repos/Riya-Kharade/PetSathi/contributors?per_page=100";
   const adminId = 191875350;
-  const snapshotDate = "December 4, 2026";
-  // Complete GitHub response as of snapshotDate; kept separate from the certificate registry.
+  // Complete GitHub response as of December 4, 2026; kept separate from the certificate registry.
   const snapshot = [
     ["Riya-Kharade",191875350,188,"Riya Kharade"],
     ["darshansahare",239850930,126,"Darshan Sahare"],
@@ -35,16 +34,11 @@
   }));
 
   const knownNames = new Map(snapshot.map(({ id, name }) => [id, name]));
-  const search = document.getElementById("contrib-search");
   const template = document.getElementById("contributor-card-template");
-  const adminSection = document.getElementById("admin-section");
-  const contributorSection = document.getElementById("contributors-section");
+  const adminTemplate = document.getElementById("admin-card-template");
   const adminContainer = document.getElementById("admin-container");
   const contributorContainer = document.getElementById("contributors-container");
-  const source = document.getElementById("contribution-source");
   const number = new Intl.NumberFormat("en");
-  let admin;
-  let leaderboard;
 
   async function fetchAllContributors() {
     const contributors = [];
@@ -98,14 +92,12 @@
   }
 
   function makeCard(person) {
-    const card = template.content.firstElementChild.cloneNode(true);
+    const card = (person.isAdmin ? adminTemplate : template).content.firstElementChild.cloneNode(true);
     const avatar = card.querySelector(".contrib-avatar");
-    const badge = card.querySelector(".contrib-badge-rank");
-    if (person.rank) {
+    if (!person.isAdmin) {
+      const badge = card.querySelector(".contrib-badge-rank");
       badge.textContent = `#${person.rank}`;
       badge.dataset.rank = person.rank;
-    } else {
-      badge.remove();
     }
 
     avatar.addEventListener("error", () => {
@@ -114,59 +106,31 @@
     avatar.src = person.avatar_url;
     card.querySelector(".contrib-name").textContent = person.name;
     card.querySelector(".contrib-username").textContent = `@${person.login}`;
-    const role = card.querySelector(".contrib-role-pill");
-    role.textContent = person.role;
-    role.classList.add(person.isAdmin ? "role-admin" : "role-contributor");
+    card.querySelector(person.isAdmin ? "[data-admin-role]" : ".contrib-role-pill").textContent = person.role;
     const count = person.contributions;
-    card.querySelector(".contrib-meta span").textContent =
+    card.querySelector("[data-contribution-count] span").textContent =
       `${number.format(count)} contribution${count === 1 ? "" : "s"}`;
-    card.querySelector(".btn-github").href = person.html_url;
+    card.querySelector("[data-profile-link]").href = person.html_url;
     const certificateLink = card.querySelector(".btn-cert-link");
     certificateLink.setAttribute("aria-label", `Open Certificate Portal for ${person.name}`);
     certificateLink.title = "Open Certificate Portal";
     return card;
   }
 
-  function applySearch() {
-    const term = search.value.trim().toLowerCase();
-    const matches = person =>
-      [person.name, person.login, person.role].some(value => value.toLowerCase().includes(term));
-    const showAdmin = matches(admin);
-    const shown = leaderboard.filter(matches);
-
-    adminContainer.replaceChildren(...(showAdmin ? [makeCard(admin)] : []));
-    contributorContainer.replaceChildren(...shown.map(makeCard));
-    adminSection.hidden = !showAdmin;
-    contributorSection.hidden = shown.length === 0;
-
-    const visibleCount = shown.length + Number(showAdmin);
-    document.getElementById("empty-results").hidden = visibleCount > 0;
-    document.getElementById("visible-count").textContent = number.format(visibleCount);
-  }
-
   function showContributors(records) {
     const people = normalize(records);
     const owner = people.find(person => person.isAdmin);
     if (!owner) throw new Error("GitHub list did not contain the project admin");
-    admin = owner;
-    leaderboard = people.filter(person => !person.isAdmin)
+    const leaderboard = people.filter(person => !person.isAdmin)
       .sort((a, b) => b.contributions - a.contributions || a.login.localeCompare(b.login, "en"))
       .map((person, index) => ({ ...person, rank: index + 1 }));
 
-    document.getElementById("total-contribs-count").textContent = number.format(people.length);
-    const total = people.reduce((sum, person) => sum + person.contributions, 0);
-    document.getElementById("total-contributions").textContent = number.format(total);
-    applySearch();
+    adminContainer.replaceChildren(makeCard(owner));
+    contributorContainer.replaceChildren(...leaderboard.map(makeCard));
   }
 
-  search.addEventListener("input", applySearch);
   showContributors(snapshot);
-  source.textContent = `Showing the ${snapshotDate} GitHub snapshot while checking for updates.`;
-
-  fetchAllContributors().then(records => {
-    showContributors(records);
-    source.textContent = "All-time GitHub repository totals include the project admin. NSoC certificate eligibility is separate.";
-  }).catch(() => {
-    source.textContent = `Live GitHub data unavailable. Showing the ${snapshotDate} all-time snapshot. NSoC certificate eligibility is separate.`;
+  fetchAllContributors().then(showContributors).catch(() => {
+    // Keep the complete snapshot if the live request fails.
   });
 })();

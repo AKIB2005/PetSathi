@@ -277,99 +277,6 @@
       left: 5px;
     }
 
-    /* Metrics Strip */
-    .contrib-stats-strip {
-      max-width: 1160px;
-      margin: 15px auto 45px;
-      padding: 0 24px;
-    }
-
-    .stats-card-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      background: #ffffff;
-      border: 1px solid #dceade;
-      border-radius: 24px;
-      padding: 28px 32px;
-      box-shadow: 0 4px 20px rgba(35, 80, 50, 0.04);
-    }
-
-    .stat-item {
-      text-align: center;
-      border-right: 1px solid #eef3ed;
-    }
-
-    .stat-item:last-child {
-      border-right: none;
-    }
-
-    .stat-val {
-      font-family: Georgia, serif;
-      font-size: 2.2rem;
-      font-weight: 700;
-      color: #1e6843;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-
-    .stat-lbl {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #617367;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .contribution-source {
-      margin: 12px 0 0;
-      text-align: center;
-      color: #506256;
-      font-size: 0.9rem;
-    }
-
-    /* Search & Filter Bar */
-    .contrib-controls {
-      max-width: 1160px;
-      margin: 0 auto 35px;
-      padding: 0 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .contrib-search-bar {
-      flex: 1;
-      min-width: min(280px, 100%);
-      max-width: 500px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #ffffff;
-      border: 1.5px solid #cce4d2;
-      border-radius: 9999px;
-      padding: 10px 20px;
-      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
-      transition: all 0.25s ease;
-    }
-
-    .contrib-search-bar:focus-within {
-      border-color: #237847;
-      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
-    }
-
-    .contrib-search-bar input {
-      border: none;
-      background: transparent;
-      outline: none;
-      font-family: inherit;
-      font-size: 0.95rem;
-      color: #1a251e;
-      width: 100%;
-    }
-
     /* Contributor Grid */
     .contrib-grid-section {
       max-width: 1160px;
@@ -464,12 +371,6 @@
       margin-bottom: 14px;
     }
 
-    .role-admin {
-      background: #fdf3e2;
-      color: #9c6307;
-      border: 1px solid #f6deb6;
-    }
-
     .role-contributor {
       background: #eaf5ed;
       color: #1e6843;
@@ -534,11 +435,171 @@
       border-color: #286849;
     }
 
-    .admin-grid { max-width: 360px; margin: 0 auto; }
+    .admin-profile-card {
+      background: #fff;
+      border: 1.5px solid #c3dfc9;
+      border-radius: 28px;
+      padding: 40px 48px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .admin-profile-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(35, 80, 50, 0.12);
+      border-color: var(--green);
+    }
+
+    .admin-ribbon {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #eaf5ee;
+      color: var(--green);
+      border: 1px solid #c2e2cc;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .admin-card-inner {
+      display: flex;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .admin-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .admin-avatar {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #e2f0e5;
+      box-shadow: 0 8px 22px rgba(35, 57, 43, 0.12);
+      background: #f4faf5;
+    }
+
+    .admin-badge-indicator {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      border: 2px solid #fff;
+    }
+
+    .admin-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .admin-info .admin-name {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+      color: var(--dark);
+      margin: 0 0 4px;
+    }
+
+    .admin-info .admin-username {
+      display: inline-block;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .admin-bio {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #43544a;
+      max-width: 760px;
+      margin: 0 0 18px;
+    }
+
+    .admin-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #264836;
+      margin-bottom: 22px;
+    }
+
+    .admin-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #f4faf5;
+      border: 1px solid #d5e9d9;
+      font-weight: 600;
+    }
+
+    .admin-meta-item i {
+      color: var(--green);
+    }
+
+    .admin-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: var(--green);
+      color: #fff;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .admin-profile-btn:hover {
+      background: var(--dark);
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .admin-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .admin-profile-card { text-align: center; }
+      .admin-card-inner { flex-direction: column; gap: 18px; }
+      .admin-ribbon { position: static; margin-bottom: 16px; }
+      .admin-meta, .admin-actions { justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .admin-profile-card { padding: 28px 20px; }
+    }
     .contrib-name, .contrib-username { max-width: 100%; overflow-wrap: anywhere; }
     .contrib-card { min-width: 0; }
-    .empty-results { text-align: center; color: #4b6152; margin: 0 0 50px; }
-    .hero a:focus-visible, .contrib-card a:focus-visible, .cta a:focus-visible, #contrib-search:focus-visible { outline: 3px solid #1e6843; outline-offset: 3px; }
+    .hero a:focus-visible, .contrib-card a:focus-visible, .admin-profile-card a:focus-visible, .cta a:focus-visible { outline: 3px solid #1e6843; outline-offset: 3px; }
 
     /* Signature headings and CTA from the home page */
     .dog-topics-heading {
@@ -944,31 +1005,13 @@
 
     @media (max-width: 860px) {
       .contributors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .stats-card-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stat-item:nth-child(2) {
-        border-right: none;
-      }
     }
 
     @media (max-width: 540px) {
       .contributors-grid { grid-template-columns: 1fr; }
-      .stats-card-grid {
-        grid-template-columns: 1fr;
-      }
-      .stat-item {
-        border-right: none;
-        border-bottom: 1px solid #eef3ed;
-        padding-bottom: 14px;
-      }
-      .stat-item:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-photo, .floating-card, .hero-actions .button, .contrib-card, .contrib-card a, .cta .button {
+      .hero-photo, .floating-card, .hero-actions .button, .contrib-card, .contrib-card a, .admin-profile-card, .admin-profile-card a, .cta .button {
         transition: none;
       }
     }
@@ -1020,40 +1063,6 @@
       </section>
     </div>
 
-    <!-- Metrics Strip -->
-    <div class="contrib-stats-strip">
-      <div class="stats-card-grid">
-        <div class="stat-item">
-          <div class="stat-val" id="total-contribs-count">&mdash;</div>
-          <div class="stat-lbl">Repository Contributors</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val" id="total-contributions">&mdash;</div>
-          <div class="stat-lbl">Repository Contributions</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val">NSoC '26</div>
-          <div class="stat-lbl">Winter Edition Program</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-val">100%</div>
-          <div class="stat-lbl">Open Source &amp; Free</div>
-        </div>
-      </div>
-      <p id="contribution-source" class="contribution-source" role="status"></p>
-    </div>
-
-    <!-- Search Controls -->
-    <div class="contrib-controls">
-      <div class="contrib-search-bar">
-        <i class="fa-solid fa-magnifying-glass" style="color: #237847;" aria-hidden="true"></i>
-        <input type="text" id="contrib-search" aria-label="Search contributors by name, role, or GitHub username" placeholder="Search contributors by name, role, or GitHub username..." />
-      </div>
-      <div style="font-size: 0.9rem; color: #506256; font-weight: 600;">
-        Showing <span id="visible-count">0</span> people
-      </div>
-    </div>
-
     <section class="contrib-grid-section" id="admin-section" aria-labelledby="admin-heading">
       <div class="dog-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1094,7 +1103,7 @@
           <p>Meet the maintainer guiding PetSathi and supporting its contributors.</p>
         </div>
       </div>
-      <div class="admin-grid" id="admin-container"></div>
+      <div id="admin-container"></div>
     </section>
 
     <!-- Contributor Cards Grid -->
@@ -1143,8 +1152,6 @@
       </div>
     </section>
 
-    <p class="empty-results" id="empty-results" role="status" hidden>No matching people found. Try another search.</p>
-
     <section class="cta section-wrap" aria-labelledby="cert-cta-title">
       <div>
         <div class="eyebrow">Official Verification</div>
@@ -1165,6 +1172,40 @@
   <div id="footer"></div>
 
   <script src="../js/main.js"></script>
+  <template id="admin-card-template">
+    <article class="admin-profile-card">
+      <span class="admin-ribbon">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span data-admin-role></span>
+      </span>
+      <div class="admin-card-inner">
+        <div class="admin-avatar-wrap">
+          <img alt="" class="contrib-avatar admin-avatar" width="132" height="132" />
+          <span class="admin-badge-indicator" aria-hidden="true"><i class="fa-solid fa-check"></i></span>
+        </div>
+        <div class="admin-info">
+          <h3 class="contrib-name admin-name"></h3>
+          <span class="contrib-username admin-username"></span>
+          <p class="admin-bio">PetSathi Project Admin and open-source maintainer dedicated to pet welfare and collaborative engineering.</p>
+          <div class="admin-meta">
+            <span class="admin-meta-item" data-contribution-count>
+              <i class="fa-solid fa-code-commit" aria-hidden="true"></i><span></span>
+            </span>
+          </div>
+          <div class="admin-actions">
+            <a target="_blank" rel="noopener noreferrer" class="admin-profile-btn" data-profile-link>
+              <i class="fa-brands fa-github" aria-hidden="true"></i> View GitHub Profile
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </a>
+            <a href="certificate.html" class="btn-cert-link">
+              <i class="fa-solid fa-award" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </template>
+
   <template id="contributor-card-template">
     <article class="contrib-card">
       <div class="contrib-avatar-wrap">
@@ -1173,13 +1214,13 @@
       </div>
       <h3 class="contrib-name"></h3>
       <div class="contrib-username"></div>
-      <div class="contrib-role-pill"></div>
-      <div class="contrib-meta">
+      <div class="contrib-role-pill role-contributor"></div>
+      <div class="contrib-meta" data-contribution-count>
         <i class="fa-solid fa-code-commit" aria-hidden="true"></i>
         <span></span>
       </div>
       <div class="contrib-actions">
-        <a target="_blank" rel="noopener noreferrer" class="btn-github">
+        <a target="_blank" rel="noopener noreferrer" class="btn-github" data-profile-link>
           <i class="fa-brands fa-github" aria-hidden="true"></i> Profile
         </a>
         <a href="certificate.html" class="btn-cert-link">
