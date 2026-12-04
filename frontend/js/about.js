@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStatsCounter();
   initImageFallbacks();
   initSmoothScroll();
+  initAboutSearchAndReset();
 });
 
 /**
@@ -193,5 +194,108 @@ function initSmoothScroll() {
       }
     });
   });
+}
+
+/**
+ * Search & Reset functionality for About Page Quick Navigation
+ */
+function initAboutSearchAndReset() {
+  const searchInput = document.getElementById("about-search-input");
+  const clearBtn = document.getElementById("about-search-clear");
+  const resetBtn = document.getElementById("about-reset-btn");
+  const feedbackEl = document.getElementById("about-search-feedback");
+
+  if (!searchInput || !resetBtn) return;
+
+  const searchableCards = Array.from(
+    document.querySelectorAll(
+      ".purpose-card, .value-card, .help-card, .feature-item-card, .faq-item"
+    )
+  );
+  const navPills = Array.from(
+    document.querySelectorAll(".guides-nav-grid .guide-nav-item")
+  );
+  const allTopicsPill = document.getElementById("nav-link-all");
+
+  navPills.forEach((pill) => {
+    pill.addEventListener("click", (e) => {
+      navPills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+
+      if (pill.getAttribute("data-filter") === "all") {
+        e.preventDefault();
+        searchInput.value = "";
+        applyFilter();
+      }
+    });
+  });
+
+  function applyFilter() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (clearBtn) {
+      clearBtn.classList.toggle("visible", query.length > 0);
+    }
+
+    if (!query) {
+      searchableCards.forEach((card) => {
+        card.style.display = "";
+      });
+      if (feedbackEl) {
+        feedbackEl.textContent = "";
+        feedbackEl.classList.remove("visible");
+      }
+      return;
+    }
+
+    let matchCount = 0;
+    searchableCards.forEach((card) => {
+      const text = card.textContent.toLowerCase();
+      const matched = text.includes(query);
+      card.style.display = matched ? "" : "none";
+      if (matched) matchCount++;
+    });
+
+    if (feedbackEl) {
+      feedbackEl.textContent =
+        matchCount > 0
+          ? `Showing ${matchCount} matching ${matchCount === 1 ? "item" : "items"} for "${searchInput.value.trim()}"`
+          : `No matching items found for "${searchInput.value.trim()}". Click Reset Filters to restore all content.`;
+      feedbackEl.classList.add("visible");
+    }
+  }
+
+  function resetAll() {
+    searchInput.value = "";
+    applyFilter();
+
+    if (allTopicsPill) {
+      navPills.forEach((p) => p.classList.remove("active"));
+      allTopicsPill.classList.add("active");
+    }
+
+    const defaultTabBtn = document.querySelector('.tab-btn[data-tab="owners"]');
+    if (defaultTabBtn) {
+      defaultTabBtn.click();
+    }
+
+    document.querySelectorAll(".faq-item.active").forEach((item) => {
+      item.classList.remove("active");
+      const btn = item.querySelector(".faq-question");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  searchInput.addEventListener("input", applyFilter);
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilter();
+      searchInput.focus();
+    });
+  }
+
+  resetBtn.addEventListener("click", resetAll);
 }
 
