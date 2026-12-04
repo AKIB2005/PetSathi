@@ -116,8 +116,24 @@
       margin-bottom: 16px;
     }
 
+    .dog-badge-strip i,
+    #dog-training-hero .floating-card > i {
+      color: var(--dog-green);
+    }
+
+    .dog-badge-strip i {
+      font-size: 0.9rem;
+    }
+
     #dog-training-hero {
-      padding-block: 52px 64px;
+      min-height: clamp(560px, calc(100vh - 84px), 780px);
+      min-height: clamp(560px, calc(100svh - 84px), 780px);
+      padding-block: clamp(32px, 5vh, 60px);
+      align-items: center;
+    }
+
+    #dog-training-hero .hero-photo {
+      height: clamp(370px, 48vh, 430px);
     }
 
     #dog-training-hero h1 em {
@@ -125,7 +141,7 @@
       font-style: normal;
     }
 
-    #dog-training-hero .hero-copy > p {
+    #dog-training-hero .hero-copy>p {
       font-family: "DM Sans", "Manrope", sans-serif !important;
       color: var(--dog-muted);
       font-size: 1.02rem;
@@ -141,23 +157,29 @@
       color: var(--muted);
     }
 
+    #dog-training-hero .floating-card i {
+      color: var(--green);
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
     #dog-training-hero .floating-card b,
     #dog-training-hero .floating-card small {
       font-family: "DM Sans", "Manrope", sans-serif !important;
     }
 
     /* ========================================================
-       QUICK NAVIGATION & SEARCH (Matching cats/index.html)
+       QUICK NAVIGATION & FILTER (Matching Dog Food Reference)
        ======================================================== */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 16px auto 22px;
-      max-width: 1160px;
-      width: calc(100% - 48px);
+      margin: 40px auto 35px;
+      max-width: 1200px;
+      width: calc(100% - 40px);
       border: 1px solid #dceade;
       border-radius: 32px;
-      padding: 38px 34px 34px;
+      padding: 42px 36px 38px;
       box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
     }
@@ -175,11 +197,9 @@
       left: -8px;
       width: 130px;
       height: 130px;
-      background: radial-gradient(
-        circle at 10% 10%,
-        #eaf5ed 0%,
-        rgba(234, 245, 237, 0) 70%
-      );
+      background: radial-gradient(circle at 10% 10%,
+          #eaf5ed 0%,
+          rgba(234, 245, 237, 0) 70%);
       border-radius: 0 0 100% 0;
     }
 
@@ -188,11 +208,9 @@
       right: -8px;
       width: 130px;
       height: 130px;
-      background: radial-gradient(
-        circle at 90% 90%,
-        #eaf5ed 0%,
-        rgba(234, 245, 237, 0) 70%
-      );
+      background: radial-gradient(circle at 90% 90%,
+          #eaf5ed 0%,
+          rgba(234, 245, 237, 0) 70%);
       border-radius: 100% 0 0 0;
     }
 
@@ -234,7 +252,7 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -247,8 +265,7 @@
 
     .quick-nav-line {
       height: 1px;
-      flex: 1;
-      max-width: 110px;
+      width: 110px;
       background: #d6ead9;
     }
 
@@ -275,16 +292,16 @@
     }
 
     .quick-nav-badge i {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       line-height: 1;
       color: #1e6f43;
       flex-shrink: 0;
     }
 
     .quick-nav-title {
-      font-family: "Manrope", "DM Sans", sans-serif !important;
-      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
       color: #1a251e;
       margin: 0;
       letter-spacing: -0.02em;
@@ -294,66 +311,194 @@
 
     .quick-nav-title span {
       color: #1e6f43;
-      font-family: "Manrope", "DM Sans", sans-serif !important;
-      font-weight: 800;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-weight: 700;
     }
 
-    .quick-nav-subtitle {
-      max-width: 620px;
-      margin: 10px auto 0;
-      color: var(--dog-muted);
+    /* Quick Nav Search Input & Filter Pill Styling matching Food Page */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
       margin: 0;
     }
 
     .guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       width: 100%;
-      padding: 8px 14px 8px 8px;
+      padding: 9px 18px 9px 9px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-align: left;
       text-decoration: none;
+      font-family: inherit;
+      min-width: 0;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
         border-color 0.2s ease,
         background 0.2s ease;
-      min-width: 0;
       cursor: pointer;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item.active {
+    .guide-nav-item:hover {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
     .guide-nav-icon {
-      width: 36px;
-      height: 36px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.95rem;
+      font-size: 1.15rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
@@ -363,150 +508,26 @@
       line-height: 1;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item.active .guide-nav-icon {
+    .guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.86rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    /* Compact Search & Filter Bar (Matching cats/index.html) */
-    .dog-search-filter-wrap {
-      max-width: 1160px;
-      width: calc(100% - 48px);
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: nowrap;
-    }
-
-    .dog-search-bar {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px 10px 6px 20px;
-      box-shadow: 0 4px 16px rgba(35, 75, 45, 0.03);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .dog-search-bar:focus-within {
-      border-color: var(--green);
-      box-shadow: 0 6px 20px rgba(35, 75, 45, 0.08);
-    }
-
-    .dog-search-bar .search-icon {
-      color: var(--green);
-      font-size: 0.95rem;
-      margin-right: 10px;
-      flex-shrink: 0;
-    }
-
-    .training-search-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      outline: none;
-      background: transparent;
-      font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.92rem;
-      color: var(--ink);
-      padding: 6px 0;
-    }
-
-    .training-search-input::placeholder {
-      color: #8a9a90;
-    }
-
-    .search-clear-btn {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #eaf2e9;
-      border: none;
-      color: var(--green);
-      font-family: "DM Sans", sans-serif !important;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-      margin-left: 8px;
-      flex-shrink: 0;
-    }
-
-    .search-clear-btn:hover {
-      background: var(--green);
+    .guide-nav-item.active .guide-nav-label {
       color: #ffffff;
-    }
-
-    .search-clear-btn.visible {
-      display: inline-flex;
-    }
-
-    .dog-filter-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      background: #edf7f0;
-      border: 1px solid #cce4d2;
-      border-radius: 999px;
-      color: var(--green);
-      font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .dog-filter-btn:hover {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green);
-      box-shadow: 0 4px 14px rgba(35, 100, 55, 0.12);
-    }
-
-    .search-status-bar {
-      max-width: 1160px;
-      width: calc(100% - 48px);
-      margin: 0 auto 24px;
-      padding: 8px 18px;
-      background: #fafcf7;
-      border: 1px solid #e4ede6;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.84rem;
-      color: var(--dog-muted);
-    }
-
-    .results-count-text,
-    .results-count-text b {
-      font-family: "DM Sans", "Manrope", sans-serif !important;
-    }
-
-    .results-count-text b {
-      color: var(--green);
     }
 
     /* Empty Results State */
@@ -546,7 +567,7 @@
     /* ========================================================
        SECTION LAYOUT & DECORATIVE HEADINGS (Matching cats/index.html)
        ======================================================== */
-    main > .section {
+    main>.section {
       padding-block: 34px 40px;
     }
 
@@ -763,8 +784,8 @@
       padding: 26px 24px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
+      text-align: center;
       height: 100%;
       min-width: 0;
       position: relative;
@@ -783,10 +804,15 @@
 
     .training-card-header {
       display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 14px;
       width: 100%;
       margin-bottom: 14px;
+    }
+
+    .training-card-header h3 {
+      width: 100%;
     }
 
     .training-card-icon,
@@ -813,6 +839,16 @@
       margin-bottom: 14px;
     }
 
+    #section-tips .tip-item-card {
+      align-items: center;
+      text-align: center;
+    }
+
+    #section-tips .tip-item-content {
+      width: 100%;
+      text-align: center;
+    }
+
     .training-card h3,
     .tip-item-content h3 {
       font-size: 1.15rem;
@@ -827,7 +863,7 @@
       margin-bottom: 10px;
     }
 
-    .training-card > p,
+    .training-card>p,
     .tip-item-content p {
       font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.9rem;
@@ -836,56 +872,15 @@
       margin: 0 0 16px;
     }
 
-    .training-card > p:last-child,
+    .training-card>p:last-child,
     .tip-item-content p {
       margin-bottom: 0;
     }
 
-    .training-card > p strong {
+    .training-card>p strong {
       font-family: "DM Sans", "Manrope", sans-serif !important;
       color: var(--ink);
       font-weight: 700;
-    }
-
-    /* Inline Context Reminder & Tip Note (Clean Hairline Divider — No Nested Card) */
-    .card-tip-box,
-    .card-approach-box {
-      width: 100%;
-      margin-top: auto;
-      padding: 14px 0 0;
-      background: transparent;
-      border: none;
-      border-top: 1px solid var(--line);
-      border-radius: 0;
-      font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: #45574c;
-      text-align: left;
-    }
-
-    .card-tip-box strong,
-    .card-approach-box strong {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-bottom: 4px;
-      font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: var(--green);
-    }
-
-    .card-tip-box strong::before,
-    .card-approach-box strong::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      flex-shrink: 0;
     }
 
     /* ========================================================
@@ -906,12 +901,42 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
+      object-position: center 50%;
       transition: transform 0.35s ease;
+    }
+
+    #section-leash .section-banner-photo img,
+    #section-social .section-banner-photo img {
+      object-position: center 65%;
     }
 
     .section-banner-photo:hover img {
       transform: scale(1.03);
+    }
+
+    #section-puppy .section-feature-layout,
+    #section-leash .section-feature-layout,
+    #section-social .section-feature-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      align-items: start;
+      gap: 24px;
+    }
+
+    #section-puppy .section-banner-photo,
+    #section-leash .section-banner-photo,
+    #section-social .section-banner-photo {
+      max-width: 260px;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+    }
+
+    #section-puppy .training-grid-3,
+    #section-leash .training-grid-3,
+    #section-social .training-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 0;
     }
 
     .banner-badge {
@@ -1244,7 +1269,7 @@
       text-align: left !important;
     }
 
-    .cta > div > p {
+    .cta>div>p {
       text-align: left !important;
       font-family: "DM Sans", "Manrope", sans-serif !important;
     }
@@ -1278,13 +1303,29 @@
     /* ========================================================
        RESPONSIVE BREAKPOINTS
        ======================================================== */
-    @media (max-width: 1024px) {
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 820px) {
       .guides-nav-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 960px) {
+      #dog-training-hero {
+        min-height: auto;
+        padding-block: 32px 44px;
+      }
+
+      #dog-training-hero .hero-photo {
+        height: 300px;
+      }
+
       .training-grid-3,
       .tips-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1295,14 +1336,6 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .dog-search-filter-wrap {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .dog-filter-btn {
-        width: 100%;
-      }
     }
 
     @media (max-width: 768px) {
@@ -1377,17 +1410,56 @@
       .quick-nav-line {
         max-width: 56px;
       }
+
+      #section-puppy .section-feature-layout,
+      #section-leash .section-feature-layout,
+      #section-social .section-feature-layout {
+        grid-template-columns: 1fr;
+      }
+
+      #section-puppy .section-banner-photo,
+      #section-leash .section-banner-photo,
+      #section-social .section-banner-photo {
+        justify-self: center;
+      }
+
+      #section-puppy .training-grid-3,
+      #section-leash .training-grid-3,
+      #section-social .training-grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 640px) {
-      main > .section {
+      main>.section {
         padding-block: 26px 30px;
       }
 
       .guides-nav-strip {
         width: calc(100% - 32px);
-        padding: 24px 18px 22px;
+        padding: 26px 16px;
         border-radius: 24px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
       }
 
       .guides-nav-grid {
@@ -1395,8 +1467,6 @@
         gap: 10px;
       }
 
-      .dog-search-filter-wrap,
-      .search-status-bar,
       .no-results-box {
         width: calc(100% - 32px);
       }
@@ -1442,6 +1512,7 @@
         width: 100%;
       }
     }
+
   </style>
 </head>
 
@@ -1457,14 +1528,17 @@
          ======================================================== -->
     <section class="hero section-wrap" id="dog-training-hero">
       <div class="hero-copy">
-        <div class="dog-badge-strip">🐾 PetSathi • Canine Training & Behaviour Guide</div>
+        <div class="dog-badge-strip"><i class="fa-solid fa-paw" aria-hidden="true"></i> PetSathi • Canine Training &amp;
+          Behaviour Guide</div>
         <h1>Train Better, <em>Live Happier!</em></h1>
         <p>
           Build a stronger bond with your dog through positive training, clear communication, and consistent practice.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#training-search-filter" id="hero-cta-training">Explore Training Guide ↓</a>
-          <a class="button button-outline" href="#faq-section" id="hero-cta-faq">Training FAQs ↗</a>
+          <a class="button" href="#training-search-filter" id="hero-cta-training">Explore Training Guide <i
+              class="fa fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="#faq-section" id="hero-cta-faq">Training FAQs </a>
         </div>
         <div class="hero-note">♥ &nbsp; Dedicated to happy paws, calm minds, and lifelong canine friendship.</div>
       </div>
@@ -1475,19 +1549,21 @@
           alt="Attentive dog focused on trainer during positive reinforcement training" class="hero-photo"
           id="hero-dog-image">
         <div class="floating-card card-top">
-          🐕 <span><b>Positive Reinforcement</b><small>Reward good behaviour</small></span>
+          <i class="fa-solid fa-dog" aria-hidden="true"></i>
+          <span><b>Positive Reinforcement</b><small>Reward good behaviour</small></span>
         </div>
         <div class="floating-card card-bottom">
-          🤝 <span><b>Lifelong Bond</b><small>Trust & clear communication</small></span>
+          <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+          <span><b>Lifelong Bond</b><small>Trust &amp; clear communication</small></span>
         </div>
       </div>
     </section>
 
     <!-- ========================================================
-         SECTION 2: QUICK NAVIGATION & SEARCH (Matching cats/index.html)
+         SECTION 2: QUICK NAVIGATION & FILTER (Matching Dog Food Page)
          ======================================================== -->
     <div id="training-search-filter" aria-label="Search and Filter Training Topics">
-      <div class="guides-nav-strip">
+      <div class="guides-nav-strip" id="filter-controls-area">
         <div class="quick-nav-decor decor-top-left" aria-hidden="true">
           <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
           <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
@@ -1502,80 +1578,70 @@
           <div class="quick-nav-eyebrow-wrap">
             <span class="quick-nav-line"></span>
             <div class="quick-nav-badge">
-              <i class="fa-regular fa-compass" aria-hidden="true"></i>
-              <span>QUICK NAVIGATION</span>
+              <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
             </div>
             <span class="quick-nav-line"></span>
           </div>
-          <h3 class="quick-nav-title">Explore <span>Dog Training Guides</span></h3>
-          <p class="quick-nav-subtitle">
-            Search by command, behaviour challenge, puppy skill, or filter by category to find instant practical advice.
-          </p>
+          <h3 class="quick-nav-title">Explore Canine <span>Training &amp; Behaviour Guide</span></h3>
         </div>
 
-        <!-- Quick Navigation Filter Pills (7 required categories + All) -->
+        <!-- Search Input & Reset Controls matching Food Reference Design -->
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="training-search-input" class="guides-nav-search-input"
+                placeholder="Search topics (e.g., sit, barking, leash pulling, puppy, crate)..."
+                aria-label="Search dog training topics, commands, and behaviour tips" autocomplete="off">
+              <button type="button" id="search-clear-btn" class="guides-nav-clear-btn" aria-label="Clear search input">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" id="reset-filters-btn" class="guides-nav-reset-btn"
+              aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Quick Navigation Filter Pills matching Food Reference Design -->
         <div class="guides-nav-grid" role="group" aria-label="Filter topics by category">
-          <button type="button" class="guide-nav-item filter-pill active" data-category="all">
-            <span class="guide-nav-icon"><i class="fa-solid fa-border-all" aria-hidden="true"></i></span>
+          <button type="button" class="guide-nav-item filter-pill active" data-category="all" aria-pressed="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
             <span class="guide-nav-label">All Topics</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="behaviour">
+          <button type="button" class="guide-nav-item filter-pill" data-category="behaviour" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Dog Behaviour</span>
+            <span class="guide-nav-label">Behaviour</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="basic">
+          <button type="button" class="guide-nav-item filter-pill" data-category="basic" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Basic Training</span>
+            <span class="guide-nav-label">Basics</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="puppy">
-            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Puppy Training</span>
-          </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="house">
+          <button type="button" class="guide-nav-item filter-pill" data-category="house" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">House Training</span>
+            <span class="guide-nav-label">House</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="leash">
+          <button type="button" class="guide-nav-item filter-pill" data-category="leash" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Leash Training</span>
+            <span class="guide-nav-label">Leash</span>
           </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="problems">
+          <button type="button" class="guide-nav-item filter-pill" data-category="problems" aria-pressed="false">
             <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Behavioural Problems</span>
-          </button>
-          <button type="button" class="guide-nav-item filter-pill" data-category="advanced">
-            <span class="guide-nav-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
-            <span class="guide-nav-label">Advanced Training</span>
+            <span class="guide-nav-label">Problems</span>
           </button>
         </div>
-      </div>
-
-      <!-- Compact Search & Reset Row (Matching cats/index.html) -->
-      <div class="dog-search-filter-wrap">
-        <div class="dog-search-bar">
-          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-          <input type="search" id="training-search-input" class="training-search-input"
-            placeholder="Search topics (e.g., sit, barking, leash pulling, puppy, crate)..."
-            aria-label="Search dog training topics, commands, and behaviour tips">
-          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="Clear search input">×</button>
-        </div>
-        <button type="button" class="dog-filter-btn" id="reset-all-btn">
-          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset Filters
-        </button>
-      </div>
-
-      <!-- Live Results Count -->
-      <div class="search-status-bar">
-        <span class="results-count-text" id="results-count-text" aria-live="polite">
-          Showing all <b>67</b> training topics & insights
-        </span>
       </div>
 
       <!-- Empty Results Message -->
       <div class="no-results-box" id="no-results-box" role="status" aria-live="polite">
         <i class="fa-solid fa-paw no-results-icon" aria-hidden="true"></i>
         <h3>No training topics found</h3>
-        <p>We couldn't find any training cards matching your search query. Try typing another keyword (like "stay", "chewing", or "leash") or reset your filters.</p>
+        <p>We couldn't find any training cards matching your search query. Try typing another keyword (like "stay",
+          "chewing", or "leash") or reset your filters.</p>
         <button type="button" class="button button-small" id="no-results-reset-btn">Reset All Filters</button>
       </div>
     </div>
@@ -1585,13 +1651,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-behaviour" data-section-category="behaviour">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -1600,9 +1670,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-eye"></i> Canine Communication</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Understanding <em>Dog Behaviour</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Understanding <em>Dog Behaviour</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Dogs communicate continuously through body postures, vocalizations, and facial expressions. Always interpret signals together within their full environmental context rather than relying on one isolated sign.
+            Dogs communicate continuously through body postures, vocalizations, and facial expressions. Always interpret
+            signals together within their full environmental context rather than relying on one isolated sign.
           </p>
         </div>
       </div>
@@ -1615,13 +1688,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
             <h3>Body Language</h3>
           </div>
-          <p>
-            Whole-body posture reveals genuine emotional state: a soft, loose spine indicates comfort, while stiff, forward-pitched stance signals high arousal or vigilance.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Always observe your dog's complete posture—from snout to tail tip—before deciding how they feel.
-          </div>
+          <p>Read posture and tension together to understand your dog's emotional state.</p>
         </article>
 
         <!-- 2. Tail Movements -->
@@ -1631,13 +1698,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-shield-dog" aria-hidden="true"></i></span>
             <h3>Tail Movements</h3>
           </div>
-          <p>
-            A wag does not always mean friendliness. Low, sweeping wags indicate relaxed appeasement, whereas a high, rigid, vibrating tail signals alert tension.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Note wag speed and height: broad hip-swaying wags indicate genuine joy, while stiff tips require caution.
-          </div>
+          <p>Tail height, speed, and stiffness reveal more than wagging alone.</p>
         </article>
 
         <!-- 3. Ear Positions -->
@@ -1647,13 +1708,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i></span>
             <h3>Ear Positions</h3>
           </div>
-          <p>
-            Naturally positioned ears reflect calm. Pinned-back flat ears convey fear or submissive appeasement, while upright pricked ears display keen curiosity or focus.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Account for breed anatomy; floppy-eared dogs shift the base of their ears rather than the tips.
-          </div>
+          <p>Ear positions can signal comfort, fear, curiosity, or focus.</p>
         </article>
 
         <!-- 4. Barking and Whining -->
@@ -1663,13 +1718,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
             <h3>Barking and Whining</h3>
           </div>
-          <p>
-            Vocal pitch conveys intent: high-pitched staccato barks indicate playful excitement, rhythmic low barks sound an alert, and continuous whining signals distress.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Identify the trigger behind vocalizations instead of shouting, which dogs often interpret as joining in.
-          </div>
+          <p>Pitch and rhythm can distinguish play, alerts, demands, and distress.</p>
         </article>
 
         <!-- 5. Playful Behaviour -->
@@ -1679,13 +1728,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-baseball" aria-hidden="true"></i></span>
             <h3>Playful Behaviour</h3>
           </div>
-          <p>
-            Classic play bows (front chest down, rear in the air), exaggerated bouncy movements, and reciprocal chasing indicate healthy, mutual canine socialization.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Healthy play features frequent natural pauses where both dogs take brief 3-second breathers.
-          </div>
+          <p>Play bows, bouncy movement, and turn-taking often signal friendly play.</p>
         </article>
 
         <!-- 6. Fear and Anxiety -->
@@ -1695,13 +1738,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-heart-crack" aria-hidden="true"></i></span>
             <h3>Fear and Anxiety</h3>
           </div>
-          <p>
-            Subtle early stress markers include lip licking, yawning when not tired, showing the whites of eyes (whale eye), low body carriage, and avoidance.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            When stress signals appear, increase distance from the perceived trigger immediately to prevent panic.
-          </div>
+          <p>Lip licking, yawning, whale eye, and avoidance can signal stress.</p>
         </article>
 
         <!-- 7. Aggressive Behaviour -->
@@ -1711,13 +1748,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
             <h3>Aggressive Behaviour</h3>
           </div>
-          <p>
-            Hard stares, sudden freezing, lip curling, and low growls are distance-increasing warnings that a dog feels overwhelmed and urgently needs physical space.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Never punish a growl; growling is vital communication that prevents escalation to snapping or biting.
-          </div>
+          <p>Staring, freezing, growling, or lunging can signal distress; give your dog space.</p>
         </article>
 
         <!-- 8. Understanding Dog Communication -->
@@ -1727,13 +1758,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
             <h3>Understanding Dog Communication</h3>
           </div>
-          <p>
-            Canine language is rich and composite. Accurate interpretation requires evaluating the environment, your dog's baseline temperament, and multiple simultaneous signals.
-          </p>
-          <div class="card-tip-box">
-            <strong>Context Reminder</strong>
-            Recognize that a dog in a noisy clinic expresses stress differently than in a quiet living room.
-          </div>
+          <p>Consider the setting, your dog's baseline, and several signals together.</p>
         </article>
       </div>
     </section>
@@ -1743,13 +1768,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-basic" data-section-category="basic">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -1758,9 +1787,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-award"></i> Core Commands</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Basic Obedience <em>Training</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Basic
+            Obedience <em>Training</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Mastering essential obedience commands establishes reliable communication, keeps your dog safe in public spaces, and builds everyday impulse control.
+            Mastering essential obedience commands establishes reliable communication, keeps your dog safe in public
+            spaces, and builds everyday impulse control.
           </p>
         </div>
       </div>
@@ -1773,13 +1805,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
             <h3>Sit Command</h3>
           </div>
-          <p>
-            The fundamental cornerstone cue that teaches polite patience before mealtimes, door greetings, and street crossings.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            Hold a treat right by their nose and sweep it gently backwards over their head; reward the instant their rump touches the floor.
-          </div>
+          <p>Teach polite pauses before meals, greetings, and street crossings.</p>
         </article>
 
         <!-- 2. Stay Command -->
@@ -1789,29 +1815,18 @@
             <span class="training-card-icon"><i class="fa-solid fa-hand" aria-hidden="true"></i></span>
             <h3>Stay Command</h3>
           </div>
-          <p>
-            Keeps your dog safely in place until released, preventing bolting through open front doors and kitchen gates.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            Build duration before adding distance. Return to reward while they are still stationary instead of calling them out of position.
-          </div>
+          <p>Build a reliable pause to prevent bolting through doors or gates.</p>
         </article>
 
         <!-- 3. Come Command -->
         <article class="training-card" data-category="basic" data-title="Come Command"
           data-keywords="come command recall safety emergency return outdoor praise">
           <div class="training-card-header">
-            <span class="training-card-icon"><i class="fa-solid fa-person-walking-arrow-right" aria-hidden="true"></i></span>
+            <span class="training-card-icon"><i class="fa-solid fa-person-walking-arrow-right"
+                aria-hidden="true"></i></span>
             <h3>Come Command</h3>
           </div>
-          <p>
-            The life-saving recall command ensuring your dog returns immediately when called outdoors or near busy streets.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            Always make recall a joyous celebration with high-value treats; never call your dog to you to scold, bathe, or clip nails.
-          </div>
+          <p>Practice recall so your dog returns when called, especially outdoors.</p>
         </article>
 
         <!-- 4. Down Command -->
@@ -1821,13 +1836,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>
             <h3>Down Command</h3>
           </div>
-          <p>
-            A calm, settled resting position ideal for dining patios, family living rooms, and veterinary waiting rooms.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            From a sit, lure a treat from their nose straight down between front paws and slide it forward along the floor in an 'L' shape.
-          </div>
+          <p>Teach a calm resting position for home, patios, and waiting rooms.</p>
         </article>
 
         <!-- 5. Leave It Command -->
@@ -1837,13 +1846,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-ban" aria-hidden="true"></i></span>
             <h3>Leave It Command</h3>
           </div>
-          <p>
-            Protects your dog from ingesting dropped medications, chicken bones, chocolate, or hazardous street trash.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            Present a closed fist with a treat; the second your dog pulls their nose back from the fist, reward from your other hand.
-          </div>
+          <p>Help your dog avoid dropped food, medications, and street hazards.</p>
         </article>
 
         <!-- 6. Heel Command -->
@@ -1853,13 +1856,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
             <h3>Heel Command</h3>
           </div>
-          <p>
-            Guides your dog to walk attentively beside your leg, making navigation through busy sidewalks and tight corridors effortless.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            Hold pea-sized treats at your hip seam, rewarding every 2–3 strides whenever their shoulder aligns comfortably with your knee.
-          </div>
+          <p>Encourage your dog to walk attentively beside you.</p>
         </article>
 
         <!-- 7. Wait Command -->
@@ -1869,13 +1866,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-pause" aria-hidden="true"></i></span>
             <h3>Wait Command</h3>
           </div>
-          <p>
-            A polite momentary boundary pause before stepping through car doors, crossing street curbs, or eating meals.
-          </p>
-          <div class="card-tip-box">
-            <strong>Beginner Training Tip</strong>
-            Hold your open flat palm out and say "Wait". Open the door an inch; if they move, close it gently, releasing with an upbeat "Free!".
-          </div>
+          <p>Practice pausing at doors, curbs, and before meals.</p>
         </article>
       </div>
     </section>
@@ -1885,13 +1876,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-puppy" data-section-category="puppy">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -1900,20 +1895,24 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-paw"></i> Young Paws Foundation</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Puppy Training <em>Basics</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Puppy
+            Training <em>Basics</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            The first 16 weeks of puppyhood shape lifelong behavior. Guide your young pup with gentle structure, positive associations, and predictable daily routines.
+            The first 16 weeks of puppyhood shape lifelong behavior. Guide your young pup with gentle structure,
+            positive associations, and predictable daily routines.
           </p>
         </div>
       </div>
 
-      <div class="section-banner-photo">
-        <span class="banner-badge"><i class="fa-solid fa-shield-dog"></i> Early Learning Period</span>
-        <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=800&q=85"
-          alt="Golden retriever puppy sitting alertly outdoors during early training" loading="lazy">
-      </div>
+      <div class="section-feature-layout">
+        <div class="section-banner-photo">
+          <span class="banner-badge"><i class="fa-solid fa-shield-dog"></i> Early Learning Period</span>
+          <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=800&q=85"
+            alt="Golden retriever puppy sitting alertly outdoors during early training" loading="lazy">
+        </div>
 
-      <div class="training-grid-3">
+        <div class="training-grid-3">
         <!-- 1. Early Socialisation -->
         <article class="training-card" data-category="puppy" data-title="Early Socialisation"
           data-keywords="early socialisation puppy 8 16 weeks sounds surfaces people novel vaccinated dogs">
@@ -1921,13 +1920,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
             <h3>Early Socialisation</h3>
           </div>
-          <p>
-            Safely introduce your pup to diverse surfaces, household noises, different people, and calm vaccinated dogs during the critical 8–16 week developmental window.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            Prioritize positive quality over overwhelming quantity. Always allow the pup to retreat if they feel unsure.
-          </div>
+          <p>Introduce puppies to people, sounds, surfaces, and vaccinated dogs gradually.</p>
         </article>
 
         <!-- 2. Name Recognition -->
@@ -1937,13 +1930,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
             <h3>Name Recognition</h3>
           </div>
-          <p>
-            Teach your puppy that hearing their name predicts good things. Build an immediate reflex for joyful eye contact whenever you speak their name.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            Play the 'Name Game': say their name once in a happy tone, and immediately mark with a treat the second their eyes meet yours.
-          </div>
+          <p>Pair your puppy's name with rewards to build quick, happy attention.</p>
         </article>
 
         <!-- 3. Basic Commands for Puppies -->
@@ -1953,13 +1940,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
             <h3>Basic Commands</h3>
           </div>
-          <p>
-            Introduce gentle foundational cues like sit, look, and hand touch in micro-sessions lasting 2 to 3 minutes, using portions of their daily kibble as rewards.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            Puppies have tiny attention spans; train right before meals when their focus and food motivation are highest.
-          </div>
+          <p>Teach simple cues in short, reward-based sessions.</p>
         </article>
 
         <!-- 4. Potty Training -->
@@ -1969,13 +1950,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></span>
             <h3>Potty Training</h3>
           </div>
-          <p>
-            Take puppies to their designated outdoor spot every 2 hours, immediately after waking, eating, drinking, or vigorous play sessions.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            Praise and treat warmly outside the exact moment they finish, never inside after they return indoors.
-          </div>
+          <p>Take puppies outside after waking, meals, drinks, and active play.</p>
         </article>
 
         <!-- 5. Crate Training -->
@@ -1985,13 +1960,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-house-chimney-window" aria-hidden="true"></i></span>
             <h3>Crate Training</h3>
           </div>
-          <p>
-            Establish the crate as a secure, restful sleeping den where your pup relaxes with comfortable bedding and safe chew toys.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            Never use the crate as punishment; feed regular meals inside with the door open to foster positive associations.
-          </div>
+          <p>Make the crate a comfortable, secure place to rest.</p>
         </article>
 
         <!-- 6. Bite Inhibition -->
@@ -2001,13 +1970,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-tooth" aria-hidden="true"></i></span>
             <h3>Bite Inhibition</h3>
           </div>
-          <p>
-            Puppies explore the world with needle-sharp teeth. Teach soft-mouth control by promptly redirecting mouthiness onto durable rubber toys.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            If teeth touch human skin, give a gentle high-pitched 'Ouch!' and pause play for 10 seconds so they learn biting stops fun.
-          </div>
+          <p>Redirect puppy mouthing to safe chew toys and pause play for hard bites.</p>
         </article>
 
         <!-- 7. Leash Introduction -->
@@ -2017,14 +1980,9 @@
             <span class="training-card-icon"><i class="fa-solid fa-link" aria-hidden="true"></i></span>
             <h3>Leash Introduction</h3>
           </div>
-          <p>
-            Let puppies wear a lightweight harness indoors and drag a light leash around during supervised play to normalize the sensation before outdoor walks.
-          </p>
-          <div class="card-tip-box">
-            <strong>Puppy Tip</strong>
-            Pair clip-on moments with a tasty treat so putting on equipment always predicts fun adventures.
-          </div>
+          <p>Introduce a harness and leash indoors through supervised, positive practice.</p>
         </article>
+        </div>
       </div>
     </section>
 
@@ -2033,13 +1991,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-house" data-section-category="house">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2048,9 +2010,13 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-house-chimney"></i> Clean & Harmonious Living</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> House <em>Training</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> House
+            <em>Training</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
           <p>
-            Establish clean habits and calm indoor manners through structured schedules, safe boundary setting, and proactive reinforcement.
+            Establish clean habits and calm indoor manners through structured schedules, safe boundary setting, and
+            proactive reinforcement.
           </p>
         </div>
       </div>
@@ -2063,13 +2029,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
             <h3>Potty Training Routine</h3>
           </div>
-          <p>
-            Designate a specific outdoor bathroom spot and escort your dog there on leash on a dependable schedule to reinforce biological habits.
-          </p>
-          <div class="card-tip-box">
-            <strong>Positive Advice</strong>
-            Clean indoor accidents with enzymatic cleaners to eliminate lingering scent markers that tempt repeat visits.
-          </div>
+          <p>Use a consistent outdoor bathroom spot and schedule.</p>
         </article>
 
         <!-- 2. Creating a Daily Routine -->
@@ -2079,13 +2039,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span>
             <h3>Creating a Daily Routine</h3>
           </div>
-          <p>
-            Synchronize regular mealtimes, morning walks, interactive play, and evening wind-down periods to give your dog predictable comfort.
-          </p>
-          <div class="card-tip-box">
-            <strong>Positive Advice</strong>
-            Predictable daily feeding schedules produce predictable bathroom schedules, making house training significantly easier.
-          </div>
+          <p>Keep meals, walks, play, and rest on a predictable schedule.</p>
         </article>
 
         <!-- 3. Indoor Behaviour -->
@@ -2095,13 +2049,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-couch" aria-hidden="true"></i></span>
             <h3>Indoor Behaviour</h3>
           </div>
-          <p>
-            Establish a dedicated 'place' mat or dog bed in living areas where your companion can settle calmly while remaining close to the family.
-          </p>
-          <div class="card-tip-box">
-            <strong>Positive Advice</strong>
-            Teach a 'Go to Mat' cue with treats so your dog has an enjoyable default spot during busy dinner prep or guest visits.
-          </div>
+          <p>Teach your dog to settle calmly on a mat or bed.</p>
         </article>
 
         <!-- 4. Preventing Furniture Chewing -->
@@ -2111,13 +2059,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-bone" aria-hidden="true"></i></span>
             <h3>Preventing Furniture Chewing</h3>
           </div>
-          <p>
-            Chewing is a natural biological need for dogs. Provide rotating durable puzzle toys and safe chew sticks to protect household furniture.
-          </p>
-          <div class="card-tip-box">
-            <strong>Positive Advice</strong>
-            Keep chewable shoes and remote controls out of reach, and supply frozen peanut butter Kongs to occupy active jaws.
-          </div>
+          <p>Offer durable, safe chew toys to protect furniture.</p>
         </article>
 
         <!-- 5. Teaching Boundaries -->
@@ -2127,13 +2069,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></span>
             <h3>Teaching Boundaries</h3>
           </div>
-          <p>
-            Use temporary baby gates and positive zone training to designate pet-safe rooms and establish off-limits areas like kitchen counters.
-          </p>
-          <div class="card-tip-box">
-            <strong>Positive Advice</strong>
-            Reward your dog handsomely whenever they choose to wait patiently outside the kitchen threshold while you cook.
-          </div>
+          <p>Use positive training and gates to create safe household boundaries.</p>
         </article>
 
         <!-- 6. Rewarding Good Behaviour -->
@@ -2143,13 +2079,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
             <h3>Rewarding Good Behaviour</h3>
           </div>
-          <p>
-            Practice 'catching your dog being good'. Calmly drop a treat between their front paws when they voluntarily choose to rest quietly.
-          </p>
-          <div class="card-tip-box">
-            <strong>Positive Advice</strong>
-            Dogs repeat what is rewarded; noticing calm relaxation teaches your dog that peaceful behavior earns wonderful attention.
-          </div>
+          <p>Reward calm choices as soon as you notice them.</p>
         </article>
       </div>
     </section>
@@ -2159,13 +2089,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-leash" data-section-category="leash">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2174,20 +2108,24 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-route"></i> Relaxed Outings</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Leash Training & <em>Walking Manners</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Leash
+            Training & <em>Walking Manners</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Transform stressful pulling into enjoyable neighborhood strolls. Learn how to foster loose-leash walking, outdoor focus, and respectful greeting etiquette.
+            Transform stressful pulling into enjoyable neighborhood strolls. Learn how to foster loose-leash walking,
+            outdoor focus, and respectful greeting etiquette.
           </p>
         </div>
       </div>
 
-      <div class="section-banner-photo">
-        <span class="banner-badge"><i class="fa-solid fa-person-walking"></i> Outdoor Harmony</span>
-        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85"
-          alt="Dog walking peacefully on a loose leash along a scenic nature path" loading="lazy">
-      </div>
+      <div class="section-feature-layout">
+        <div class="section-banner-photo">
+          <span class="banner-badge"><i class="fa-solid fa-person-walking"></i> Outdoor Harmony</span>
+          <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=85"
+            alt="Dog walking peacefully on a loose leash along a scenic nature path" loading="lazy">
+        </div>
 
-      <div class="training-grid-3">
+        <div class="training-grid-3">
         <!-- 1. Introducing a Leash -->
         <article class="training-card" data-category="leash" data-title="Introducing a Leash"
           data-keywords="introducing a leash harness equipment indoor positive associations treats">
@@ -2195,13 +2133,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-vest" aria-hidden="true"></i></span>
             <h3>Introducing a Leash</h3>
           </div>
-          <p>
-            Pair your leash and ergonomic Y-shaped harness with delicious treats inside the house so wearing equipment always predicts fun, rewarding walks.
-          </p>
-          <div class="card-tip-box">
-            <strong>Walking Tip</strong>
-            Avoid neck-straining choke chains; a padded front-clip harness gently discourages pulling without compressing the trachea.
-          </div>
+          <p>Pair a well-fitted harness and leash with treats and positive experiences.</p>
         </article>
 
         <!-- 2. Walking Without Pulling -->
@@ -2211,13 +2143,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-anchor" aria-hidden="true"></i></span>
             <h3>Walking Without Pulling</h3>
           </div>
-          <p>
-            Master the 'Be a Tree' principle: the instant the leash tightens, stop moving forward completely until your dog turns and creates slack.
-          </p>
-          <div class="card-tip-box">
-            <strong>Walking Tip</strong>
-            Moving forward is the ultimate reward for dogs; never let pulling succeed in getting them to a smell.
-          </div>
+          <p>Stop when the leash tightens; move on when it slackens.</p>
         </article>
 
         <!-- 3. Loose-Leash Walking -->
@@ -2227,13 +2153,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-route" aria-hidden="true"></i></span>
             <h3>Loose-Leash Walking</h3>
           </div>
-          <p>
-            Keep a relaxed 'J' loop in your leash by frequently rewarding attention and proximity near your leg with high-value treats while moving.
-          </p>
-          <div class="card-tip-box">
-            <strong>Walking Tip</strong>
-            Reward right at your pant seam so your dog associates walking close to your side with frequent treat drops.
-          </div>
+          <p>Reward attention and proximity while keeping the leash relaxed.</p>
         </article>
 
         <!-- 4. Following Commands Outdoors -->
@@ -2243,13 +2163,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
             <h3>Following Commands Outdoors</h3>
           </div>
-          <p>
-            Generalize your basic cues by practicing sits and focus pauses amidst outdoor scents, passing strollers, and gentle neighborhood breezes.
-          </p>
-          <div class="card-tip-box">
-            <strong>Walking Tip</strong>
-            Step up the treat value outdoors: upgrade from dry biscuits to roast chicken or cheese to compete with outdoor smells.
-          </div>
+          <p>Practice familiar cues around manageable outdoor distractions.</p>
         </article>
 
         <!-- 5. Greeting Other Dogs -->
@@ -2259,13 +2173,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
             <h3>Greeting Other Dogs</h3>
           </div>
-          <p>
-            Follow the 3-second greeting rule: allow a brief 3-second curved sniff greeting, then cheerfully call your dog along before tension can build.
-          </p>
-          <div class="card-tip-box">
-            <strong>Walking Tip</strong>
-            Never force on-leash greetings with oncoming dogs; ask the other owner first and respect dogs that prefer space.
-          </div>
+          <p>Keep greetings brief, curved, and relaxed; move on before tension builds.</p>
         </article>
 
         <!-- 6. Walking Etiquette -->
@@ -2275,29 +2183,28 @@
             <span class="training-card-icon"><i class="fa-solid fa-signs-post" aria-hidden="true"></i></span>
             <h3>Walking Etiquette</h3>
           </div>
-          <p>
-            Be a considerate neighbor: always pack waste bags, keep off private lawns, and give wide clearance to dogs wearing yellow ribbons.
-          </p>
-          <div class="card-tip-box">
-            <strong>Walking Tip</strong>
-            A yellow ribbon or bandana indicates a dog that needs space due to medical recovery, fear, or training.
-          </div>
+          <p>Carry waste bags, respect lawns, and give dogs space.</p>
         </article>
+        </div>
       </div>
     </section>
 
     <!-- ========================================================
          SECTION 8: POSITIVE REINFORCEMENT TRAINING
          ======================================================== -->
-    <section class="section section-wrap" id="section-reinforcement">
+    <section class="section section-wrap training-section" id="section-reinforcement" data-section-category="basic">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2306,9 +2213,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-heart"></i> Science-Based Methodology</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Positive Reinforcement <em>Training</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Positive Reinforcement <em>Training</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Modern behavioural science proves dogs learn faster and retain habits longer when rewarded for desirable actions rather than punished for mistakes.
+            Modern behavioural science proves dogs learn faster and retain habits longer when rewarded for desirable
+            actions rather than punished for mistakes.
           </p>
         </div>
       </div>
@@ -2342,7 +2252,8 @@
             <span class="cycle-step-badge">3</span>
             <i class="fa-solid fa-cookie-bite cycle-step-icon" aria-hidden="true"></i>
             <h4>Reward Delivered</h4>
-            <p>Your dog receives an appropriate reward (a pea-sized treat, favourite toy, or joyful affection) within 1–2 seconds.</p>
+            <p>Your dog receives an appropriate reward (a pea-sized treat, favourite toy, or joyful affection) within
+              1–2 seconds.</p>
           </div>
 
           <!-- Step 4 -->
@@ -2350,7 +2261,8 @@
             <span class="cycle-step-badge">4</span>
             <i class="fa-solid fa-arrows-spin cycle-step-icon" aria-hidden="true"></i>
             <h4>Repetition Builds Habit</h4>
-            <p>Repetition strengthens neural pathways, transforming conscious choices into automatic lifelong good habits.</p>
+            <p>Repetition strengthens neural pathways, transforming conscious choices into automatic lifelong good
+              habits.</p>
           </div>
         </div>
       </div>
@@ -2364,9 +2276,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-gift" aria-hidden="true"></i></span>
             <h3>Reward-Based Training</h3>
           </div>
-          <p>
-            Utilizes your dog's natural motivations—food, toys, sniffing freedom, and social praise—to create an enthusiastic, willing partner in learning.
-          </p>
+          <p>Reward desired choices with food, play, freedom, or praise.</p>
         </article>
 
         <!-- 2. Treat Training -->
@@ -2376,9 +2286,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-bone" aria-hidden="true"></i></span>
             <h3>Treat Training</h3>
           </div>
-          <p>
-            Use pea-sized, fragrant treats (like freeze-dried liver or cheese) to keep calorie intake low while maintaining high training focus and drive.
-          </p>
+          <p>Use small, high-value treats to reward focus without excess calories.</p>
         </article>
 
         <!-- 3. Verbal Praise -->
@@ -2388,9 +2296,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>
             <h3>Verbal Praise</h3>
           </div>
-          <p>
-            A cheerful, sincere marker word like "Yes!" or "Good dog!" clearly communicates approval and releases feel-good dopamine in your dog's brain.
-          </p>
+          <p>Use a cheerful, consistent marker such as 'Yes!' to reward success.</p>
         </article>
 
         <!-- 4. Clicker Training -->
@@ -2400,9 +2306,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-hand-pointer" aria-hidden="true"></i></span>
             <h3>Clicker Training</h3>
           </div>
-          <p>
-            A clicker provides an unmistakable mechanical sound that marks the precise split-second your dog executes a skill, speeding up learning dramatically.
-          </p>
+          <p>Mark the exact moment your dog performs the desired behaviour.</p>
         </article>
 
         <!-- 5. Consistency and Patience -->
@@ -2412,9 +2316,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
             <h3>Consistency and Patience</h3>
           </div>
-          <p>
-            Ensure every family member uses identical verbal cues and household rules to prevent frustrating confusion and foster steady learning.
-          </p>
+          <p>Use the same cues and household rules across the family.</p>
         </article>
 
         <!-- 6. Building Good Habits -->
@@ -2424,9 +2326,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i></span>
             <h3>Building Good Habits</h3>
           </div>
-          <p>
-            Once a cue is 85% reliable, fade constant treats into a variable schedule of surprise rewards, verbal affection, and real-life privileges.
-          </p>
+          <p>Gradually vary rewards as your dog becomes more reliable.</p>
         </article>
       </div>
     </section>
@@ -2436,13 +2336,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-problems" data-section-category="problems">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2451,9 +2355,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-triangle-exclamation"></i> Compassionate Solutions</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Common Behavioural <em>Problems</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Common
+            Behavioural <em>Problems</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Unwanted behaviours are expressions of unmet canine needs, anxiety, or natural instincts. Address root causes using positive, humane training—never physical force or intimidation.
+            Unwanted behaviours are expressions of unmet canine needs, anxiety, or natural instincts. Address root
+            causes using positive, humane training—never physical force or intimidation.
           </p>
         </div>
       </div>
@@ -2466,13 +2373,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
             <h3>Excessive Barking</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Boredom, territorial alarm, social frustration, or learned demand for treats and attention.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Identify the trigger, teach a calm "Quiet" or "Go to Place" cue, and reward silence after one acknowledgement bark.
-          </div>
+          <p>Barking may reflect boredom, alarm, frustration, or a learned demand.</p>
         </article>
 
         <!-- 2. Separation Anxiety -->
@@ -2482,13 +2383,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-house-crack" aria-hidden="true"></i></span>
             <h3>Separation Anxiety</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Genuine panic and emotional distress triggered by isolation from attachment figures.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Practice gradual desensitization to departure cues (keys, coats), provide long-lasting lick mats, and keep departures and arrivals calm.
-          </div>
+          <p>Distress when alone may require gradual training and professional support.</p>
         </article>
 
         <!-- 3. Chewing Furniture -->
@@ -2498,13 +2393,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-couch" aria-hidden="true"></i></span>
             <h3>Chewing Furniture</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Puppy teething discomfort, physical energy surplus, or stress-relief chewing.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Dog-proof furniture legs with pet-safe deterrent spray, and redirect mouthiness immediately to irresistible frozen peanut butter Kongs.
-          </div>
+          <p>Chewing may stem from teething, boredom, excess energy, or stress.</p>
         </article>
 
         <!-- 4. Digging -->
@@ -2514,13 +2403,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-trowel" aria-hidden="true"></i></span>
             <h3>Digging</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Instinctual denning, cooling off in warm weather, pursuing underground scents, or boredom.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Provide a designated legal sandbox pit in your yard with buried toys where digging is permitted and enthusiastically praised.
-          </div>
+          <p>Digging can reflect instinct, heat, scent, or unmet activity needs.</p>
         </article>
 
         <!-- 5. Jumping on People -->
@@ -2530,13 +2413,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-person-falling" aria-hidden="true"></i></span>
             <h3>Jumping on People</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Overexcited greeting behavior aimed at reaching human eye level for face-to-face social contact.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Turn away and cross your arms the second paws leave the ground; only greet and treat when all four paws are planted on the floor.
-          </div>
+          <p>Jumping often comes from excitement and attention-seeking greetings.</p>
         </article>
 
         <!-- 6. Food Guarding -->
@@ -2546,29 +2423,18 @@
             <span class="training-card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
             <h3>Food Guarding</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Deep-seated fear that valued food, bowls, or treats will be taken away.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Never snatch bowls; practice 'trading up' by tossing higher-value chicken into their bowl from a safe distance. Seek a certified trainer for severe cases.
-          </div>
+          <p>Guarding may reflect fear of losing food or valued items.</p>
         </article>
 
         <!-- 7. Fear of Strangers -->
         <article class="training-card" data-category="problems" data-title="Fear of Strangers"
           data-keywords="fear of strangers guests socialization avoidance treats distance pace">
           <div class="training-card-header">
-            <span class="training-card-icon"><i class="fa-solid fa-person-circle-question" aria-hidden="true"></i></span>
+            <span class="training-card-icon"><i class="fa-solid fa-person-circle-question"
+                aria-hidden="true"></i></span>
             <h3>Fear of Strangers</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Incomplete early socialization, genetic sensitivity, or frightening past experiences.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Instruct visitors to ignore your dog completely and avoid direct eye contact. Let the dog set the distance and toss treats from afar.
-          </div>
+          <p>Fear may relate to limited socialization, sensitivity, or past experiences.</p>
         </article>
 
         <!-- 8. Destructive Behaviour -->
@@ -2578,13 +2444,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></span>
             <h3>Destructive Behaviour</h3>
           </div>
-          <p>
-            <strong>What it indicates:</strong> Chronic understimulation, insufficient physical exercise, or severe containment anxiety.
-          </p>
-          <div class="card-approach-box">
-            <strong>Positive Training Approach</strong>
-            Provide daily aerobic sniff-walks, introduce interactive brain puzzles, and rotate toys weekly to keep their mind engaged.
-          </div>
+          <p>Destructive behaviour may signal boredom, unmet exercise needs, or anxiety.</p>
         </article>
       </div>
     </section>
@@ -2594,13 +2454,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-social" data-section-category="social">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2609,20 +2473,24 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-handshake"></i> Confident Social Connections</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Socialisation & <em>Interaction</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Socialisation & <em>Interaction</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            True socialisation is about fostering calm, confident neutrality across diverse environments. Emphasize gradual, controlled introductions and comfortable physical distances.
+            True socialisation is about fostering calm, confident neutrality across diverse environments. Emphasize
+            gradual, controlled introductions and comfortable physical distances.
           </p>
         </div>
       </div>
 
-      <div class="section-banner-photo">
-        <span class="banner-badge"><i class="fa-solid fa-heart"></i> Friendly Canine Connections</span>
-        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=85"
-          alt="Two friendly dogs meeting gently and socializing outdoors" loading="lazy">
-      </div>
+      <div class="section-feature-layout">
+        <div class="section-banner-photo">
+          <span class="banner-badge"><i class="fa-solid fa-heart"></i> Friendly Canine Connections</span>
+          <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=85"
+            alt="Two friendly dogs meeting gently and socializing outdoors" loading="lazy">
+        </div>
 
-      <div class="training-grid-3">
+        <div class="training-grid-3">
         <!-- 1. Introducing New People -->
         <article class="training-card" data-category="behaviour" data-title="Introducing New People"
           data-keywords="introducing new people guests sideways treats comfort distance">
@@ -2630,13 +2498,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
             <h3>Introducing New People</h3>
           </div>
-          <p>
-            Ask visitors to sit sideways, avoid looming over the dog, and allow your companion to initiate contact on their own comfortable terms.
-          </p>
-          <div class="card-tip-box">
-            <strong>Social Tip</strong>
-            Have guests gently drop treats behind the dog so approaching always remains a stress-free choice.
-          </div>
+          <p>Let your dog approach visitors at their own pace.</p>
         </article>
 
         <!-- 2. Meeting Other Dogs -->
@@ -2646,13 +2508,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-shield-dog" aria-hidden="true"></i></span>
             <h3>Meeting Other Dogs</h3>
           </div>
-          <p>
-            Begin by walking parallel side-by-side at a comfortable 15-foot distance before allowing curved, loose body sniffs to avoid head-on tension.
-          </p>
-          <div class="card-tip-box">
-            <strong>Social Tip</strong>
-            Avoid tight leash greetings, which restrict natural canine body language and can cause defensive reactions.
-          </div>
+          <p>Start with parallel walks at a comfortable distance before greetings.</p>
         </article>
 
         <!-- 3. Getting Comfortable in New Environments -->
@@ -2662,13 +2518,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
             <h3>Getting Comfortable in New Environments</h3>
           </div>
-          <p>
-            Bring a familiar mat and high-value treats to outdoor cafes and parks, rewarding calm observation from quiet outer perimeters.
-          </p>
-          <div class="card-tip-box">
-            <strong>Social Tip</strong>
-            Let your dog take in sounds and sights at their own pace without forcing them into crowded center areas.
-          </div>
+          <p>Reward calm observation in new places from a comfortable distance.</p>
         </article>
 
         <!-- 4. Socialising Puppies -->
@@ -2678,13 +2528,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
             <h3>Socialising Puppies</h3>
           </div>
-          <p>
-            Introduce puppies gently to 100 new sounds, surfaces, and sights before 16 weeks without ever overwhelming their senses.
-          </p>
-          <div class="card-tip-box">
-            <strong>Social Tip</strong>
-            Keep all exposures brief, fun, and paired with treats so new experiences build lasting confidence.
-          </div>
+          <p>Introduce puppies to new sights, sounds, and surfaces without overwhelming them.</p>
         </article>
 
         <!-- 5. Safe Playtime -->
@@ -2694,13 +2538,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-dice" aria-hidden="true"></i></span>
             <h3>Safe Playtime</h3>
           </div>
-          <p>
-            Monitor play for loose, bouncy postures and mutual role reversals where chasers take turns being chased with frequent natural pauses.
-          </p>
-          <div class="card-tip-box">
-            <strong>Social Tip</strong>
-            Step in with cheerful redirection if one dog pins another repeatedly without trading places.
-          </div>
+          <p>Look for relaxed play, turn-taking, and natural pauses.</p>
         </article>
 
         <!-- 6. Building Confidence -->
@@ -2710,14 +2548,9 @@
             <span class="training-card-icon"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></span>
             <h3>Building Confidence</h3>
           </div>
-          <p>
-            Encourage your dog to explore low obstacles, tree stumps, and varied sidewalk textures, celebrating every brave inspection with praise.
-          </p>
-          <div class="card-tip-box">
-            <strong>Social Tip</strong>
-            Overcoming gentle physical challenges builds mental resilience and strengthens handler trust.
-          </div>
+          <p>Reward your dog for calmly exploring new textures and low obstacles.</p>
         </article>
+        </div>
       </div>
     </section>
 
@@ -2726,13 +2559,17 @@
          ======================================================== -->
     <section class="section section-wrap training-section" id="section-advanced" data-section-category="advanced">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2741,9 +2578,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-medal"></i> Elevate Canine Skills</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Advanced <em>Training</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Advanced <em>Training</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Challenge your dog's athletic agility, mental stamina, and emergency responsiveness through beginner-friendly advanced obedience and safe off-leash protocols.
+            Challenge your dog's athletic agility, mental stamina, and emergency responsiveness through
+            beginner-friendly advanced obedience and safe off-leash protocols.
           </p>
         </div>
       </div>
@@ -2756,13 +2596,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-baseball-bat-ball" aria-hidden="true"></i></span>
             <h3>Fetch Training</h3>
           </div>
-          <p>
-            Master the complete fetch sequence—chase, grab, return, and drop—using the two-ball game where dropping ball one triggers the exciting throw of ball two.
-          </p>
-          <div class="card-tip-box">
-            <strong>Advanced Tip</strong>
-            Never chase a dog playing 'keep away'; turn and run in the opposite direction so they chase you instead.
-          </div>
+          <p>Teach chase, return, and drop with a rewarding two-toy game.</p>
         </article>
 
         <!-- 2. Recall Training -->
@@ -2772,13 +2606,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></span>
             <h3>Recall Training</h3>
           </div>
-          <p>
-            Build an emergency recall whistle or distinct cue paired exclusively with super-premium jackpot treats (like roast beef) practiced weekly.
-          </p>
-          <div class="card-tip-box">
-            <strong>Advanced Tip</strong>
-            Keep emergency recall rewards rare and extraordinarily delicious to maintain an unbreakable reflex.
-          </div>
+          <p>Build an emergency recall cue with high-value rewards and regular practice.</p>
         </article>
 
         <!-- 3. Trick Training -->
@@ -2788,13 +2616,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
             <h3>Trick Training</h3>
           </div>
-          <p>
-            Stimulate your dog's brain with enjoyable tricks like spin, roll over, leg weaves, gentle high-fives, and putting toys away into a basket.
-          </p>
-          <div class="card-tip-box">
-            <strong>Advanced Tip</strong>
-            Trick training relieves indoor boredom on rainy days and deepens your dog's eagerness to learn.
-          </div>
+          <p>Use fun tricks to provide mental stimulation and strengthen your bond.</p>
         </article>
 
         <!-- 4. Agility Basics -->
@@ -2804,13 +2626,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></span>
             <h3>Agility Basics</h3>
           </div>
-          <p>
-            Introduce low-impact agility: guide through collapsible tunnels, weave around garden stakes, and step over low bars to build canine athleticism.
-          </p>
-          <div class="card-tip-box">
-            <strong>Advanced Tip</strong>
-            Wait until your dog's growth plates close (12–18 months depending on breed) before introducing high jumps.
-          </div>
+          <p>Start with low-impact tunnels, weave markers, and low obstacles.</p>
         </article>
 
         <!-- 5. Off-Leash Training -->
@@ -2820,13 +2636,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-shield" aria-hidden="true"></i></span>
             <h3>Off-Leash Training</h3>
           </div>
-          <p>
-            Practice off-leash obedience exclusively in safe, legally permitted enclosed dog parks or secure fenced training paddocks before reliable voice control is proven.
-          </p>
-          <div class="card-tip-box">
-            <strong>Safety Note</strong>
-            Never attempt off-leash work in unfenced public areas; use a 30-foot long line to practice distance safety.
-          </div>
+          <p>Practice only in secure, permitted areas until recall is reliable.</p>
         </article>
 
         <!-- 6. Advanced Obedience -->
@@ -2836,13 +2646,7 @@
             <span class="training-card-icon"><i class="fa-solid fa-medal" aria-hidden="true"></i></span>
             <h3>Advanced Obedience</h3>
           </div>
-          <p>
-            Develop long-distance downs, out-of-sight stays, drop-on-recall, and attentive heelwork past distractions in complex public environments.
-          </p>
-          <div class="card-tip-box">
-            <strong>Advanced Tip</strong>
-            Change only one variable at a time: distance, duration, or distraction level—never all three at once.
-          </div>
+          <p>Practice distance cues and focused heelwork around gradual distractions.</p>
         </article>
       </div>
     </section>
@@ -2852,13 +2656,17 @@
          ======================================================== -->
     <section class="section section-wrap" id="section-tips">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2867,9 +2675,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-lightbulb"></i> Trainer's Golden Rules</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Training Tips for <em>Dog Owners</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Training Tips for <em>Dog Owners</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Keep these seven essential principles in mind to make every training moment enjoyable, productive, and stress-free for both you and your canine friend.
+            Keep these seven essential principles in mind to make every training moment enjoyable, productive, and
+            stress-free for both you and your canine friend.
           </p>
         </div>
       </div>
@@ -2880,7 +2691,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-stopwatch" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>Keep Training Sessions Short</h3>
-            <p>5 to 10 minutes daily is vastly more effective than one exhausting hour. Frequent mini-lessons prevent mental fatigue.</p>
+            <p>5 to 10 minutes daily is vastly more effective than one exhausting hour. Frequent mini-lessons prevent
+              mental fatigue.</p>
           </div>
         </article>
 
@@ -2889,7 +2701,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-award" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>Use Positive Rewards</h3>
-            <p>Tailor rewards to your dog: high-value treats, toy tosses, or joyful praise generate an eager, cooperative learner.</p>
+            <p>Tailor rewards to your dog: high-value treats, toy tosses, or joyful praise generate an eager,
+              cooperative learner.</p>
           </div>
         </article>
 
@@ -2898,7 +2711,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-spell-check" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>Be Consistent with Commands</h3>
-            <p>Ensure all family members use the exact same verbal cues and hand signals to prevent confusing your pet.</p>
+            <p>Ensure all family members use the exact same verbal cues and hand signals to prevent confusing your pet.
+            </p>
           </div>
         </article>
 
@@ -2907,7 +2721,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>Avoid Punishment & Force</h3>
-            <p>Harsh methods cause fear, distrust, and defensive aggression. Guide and reward correct alternatives instead.</p>
+            <p>Harsh methods cause fear, distrust, and defensive aggression. Guide and reward correct alternatives
+              instead.</p>
           </div>
         </article>
 
@@ -2916,7 +2731,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-repeat" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>Practise Regularly</h3>
-            <p>Integrate micro-training into daily life: ask for a polite sit before meals, leash clipping, and opening exterior doors.</p>
+            <p>Integrate micro-training into daily life: ask for a polite sit before meals, leash clipping, and opening
+              exterior doors.</p>
           </div>
         </article>
 
@@ -2925,7 +2741,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>Understand Learning Pace</h3>
-            <p>Every dog learns at their own pace based on age, breed, and history. Break complex exercises into tiny achievable steps.</p>
+            <p>Every dog learns at their own pace based on age, breed, and history. Break complex exercises into tiny
+              achievable steps.</p>
           </div>
         </article>
 
@@ -2934,7 +2751,8 @@
           <span class="tip-item-icon"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></span>
           <div class="tip-item-content">
             <h3>End on Encouragement</h3>
-            <p>Always conclude training on a guaranteed success with an easy cue and joyful celebration so your dog looks forward to next time.</p>
+            <p>Always conclude training on a guaranteed success with an easy cue and joyful celebration so your dog
+              looks forward to next time.</p>
           </div>
         </article>
       </div>
@@ -2943,15 +2761,19 @@
     <!-- ========================================================
          SECTION 13: WHEN TO SEEK PROFESSIONAL HELP (7 Items + Note)
          ======================================================== -->
-    <section class="section section-wrap" id="section-pro-help">
+    <section class="section section-wrap training-section" id="section-pro-help" data-section-category="problems">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -2960,9 +2782,12 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-user-doctor"></i> Expert Behavioral Guidance</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> When to Seek <em>Professional Help</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> When to
+            Seek <em>Professional Help</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
-            Certain behavioral challenges require hands-on evaluation by certified specialists to safeguard canine wellbeing, family peace, and neighborhood safety.
+            Certain behavioral challenges require hands-on evaluation by certified specialists to safeguard canine
+            wellbeing, family peace, and neighborhood safety.
           </p>
         </div>
       </div>
@@ -2973,13 +2798,12 @@
           <article class="training-card" data-category="problems" data-title="Persistent Aggression"
             data-keywords="persistent aggression snapping biting lunging safety professional evaluation">
             <div class="training-card-header">
-              <span class="training-card-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+              <span class="training-card-icon"><i class="fa-solid fa-triangle-exclamation"
+                  aria-hidden="true"></i></span>
               <h3>Persistent Aggression</h3>
             </div>
-            <p>
-              Snapping, biting, growling, or lunging towards family members, strangers, or other animals that does not improve with space.
-            </p>
-          </article>
+            <p>Seek help for ongoing snapping, biting, growling, or lunging.</p>
+        </article>
 
           <!-- 2. Severe Separation Anxiety -->
           <article class="training-card" data-category="problems" data-title="Severe Separation Anxiety"
@@ -2988,10 +2812,8 @@
               <span class="training-card-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
               <h3>Severe Separation Anxiety</h3>
             </div>
-            <p>
-              Self-injurious panic, frantic window or door scratching, non-stop vocalization, or refusal to eat whenever left alone.
-            </p>
-          </article>
+            <p>Get support for panic, self-injury, or refusal to eat when alone.</p>
+        </article>
 
           <!-- 3. Excessive Fear -->
           <article class="training-card" data-category="problems" data-title="Excessive Fear"
@@ -3000,10 +2822,8 @@
               <span class="training-card-icon"><i class="fa-solid fa-cloud-bolt" aria-hidden="true"></i></span>
               <h3>Excessive Fear</h3>
             </div>
-            <p>
-              Complete physical shutdown, uncontrollable trembling, panic during storms, or intense dread of ordinary household sounds.
-            </p>
-          </article>
+            <p>Seek help for persistent trembling, shutdown, or panic around everyday sounds.</p>
+        </article>
 
           <!-- 4. Uncontrollable Behaviour -->
           <article class="training-card" data-category="problems" data-title="Uncontrollable Behaviour"
@@ -3012,10 +2832,8 @@
               <span class="training-card-icon"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i></span>
               <h3>Uncontrollable Behaviour</h3>
             </div>
-            <p>
-              Compulsive tail-chasing, shadow stalking, or extreme frantic hyperactivity that fails to respond to redirection.
-            </p>
-          </article>
+            <p>Consult a specialist about compulsive or unredirectable behaviour.</p>
+        </article>
 
           <!-- 5. Resource Guarding -->
           <article class="training-card" data-category="problems" data-title="Resource Guarding"
@@ -3024,10 +2842,8 @@
               <span class="training-card-icon"><i class="fa-solid fa-shield-virus" aria-hidden="true"></i></span>
               <h3>Resource Guarding</h3>
             </div>
-            <p>
-              Escalating aggressive defense of food bowls, sleeping beds, found items, or specific family members when approached.
-            </p>
-          </article>
+            <p>Get professional guidance for escalating defence of food, beds, or objects.</p>
+        </article>
 
           <!-- 6. Sudden Behaviour Changes -->
           <article class="training-card" data-category="problems" data-title="Sudden Behaviour Changes"
@@ -3036,10 +2852,8 @@
               <span class="training-card-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
               <h3>Sudden Behaviour Changes</h3>
             </div>
-            <p>
-              Abrupt aggression, irritability, or house-soiling in a previously calm, house-trained adult dog.
-            </p>
-          </article>
+            <p>Ask a veterinarian about abrupt aggression, irritability, or house-soiling.</p>
+        </article>
 
           <!-- 7. Finding a Certified Trainer -->
           <article class="training-card" data-category="problems" data-title="Finding a Certified Dog Trainer"
@@ -3048,10 +2862,8 @@
               <span class="training-card-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></span>
               <h3>Finding a Certified Specialist</h3>
             </div>
-            <p>
-              Look for force-free credentials (CPDT-KA, IAABC, DACVB, KPA-CTP); avoid trainers using shock, prong, or alpha-dominance methods.
-            </p>
-          </article>
+            <p>Choose a force-free certified trainer and avoid aversive equipment.</p>
+        </article>
         </div>
 
         <!-- Mandatory Advisory Box -->
@@ -3060,7 +2872,10 @@
           <div class="pro-help-notice-content">
             <h4>Important Professional & Veterinary Guidance</h4>
             <p>
-              Serious or persistent behavioural concerns should be assessed by a qualified professional. Sudden behavioural changes may also indicate an underlying medical problem (such as hidden pain, thyroid imbalances, or neurological conditions), so consult a veterinarian first. PetSathi is an educational resource and does not replace professional veterinary or behavioural advice.
+              Serious or persistent behavioural concerns should be assessed by a qualified professional. Sudden
+              behavioural changes may also indicate an underlying medical problem (such as hidden pain, thyroid
+              imbalances, or neurological conditions), so consult a veterinarian first. PetSathi is an educational
+              resource and does not replace professional veterinary or behavioural advice.
             </p>
           </div>
         </div>
@@ -3072,13 +2887,17 @@
          ======================================================== -->
     <section class="section section-wrap" id="faq-section" aria-label="Frequently Asked Questions">
       <div class="dog-topics-heading">
-        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
-        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
           <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
-          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
         </svg>
         <div class="paw paw-left-1"><i class="fa-solid fa-paw"></i></div>
         <div class="paw paw-left-2"><i class="fa-solid fa-paw"></i></div>
@@ -3087,7 +2906,9 @@
 
         <div class="heading-content">
           <span class="heading-label"><i class="fa-solid fa-circle-question"></i> Common Inquiries</span>
-          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span> Frequently Asked <em>Questions</em> <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span></h2>
+          <h2><span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            Frequently Asked <em>Questions</em> <span class="heading-burst right"
+              aria-hidden="true"><span></span><span></span><span></span></span></h2>
           <p>
             Quick, expert answers to the most common canine training and behavior questions asked by dog parents.
           </p>
@@ -3114,7 +2935,9 @@
             <div id="faq-ans-1" class="faq-answer-panel" role="region" aria-labelledby="faq-q-1">
               <div class="faq-answer-content">
                 <p>
-                  You can begin gentle training as early as 8 weeks old. Start with fun, low-pressure games for name recognition, potty training routines, crate comfort, and gentle cues like 'Sit'. Keep sessions under 5 minutes and focus heavily on positive reinforcement and pleasant socialization.
+                  You can begin gentle training as early as 8 weeks old. Start with fun, low-pressure games for name
+                  recognition, potty training routines, crate comfort, and gentle cues like 'Sit'. Keep sessions under 5
+                  minutes and focus heavily on positive reinforcement and pleasant socialization.
                 </p>
               </div>
             </div>
@@ -3132,7 +2955,9 @@
             <div id="faq-ans-2" class="faq-answer-panel" role="region" aria-labelledby="faq-q-2">
               <div class="faq-answer-content">
                 <p>
-                  Ideal training sessions should last between 5 and 10 minutes, held 2 to 3 times per day. Dogs, especially puppies, learn best through short, frequent, and enthusiastic micro-sessions rather than marathon training that leads to mental fatigue and loss of focus.
+                  Ideal training sessions should last between 5 and 10 minutes, held 2 to 3 times per day. Dogs,
+                  especially puppies, learn best through short, frequent, and enthusiastic micro-sessions rather than
+                  marathon training that leads to mental fatigue and loss of focus.
                 </p>
               </div>
             </div>
@@ -3150,7 +2975,9 @@
             <div id="faq-ans-3" class="faq-answer-panel" role="region" aria-labelledby="faq-q-3">
               <div class="faq-answer-content">
                 <p>
-                  Identify the root trigger first: boredom, alert reactivity, demand, or fear. Avoid yelling, which sounds like barking to a dog. Instead, acknowledge the alert once, redirect their attention to a mat or chew toy, and reward quiet moments. Provide adequate daily physical exercise and mental puzzles.
+                  Identify the root trigger first: boredom, alert reactivity, demand, or fear. Avoid yelling, which
+                  sounds like barking to a dog. Instead, acknowledge the alert once, redirect their attention to a mat
+                  or chew toy, and reward quiet moments. Provide adequate daily physical exercise and mental puzzles.
                 </p>
               </div>
             </div>
@@ -3168,7 +2995,9 @@
             <div id="faq-ans-4" class="faq-answer-panel" role="region" aria-labelledby="faq-q-4">
               <div class="faq-answer-content">
                 <p>
-                  Hold a small, aromatic treat right in front of your dog's nose. Slowly move your hand back over their head towards their tail. As their nose tilts up to follow the treat, their hindquarters will naturally lower. The instant their bottom touches the floor, say 'Yes!', click, and give the treat.
+                  Hold a small, aromatic treat right in front of your dog's nose. Slowly move your hand back over their
+                  head towards their tail. As their nose tilts up to follow the treat, their hindquarters will naturally
+                  lower. The instant their bottom touches the floor, say 'Yes!', click, and give the treat.
                 </p>
               </div>
             </div>
@@ -3186,7 +3015,10 @@
             <div id="faq-ans-5" class="faq-answer-panel" role="region" aria-labelledby="faq-q-5">
               <div class="faq-answer-content">
                 <p>
-                  Mouthing is natural exploratory puppy behavior. Teach bite inhibition by instantly redirecting their mouth to a soft toy or chew bone. If their teeth touch human skin, give a soft high-pitched 'Ouch!', gently remove your attention, and freeze play for 15 seconds. This teaches them that biting makes the fun stop.
+                  Mouthing is natural exploratory puppy behavior. Teach bite inhibition by instantly redirecting their
+                  mouth to a soft toy or chew bone. If their teeth touch human skin, give a soft high-pitched 'Ouch!',
+                  gently remove your attention, and freeze play for 15 seconds. This teaches them that biting makes the
+                  fun stop.
                 </p>
               </div>
             </div>
@@ -3204,7 +3036,10 @@
             <div id="faq-ans-6" class="faq-answer-panel" role="region" aria-labelledby="faq-q-6">
               <div class="faq-answer-content">
                 <p>
-                  Dogs chew furniture due to teething pain, pent-up physical energy, boredom, or separation distress. To stop it, apply a non-toxic pet-safe bitter spray to exposed wooden legs, ensure your dog gets sufficient daily exercise, and provide enticing legal alternatives like frozen stuffed Kongs and durable chew toys.
+                  Dogs chew furniture due to teething pain, pent-up physical energy, boredom, or separation distress. To
+                  stop it, apply a non-toxic pet-safe bitter spray to exposed wooden legs, ensure your dog gets
+                  sufficient daily exercise, and provide enticing legal alternatives like frozen stuffed Kongs and
+                  durable chew toys.
                 </p>
               </div>
             </div>
@@ -3222,7 +3057,10 @@
             <div id="faq-ans-7" class="faq-answer-panel" role="region" aria-labelledby="faq-q-7">
               <div class="faq-answer-content">
                 <p>
-                  Use a well-fitted Y-shaped front-clip harness. When walking, practice the 'Be a Tree' rule: the second the leash tightens, immediately stop moving forward. Wait silently until your dog slackens the leash and turns back toward you, then immediately mark with 'Yes!' and resume walking. Reward loose-leash walking by your hip every few steps.
+                  Use a well-fitted Y-shaped front-clip harness. When walking, practice the 'Be a Tree' rule: the second
+                  the leash tightens, immediately stop moving forward. Wait silently until your dog slackens the leash
+                  and turns back toward you, then immediately mark with 'Yes!' and resume walking. Reward loose-leash
+                  walking by your hip every few steps.
                 </p>
               </div>
             </div>
@@ -3240,7 +3078,10 @@
             <div id="faq-ans-8" class="faq-answer-panel" role="region" aria-labelledby="faq-q-8">
               <div class="faq-answer-content">
                 <p>
-                  Yes, conclusively. Scientific studies in animal behavior consistently prove that positive reinforcement training creates faster learning, superior retention, and a trusting bond without causing fear, anxiety, or defensive aggression. Punishment suppresses outward behavior without addressing underlying emotional causes and damages your relationship with your pet.
+                  Yes, conclusively. Scientific studies in animal behavior consistently prove that positive
+                  reinforcement training creates faster learning, superior retention, and a trusting bond without
+                  causing fear, anxiety, or defensive aggression. Punishment suppresses outward behavior without
+                  addressing underlying emotional causes and damages your relationship with your pet.
                 </p>
               </div>
             </div>
@@ -3258,7 +3099,9 @@
             <div id="faq-ans-9" class="faq-answer-panel" role="region" aria-labelledby="faq-q-9">
               <div class="faq-answer-content">
                 <p>
-                  Basic obedience cues (sit, down, come) can be introduced within 1 to 2 weeks of consistent daily practice. However, complete reliability with heavy outdoor distractions takes several months of gradual proofing. Training is an ongoing lifelong journey of communication, enrichment, and bonding.
+                  Basic obedience cues (sit, down, come) can be introduced within 1 to 2 weeks of consistent daily
+                  practice. However, complete reliability with heavy outdoor distractions takes several months of
+                  gradual proofing. Training is an ongoing lifelong journey of communication, enrichment, and bonding.
                 </p>
               </div>
             </div>
@@ -3275,7 +3118,8 @@
         <div class="eyebrow">START TRAINING TODAY</div>
         <h2>Every Dog Deserves <em>Patience & Love.</em></h2>
         <p>
-          Equip yourself with the tools, treats, and understanding your companion needs to thrive. Explore our dog breed guides or connect with trusted dog walkers in your area.
+          Equip yourself with the tools, treats, and understanding your companion needs to thrive. Explore our dog breed
+          guides or connect with trusted dog walkers in your area.
         </p>
       </div>
       <div class="cta-actions">
@@ -3300,9 +3144,9 @@
          ======================================================== */
       const searchInput = document.getElementById("training-search-input");
       const clearSearchBtn = document.getElementById("search-clear-btn");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+      const searchFeedback = document.getElementById("search-feedback");
       const filterPills = document.querySelectorAll(".filter-pill");
-      const resultsCountText = document.getElementById("results-count-text");
-      const resetAllBtn = document.getElementById("reset-all-btn");
       const noResultsBox = document.getElementById("no-results-box");
       const noResultsResetBtn = document.getElementById("no-results-reset-btn");
       const trainingCards = document.querySelectorAll(".training-card");
@@ -3310,7 +3154,6 @@
 
       let currentCategory = "all";
       let currentQuery = "";
-      const totalCards = trainingCards.length;
 
       function filterContent() {
         let visibleCount = 0;
@@ -3329,8 +3172,8 @@
           let matchesSearch = true;
           if (normalizedQuery.length > 0) {
             matchesSearch = title.includes(normalizedQuery) ||
-                            keywords.includes(normalizedQuery) ||
-                            bodyText.includes(normalizedQuery);
+              keywords.includes(normalizedQuery) ||
+              bodyText.includes(normalizedQuery);
           }
 
           if (matchesCategory && matchesSearch) {
@@ -3357,12 +3200,17 @@
           }
         });
 
-        // Update live results count
-        if (resultsCountText) {
-          if (visibleCount === totalCards) {
-            resultsCountText.innerHTML = `Showing all <b>${totalCards}</b> training topics & insights`;
+        if (searchFeedback) {
+          if (normalizedQuery || currentCategory !== "all") {
+            searchFeedback.style.display = "block";
+            if (visibleCount === 0) {
+              searchFeedback.textContent = `No items found matching "${normalizedQuery || currentCategory}". Try a different keyword.`;
+            } else {
+              searchFeedback.textContent = `Showing ${visibleCount} matching training topic${visibleCount === 1 ? "" : "s"}.`;
+            }
           } else {
-            resultsCountText.innerHTML = `Showing <b>${visibleCount}</b> of <b>${totalCards}</b> training topics`;
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
           }
         }
 
@@ -3375,11 +3223,12 @@
 
         // Toggle clear search button visibility
         if (clearSearchBtn) {
-          if (normalizedQuery.length > 0) {
-            clearSearchBtn.classList.add("visible");
-          } else {
-            clearSearchBtn.classList.remove("visible");
-          }
+          clearSearchBtn.style.display = normalizedQuery.length > 0 ? "block" : "none";
+        }
+
+        // Highlight reset button when search or category filter is active
+        if (resetFiltersBtn) {
+          resetFiltersBtn.classList.toggle("has-filters", normalizedQuery.length > 0 || currentCategory !== "all");
         }
       }
 
@@ -3406,10 +3255,23 @@
       // Filter pills clicking
       filterPills.forEach(pill => {
         pill.addEventListener("click", () => {
-          filterPills.forEach(p => p.classList.remove("active"));
+          filterPills.forEach(p => {
+            p.classList.remove("active");
+            p.setAttribute("aria-pressed", "false");
+          });
           pill.classList.add("active");
+          pill.setAttribute("aria-pressed", "true");
           currentCategory = pill.getAttribute("data-category") || "all";
           filterContent();
+
+          if (currentCategory !== "all") {
+            const firstVisibleSection = Array.from(trainingSections).find(
+              section => section.style.display !== "none"
+            );
+            if (firstVisibleSection) {
+              firstVisibleSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
         });
       });
 
@@ -3419,16 +3281,14 @@
         currentQuery = "";
         if (searchInput) searchInput.value = "";
         filterPills.forEach(p => {
-          if (p.getAttribute("data-category") === "all") {
-            p.classList.add("active");
-          } else {
-            p.classList.remove("active");
-          }
+          const isAll = p.getAttribute("data-category") === "all";
+          p.classList.toggle("active", isAll);
+          p.setAttribute("aria-pressed", String(isAll));
         });
         filterContent();
       }
 
-      if (resetAllBtn) resetAllBtn.addEventListener("click", resetFilters);
+      if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", resetFilters);
       if (noResultsResetBtn) noResultsResetBtn.addEventListener("click", resetFilters);
 
       /* ========================================================

@@ -84,17 +84,17 @@
       <div class="nav-item">
         <a href="frontend/pages/services/index.html">Services <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-services">
-          <a href="frontend/pages/walker/dogs.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> <span>Dog Walking</span></a>
-          <a href="frontend/pages/services/pet-care.html"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i> <span>Cat &amp; Pet Care</span></a>
+          <a href="frontend/pages/pets/dogs/walking.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> <span>Dog Walking</span></a>
+          <a href="frontend/pages/services/pet-care.html"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i> <span>Pet Care</span></a>
           <a href="frontend/pages/services/guidance.html"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> <span>Wellness Guidance</span></a>
         </div>
       </div>
       <div class="nav-item">
         <a href="frontend/pages/walker/index.html">Find a Walker <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-walker">
-          <a href="frontend/pages/walker/dogs.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span>Search Walkers</span></a>
-          <a href="frontend/pages/walker/cats.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> <span>Walker Profiles</span></a>
-          <a href="frontend/pages/walker/index.html#bookings"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span>My Bookings</span></a>
+          <a href="frontend/pages/services/walker.html"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span>Search Walker</span></a>
+          <a href="frontend/pages/services/walker-profile.html"><i class="fa-solid fa-id-badge" aria-hidden="true"></i> <span>Walker Profile</span></a>
+          <a href="frontend/pages/services/booking.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> <span>My Booking</span></a>
         </div>
       </div>
       <div class="nav-item">
