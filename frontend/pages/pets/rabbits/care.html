@@ -506,26 +506,30 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
       margin: 0;
+      width: 100%;
     }
 
     .guide-nav-item {
-      display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 54px;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px 9px 9px;
+      padding: 5px 18px 5px 5px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-      min-width: 0;
-      width: 100%;
       font-family: inherit;
       text-align: left;
+      box-sizing: border-box;
       cursor: pointer;
     }
 
@@ -543,8 +547,8 @@
     }
 
     .guide-nav-icon {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       border-radius: 9999px;
       background: #d1ecda;
@@ -553,6 +557,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1rem;
+      line-height: 1 !important;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -567,13 +572,14 @@
     }
 
     .guide-nav-label {
-      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.92rem;
       font-weight: 700;
+      line-height: 1.15 !important;
       color: #1c2b20;
       letter-spacing: -0.01em;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .guide-nav-item.active .guide-nav-label {
@@ -1317,7 +1323,13 @@
        ======================================================== */
     @media (max-width: 1024px) {
       .guides-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
       }
 
       .care-cards-grid {
@@ -1405,7 +1417,9 @@
       }
 
       .guides-nav-grid {
+        display: grid;
         grid-template-columns: 1fr;
+        gap: 10px;
       }
 
       .care-cards-grid {
@@ -1585,14 +1599,6 @@
         <button type="button" class="guide-nav-item filter-btn" data-filter="exercise-enrichment" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Exercise</span>
-        </button>
-        <button type="button" class="guide-nav-item filter-btn" data-filter="litter-training" aria-pressed="false">
-          <span class="guide-nav-icon"><i class="fa-solid fa-box" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Litter Training</span>
-        </button>
-        <button type="button" class="guide-nav-item filter-btn" data-filter="bonding-checklist" aria-pressed="false">
-          <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Bonding &amp; List</span>
         </button>
       </div>
     </section>
