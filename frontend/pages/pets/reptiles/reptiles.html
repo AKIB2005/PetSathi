@@ -314,17 +314,18 @@
     }
 
     /* -------------------------------------------------------------
-       Quick Navigation Strip (EXACT MATCH TO dogs/index.html)
+       Quick Navigation & Filter Strip (Match Reference Dog Food Page)
        ------------------------------------------------------------- */
     .guides-nav-strip {
       position: relative;
-      background: #fafcf7;
-      border: 1px solid #dcebc9;
-      border-radius: 35px;
-      padding: 38px 36px 36px;
-      margin: 20px auto 45px;
-      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+      background: #ffffff;
+      border: 1px solid #dceade;
+      border-radius: 32px;
+      padding: 42px 36px 38px;
+      margin: 40px auto 35px;
+      box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       max-width: 1200px;
+      width: calc(100% - 40px);
       overflow: hidden;
     }
 
@@ -392,113 +393,278 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
     .quick-nav-line {
-      display: inline-block;
-      width: 44px;
       height: 1px;
-      background: #cce4d2;
+      width: 110px;
+      background: #d6ead9;
     }
 
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 13px;
-      background: #eaf5ed;
-      border: 1px solid #cce4d2;
+      gap: 8px;
+      padding: 6px 16px;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
       border-radius: 9999px;
-      font-size: 0.72rem;
-      font-weight: 800;
       color: #1e6f43;
-      letter-spacing: 0.08em;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
+      box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
+    }
+
+    .quick-nav-badge i {
+      font-size: 0.95rem;
+      line-height: 1;
+      color: #1e6f43;
+      flex-shrink: 0;
     }
 
     .quick-nav-title {
-      font-family: Georgia, serif;
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-      font-weight: 700;
+      font-family: "Manrope", sans-serif !important;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 800;
       color: #1a251e;
       margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
       text-align: center;
     }
 
     .quick-nav-title span {
-      color: #28764a;
+      color: #1e6f43;
+      font-weight: 800;
+    }
+
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 12px;
+      width: 100%;
       margin: 0;
     }
 
-    .guide-nav-item {
+    button.guide-nav-item {
+      flex: 1 1 0;
+      min-width: 0;
+      height: 54px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 14px 8px 8px;
+      gap: 10px;
+      padding: 6px 14px 6px 7px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
       transition:
         transform 0.2s ease,
         box-shadow 0.2s ease,
         border-color 0.2s ease,
         background 0.2s ease;
-      min-width: 0;
-      cursor: pointer;
     }
 
-    .guide-nav-item:hover {
+    button.guide-nav-item:hover {
       background: #e4f4e8;
-      border-color: #246b43;
+      border-color: #237847;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(36, 107, 67, 0.12);
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    button.guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
-      width: 34px;
-      height: 34px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.92rem;
+      font-size: 1rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .guide-nav-item:hover .guide-nav-icon {
-      background: #246b43;
+    .guide-nav-icon i {
+      display: inline-block;
+      line-height: 1;
+    }
+
+    button.guide-nav-item:hover .guide-nav-icon {
+      background: #1e6f43;
       color: #ffffff;
+    }
+
+    button.guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
     }
 
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.2;
+      transition: color 0.2s ease;
+    }
+
+    button.guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* -------------------------------------------------------------
@@ -1009,7 +1175,14 @@
        ------------------------------------------------------------- */
     @media (max-width: 1024px) {
       .guides-nav-grid {
+        display: grid;
         grid-template-columns: repeat(3, 1fr);
+      }
+
+      button.guide-nav-item {
+        width: 100%;
+        height: auto;
+        min-height: 54px;
       }
 
       .rep-cards-grid {
@@ -1048,6 +1221,25 @@
     }
 
     @media (max-width: 768px) {
+      .guides-nav-strip {
+        padding: 26px 18px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
       .guides-nav-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1130,10 +1322,10 @@
     </section>
 
     <!-- ========================================================
-         2. QUICK NAVIGATION HUB (Immediately follows Hero)
+         2. QUICK NAVIGATION & FILTER HUB (Matches Dog Food Reference)
          ======================================================== -->
-    <div class="guides-nav-strip" id="quick-nav">
-      <!-- Decorative Corner Accents (Two Paws in Each Corner Matching Dog Index) -->
+    <div class="guides-nav-strip" id="filter-controls-area">
+      <!-- Decorative Corner Accents -->
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
         <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
         <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
@@ -1148,8 +1340,8 @@
         <div class="quick-nav-eyebrow-wrap">
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
-            <i class="fa-solid fa-compass" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1158,35 +1350,73 @@
         </h3>
       </div>
 
-      <!-- 5 Navigation Pills -->
+      <!-- Search Input & Reset Controls -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="reptile-search-box"
+              class="guides-nav-search-input"
+              placeholder="Search reptile guides, species, habitats, nutrition, care..."
+              aria-label="Search Reptiles Hub"
+            />
+            <button
+              id="clear-search-btn"
+              class="guides-nav-clear-btn"
+              aria-label="Clear search input"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            id="reset-filters-btn"
+            class="guides-nav-reset-btn"
+            type="button"
+            aria-label="Reset search and filters"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- 6 Single-Row Filter Navigation Pills -->
       <div class="guides-nav-grid">
-        <a class="guide-nav-item" href="#reptile-guides" id="nav-reptile-guides">
+        <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="reptile-guides" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Reptile Guides</span>
-        </a>
-        <a class="guide-nav-item" href="#popular-reptiles" id="nav-popular-reptiles">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="popular-reptiles" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-dragon" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Popular Reptiles</span>
-        </a>
-        <a class="guide-nav-item" href="#reptile-categories" id="nav-reptile-categories">
-          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="reptile-categories" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-shapes" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Categories</span>
-        </a>
-        <a class="guide-nav-item" href="#why-reptiles" id="nav-why-reptiles">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="why-reptiles" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Why Reptiles?</span>
-        </a>
-        <a class="guide-nav-item" href="#responsible-ownership" id="nav-responsible-ownership">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="responsible-ownership" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Ownership</span>
-        </a>
+        </button>
       </div>
     </div>
 
     <!-- ========================================================
          3. REPTILE GUIDES - SIX SEPARATE PAGE CARDS
          ======================================================== -->
-    <section class="section-wrap rep-section" id="reptile-guides">
+    <section class="section-wrap rep-section searchable-section" id="reptile-guides" data-category="reptile-guides">
       <!-- Section Heading -->
       <div class="section-heading-wrap">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1224,7 +1454,7 @@
       <!-- 6 Separate Page Cards Grid -->
       <div class="rep-cards-grid">
         <!-- Card 1: Reptile Breeds -->
-        <article class="rep-guide-card">
+        <article class="rep-guide-card searchable-item" data-title="Reptile Breeds" data-tags="breeds species requirements lizard snake tortoise turtle">
           <div class="guide-card-media">
             <span class="guide-card-badge"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Species</span>
             <img src="https://images.unsplash.com/photo-1579702160915-63f490960c3d?auto=format&fit=crop&w=800&q=80"
@@ -1238,7 +1468,7 @@
         </article>
 
         <!-- Card 2: Reptile Care -->
-        <article class="rep-guide-card">
+        <article class="rep-guide-card searchable-item" data-title="Reptile Care" data-tags="care habitat setup temperature lighting humidity daily">
           <div class="guide-card-media">
             <span class="guide-card-badge"><i class="fa-solid fa-temperature-high" aria-hidden="true"></i>
               Habitat</span>
@@ -1253,7 +1483,7 @@
         </article>
 
         <!-- Card 3: Reptile Nutrition -->
-        <article class="rep-guide-card">
+        <article class="rep-guide-card searchable-item" data-title="Reptile Nutrition" data-tags="nutrition diets food feeding schedules calcium">
           <div class="guide-card-media">
             <span class="guide-card-badge"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Nutrition</span>
             <img src="https://images.unsplash.com/photo-1618376371213-3e40848d2581?auto=format&fit=crop&w=800&q=80"
@@ -1267,7 +1497,7 @@
         </article>
 
         <!-- Card 4: Reptile Health -->
-        <article class="rep-guide-card">
+        <article class="rep-guide-card searchable-item" data-title="Reptile Health" data-tags="health problems warning signs preventive healthcare vet">
           <div class="guide-card-media">
             <span class="guide-card-badge"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Vitality</span>
             <img src="https://images.unsplash.com/photo-1542625331-b72c87806d21?auto=format&fit=crop&w=800&q=80"
@@ -1281,7 +1511,7 @@
         </article>
 
         <!-- Card 5: Reptile Behaviour -->
-        <article class="rep-guide-card">
+        <article class="rep-guide-card searchable-item" data-title="Reptile Behaviour" data-tags="behaviour body language activity patterns stress">
           <div class="guide-card-media">
             <span class="guide-card-badge"><i class="fa-solid fa-brain" aria-hidden="true"></i> Instincts</span>
             <img src="https://images.unsplash.com/photo-1532666331191-78776c6a6e32?auto=format&fit=crop&w=800&q=80"
@@ -1295,7 +1525,7 @@
         </article>
 
         <!-- Card 6: Reptile Safety -->
-        <article class="rep-guide-card">
+        <article class="rep-guide-card searchable-item" data-title="Reptile Safety" data-tags="safety enclosure handling habitat hazards responsible">
           <div class="guide-card-media">
             <span class="guide-card-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Enclosure</span>
             <img src="https://images.unsplash.com/photo-1687134666948-2111d1e991aa?auto=format&fit=crop&w=800&q=80"
@@ -1313,7 +1543,7 @@
     <!-- ========================================================
          4. POPULAR REPTILE SPECIES SECTION (3x3 Symmetrical Grid)
          ======================================================== -->
-    <section class="section-wrap rep-section bg-cream" id="popular-reptiles">
+    <section class="section-wrap rep-section bg-cream searchable-section" id="popular-reptiles" data-category="popular-reptiles">
       <!-- Section Heading -->
       <div class="section-heading-wrap">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1350,7 +1580,7 @@
       <!-- 9 Popular Species in a Balanced 3x3 Grid -->
       <div class="popular-rep-grid">
         <!-- 1. Bearded Dragon -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Lizard &bull;
               Diurnal</span>
@@ -1370,7 +1600,7 @@
         </article>
 
         <!-- 2. Leopard Gecko -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Lizard &bull;
               Crepuscular</span>
@@ -1388,7 +1618,7 @@
         </article>
 
         <!-- 3. Crested Gecko -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-tree" aria-hidden="true"></i> Lizard &bull;
               Arboreal</span>
@@ -1408,7 +1638,7 @@
         </article>
 
         <!-- 4. Ball Python -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-staff-snake" aria-hidden="true"></i> Snake &bull;
               Docile</span>
@@ -1427,7 +1657,7 @@
         </article>
 
         <!-- 5. Corn Snake -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-staff-snake" aria-hidden="true"></i> Snake &bull;
               Active</span>
@@ -1446,7 +1676,7 @@
         </article>
 
         <!-- 6. Blue-Tongued Skink -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Lizard &bull;
               Omnivore</span>
@@ -1465,7 +1695,7 @@
         </article>
 
         <!-- 7. Russian Tortoise -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Tortoise &bull;
               Herbivore</span>
@@ -1485,7 +1715,7 @@
         </article>
 
         <!-- 8. Red-Eared Slider Turtle -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-water" aria-hidden="true"></i> Turtle &bull;
               Semiaquatic</span>
@@ -1504,7 +1734,7 @@
         </article>
 
         <!-- 9. Veiled Chameleon -->
-        <article class="popular-rep-card">
+        <article class="popular-rep-card searchable-item">
           <div class="popular-rep-media">
             <span class="popular-rep-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Lizard &bull;
               Arboreal</span>
@@ -1528,7 +1758,7 @@
     <!-- ========================================================
          5. REPTILE CATEGORIES (Lizards, Snakes, Turtles, Tortoises)
          ======================================================== -->
-    <section class="section-wrap rep-section bg-white" id="reptile-categories">
+    <section class="section-wrap rep-section bg-white searchable-section" id="reptile-categories" data-category="reptile-categories">
       <!-- Section Heading -->
       <div class="section-heading-wrap">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1566,7 +1796,7 @@
       <!-- 4 Categories Grid -->
       <div class="rep-categories-grid">
         <!-- 1. Lizards -->
-        <article class="category-card">
+        <article class="category-card searchable-item">
           <div class="category-media">
             <span class="category-badge"><i class="fa-solid fa-dragon" aria-hidden="true"></i> Lizards</span>
             <img src="../../../assets/images/reptiles/bearded-dragon.jpg" alt="Lizard basking in natural sunlight"
@@ -1590,7 +1820,7 @@
         </article>
 
         <!-- 2. Snakes -->
-        <article class="category-card">
+        <article class="category-card searchable-item">
           <div class="category-media">
             <span class="category-badge"><i class="fa-solid fa-staff-snake" aria-hidden="true"></i> Snakes</span>
             <img src="../../../assets/images/reptiles/corn-snake.jpg" alt="Corn snake coiled elegantly"
@@ -1613,7 +1843,7 @@
         </article>
 
         <!-- 3. Turtles -->
-        <article class="category-card">
+        <article class="category-card searchable-item">
           <div class="category-media">
             <span class="category-badge"><i class="fa-solid fa-water" aria-hidden="true"></i> Turtles</span>
             <img src="../../../assets/images/reptiles/red-eared-slider.jpg" alt="Red-eared slider turtle swimming"
@@ -1637,7 +1867,7 @@
         </article>
 
         <!-- 4. Tortoises -->
-        <article class="category-card">
+        <article class="category-card searchable-item">
           <div class="category-media">
             <span class="category-badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Tortoises</span>
             <img src="../../../assets/images/reptiles/russian-tortoise.jpg" alt="Russian tortoise walking on substrate"
@@ -1666,7 +1896,7 @@
     <!-- ========================================================
          6. WHY CHOOSE REPTILES? (In-Depth Guidance & Realistic Expectations)
          ======================================================== -->
-    <section class="section-wrap rep-section bg-cream" id="why-reptiles">
+    <section class="section-wrap rep-section bg-cream searchable-section" id="why-reptiles" data-category="why-reptiles">
       <!-- Section Heading -->
       <div class="section-heading-wrap">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1704,7 +1934,7 @@
       <!-- 6 Insight Cards -->
       <div class="basics-grid">
         <!-- 1. Hypoallergenic Companionship -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i></div>
           <h3>Hypoallergenic &amp; Low Dander</h3>
           <p>Unlike cats and dogs, reptiles do not produce fur, feather dust, or dander. They are ideal companions for
@@ -1712,7 +1942,7 @@
         </article>
 
         <!-- 2. Quiet & Observational Fascination -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></div>
           <h3>Tranquil &amp; Peaceful Presence</h3>
           <p>Reptiles make zero noise, require no outdoor leash walking, and exhibit captivating prehistoric behaviors,
@@ -1720,7 +1950,7 @@
         </article>
 
         <!-- 3. Specialized Environmental Realities -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-temperature-arrow-up" aria-hidden="true"></i></div>
           <h3>Precision Temperature &amp; UVB</h3>
           <p>Reptiles are ectothermic—they cannot generate internal body heat. Keepers must install digital
@@ -1728,7 +1958,7 @@
         </article>
 
         <!-- 4. NOT "Low Maintenance" Pets -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
           <h3>Not "Beginner Easy" Novelties</h3>
           <p>Never assume reptiles are effortless starter pets. Neglecting micro-climates, humidity, or dietary calcium
@@ -1736,7 +1966,7 @@
         </article>
 
         <!-- 5. Significant Lifespan Commitments -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>
           <h3>Multi-Decade Lifespans</h3>
           <p>Bearded dragons live 10–15 years, ball pythons live 25–35 years, and tortoises easily exceed 50–80 years.
@@ -1744,7 +1974,7 @@
         </article>
 
         <!-- 6. Specialized Veterinary Medicine -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></div>
           <h3>Exotic Veterinary Access</h3>
           <p>General veterinarians rarely treat reptiles. Keepers must locate a board-certified exotic pet practitioner
@@ -1756,7 +1986,7 @@
     <!-- ========================================================
          7. RESPONSIBLE REPTILE OWNERSHIP SECTION
          ======================================================== -->
-    <section class="section-wrap rep-section bg-white" id="responsible-ownership">
+    <section class="section-wrap rep-section bg-white searchable-section" id="responsible-ownership" data-category="responsible-ownership">
       <!-- Section Heading -->
       <div class="section-heading-wrap">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1794,7 +2024,7 @@
       <!-- 6 Ownership Principle Cards -->
       <div class="basics-grid">
         <!-- 1. Thorough Species Research -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i></div>
           <h3>Rigorous Pre-Purchase Research</h3>
           <p>Never purchase a reptile impulsively. Thoroughly research adult size, environmental requirements, dietary
@@ -1802,7 +2032,7 @@
         </article>
 
         <!-- 2. Understanding Space Demands -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></div>
           <h3>Adult Space Requirements</h3>
           <p>Hatchling reptiles grow quickly. A 6-inch baby bearded dragon requires a 120-gallon (4x2x2 ft) enclosure as
@@ -1810,7 +2040,7 @@
         </article>
 
         <!-- 3. Habitat Preparation in Advance -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
           <h3>Pre-Calibrated Vivarium Setup</h3>
           <p>Assemble and test heating lamps, UVB fixtures, and thermostats 48 hours before animal arrival. Verify
@@ -1818,7 +2048,7 @@
         </article>
 
         <!-- 4. Species-Appropriate Diets -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-plate-wheat" aria-hidden="true"></i></div>
           <h3>Nutritional Integrity &amp; Gut Loading</h3>
           <p>Provide gut-loaded live feeder insects, fresh pesticide-free greens, or ethically sourced frozen rodents.
@@ -1826,7 +2056,7 @@
         </article>
 
         <!-- 5. Escape Prevention & Safe Handling -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
           <h3>Escape-Proof Enclosures</h3>
           <p>Reptiles are master escape artists. Fit sliding vivarium glass with keyed wedge locks and secure wire
@@ -1834,7 +2064,7 @@
         </article>
 
         <!-- 6. Never Release Captive Pets -->
-        <article class="basic-card">
+        <article class="basic-card searchable-item">
           <div class="basic-icon-wrap"><i class="fa-solid fa-ban" aria-hidden="true"></i></div>
           <h3>Never Release Into the Wild</h3>
           <p>Releasing captive reptiles into the wild is illegal, inhumane, and devastates local ecosystems. If you can
@@ -1865,6 +2095,159 @@
 
   <!-- Global Footer Placeholder -->
   <div id="footer"></div>
+
+  <!-- Interactive Search, Filter & Reset Script (Matches Dog Food Reference) -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchBox = document.getElementById("reptile-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchableSections = document.querySelectorAll(".searchable-section");
+      const searchableItems = document.querySelectorAll(".searchable-item");
+      const searchFeedback = document.getElementById("search-feedback");
+
+      let currentFilter = "all";
+      let searchQuery = "";
+
+      function applyFilters() {
+        let matchedItemsCount = 0;
+        const query = searchQuery.trim().toLowerCase();
+
+        searchableItems.forEach((item) => {
+          const itemTitle = (item.getAttribute("data-title") || "").toLowerCase();
+          const itemTags = (item.getAttribute("data-tags") || "").toLowerCase();
+          const itemText = item.textContent.toLowerCase();
+          const parentSection = item.closest(".searchable-section");
+          const sectionCategory = parentSection
+            ? parentSection.getAttribute("data-category")
+            : "";
+
+          const matchesCategory =
+            currentFilter === "all" || sectionCategory === currentFilter;
+          const matchesQuery =
+            !query ||
+            itemTitle.includes(query) ||
+            itemTags.includes(query) ||
+            itemText.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.style.display = "";
+            matchedItemsCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        searchableSections.forEach((section) => {
+          const sectionCategory = section.getAttribute("data-category");
+          const visibleChildren = section.querySelectorAll(
+            '.searchable-item:not([style*="display: none"])'
+          );
+
+          if (currentFilter !== "all" && sectionCategory !== currentFilter) {
+            section.style.display = "none";
+          } else if (query && visibleChildren.length === 0) {
+            section.style.display = "none";
+          } else {
+            section.style.display = "";
+          }
+        });
+
+        if (searchFeedback) {
+          if (query || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            if (matchedItemsCount === 0) {
+              searchFeedback.textContent = `No items found matching "${query || currentFilter}". Try a different keyword or reset filters.`;
+            } else {
+              searchFeedback.textContent = `Showing ${matchedItemsCount} matching reptile guide item${matchedItemsCount === 1 ? "" : "s"}.`;
+            }
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle(
+            "has-filters",
+            Boolean(query) || currentFilter !== "all"
+          );
+        }
+      }
+
+      function resetAllFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+
+        if (searchBox) {
+          searchBox.value = "";
+        }
+
+        filterButtons.forEach((btn) => {
+          const isAll = btn.getAttribute("data-filter") === "all";
+          btn.classList.toggle("active", isAll);
+          btn.setAttribute("aria-pressed", String(isAll));
+        });
+
+        searchableItems.forEach((item) => {
+          item.style.display = "";
+        });
+
+        searchableSections.forEach((section) => {
+          section.style.display = "";
+        });
+
+        applyFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          searchBox.value = "";
+          searchQuery = "";
+          applyFilters();
+          searchBox.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAllFilters);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          currentFilter = btn.getAttribute("data-filter") || "all";
+          applyFilters();
+
+          if (currentFilter !== "all") {
+            const targetSection = document.querySelector(
+              `.searchable-section[data-category="${currentFilter}"]`
+            );
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
+    });
+  </script>
 
   <!-- Shared Scripts -->
   <script src="../../../js/main.js"></script>

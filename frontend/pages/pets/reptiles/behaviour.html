@@ -624,27 +624,29 @@
       .guides-nav-grid {
         position: relative;
         z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
         margin: 0;
       }
 
       button.guide-nav-item {
+        flex: 1 1 auto;
+        min-width: 0;
+        height: 54px;
         display: flex;
         align-items: center;
-        gap: 12px;
-        min-width: 0;
-        padding: 9px 18px 9px 9px;
+        gap: 10px;
+        padding: 6px 18px 6px 8px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
         text-decoration: none;
         cursor: pointer;
         font-family: inherit;
-        width: 100%;
         text-align: left;
-        line-height: 1;
         box-sizing: border-box;
         transition:
           transform 0.2s ease,
@@ -667,16 +669,15 @@
       }
 
       .guide-nav-icon {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        display: grid;
+        place-items: center;
         flex-shrink: 0;
-        font-size: 1.15rem;
+        font-size: 1rem;
         line-height: 1;
         transition:
           background 0.2s ease,
@@ -684,9 +685,7 @@
       }
 
       .guide-nav-icon i {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        display: inline-block;
         line-height: 1;
       }
 
@@ -702,14 +701,12 @@
 
       .guide-nav-label {
         font-family: "DM Sans", "Manrope", sans-serif !important;
-        font-size: 0.95rem;
+        font-size: 0.88rem;
         font-weight: 700;
         color: #1c2b20;
         white-space: nowrap;
-        line-height: 1;
-        display: inline-flex;
-        align-items: center;
-        min-width: 0;
+        line-height: 1.2;
+        transition: color 0.2s ease;
       }
 
       button.guide-nav-item.active .guide-nav-label {
@@ -1001,10 +998,17 @@
       }
 
       /* Responsive Breakpoints */
-      @media (max-width: 1240px) {
+      @media (max-width: 1120px) {
         .guides-nav-grid {
+          display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 12px;
+        }
+
+        button.guide-nav-item {
+          width: 100%;
+          height: auto;
+          min-height: 54px;
         }
       }
 
@@ -1026,6 +1030,17 @@
 
         .content-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cta {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 36px 28px !important;
+        }
+
+        .cta-actions {
+          width: 100%;
+          box-sizing: border-box;
         }
       }
 

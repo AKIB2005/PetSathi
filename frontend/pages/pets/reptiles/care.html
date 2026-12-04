@@ -188,19 +188,57 @@
       opacity: 0.55;
     }
 
-    .decor-top-left {
+    .guides-nav-strip .decor-top-left {
+      top: -8px;
+      left: -8px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 10% 10%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+      border-radius: 0 0 100% 0;
+    }
+
+    .guides-nav-strip .decor-bottom-right {
+      bottom: -8px;
+      right: -8px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 90% 90%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+      border-radius: 100% 0 0 0;
+    }
+
+    .guides-nav-strip .decor-paw {
+      position: absolute;
+      display: inline-block;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .guides-nav-strip .decor-paw-1 {
       top: 14px;
-      left: 20px;
-    }
-
-    .decor-bottom-right {
-      bottom: 14px;
-      right: 20px;
-    }
-
-    .decor-paw {
+      left: 28px;
       font-size: 28px;
-      margin: 0 4px;
+      transform: rotate(-15deg);
+    }
+
+    .guides-nav-strip .decor-paw-2 {
+      top: 38px;
+      left: 12px;
+      font-size: 19px;
+      transform: rotate(20deg);
+    }
+
+    .guides-nav-strip .decor-paw-3 {
+      bottom: 36px;
+      right: 14px;
+      font-size: 19px;
+      transform: rotate(-25deg);
+    }
+
+    .guides-nav-strip .decor-paw-4 {
+      bottom: 14px;
+      right: 28px;
+      font-size: 28px;
+      transform: rotate(15deg);
     }
 
     .quick-nav-header {
@@ -385,24 +423,27 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
       margin: 0;
     }
 
     .guide-nav-item {
+      flex: 1 1 0;
+      height: 54px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 9px 18px 9px 9px;
+      gap: 10px;
+      padding: 6px 14px 6px 7px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      width: 100%;
       text-align: left;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       min-width: 0;
@@ -422,17 +463,22 @@
     }
 
     .guide-nav-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
+      font-size: 1rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .guide-nav-icon i {
+      display: inline-block;
+      line-height: 1;
     }
 
     .guide-nav-item:hover .guide-nav-icon {
@@ -446,12 +492,13 @@
     }
 
     .guide-nav-label {
-      font-size: 0.9rem;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.2;
+      transition: color 0.2s ease;
     }
 
     .guide-nav-item.active .guide-nav-label {
@@ -656,16 +703,18 @@
        ======================================================== */
     .rep-grid-4 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       margin-bottom: 45px;
+      align-items: stretch;
     }
 
     .rep-grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       margin-bottom: 45px;
+      align-items: stretch;
     }
 
     .rep-grid-2 {
@@ -673,55 +722,68 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
       margin-bottom: 45px;
+      align-items: stretch;
     }
 
     .care-card {
       background: var(--rep-white);
-      border: 1px solid var(--rep-card-border);
-      border-radius: 22px;
-      padding: 30px 22px;
+      border: 1px solid #dcebc9;
+      border-radius: 20px;
+      padding: 32px 24px 28px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
+      height: 100%;
+      box-sizing: border-box;
       box-shadow: var(--rep-shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .care-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       box-shadow: var(--rep-hover-shadow);
-      border-color: #cce4d2;
+      border-color: #237847;
     }
 
     .care-card-icon {
-      width: 62px;
-      height: 62px;
+      width: 58px;
+      height: 58px;
       border-radius: 18px;
-      background: var(--rep-green-light);
+      background: #eaf2e9;
       color: var(--rep-green-primary);
       border: 1px solid #d5eadb;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      margin-bottom: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .care-card:hover .care-card-icon {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: scale(1.05);
     }
 
     .care-card h3 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: var(--rep-green-dark);
+      color: #1a251e;
       margin: 0 0 10px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
     .care-card p {
+      font-family: "DM Sans", "Manrope", sans-serif;
       font-size: 0.9rem;
       color: var(--rep-muted);
       line-height: 1.62;
       margin: 0;
+      max-width: 310px;
     }
 
     /* ========================================================
@@ -911,15 +973,19 @@
        ======================================================== */
     @media (max-width: 1100px) {
       .guides-nav-grid {
+        display: grid;
         grid-template-columns: repeat(3, 1fr);
       }
 
-      .rep-grid-4 {
-        grid-template-columns: repeat(2, 1fr);
+      .guide-nav-item {
+        width: 100%;
+        height: auto;
+        min-height: 54px;
       }
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .rep-grid-4,
       .rep-grid-3 {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -936,7 +1002,10 @@
         display: none;
       }
 
-      .guides-nav-grid,
+      .guides-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .rep-grid-4,
       .rep-grid-3,
       .rep-grid-2 {
@@ -962,15 +1031,29 @@
         min-height: 46px;
       }
 
+      .cta {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 32px 24px;
+      }
+
       .cta-actions {
         width: 100%;
         flex-direction: column;
         margin-top: 18px;
+        box-sizing: border-box;
       }
 
       .cta-actions .button {
         width: 100%;
         text-align: center;
+        box-sizing: border-box;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .guides-nav-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1038,12 +1121,12 @@
          ======================================================== -->
     <nav class="guides-nav-strip" id="quick-nav" aria-label="Quick Navigation and Filter">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-paw decor-paw"></i>
-        <i class="fa-solid fa-paw decor-paw"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-paw decor-paw"></i>
-        <i class="fa-solid fa-paw decor-paw"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
       </div>
 
       <div class="quick-nav-header">
@@ -1094,37 +1177,37 @@
       </div>
 
       <div class="guides-nav-grid">
-        <button type="button" class="guide-nav-item active" data-target="all">
+        <button type="button" class="guide-nav-item filter-btn active" data-filter="all" aria-pressed="true">
           <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
           <span class="guide-nav-label">All Topics</span>
         </button>
-        <a class="guide-nav-item" href="#essential-topics">
+        <button type="button" class="guide-nav-item filter-btn" data-filter="essential-topics" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Essential Topics</span>
-        </a>
-        <a class="guide-nav-item" href="#habitat-setup">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="habitat-setup" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-house" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Habitat Setup</span>
-        </a>
-        <a class="guide-nav-item" href="#feeding-nutrition">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="feeding-nutrition" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Feeding &amp; Diet</span>
-        </a>
-        <a class="guide-nav-item" href="#daily-routine">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="daily-routine" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Daily Routine</span>
-        </a>
-        <a class="guide-nav-item" href="#warning-signs">
+        </button>
+        <button type="button" class="guide-nav-item filter-btn" data-filter="warning-signs" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Health Signs</span>
-        </a>
+        </button>
       </div>
     </nav>
 
     <!-- ========================================================
-         2. ESSENTIAL REPTILE CARE TOPICS (8 Cards)
+         2. ESSENTIAL REPTILE CARE TOPICS (9 Cards - 3x3 Grid)
          ======================================================== -->
-    <section class="section-wrap" id="essential-topics">
+    <section class="section-wrap searchable-section" id="essential-topics" data-category="essential-topics">
       <div class="cat-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -1149,58 +1232,64 @@
             <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
           </h2>
           <p>
-            Every reptile relies on eight interconnected pillars of husbandry. Mastering these fundamentals prevents common illnesses and supports natural behaviors.
+            Every reptile relies on nine interconnected pillars of husbandry. Mastering these fundamentals prevents common illnesses and supports natural behaviors.
           </p>
         </div>
       </div>
 
       <div class="rep-grid-4">
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
           <h3>Habitat Setup</h3>
           <p>Choosing a secure, properly sized enclosure that gives your reptile room to stretch, explore, and thermoregulate comfortably.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-temperature-three-quarters" aria-hidden="true"></i></div>
           <h3>Temperature Control</h3>
           <p>Maintaining species-appropriate thermal gradients with thermostat-regulated basking spots and cooler retreat areas.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
           <h3>Humidity Management</h3>
           <p>Providing accurate moisture levels matched to arid, temperate, or tropical habitats using digital hygrometers.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
           <h3>Lighting &amp; UVB</h3>
           <p>Supplying appropriate day-night light cycles and linear UVB output for vitamin D3 synthesis and strong bone health.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></div>
           <h3>Feeding &amp; Nutrition</h3>
           <p>Delivering a balanced, species-specific diet with fresh greens, gut-loaded feeders, or whole prey as appropriate.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-soap" aria-hidden="true"></i></div>
           <h3>Cleanliness &amp; Hygiene</h3>
           <p>Spot-cleaning waste promptly, refreshing water bowls daily, and sanitizing surfaces with reptile-safe cleansers.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></div>
           <h3>Handling &amp; Interaction</h3>
           <p>Supporting the reptile's full body calmly, respecting shedding or digestion rest periods, and minimizing unnecessary stress.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></div>
           <h3>Health Monitoring</h3>
           <p>Observing daily changes in appetite, alertness, shedding quality, droppings, and posture to catch issues early.</p>
+        </article>
+
+        <article class="care-card searchable-item">
+          <div class="care-card-icon"><i class="fa-solid fa-glass-water-droplet" aria-hidden="true"></i></div>
+          <h3>Shedding &amp; Hydration</h3>
+          <p>Supporting complete, healthy skin sheds with dedicated humid hides, fresh shallow water bowls, and gentle species-safe misting.</p>
         </article>
       </div>
     </section>
@@ -1208,7 +1297,7 @@
     <!-- ========================================================
          3. HABITAT & ENCLOSURE SETUP
          ======================================================== -->
-    <section class="section-wrap" id="habitat-setup">
+    <section class="section-wrap searchable-section" id="habitat-setup" data-category="habitat-setup">
       <div class="cat-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -1239,7 +1328,7 @@
       </div>
 
       <div class="rep-grid-3">
-        <article class="rep-image-card">
+        <article class="rep-image-card searchable-item">
           <div class="rep-image-card-media">
             <span class="rep-image-badge"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i> Space</span>
             <img src="../../../assets/images/reptiles/blue-tongued-skink.jpg" alt="Blue-tongued skink in a spacious terrarium enclosure" loading="lazy" />
@@ -1250,7 +1339,7 @@
           </div>
         </article>
 
-        <article class="rep-image-card">
+        <article class="rep-image-card searchable-item">
           <div class="rep-image-card-media">
             <span class="rep-image-badge"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Substrate &amp; Hides</span>
             <img src="../../../assets/images/reptiles/ball-python.jpg" alt="Ball python resting comfortably near naturalistic hide and substrate" loading="lazy" />
@@ -1261,7 +1350,7 @@
           </div>
         </article>
 
-        <article class="rep-image-card">
+        <article class="rep-image-card searchable-item">
           <div class="rep-image-card-media">
             <span class="rep-image-badge"><i class="fa-solid fa-sun" aria-hidden="true"></i> Thermal Gradient</span>
             <img src="../../../assets/images/reptiles/bearded-dragon.jpg" alt="Bearded dragon warming under a controlled basking zone" loading="lazy" />
@@ -1272,7 +1361,7 @@
           </div>
         </article>
 
-        <article class="rep-image-card">
+        <article class="rep-image-card searchable-item">
           <div class="rep-image-card-media">
             <span class="rep-image-badge"><i class="fa-solid fa-wind" aria-hidden="true"></i> Airflow</span>
             <img src="../../../assets/images/reptiles/leopard-gecko.jpg" alt="Leopard gecko in a well-ventilated dry enclosure" loading="lazy" />
@@ -1283,7 +1372,7 @@
           </div>
         </article>
 
-        <article class="rep-image-card">
+        <article class="rep-image-card searchable-item">
           <div class="rep-image-card-media">
             <span class="rep-image-badge"><i class="fa-solid fa-tree" aria-hidden="true"></i> Climbing &amp; Branches</span>
             <img src="../../../assets/images/reptiles/crested-gecko.png" alt="Crested gecko climbing foliage and branches in an arboreal setup" loading="lazy" />
@@ -1294,7 +1383,7 @@
           </div>
         </article>
 
-        <article class="rep-image-card">
+        <article class="rep-image-card searchable-item">
           <div class="rep-image-card-media">
             <span class="rep-image-badge"><i class="fa-solid fa-water" aria-hidden="true"></i> Swimming &amp; Burrowing</span>
             <img src="../../../assets/images/reptiles/red-eared-slider.jpg" alt="Red-eared slider turtle resting beside clean filtered water" loading="lazy" />
@@ -1308,9 +1397,9 @@
     </section>
 
     <!-- ========================================================
-         4. FEEDING & NUTRITION
+         4. FEEDING & NUTRITION (6 Cards - 2x3 Grid)
          ======================================================== -->
-    <section class="section-wrap" id="feeding-nutrition">
+    <section class="section-wrap searchable-section" id="feeding-nutrition" data-category="feeding-nutrition">
       <div class="cat-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -1335,34 +1424,46 @@
             <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
           </h2>
           <p>
-            Reptile diets fall into four main categories. Portion sizes, meal frequency, and calcium supplementation vary significantly by species, age, and health.
+            Reptile diets fall into distinct biological categories. Portion sizes, meal frequency, and calcium supplementation vary significantly by species, age, and health.
           </p>
         </div>
       </div>
 
       <div class="rep-grid-4">
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
           <h3>Herbivorous Reptiles</h3>
           <p>Species like Russian tortoises and green iguanas eat plant-based diets rich in collard greens, dandelion greens, mustard greens, squash, and safe weeds.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i></div>
           <h3>Carnivorous Reptiles</h3>
           <p>Snakes such as ball pythons and corn snakes require appropriately sized, ethically sourced frozen-thawed whole prey offered on a species-specific schedule.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-bug" aria-hidden="true"></i></div>
           <h3>Insectivorous Reptiles</h3>
           <p>Leopard geckos and many chameleons thrive on gut-loaded crickets, dubia roaches, and black soldier fly larvae dusted with calcium powder.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
           <h3>Omnivorous Reptiles</h3>
           <p>Bearded dragons and blue-tongued skinks need both leafy vegetables and feeder insects or protein, with plant ratios increasing as they reach adulthood.</p>
+        </article>
+
+        <article class="care-card searchable-item">
+          <div class="care-card-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></div>
+          <h3>Frugivorous &amp; Nectar Diets</h3>
+          <p>Crested geckos and gargoyle geckos flourish on formulated complete fruit-and-insect powder diets paired with occasional live invertebrates.</p>
+        </article>
+
+        <article class="care-card searchable-item">
+          <div class="care-card-icon"><i class="fa-solid fa-prescription-bottle-medical" aria-hidden="true"></i></div>
+          <h3>Supplements &amp; Gut-Loading</h3>
+          <p>Nourishing feeder insects 24–48 hours prior to offering and rotating calcium carbonate, vitamin D3, and multivitamins prevents bone disease.</p>
         </article>
       </div>
 
@@ -1382,7 +1483,7 @@
     <!-- ========================================================
          5. DAILY CARE ROUTINE (3 Cards)
          ======================================================== -->
-    <section class="section-wrap" id="daily-routine">
+    <section class="section-wrap searchable-section" id="daily-routine" data-category="daily-routine">
       <div class="cat-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -1413,19 +1514,19 @@
       </div>
 
       <div class="rep-grid-3">
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
           <h3>Morning Care</h3>
           <p>Verify daytime heat and UVB timers turned on properly, check digital thermometer and hygrometer readings, scrub and refill fresh water bowls, and observe morning alertness.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></div>
           <h3>Feeding &amp; Observation</h3>
           <p>Follow your reptile's species-specific feeding schedule, dust or gut-load meals as needed, monitor appetite and posture, and promptly remove uneaten food or soiled substrate.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-moon" aria-hidden="true"></i></div>
           <h3>Evening Care</h3>
           <p>Confirm basking and UVB lights switch off for natural nighttime darkness, mist nocturnal or tropical habitats if required, verify night temperatures, and double-check enclosure locks.</p>
@@ -1436,7 +1537,7 @@
     <!-- ========================================================
          6. SIGNS YOUR REPTILE NEEDS ATTENTION
          ======================================================== -->
-    <section class="section-wrap" id="warning-signs">
+    <section class="section-wrap searchable-section" id="warning-signs" data-category="warning-signs">
       <div class="cat-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -1467,37 +1568,37 @@
       </div>
 
       <div class="rep-grid-3">
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div>
           <h3>Loss of Appetite</h3>
           <p>Refusing multiple consecutive meals outside normal shedding or seasonal brumation cycles can point to improper temperatures, parasites, or stress.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></div>
           <h3>Unusual Inactivity</h3>
           <p>Persistent lethargy, sunken eyes, or remaining hidden all day during normal active hours warrants an immediate check of habitat temperatures and hydration.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
           <h3>Abnormal Shedding</h3>
           <p>Retained skin around toes, tail tips, or eye caps can restrict circulation and vision, often signaling insufficient humidity or dehydration.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-lungs" aria-hidden="true"></i></div>
           <h3>Changes in Breathing</h3>
           <p>Open-mouth breathing, wheezing, clicking sounds, or bubbles around the nostrils are classic indicators of a respiratory infection needing veterinary care.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-bandage" aria-hidden="true"></i></div>
           <h3>Swelling or Visible Injuries</h3>
           <p>Swollen limbs, soft jawlines, thermal burns, cuts, or discolored scales require prompt evaluation to prevent infection or metabolic bone disease.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></div>
           <h3>Consult a Reptile Vet</h3>
           <p>Whenever concerning symptoms appear, seek guidance from a qualified exotic or reptile veterinarian rather than relying on unverified home remedies.</p>
@@ -1508,7 +1609,7 @@
     <!-- ========================================================
          7. REPTILE CARE TIPS (6 Cards)
          ======================================================== -->
-    <section class="section-wrap" id="care-tips">
+    <section class="section-wrap searchable-section" id="care-tips" data-category="care-tips">
       <div class="cat-topics-heading">
         <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
@@ -1539,37 +1640,37 @@
       </div>
 
       <div class="rep-grid-3">
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
           <h3>Research Species Needs</h3>
           <p>Never apply one reptile's setup to another. Verify exact adult enclosure size, diet, UVB index, and climate requirements for your exact species.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
           <h3>Monitor Heat &amp; Humidity</h3>
           <p>Avoid incorrect temperature and humidity swings by pairing every heat source with a dimming or pulse thermostat and reliable digital probes.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-glass-water" aria-hidden="true"></i></div>
           <h3>Provide Fresh Water</h3>
           <p>Change drinking and soaking water daily, scrubbing bowls to prevent biofilm buildup, and use dechlorinated water when appropriate for your species.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-broom" aria-hidden="true"></i></div>
           <h3>Maintain Hygiene</h3>
           <p>Spot-clean droppings and shed remnants promptly, perform scheduled deep cleans with pet-safe disinfectants, and wash hands before and after contact.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-hand" aria-hidden="true"></i></div>
           <h3>Avoid Excessive Handling</h3>
           <p>Keep handling sessions calm and brief, and allow reptiles to rest undisturbed for 48 hours after feeding or during active shedding.</p>
         </article>
 
-        <article class="care-card">
+        <article class="care-card searchable-item">
           <div class="care-card-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
           <h3>Schedule Vet Checkups</h3>
           <p>Establish a relationship with an exotic veterinarian for annual wellness exams and routine fecal screenings to keep your reptile thriving long-term.</p>
@@ -1604,37 +1705,63 @@
 
   <!-- Shared PetSathi Script -->
   <script>
-    (function () {
+    document.addEventListener("DOMContentLoaded", () => {
       const searchInput = document.getElementById("reptileCareSearch");
       const clearBtn = document.getElementById("clear-search-btn");
       const resetBtn = document.getElementById("reset-filters-btn");
       const searchFeedback = document.getElementById("search-feedback");
-      const cards = document.querySelectorAll(".care-card, .rep-image-card");
-      const navPills = document.querySelectorAll(".guide-nav-item");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchableSections = document.querySelectorAll(".searchable-section");
+      const searchableItems = document.querySelectorAll(".searchable-item");
 
-      function isDefaultPillActive() {
-        const activePill = document.querySelector(".guide-nav-item.active");
-        return !activePill || activePill.getAttribute("data-target") === "all";
-      }
+      let currentFilter = "all";
+      let searchQuery = "";
 
-      function applySearch() {
-        const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
-        let matchedCount = 0;
+      function applyFilters() {
+        let matchedItemsCount = 0;
+        const query = searchQuery.trim().toLowerCase();
 
-        cards.forEach((card) => {
-          const text = card.textContent.toLowerCase();
-          const matches = !query || text.includes(query);
-          card.style.display = matches ? "" : "none";
-          if (matches) matchedCount++;
+        searchableItems.forEach((item) => {
+          const itemText = item.textContent.toLowerCase();
+          const parentSection = item.closest(".searchable-section");
+          const sectionCategory = parentSection
+            ? parentSection.getAttribute("data-category")
+            : "";
+
+          const matchesCategory =
+            currentFilter === "all" || sectionCategory === currentFilter;
+          const matchesQuery = !query || itemText.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.style.display = "";
+            matchedItemsCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        searchableSections.forEach((section) => {
+          const sectionCategory = section.getAttribute("data-category");
+          const visibleChildren = section.querySelectorAll(
+            '.searchable-item:not([style*="display: none"])'
+          );
+
+          if (currentFilter !== "all" && sectionCategory !== currentFilter) {
+            section.style.display = "none";
+          } else if (query && visibleChildren.length === 0) {
+            section.style.display = "none";
+          } else {
+            section.style.display = "";
+          }
         });
 
         if (searchFeedback) {
-          if (query) {
+          if (query || currentFilter !== "all") {
             searchFeedback.style.display = "block";
-            if (matchedCount === 0) {
-              searchFeedback.textContent = `No care items found matching "${searchInput.value.trim()}". Try a different keyword or reset filters.`;
+            if (matchedItemsCount === 0) {
+              searchFeedback.textContent = `No care items found matching "${query || currentFilter}". Try a different keyword or reset filters.`;
             } else {
-              searchFeedback.textContent = `Showing ${matchedCount} matching care item${matchedCount === 1 ? "" : "s"}.`;
+              searchFeedback.textContent = `Showing ${matchedItemsCount} matching care item${matchedItemsCount === 1 ? "" : "s"}.`;
             }
           } else {
             searchFeedback.style.display = "none";
@@ -1647,37 +1774,51 @@
         }
 
         if (resetBtn) {
-          resetBtn.classList.toggle("has-filters", Boolean(query) || !isDefaultPillActive());
+          resetBtn.classList.toggle(
+            "has-filters",
+            Boolean(query) || currentFilter !== "all"
+          );
         }
       }
 
       function resetAllFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+
         if (searchInput) {
           searchInput.value = "";
         }
 
-        navPills.forEach((p) => {
-          p.classList.toggle("active", p.getAttribute("data-target") === "all");
+        filterButtons.forEach((btn) => {
+          const isAll = btn.getAttribute("data-filter") === "all";
+          btn.classList.toggle("active", isAll);
+          btn.setAttribute("aria-pressed", String(isAll));
         });
 
-        cards.forEach((card) => {
-          card.style.display = "";
+        searchableItems.forEach((item) => {
+          item.style.display = "";
         });
 
-        applySearch();
+        searchableSections.forEach((section) => {
+          section.style.display = "";
+        });
+
+        applyFilters();
       }
 
       if (searchInput) {
-        searchInput.addEventListener("input", applySearch);
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
       }
 
       if (clearBtn) {
-        clearBtn.addEventListener("click", function () {
-          if (searchInput) {
-            searchInput.value = "";
-            applySearch();
-            searchInput.focus();
-          }
+        clearBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          searchQuery = "";
+          applyFilters();
+          searchInput.focus();
         });
       }
 
@@ -1685,18 +1826,28 @@
         resetBtn.addEventListener("click", resetAllFilters);
       }
 
-      navPills.forEach((pill) => {
-        pill.addEventListener("click", function () {
-          navPills.forEach((p) => p.classList.remove("active"));
-          this.classList.add("active");
-          if (this.getAttribute("data-target") === "all") {
-            resetAllFilters();
-          } else {
-            applySearch();
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          currentFilter = btn.getAttribute("data-filter") || "all";
+          applyFilters();
+
+          if (currentFilter !== "all") {
+            const targetSection = document.querySelector(
+              `.searchable-section[data-category="${currentFilter}"]`
+            );
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           }
         });
       });
-    })();
+    });
   </script>
   <script src="../../../js/main.js"></script>
 </body>
