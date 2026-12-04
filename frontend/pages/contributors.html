@@ -16,7 +16,6 @@
 
   <link rel="stylesheet" href="../css/global.css" />
   <link rel="stylesheet" href="../css/home.css" />
-  <link rel="stylesheet" href="../css/team.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <style>
@@ -51,62 +50,225 @@
       font-family: "DM Sans", "Manrope", sans-serif;
     }
 
-    /* Hero Section */
-    .contrib-hero {
-      padding: 88px 0 72px;
-      background: linear-gradient(135deg, #edf7ef 0%, #fbfbf8 70%);
-      text-align: center;
-    }
-
-    .contrib-hero-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .contrib-badge {
-      display: inline-flex;
+    /* Home and Dog Nutrition hero pattern */
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
       align-items: center;
-      gap: 8px;
-      padding: 6px 18px;
-      background: #eaf5ed;
-      border: 1px solid #cce5d4;
+      gap: 52px;
+      position: relative;
+    }
+
+    .hero.section-wrap {
+      width: min(1200px, calc(100% - 48px));
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 30px 0 20px;
+    }
+
+    .hero-badge-strip {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      padding: 7px 18px !important;
+      background: #eaf5ed !important;
+      border: 1px solid #cce5d4 !important;
+      color: #1e6843 !important;
+      border-radius: 9999px !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.1px !important;
+      text-transform: uppercase !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+      line-height: 1.4 !important;
+    }
+
+    .hero-badge-strip i {
+      font-size: 0.88rem;
       color: #1e6843;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
     }
 
-    .contrib-hero h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(2.2rem, 4vw, 3.2rem);
-      font-weight: 700;
-      line-height: 1.2;
-      color: #1a2e22;
-      margin: 0 0 18px;
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem) !important;
+      font-weight: 700 !important;
+      line-height: 1.14 !important;
+      color: #1a2e22 !important;
+      margin: 0 0 20px !important;
+      letter-spacing: -0.6px !important;
     }
 
-    .contrib-hero h1 em {
-      color: #286849;
-      font-style: normal;
+    .hero h1 em {
+      color: #286849 !important;
+      font-style: normal !important;
     }
 
-    .contrib-hero p {
-      font-size: 1.1rem;
-      line-height: 1.75;
-      color: #55685b;
-      margin: 0 auto 30px;
-      max-width: 680px;
+    .hero-copy>p {
+      max-width: 540px;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
     }
 
-    .contrib-hero-actions {
+    .hero-actions {
       display: flex;
-      justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+    }
+
+    .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    .hero-actions .button.button-outline {
+      background: #ffffff;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    .hero-actions .button.button-outline:hover {
+      background: #edf7f0;
+      border-color: #286849;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(40, 104, 73, 0.12);
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      color: #64736a;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      min-height: 450px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: 90%;
+      height: 92%;
+      background: radial-gradient(circle at 45% 45%, #e6f3e8 0%, #d8ebd9 100%);
+      border-radius: 46% 54% 40% 60%;
+      z-index: 1;
+      filter: blur(1px);
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 2;
+      width: 82%;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 48% 48% 28px 28px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 20px 48px rgba(30, 60, 42, 0.14);
+      transition: transform 0.35s ease;
+    }
+
+    .hero-photo:hover {
+      transform: scale(1.02);
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 13px 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 60, 42, 0.12);
+      border: 1px solid rgba(220, 235, 222, 0.85);
+      font-size: 1.25rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .floating-card-icon {
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .floating-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(30, 60, 42, 0.16);
+    }
+
+    .floating-card span {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .floating-card b {
+      font-family: "Manrope", sans-serif;
+      font-size: 0.86rem;
+      color: #1e3325;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .floating-card small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.74rem;
+      color: #64736a;
+      font-weight: 500;
+    }
+
+    .card-top {
+      top: 40px;
+      right: 5px;
+    }
+
+    .card-bottom {
+      bottom: 30px;
+      left: 5px;
+    }
+
+    .hero-photo {
+      object-fit: contain;
+      padding: 32px;
+      background: #f5faf7;
     }
 
     /* Metrics Strip */
@@ -167,7 +329,7 @@
 
     .contrib-search-bar {
       flex: 1;
-      min-width: 280px;
+      min-width: min(280px, 100%);
       max-width: 500px;
       display: flex;
       align-items: center;
@@ -354,97 +516,412 @@
       border-color: #286849;
     }
 
-    .contrib-section-heading { text-align: center; margin: 0 0 28px; }
-    .contrib-section-heading h2 { font-family: Georgia, "Times New Roman", serif; color: #1a2e22; font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0; }
     .admin-grid { max-width: 360px; margin: 0 auto; }
     .contrib-name, .contrib-username { max-width: 100%; overflow-wrap: anywhere; }
     .contrib-card { min-width: 0; }
     .empty-results { text-align: center; color: #4b6152; margin: 0 0 50px; }
-    .contrib-hero a:focus-visible, .contrib-card a:focus-visible, .cert-callout-card a:focus-visible, #contrib-search:focus-visible { outline: 3px solid #1e6843; outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) { .contrib-card, .contrib-card a, .cert-callout-card a { transition: none; } }
+    .hero a:focus-visible, .contrib-card a:focus-visible, .cta a:focus-visible, #contrib-search:focus-visible { outline: 3px solid #1e6843; outline-offset: 3px; }
 
-    /* Certificate Portal Callout Banner */
-    .cert-callout-wrap {
-      width: 85%;
-      max-width: 1350px;
-      margin: 30px auto 85px;
+    /* Signature headings and CTA from the home page */
+    .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      margin: 45px auto 35px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
     }
 
-    .cert-callout-card {
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .contrib-grid-section .dog-topics-heading h2 {
+      color: #263b30;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px) !important;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .heading-burst.left span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.left span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.right span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Decorative paws shared by the home and dog guides. */
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .paw-left-1 {
+      top: 66px;
+      left: 108px;
+      font-size: 58px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 24px;
+      left: 82px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 60px;
+      right: 75px;
+      font-size: 56px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 35px;
+      right: 140px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 36px;
-      background: #f2e8d9;
-      border: 1px solid #e6d7c3;
-      border-radius: 30px;
-      padding: 48px 56px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      padding: 48px 56px !important;
+      margin: 30px auto 85px !important;
       box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+      position: relative;
+      overflow: hidden;
     }
 
-    .cert-callout-eyebrow {
-      color: #286849;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+    .cta .eyebrow {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.6px !important;
+      color: #286849 !important;
+      text-transform: uppercase !important;
+      margin-bottom: 12px !important;
+      display: block !important;
     }
 
-    .cert-callout-copy h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.8rem, 3vw, 2.5rem);
-      line-height: 1.2;
-      color: #1a2e22;
-      margin: 0 0 14px;
+    .cta h2 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: #1a2e22 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
+      text-align: left !important;
     }
 
-    .cert-callout-copy h2 em { color: #286849; font-style: normal; }
-    .cert-callout-copy p {
-      color: #4a5c51;
-      font-size: 0.98rem;
-      line-height: 1.7;
-      max-width: 620px;
-      margin: 0;
+    .cta h2 em {
+      color: #286849 !important;
+      font-style: normal !important;
     }
 
-    .cert-callout-action { flex-shrink: 0; }
-    .cert-callout-action .button-light {
+    .cta p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: #4a5c51 !important;
+      max-width: 620px !important;
+      margin: 0 !important;
+      text-align: left !important;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .cta .button.button-light {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 13px 26px;
       border-radius: 9999px;
-      background: #ffffff;
+      background: #ffffff !important;
       color: #1a2e22 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-weight: 700;
       font-size: 0.92rem;
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
       text-decoration: none;
       transition: all 0.25s ease;
       white-space: nowrap;
     }
 
-    .cert-callout-action .button-light:hover {
-      background: #fdfdfd;
+    .cta .button.button-light:hover {
+      background: #fdfdfd !important;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
     }
 
+    .cta .button.button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 9999px;
+      background: transparent !important;
+      color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #286849 !important;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .cta .button.button-outline:hover {
+      background: #286849 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
+    }
+
     @media (max-width: 992px) {
-      .cert-callout-card { flex-direction: column; align-items: flex-start; padding: 40px 32px; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        text-align: center;
+        padding-top: 25px;
+      }
+
+      .hero-badge-strip {
+        margin-inline: auto;
+      }
+
+      .hero h1,
+      .hero-copy>p {
+        margin-inline: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero-note {
+        text-align: center;
+      }
+
+      .hero-visual {
+        min-height: 380px;
+      }
+
+      .hero-photo {
+        height: 330px;
+        width: 85%;
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 32px !important;
+      }
+
+      .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
     }
-    @media (min-width: 601px) and (max-width: 1000px) {
-      .cert-callout-wrap { width: calc(100% - 64px); }
+
+    @media (max-width: 768px) {
+      .dog-topics-heading {
+        padding: 35px 16px 30px;
+        border-radius: 24px;
+        margin-bottom: 30px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      .contrib-grid-section .dog-topics-heading h2 {
+        font-size: clamp(20px, 5vw, 26px) !important;
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .dog-topics-heading p {
+        font-size: 14px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .paw-left-1 {
+        left: 35px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-left-2 {
+        left: 18px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+
+      .paw-right-1 {
+        right: 25px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .paw-right-2 {
+        right: 35px;
+        bottom: 14px;
+        font-size: 24px;
+      }
     }
+
     @media (max-width: 640px) {
-      .cert-callout-card { padding: 32px 20px; }
-      .cert-callout-action, .cert-callout-action .button-light { width: 100%; }
-    }
-    @media (max-width: 600px) {
-      .cert-callout-wrap { width: calc(100% - 34px); margin-bottom: 65px; }
+      .hero-photo { height: 290px; width: 90%; }
+      .floating-card { padding: 9px 13px; font-size: 1.05rem; }
+      .card-top { top: 20px; right: 0; }
+      .card-bottom { bottom: 20px; left: 0; }
+      .cta { padding: 32px 20px !important; }
+      .cta-actions { flex-direction: column; align-items: stretch; }
+      .cta-actions .button { margin-top: 0; white-space: normal; }
     }
 
     @media (max-width: 860px) {
@@ -459,7 +936,6 @@
 
     @media (max-width: 540px) {
       .contributors-grid { grid-template-columns: 1fr; }
-      .contrib-hero { padding: 60px 0 48px; }
       .stats-card-grid {
         grid-template-columns: 1fr;
       }
@@ -473,6 +949,11 @@
         padding-bottom: 0;
       }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo, .floating-card, .hero-actions .button, .contrib-card, .contrib-card a, .cta .button {
+        transition: none;
+      }
+    }
   </style>
 </head>
 
@@ -481,27 +962,40 @@
   <div id="header"></div>
 
   <main>
-    <!-- Hero Section -->
-    <section class="contrib-hero">
-      <div class="contrib-hero-wrap">
-        <div class="contrib-badge">
+    <section class="hero section-wrap" aria-labelledby="contrib-title">
+      <div class="hero-copy">
+        <div class="hero-badge-strip">
           <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
-          Nexus Spring of Code 2026 • Winter Edition
+          Nexus Spring of Code 2026 &bull; Winter Edition
         </div>
-        <h1>Celebrating Our Amazing <em>Contributors</em></h1>
+        <h1 id="contrib-title">Celebrating Our Amazing <em>Contributors</em></h1>
         <p>
           PetSathi thrives thanks to the passion, code, and care of our open-source community.
           Meet the builders shaping every guide, feature, and companion experience.
         </p>
-        <div class="contrib-hero-actions">
-          <a href="certificate.html" class="button">
-            <i class="fa-solid fa-award" aria-hidden="true"></i>
-            Claim or Verify Certificate <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="hero-actions">
+          <a href="#contributors-section" class="button">
+            Explore Contributors <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
           <a href="https://github.com/Riya-Kharade/PetSathi" target="_blank" rel="noopener noreferrer" class="button button-outline">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-            GitHub Repository
+            <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub Repository
           </a>
+        </div>
+        <div class="hero-note"><i class="fa-solid fa-heart" style="color: #e25c80;" aria-hidden="true"></i>
+          Built by volunteers who care about pets.
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob" aria-hidden="true"></div>
+        <img src="../assets/images/nsoc/nsoc-winter-logo-clean-transparent.png"
+          alt="Nexus Spring of Code Winter Edition logo" class="hero-photo" />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-code-pull-request floating-card-icon" style="color: #c8973e;" aria-hidden="true"></i>
+          <span><b>Open Collaboration</b><small>Code, design &amp; care guides</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-paw floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span><b>PetSathi Community</b><small>Building better pet care together</small></span>
         </div>
       </div>
     </section>
@@ -540,13 +1034,89 @@
     </div>
 
     <section class="contrib-grid-section" id="admin-section" aria-labelledby="admin-heading">
-      <div class="contrib-section-heading"><h2 id="admin-heading">Project Admin</h2></div>
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-left-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+
+        <div class="heading-content">
+          <span class="heading-label">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            Project Leadership
+          </span>
+          <h2 id="admin-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Project Admin</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Meet the maintainer guiding PetSathi and supporting its contributors.</p>
+        </div>
+      </div>
       <div class="admin-grid" id="admin-container"></div>
     </section>
 
     <!-- Contributor Cards Grid -->
     <section class="contrib-grid-section" id="contributors-section" aria-labelledby="contributors-heading">
-      <div class="contrib-section-heading"><h2 id="contributors-heading">Contributors</h2></div>
+      <div class="dog-topics-heading">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <div class="paw paw-left-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-left-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-1">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+        <div class="paw paw-right-2">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        </div>
+
+        <div class="heading-content">
+          <span class="heading-label">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            Open Source Community
+          </span>
+          <h2 id="contributors-heading">
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Contributors</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+          <p>Meet the people building and improving PetSathi together.</p>
+        </div>
+      </div>
       <div class="contributors-grid" id="contributors-container">
         <!-- Rendered dynamically via JavaScript from contributors.json with static fallback -->
       </div>
@@ -554,26 +1124,20 @@
 
     <p class="empty-results" id="empty-results" role="status" hidden>No matching people found. Try another search.</p>
 
-    <!-- Certificate Portal Callout Banner -->
-    <div class="cert-callout-wrap">
-      <div class="cert-callout-card">
-        <div class="cert-callout-copy">
-          <div class="cert-callout-eyebrow">
-            <i class="fa-solid fa-certificate"></i> Official Verification
-          </div>
-          <h2>Contributed to PetSathi during <em>NSoC 2026?</em></h2>
-          <p>
-            Generate and download your official, verified Certificate of Appreciation recognizing your valuable contributions to PetSathi.
-          </p>
-        </div>
-        <div class="cert-callout-action">
-          <a href="certificate.html" class="button-light">
-            <i class="fa-solid fa-award"></i>
-            Open Certificate Portal <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
+    <section class="cta section-wrap" aria-labelledby="cert-cta-title">
+      <div>
+        <div class="eyebrow">Official Verification</div>
+        <h2 id="cert-cta-title">Contributed to PetSathi during <em>NSoC 2026?</em></h2>
+        <p>Verify your GitHub username and download your official Certificate of Appreciation for PetSathi contributions.</p>
       </div>
-    </div>
+      <div class="cta-actions">
+        <a href="certificate.html#cert-verify-section" class="button button-light">
+          <i class="fa-solid fa-award" aria-hidden="true"></i> Open Certificate Portal
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a href="team.html" class="button button-outline">Meet the Team</a>
+      </div>
+    </section>
   </main>
 
   <!-- Global Shared Footer -->
@@ -595,7 +1159,7 @@
         "username": "darshansahare",
         "name": "Darshan Sahare",
         "contributions": 59,
-        "avatar_url": "https://avatars.githubusercontent.com/u/142787795?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/239850930?v=4",
         "profile_url": "https://github.com/darshansahare",
         "role": "Contributor"
       },
@@ -603,7 +1167,7 @@
         "username": "ankitkr104",
         "name": "Ankit Kumar",
         "contributions": 24,
-        "avatar_url": "https://avatars.githubusercontent.com/u/144215889?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/179861827?v=4",
         "profile_url": "https://github.com/ankitkr104",
         "role": "Open Source Contributor"
       },
@@ -611,7 +1175,7 @@
         "username": "sutanjoyb",
         "name": "Sutanjoy Bhattacharjee",
         "contributions": 18,
-        "avatar_url": "https://avatars.githubusercontent.com/u/142996906?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/220499057?v=4",
         "profile_url": "https://github.com/sutanjoyb",
         "role": "Open Source Contributor"
       },
@@ -619,7 +1183,7 @@
         "username": "Khushi-agarwal1401",
         "name": "Khushi Agarwal",
         "contributions": 17,
-        "avatar_url": "https://avatars.githubusercontent.com/u/159511119?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/233539105?v=4",
         "profile_url": "https://github.com/Khushi-agarwal1401",
         "role": "Open Source Contributor"
       },
@@ -627,7 +1191,7 @@
         "username": "Babin123456",
         "name": "Babin Bid",
         "contributions": 14,
-        "avatar_url": "https://avatars.githubusercontent.com/u/173950212?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/265290994?v=4",
         "profile_url": "https://github.com/Babin123456",
         "role": "Open Source Contributor"
       },
@@ -635,7 +1199,7 @@
         "username": "srushtib03",
         "name": "Srushti Banugade",
         "contributions": 14,
-        "avatar_url": "https://avatars.githubusercontent.com/u/145025708?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/182391751?v=4",
         "profile_url": "https://github.com/srushtib03",
         "role": "Open Source Contributor"
       },
@@ -643,7 +1207,7 @@
         "username": "Suvanwita",
         "name": "Suvanwita",
         "contributions": 13,
-        "avatar_url": "https://avatars.githubusercontent.com/u/147983699?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/65910761?v=4",
         "profile_url": "https://github.com/Suvanwita",
         "role": "Open Source Contributor"
       },
@@ -651,7 +1215,7 @@
         "username": "kunal-yelgate",
         "name": "Kunal Yelgate",
         "contributions": 11,
-        "avatar_url": "https://avatars.githubusercontent.com/u/144726207?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/263134241?v=4",
         "profile_url": "https://github.com/kunal-yelgate",
         "role": "Open Source Contributor"
       },
@@ -659,7 +1223,7 @@
         "username": "Riya-Jain-here",
         "name": "Riya Jain",
         "contributions": 8,
-        "avatar_url": "https://avatars.githubusercontent.com/u/144211155?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/120404043?v=4",
         "profile_url": "https://github.com/Riya-Jain-here",
         "role": "Open Source Contributor"
       },
@@ -667,7 +1231,7 @@
         "username": "divyanshAgarwal123",
         "name": "Divyansh Agarwal",
         "contributions": 6,
-        "avatar_url": "https://avatars.githubusercontent.com/u/137684079?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/85987665?v=4",
         "profile_url": "https://github.com/divyanshAgarwal123",
         "role": "Open Source Contributor"
       },
@@ -675,7 +1239,7 @@
         "username": "shahkhushi0307",
         "name": "Khushi Shah",
         "contributions": 6,
-        "avatar_url": "https://avatars.githubusercontent.com/u/147617650?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/247197666?v=4",
         "profile_url": "https://github.com/shahkhushi0307",
         "role": "Open Source Contributor"
       },
@@ -683,7 +1247,7 @@
         "username": "sujitkr268",
         "name": "Sujit Kumar",
         "contributions": 6,
-        "avatar_url": "https://avatars.githubusercontent.com/u/144210603?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/290832690?v=4",
         "profile_url": "https://github.com/sujitkr268",
         "role": "Open Source Contributor"
       },
@@ -691,7 +1255,7 @@
         "username": "AKIB2005",
         "name": "AkibOnStack",
         "contributions": 5,
-        "avatar_url": "https://avatars.githubusercontent.com/u/146039148?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/71378420?v=4",
         "profile_url": "https://github.com/AKIB2005",
         "role": "Open Source Contributor"
       },
@@ -699,7 +1263,7 @@
         "username": "Aryamuh-ynah",
         "name": "Humayra Afia",
         "contributions": 4,
-        "avatar_url": "https://avatars.githubusercontent.com/u/163868697?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/115579731?v=4",
         "profile_url": "https://github.com/Aryamuh-ynah",
         "role": "Open Source Contributor"
       },
@@ -707,7 +1271,7 @@
         "username": "nilesh0199",
         "name": "Nilesh Thipe",
         "contributions": 4,
-        "avatar_url": "https://avatars.githubusercontent.com/u/145103408?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/205056958?v=4",
         "profile_url": "https://github.com/nilesh0199",
         "role": "Open Source Contributor"
       },
@@ -715,7 +1279,7 @@
         "username": "suryansh24-coder",
         "name": "Suryansh Tiwari",
         "contributions": 3,
-        "avatar_url": "https://avatars.githubusercontent.com/u/144212555?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/262996511?v=4",
         "profile_url": "https://github.com/suryansh24-coder",
         "role": "Open Source Contributor"
       },
@@ -723,7 +1287,7 @@
         "username": "aryanmanral062-bit",
         "name": "Aryan Manral",
         "contributions": 1,
-        "avatar_url": "https://avatars.githubusercontent.com/u/144208006?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/227388051?v=4",
         "profile_url": "https://github.com/aryanmanral062-bit",
         "role": "Open Source Contributor"
       },
@@ -731,7 +1295,7 @@
         "username": "nxn0",
         "name": "Nandana",
         "contributions": 1,
-        "avatar_url": "https://avatars.githubusercontent.com/u/145163148?v=4",
+        "avatar_url": "https://avatars.githubusercontent.com/u/182074518?v=4",
         "profile_url": "https://github.com/nxn0",
         "role": "Open Source Contributor"
       }
