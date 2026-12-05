@@ -672,16 +672,19 @@
     }
 
     .quick-nav-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.5rem, 2.65vw, 2.15rem);
-      font-weight: 700;
-      color: #1a281f;
+      font-family: 'Manrope', sans-serif !important;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 800;
+      color: #1a251e;
       margin: 0;
+      letter-spacing: -0.02em;
       line-height: 1.25;
+      text-align: center;
     }
 
     .quick-nav-title span {
-      color: #286849;
+      color: #1e6f43;
+      font-weight: 800;
     }
 
     /* Controls Container */
@@ -690,91 +693,133 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
       width: 100%;
       margin: 0;
     }
 
-    /* Search Bar */
-    .sf-search-wrap {
+    /* Quick Nav Search & Reset Row (Matches Canine Nutrition Reference) */
+    .guides-nav-search-wrap {
       position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 640px;
-      margin-inline: auto;
+      max-width: 760px;
+      margin: 0 auto 4px;
     }
 
-    .sf-search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #eaf5ed;
-      color: #1e6f43;
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
-      pointer-events: none;
-      transition: background 0.25s, color 0.25s;
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .sf-search-input {
-      width: 100%;
-      min-height: 48px;
-      padding: 0 48px 0 60px;
-      border: 1px solid #cce4d2;
-      border-radius: 50px;
-      background: #fcfdfc;
-      font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.88rem;
-      color: var(--ink);
-      outline: none;
-      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.03);
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
       transition: all 0.25s ease;
     }
 
-    .sf-search-input::placeholder {
-      color: #718176;
-      opacity: 1;
-    }
-
-    .sf-search-input:focus {
+    .guides-nav-search-bar:focus-within {
       background: #ffffff;
       border-color: #237847;
-      box-shadow: 0 0 0 4px rgba(35, 120, 71, 0.12);
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
     }
 
-    .sf-search-input:focus~.sf-search-icon {
-      background: #1e6f43;
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'DM Sans', 'Manrope', sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: 'DM Sans', 'Manrope', sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
       color: #ffffff;
     }
 
-    .sf-clear-btn {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #eef2ed;
-      border: none;
-      font-size: 0.88rem;
-      color: #5d6e64;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background 0.2s, color 0.2s;
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
     }
 
-    .sf-clear-btn:hover {
-      background: #dfe6e0;
-      color: #1c2b20;
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
     }
 
-    /* Clean Inline Filters (No Box Enclosures, Small Badges) */
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    .sf-mini-pill:focus-visible {
+      outline: 3px solid rgba(35, 120, 71, 0.32);
+      outline-offset: 2px;
+    }
+
+    /* Clean Inline Filters (Matched Pill Style) */
     .sf-clean-filters {
       display: flex;
       flex-direction: column;
@@ -804,47 +849,48 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
     }
 
     .sf-mini-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 6px 14px 6px 7px;
+      gap: 9px;
+      min-height: 46px;
+      padding: 6px 15px 6px 7px;
       border-radius: 9999px;
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #3b5043;
-      background: #f2f7f3;
-      border: 1px solid #d2e4d6;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1f2e24;
+      background: #edf7f0;
+      border: 1px solid #cce4d2;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
       white-space: nowrap;
       user-select: none;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .sf-pill-icon {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: #dcefe1;
+      background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex: 0 0 auto;
-      font-size: 0.72rem;
+      font-size: 0.85rem;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .sf-mini-pill:hover {
-      background: #e5f2e8;
-      border-color: #246b43;
-      color: #1a281f;
-      transform: translateY(-1px);
+      background: #e4f4e8;
+      border-color: #237847;
+      color: #1a251e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
     .sf-mini-pill:hover .sf-pill-icon {
@@ -853,33 +899,26 @@
     }
 
     .sf-mini-pill.active {
-      background: #1e6f43;
+      background: #237847;
       color: #ffffff;
-      border-color: #1e6f43;
+      border-color: #237847;
       font-weight: 700;
-      box-shadow: 0 2px 8px rgba(30, 111, 67, 0.24);
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .sf-mini-pill.active .sf-pill-icon {
       background: #ffffff;
-      color: #1e6f43;
+      color: #237847;
     }
 
-    .sf-mini-pill:focus-visible,
-    .sf-reset-btn:focus-visible,
-    .sf-clear-btn:focus-visible {
-      outline: 3px solid rgba(35, 120, 71, 0.32);
-      outline-offset: 2px;
-    }
-
-    /* Meta & Reset Bar */
+    /* Meta Status Bar */
     .sf-meta-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 7px;
+      gap: 10px;
+      padding-top: 10px;
       border-top: 1px dashed #dceade;
     }
 
@@ -888,36 +927,15 @@
       align-items: center;
       gap: 8px;
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: #203326;
+      color: #246b43;
+      text-align: center;
     }
 
     .sf-status-badge i {
-      color: #1e6f43;
+      color: #237847;
       font-size: 0.95rem;
-    }
-
-    .sf-reset-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 14px;
-      border-radius: 50px;
-      background: #edf6df;
-      border: 1px solid #dcebc9;
-      color: #246b43;
-      font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .sf-reset-btn:hover {
-      background: #246b43;
-      color: #ffffff;
-      border-color: #246b43;
     }
 
 
@@ -2192,7 +2210,17 @@
     @media (max-width: 640px) {
 
       .quick-nav-header {
-        margin-bottom: 14px;
+        margin-bottom: 16px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
       }
 
       .sf-filter-inline-row {
@@ -2577,7 +2605,7 @@
     <section class="hero section-wrap" id="walking-hero">
       <div class="hero-copy">
         <div class="dog-badge-strip">
-          🐾 PetSathi • Dog Walking & Exercise Guide
+          <i class="fa-solid fa-paw" aria-hidden="true"></i> PetSathi &bull; Dog Walking &amp; Exercise Guide
         </div>
         <h1>Happy Paws, <em>Healthy Walks!</em></h1>
         <p>
@@ -2591,7 +2619,7 @@
             Walker ↗</a>
         </div>
         <div class="hero-note">
-          ♥ &nbsp; Dedicated to active routines, safe steps, and wagging tails.
+          <i class="fa-solid fa-heart" aria-hidden="true" style="color: #237847;"></i> Dedicated to active routines, safe steps, and wagging tails.
         </div>
       </div>
 
@@ -2643,18 +2671,24 @@
 
       <!-- Search & Filter Controls -->
       <div class="sf-controls-container">
-        <!-- 1. Search Bar -->
-        <div class="sf-search-wrap">
-          <span class="sf-search-icon" aria-hidden="true">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </span>
-          <input type="text" id="walking-search-input" class="sf-search-input"
-            placeholder="Search walking tips by keyword (e.g. hydration, puppy, jogging, leash, harness, weather)..."
-            aria-label="Search walking tips by keyword" autocomplete="off">
-          <button type="button" id="search-clear-btn" class="sf-clear-btn" aria-label="Clear search input"
-            style="display: none;">
-            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-          </button>
+        <!-- 1. Search & Reset Row (Canine Nutrition Style) -->
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="walking-search-input" class="guides-nav-search-input"
+                placeholder="Search walking tips by keyword (e.g. hydration, puppy, jogging, leash, harness, weather)..."
+                aria-label="Search walking tips by keyword" autocomplete="off">
+              <button type="button" id="search-clear-btn" class="guides-nav-clear-btn" aria-label="Clear search input">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button type="button" id="filter-reset-btn" class="guides-nav-reset-btn"
+              aria-label="Reset all filters and search">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
         </div>
 
         <!-- 2. Clean Inline Filter Rows (No boxes, small badges) -->
@@ -2710,17 +2744,12 @@
           </div>
         </div>
 
-        <!-- 3. Meta & Reset Bar -->
+        <!-- 3. Status Feedback Bar -->
         <div class="sf-meta-bar">
           <div class="sf-status-badge" id="filter-status-badge">
             <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
             <span id="filter-status-text">Showing all daily walking requirements and activities</span>
           </div>
-          <button type="button" id="filter-reset-btn" class="sf-reset-btn" style="display: none;"
-            aria-label="Reset all filters">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-            <span>Reset All Filters</span>
-          </button>
         </div>
       </div>
     </div>
@@ -4087,7 +4116,7 @@
           }
 
           if (resetBtn) {
-            resetBtn.style.display = 'inline-flex';
+            resetBtn.classList.add('has-filters');
           }
 
           // Return true: Dogs requirements are NOT modified!
@@ -4175,12 +4204,12 @@
 
         // 3. Search Clear Button
         if (searchClearBtn) {
-          searchClearBtn.style.display = q ? 'grid' : 'none';
+          searchClearBtn.style.display = q ? 'inline-flex' : 'none';
         }
 
-        // 4. Update status & reset button
+        // 4. Update status & reset button highlight
         if (resetBtn) {
-          resetBtn.style.display = isFiltered ? 'inline-flex' : 'none';
+          resetBtn.classList.toggle('has-filters', isFiltered);
         }
 
         if (statusText) {
@@ -4272,7 +4301,7 @@
             return;
           }
 
-          if (searchClearBtn) searchClearBtn.style.display = 'grid';
+          if (searchClearBtn) searchClearBtn.style.display = 'inline-flex';
 
           // Debounce search check (350ms):
           // If query matches any activity, scroll & highlight for <= 3s without changing dogs

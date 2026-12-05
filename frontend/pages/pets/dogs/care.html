@@ -365,8 +365,9 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin: 0;
     }
@@ -375,14 +376,15 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 8px 14px 8px 8px;
+      height: 54px;
+      padding: 6px 15px 6px 7px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      width: 100%;
+      flex: 1 1 auto;
       text-align: left;
       min-width: 0;
       transition:
@@ -438,12 +440,10 @@
 
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.87rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     button.guide-nav-item.active .guide-nav-label {
@@ -791,6 +791,12 @@
         border-color 0.28s ease;
     }
 
+    .care-card[hidden],
+    .care-section[hidden],
+    .no-results-box[hidden] {
+      display: none !important;
+    }
+
     .care-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow);
@@ -909,7 +915,12 @@
     /* Responsive Adjustments */
     @media (max-width: 1100px) {
       .guides-nav-grid {
+        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+
+      button.guide-nav-item {
+        width: 100%;
       }
     }
 
@@ -1090,7 +1101,7 @@
   <section class="hero section-wrap" id="dog-care-hero">
     <div class="hero-copy">
       <div class="dog-badge-strip">
-        🐾 PetSathi • Canine Companion Guide
+        <i class="fa-solid fa-paw" aria-hidden="true"></i> PetSathi &bull; Canine Companion Guide
       </div>
       <h1>Everyday Care &amp; <em>Wellness</em></h1>
       <p class="hero-subtitle">
@@ -1109,7 +1120,7 @@
         </a>
       </div>
       <div class="hero-note">
-        ♥ &nbsp; Dedicated to happy paws and healthy, thriving companions.
+        <i class="fa-solid fa-heart" aria-hidden="true" style="color: #237847;"></i> Dedicated to happy paws and healthy, thriving companions.
       </div>
     </div>
 
