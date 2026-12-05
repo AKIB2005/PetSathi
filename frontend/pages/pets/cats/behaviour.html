@@ -307,96 +307,6 @@
     }
 
     /* =============================================
-       SEARCH & FILTER BAR
-       ============================================= */
-    .search-filter-container {
-      max-width: 980px;
-      margin: 0 auto 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      align-items: center;
-    }
-
-    .search-input-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 480px;
-    }
-
-    .search-input-wrap i.search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #7aaa88;
-      font-size: 0.95rem;
-      pointer-events: none;
-    }
-
-    .search-input-wrap input {
-      width: 100%;
-      padding: 12px 18px 12px 44px;
-      border: 1.5px solid #d0e4d5;
-      border-radius: 999px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.92rem;
-      color: var(--ink, #1c2b20);
-      background: #ffffff;
-      outline: none;
-      transition: border-color 0.25s, box-shadow 0.25s;
-      box-sizing: border-box;
-    }
-
-    .search-input-wrap input:focus {
-      border-color: #28764a;
-      box-shadow: 0 0 0 3px rgba(40, 118, 74, 0.12);
-    }
-
-    .filter-pills-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 18px;
-      border: 1.5px solid #d0e4d5;
-      border-radius: 999px;
-      background: #f4faf5;
-      color: #246b43;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.18s, box-shadow 0.18s;
-      white-space: nowrap;
-    }
-
-    .filter-btn:hover {
-      background: #e6f4ea;
-      border-color: #28764a;
-      transform: translateY(-2px);
-    }
-
-    .filter-btn.active {
-      background: #246b43;
-      border-color: #246b43;
-      color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(36, 107, 67, 0.2);
-    }
-
-    .filter-btn i {
-      font-size: 0.88rem;
-    }
-
-    /* =============================================
        BEHAVIOUR CARDS GRID (Image-Based)
        ============================================= */
     .behaviour-cards-grid {
@@ -815,46 +725,195 @@
       font-weight: 800;
     }
 
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: nowrap;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: 'DM Sans', 'Manrope', sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: 'DM Sans', 'Manrope', sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      display: none;
+    }
+
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
       margin: 0;
     }
 
-    .guide-nav-item {
+    .guide-nav-item,
+    button.guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 9px 18px 9px 9px;
+      gap: 10px;
+      padding: 9px 16px 9px 9px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      width: 100%;
+      min-width: 0;
+      text-align: left;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .guide-nav-item:hover {
+    .guide-nav-item:hover,
+    button.guide-nav-item:hover {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
 
+    button.guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
     .guide-nav-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 1.15rem;
+      font-size: 1rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button.guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
+    button.guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     .guide-nav-item:hover .guide-nav-icon {
@@ -864,10 +923,12 @@
 
     .guide-nav-label {
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .guides-nav-strip i,
@@ -877,6 +938,14 @@
       font-variant: normal !important;
       text-rendering: auto !important;
       line-height: 1 !important;
+    }
+
+    .guides-nav-strip .fa-solid {
+      font-weight: 900 !important;
+    }
+
+    .guides-nav-strip .fa-regular {
+      font-weight: 400 !important;
     }
 
     /* =============================================
@@ -913,6 +982,10 @@
       padding: 60px 0;
     }
 
+    #habits-section {
+      padding-top: 90px;
+    }
+
     .beh-section-alt {
       background: #f7faf5;
       padding: 60px 0;
@@ -921,6 +994,12 @@
     /* =============================================
        RESPONSIVE BREAKPOINTS
        ============================================= */
+    @media (max-width: 1100px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
     @media (max-width: 960px) {
 
       .behaviour-cards-grid,
@@ -930,6 +1009,16 @@
 
       .guides-nav-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        justify-content: center;
       }
     }
 
@@ -984,6 +1073,16 @@
       }
     }
 
+    @media (max-width: 640px) {
+      .guides-nav-strip {
+        padding: 22px 18px;
+      }
+
+      .guides-nav-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
 
       .behaviour-cards-grid,
@@ -1009,18 +1108,15 @@
         width: 100%;
       }
 
-      .search-filter-container {
+      .guides-nav-search-row {
+        flex-direction: column;
         align-items: stretch;
+        gap: 10px;
       }
 
-      .search-input-wrap {
-        max-width: 100%;
-      }
-
-      .filter-pills-row {
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 6px;
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
       }
     }
   </style>
@@ -1085,50 +1181,73 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
         <h3 class="quick-nav-title">Explore Dedicated <span>Behaviour Topics</span></h3>
       </div>
 
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="quick-behaviour-search" class="guides-nav-search-input"
+              placeholder="Search cat habits, purring, kneading, tail, scratching..."
+              aria-label="Quick search cat behaviours">
+            <button type="button" id="clear-quick-behaviour-search" class="guides-nav-clear-btn" aria-label="Clear search input">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button type="button" id="quick-reset-behaviour-btn" class="guides-nav-reset-btn" aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="quick-behaviour-search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="guides-nav-grid">
-        <a href="#habits-section" class="guide-nav-item">
+        <button type="button" class="guide-nav-item topic-nav-btn active" data-section="all" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="habits-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Common Habits</span>
-        </a>
-        <a href="#communication-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="communication-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Body Language</span>
-        </a>
-        <a href="#social-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="social-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Social Behaviour</span>
-        </a>
-        <a href="#stress-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="stress-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-shield-cat" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Stress &amp; Anxiety</span>
-        </a>
-        <a href="#aggression-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="aggression-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Aggression &amp; Fear</span>
-        </a>
-        <a href="#training-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="training-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Positive Training</span>
-        </a>
-        <a href="#solutions-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="solutions-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Problems &amp; Solutions</span>
-        </a>
-        <a href="#enrichment-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="enrichment-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Indoor Activities</span>
-        </a>
-        <a href="#faq-section" class="guide-nav-item">
+        </button>
+        <button type="button" class="guide-nav-item topic-nav-btn" data-section="faq-section" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Common FAQs</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -1167,31 +1286,6 @@
             From soothing purrs to curious tail movements, learn the emotional and instinctual meaning behind your cat's
             everyday rituals.
           </p>
-        </div>
-      </div>
-
-      <!-- Search & Filter Controls -->
-      <div class="search-filter-container" role="search" aria-label="Filter cat behaviours">
-        <div class="search-input-wrap">
-          <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
-          <input type="search" id="behaviour-search"
-            placeholder="Search a habit (e.g. purring, kneading, tail, scratching)..."
-            aria-label="Search cat behaviours">
-        </div>
-
-        <div class="filter-pills-row" role="tablist" aria-label="Filter by category">
-          <button class="filter-btn active" data-filter="all" aria-pressed="true">
-            <i class="fa-solid fa-border-all" aria-hidden="true"></i> All Habits
-          </button>
-          <button class="filter-btn" data-filter="emotion" aria-pressed="false">
-            <i class="fa-solid fa-heart" aria-hidden="true"></i> Emotion &amp; Comfort
-          </button>
-          <button class="filter-btn" data-filter="communication" aria-pressed="false">
-            <i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Communication
-          </button>
-          <button class="filter-btn" data-filter="instinct" aria-pressed="false">
-            <i class="fa-solid fa-paw" aria-hidden="true"></i> Natural Instinct
-          </button>
         </div>
       </div>
 
@@ -2024,26 +2118,26 @@
   <script src="../../../js/main.js"></script>
   <script>
     // ── Search & Filter Logic ────────────────────────────────────────────────
-    const searchInput = document.getElementById('behaviour-search');
-    const filterBtns = document.querySelectorAll('.filter-btn');
+    const quickSearchInput = document.getElementById('quick-behaviour-search');
+    const clearQuickSearchBtn = document.getElementById('clear-quick-behaviour-search');
+    const quickResetBtn = document.getElementById('quick-reset-behaviour-btn');
+    const sectionNavBtns = document.querySelectorAll('.topic-nav-btn');
     const cards = document.querySelectorAll('#behaviour-cards-grid .beh-card');
     const noResultsMsg = document.getElementById('no-results-msg');
     const resetFilterBtn = document.getElementById('reset-filter-btn');
+    const quickSearchFeedback = document.getElementById('quick-behaviour-search-feedback');
 
-    let activeFilter = 'all';
+    let activeSectionNav = 'all';
 
     function applyFilters() {
-      const query = (searchInput.value || '').trim().toLowerCase();
+      const query = (quickSearchInput?.value || '').trim().toLowerCase();
       let visibleCount = 0;
 
       cards.forEach(card => {
-        const category = card.dataset.category || '';
         const text = card.textContent.toLowerCase();
-
-        const matchesFilter = activeFilter === 'all' || category === activeFilter;
         const matchesQuery = !query || text.includes(query);
 
-        if (matchesFilter && matchesQuery) {
+        if (matchesQuery) {
           card.style.display = '';
           visibleCount++;
         } else {
@@ -2054,35 +2148,81 @@
       if (noResultsMsg) {
         noResultsMsg.style.display = visibleCount === 0 ? 'block' : 'none';
       }
+
+      if (quickSearchFeedback) {
+        if (query) {
+          quickSearchFeedback.style.display = 'block';
+          quickSearchFeedback.textContent = visibleCount === 0
+            ? `No habits found matching "${query}". Try another keyword or reset filters.`
+            : `Showing ${visibleCount} matching behaviour habit${visibleCount === 1 ? '' : 's'}.`;
+        } else {
+          quickSearchFeedback.style.display = 'none';
+          quickSearchFeedback.textContent = '';
+        }
+      }
+
+      if (clearQuickSearchBtn) {
+        clearQuickSearchBtn.style.display = query ? 'inline-block' : 'none';
+      }
+
+      const hasFilters = Boolean(query) || activeSectionNav !== 'all';
+      if (quickResetBtn) {
+        quickResetBtn.classList.toggle('has-filters', hasFilters);
+      }
     }
 
-    filterBtns.forEach(btn => {
+    function resetAllBehaviourFilters() {
+      if (quickSearchInput) quickSearchInput.value = '';
+      activeSectionNav = 'all';
+      sectionNavBtns.forEach(b => {
+        const isAll = b.dataset.section === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+      applyFilters();
+    }
+
+    sectionNavBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        filterBtns.forEach(b => {
+        const targetId = btn.dataset.section || 'all';
+        activeSectionNav = targetId;
+        sectionNavBtns.forEach(b => {
           const isActive = b === btn;
           b.classList.toggle('active', isActive);
           b.setAttribute('aria-pressed', String(isActive));
         });
         applyFilters();
+        if (targetId !== 'all') {
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
       });
     });
 
-    if (searchInput) {
-      searchInput.addEventListener('input', applyFilters);
+    if (quickSearchInput) {
+      quickSearchInput.addEventListener('input', () => {
+        applyFilters();
+      });
+    }
+
+    if (clearQuickSearchBtn) {
+      clearQuickSearchBtn.addEventListener('click', () => {
+        if (quickSearchInput) {
+          quickSearchInput.value = '';
+          quickSearchInput.focus();
+        }
+        applyFilters();
+      });
+    }
+
+    if (quickResetBtn) {
+      quickResetBtn.addEventListener('click', resetAllBehaviourFilters);
     }
 
     if (resetFilterBtn) {
-      resetFilterBtn.addEventListener('click', () => {
-        if (searchInput) searchInput.value = '';
-        activeFilter = 'all';
-        filterBtns.forEach(b => {
-          const isAll = b.dataset.filter === 'all';
-          b.classList.toggle('active', isAll);
-          b.setAttribute('aria-pressed', String(isAll));
-        });
-        applyFilters();
-      });
+      resetFilterBtn.addEventListener('click', resetAllBehaviourFilters);
     }
 
     // ── Accessible FAQ Accordion ─────────────────────────────────────────────
