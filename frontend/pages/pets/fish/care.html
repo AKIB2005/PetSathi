@@ -15,17 +15,43 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/home.css">
   <link rel="stylesheet" href="../../../css/inner.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.ttf") format("truetype");
+    }
+
     /* Font Awesome protection */
-    .fa-solid, .fa-regular, .fa-brands, [class*="fa-"] {
+    body .fa-solid,
+    body .fa-regular,
+    body .fa-brands,
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
       font-family: "Font Awesome 6 Free" !important;
       font-style: normal !important;
       font-variant: normal !important;
       text-rendering: auto !important;
       line-height: 1 !important;
     }
-    .fa-solid { font-weight: 900 !important; }
-    .fa-regular { font-weight: 400 !important; }
+
+    body .fa-solid,
+    body .fa-solid::before { font-weight: 900 !important; }
+    body .fa-regular,
+    body .fa-regular::before { font-weight: 400 !important; }
 
     /* Hero:*/
     .hero {
@@ -60,11 +86,11 @@
     }
     .hero-copy h1 em { color: var(--green); font-style: normal; }
 
-    /* Fish care quick navigation */
+    /* Quick Navigation Strip - Exact Match to dogs/food.html */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 40px auto;
+      margin: 40px auto 35px;
       max-width: 1200px;
       width: calc(100% - 40px);
       border: 1px solid #dceade;
@@ -72,6 +98,7 @@
       padding: 42px 36px 38px;
       box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
+      box-sizing: border-box;
     }
 
     .quick-nav-decor {
@@ -100,45 +127,22 @@
       border-radius: 100% 0 0 0;
     }
 
-    .decor-fish {
+    .decor-paw {
       position: absolute;
       display: inline-block;
       line-height: 1;
     }
 
-    .decor-fish-1 {
-      top: 18px;
-      left: 27px;
-      font-size: 25px;
-      transform: rotate(-15deg);
-    }
-
-    .decor-fish-2 {
-      top: 48px;
-      left: 13px;
-      font-size: 17px;
-      transform: rotate(15deg);
-    }
-
-    .decor-fish-3 {
-      bottom: 42px;
-      right: 13px;
-      font-size: 17px;
-      transform: rotate(-20deg);
-    }
-
-    .decor-fish-4 {
-      bottom: 16px;
-      right: 27px;
-      font-size: 25px;
-      transform: rotate(15deg);
-    }
+    .decor-paw-1 { top: 14px; left: 28px; font-size: 28px; transform: rotate(-15deg); }
+    .decor-paw-2 { top: 38px; left: 12px; font-size: 19px; transform: rotate(20deg); }
+    .decor-paw-3 { bottom: 36px; right: 14px; font-size: 19px; transform: rotate(-25deg); }
+    .decor-paw-4 { bottom: 14px; right: 28px; font-size: 28px; transform: rotate(15deg); }
 
     .quick-nav-header {
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -158,6 +162,7 @@
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 6px 16px;
       background: #f4faf5;
@@ -169,11 +174,12 @@
       font-weight: 700;
       letter-spacing: 1.2px;
       text-transform: uppercase;
+      line-height: 1;
       box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
     }
 
     .quick-nav-badge i {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       line-height: 1;
       color: #1e6f43;
       flex-shrink: 0;
@@ -195,35 +201,171 @@
       font-weight: 800;
     }
 
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
       margin: 0;
     }
 
-    .guide-nav-item {
+    button.guide-nav-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px 9px 9px;
+      padding: 8px 16px 8px 8px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      width: 100%;
       min-width: 0;
+      font-family: inherit;
+      text-align: left;
+      line-height: 1;
       cursor: pointer;
+      box-sizing: border-box;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item:focus-visible {
+    button.guide-nav-item:hover,
+    button.guide-nav-item:focus-visible {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    button.guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
@@ -245,10 +387,14 @@
       line-height: 1;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item:focus-visible .guide-nav-icon {
+    button.guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
+    }
+
+    button.guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
     }
 
     .guide-nav-label {
@@ -261,49 +407,70 @@
       text-overflow: ellipsis;
     }
 
-    .guides-nav-strip i,
-    .guides-nav-strip [class*="fa-"] {
-      font-family: "Font Awesome 6 Free" !important;
-      font-style: normal !important;
-      font-variant: normal !important;
-      text-rendering: auto !important;
-      line-height: 1 !important;
+    button.guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
-    .guides-nav-strip .fa-solid {
-      font-weight: 900 !important;
-    }
-
-    .guides-nav-strip .fa-regular {
-      font-weight: 400 !important;
-    }
-
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .guides-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 768px) {
       .guides-nav-strip {
         width: calc(100% - 28px);
-        padding: 32px 18px 26px;
+        padding: 30px 18px 26px;
         border-radius: 24px;
       }
-      .quick-nav-line { width: 42px; }
-      .quick-nav-eyebrow-wrap { gap: 9px; }
-      .quick-nav-header { margin-bottom: 22px; }
+      .quick-nav-eyebrow-wrap { gap: 10px; }
+      .quick-nav-line { width: auto; flex: 1; }
+      .quick-nav-badge { white-space: nowrap; font-size: 0.68rem; padding: 6px 12px; }
+      .guides-nav-search-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .guides-nav-reset-btn { width: 100%; min-height: 46px; }
+      .quick-nav-header { margin-bottom: 20px; }
+    }
+
+    @media (max-width: 520px) {
       .guides-nav-grid { grid-template-columns: 1fr; gap: 10px; }
       .guide-nav-item { padding-right: 14px; }
     }
 
-    /* Content sections and heading banners */
-    .fish-care-section { padding: 58px 0 64px; scroll-margin-top: 24px; }
-    .fish-bg-white { background: #fff; }
-    .fish-bg-cream { background: #fafcf7; }
-    .fish-bg-green { background: #f4faf5; }
-    .fish-section-heading {
-      max-width: 900px;
+    /* Distinct Content Section Backgrounds & Consistent Banners (override global.css main [class*="section"]) */
+    main > section.fish-care-section {
+      padding: 62px 0 68px;
+      scroll-margin-top: 24px;
+    }
+    main > section.fish-care-section > .section-wrap {
+      background-color: transparent !important;
+    }
+    main > section.fish-care-section.fish-bg-white {
+      background-color: #ffffff !important;
+      border-top: 1px solid #e7eee7;
+    }
+    main > section.fish-care-section.fish-bg-cream {
+      background-color: #fbf4e6 !important;
+      border-top: 1px solid #efe3cc;
+      border-bottom: 1px solid #efe3cc;
+    }
+    main > section.fish-care-section.fish-bg-green {
+      background-color: #e9f5ec !important;
+      border-top: 1px solid #d2e7d7;
+      border-bottom: 1px solid #d2e7d7;
+    }
+    main > section.fish-care-section.fish-bg-mint {
+      background-color: #f2f8f3 !important;
+      border-top: 1px solid #ddebe0;
+      border-bottom: 1px solid #ddebe0;
+    }
+    main .fish-section-heading {
+      position: relative;
+      max-width: 1160px;
       margin: 0 auto 34px;
+      padding: 36px 28px 32px;
       text-align: center;
+      background-color: #fafcf7 !important;
+      border: 1px solid #dcebc9;
+      border-radius: 30px;
+      box-shadow: 0 4px 20px rgba(35, 75, 45, 0.04);
     }
     .fish-section-heading .heading-label {
       display: inline-flex;
@@ -514,7 +681,6 @@
       .fish-cta .button { width: 100%; box-sizing: border-box; }
     }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -534,10 +700,13 @@
           Responsible fish care starts with understanding the environment your aquatic companions need.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#aquarium-setup">Explore Care Tips <i class="fa-solid fa-arrow-down"></i></a>
-          <a class="button button-outline" href="fish.html">Fish Overview <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="button" href="#aquarium-setup" id="hero-cta-care">Explore Care Tips <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="fish.html">Fish Overview</a>
         </div>
-        <div class="hero-note">♥ &nbsp; Clear water, a stable habitat and attentive care help fish thrive.</div>
+        <div class="hero-note">
+          <i class="fa-solid fa-heart" style="color: var(--green);" aria-hidden="true"></i>
+          <span>Clear water, a stable habitat and attentive care help fish thrive.</span>
+        </div>
       </div>
 
       <div class="hero-visual">
@@ -548,26 +717,26 @@
           class="hero-photo"
           id="hero-care-fish-image">
         <div class="floating-card card-top">
-          <i class="fa-solid fa-droplet" style="color: #3b9ac5;"></i>
+          <i class="fa-solid fa-droplet" style="color: var(--green);" aria-hidden="true"></i>
           <span><b>Balanced Water</b><small>Stable aquarium conditions</small></span>
         </div>
         <div class="floating-card card-bottom">
-          <i class="fa-solid fa-leaf" style="color: var(--green);"></i>
+          <i class="fa-solid fa-leaf" style="color: var(--green);" aria-hidden="true"></i>
           <span><b>Healthy Habitat</b><small>Space to explore and thrive</small></span>
         </div>
       </div>
     </section>
 
-    <!-- Fish Care Quick Navigation Hub-->
-    <nav class="guides-nav-strip" aria-label="Fish care quick navigation">
+    <!-- Fish Care Quick Navigation & Filter Strip - Matching Dog Food Reference -->
+    <nav class="guides-nav-strip" id="filter-controls-area" aria-label="Fish care quick navigation">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-fish decor-fish decor-fish-1"></i>
-        <i class="fa-solid fa-fish-fins decor-fish decor-fish-2"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
 
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-fish-fins decor-fish decor-fish-3"></i>
-        <i class="fa-solid fa-fish decor-fish decor-fish-4"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
       </div>
 
       <div class="quick-nav-header">
@@ -575,7 +744,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -584,48 +753,78 @@
         </h3>
       </div>
 
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="care-search-box" class="guides-nav-search-input"
+              placeholder="Search aquarium setup, water quality, filtration, ammonia, acclimation..."
+              aria-label="Search Fish Care Guide">
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="guides-nav-grid">
-        <a class="guide-nav-item" href="#aquarium-setup">
+        <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+
+        <button class="guide-nav-item filter-btn" data-filter="aquarium-setup" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-fish-fins" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Aquarium Setup</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#water-quality">
+        <button class="guide-nav-item filter-btn" data-filter="water-quality" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Water Quality</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#filtration-cleaning">
+        <button class="guide-nav-item filter-btn" data-filter="filtration-cleaning" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-filter" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Filtration &amp; Cleaning</span>
-        </a>
+          <span class="guide-nav-label">Filtration</span>
+        </button>
 
-        <a class="guide-nav-item" href="#temperature-lighting">
+        <button class="guide-nav-item filter-btn" data-filter="temperature-lighting" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Temperature &amp; Lighting</span>
-        </a>
+          <span class="guide-nav-label">Temp &amp; Lighting</span>
+        </button>
 
-        <a class="guide-nav-item" href="#daily-fish-care">
+        <button class="guide-nav-item filter-btn" data-filter="daily-fish-care" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Daily Fish Care</span>
-        </a>
+          <span class="guide-nav-label">Daily Care</span>
+        </button>
 
-        <a class="guide-nav-item" href="#fish-acclimation">
+        <button class="guide-nav-item filter-btn" data-filter="fish-acclimation" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-water" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Fish Acclimation</span>
-        </a>
+          <span class="guide-nav-label">Acclimation</span>
+        </button>
+
+        <button class="guide-nav-item filter-btn" data-filter="fish-care-tips" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Care Tips</span>
+        </button>
       </div>
     </nav>
 
     <!-- A. Aquarium Setup -->
-    <section class="fish-care-section fish-bg-white" id="aquarium-setup">
+    <section class="fish-care-section fish-bg-white searchable-section" id="aquarium-setup" data-category="aquarium-setup">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-fish-fins"></i> Start with the Habitat</span>
           <h2>Aquarium <span>Setup</span></h2>
           <p>A thoughtfully planned aquarium gives fish room to swim, places to shelter and a stable environment that is easier to maintain.</p>
         </div>
-        <div class="fish-content-panel">
+        <div class="fish-content-panel searchable-item">
           <div>
             <h3>Build a safe, suitable home</h3>
             <p>Choose an aquarium based on the adult size, number and needs of the species you plan to keep. A larger volume of water is generally more stable than a very small tank, but stocking levels and swimming space must still suit the fish.</p>
@@ -644,14 +843,14 @@
     </section>
 
     <!-- B. Water Quality -->
-    <section class="fish-care-section fish-bg-cream" id="water-quality">
+    <section class="fish-care-section fish-bg-cream searchable-section" id="water-quality" data-category="water-quality">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-droplet"></i> The Foundation of Fish Health</span>
           <h2>Water <span>Quality</span></h2>
           <p>Fish live in the water around them, so regular testing and careful water changes are essential even when the aquarium looks clean.</p>
         </div>
-        <div class="fish-content-panel">
+        <div class="fish-content-panel searchable-item">
           <div>
             <h3>Test, prepare and refresh the water</h3>
             <p>Use a reliable aquarium test kit to monitor ammonia, nitrite, nitrate and pH. In a healthy, established freshwater aquarium, ammonia and nitrite should read zero. Nitrate is managed through appropriate water changes, plant growth and sensible stocking; acceptable levels vary with the species and setup.</p>
@@ -670,14 +869,14 @@
     </section>
 
     <!-- C. Filtration and Cleaning -->
-    <section class="fish-care-section fish-bg-green" id="filtration-cleaning">
+    <section class="fish-care-section fish-bg-green searchable-section" id="filtration-cleaning" data-category="filtration-cleaning">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-filter"></i> Keep the Aquarium Balanced</span>
           <h2>Filtration <span>and Cleaning</span></h2>
           <p>Filtration supports the aquarium's biological balance, while gentle routine cleaning removes debris without disrupting the beneficial bacteria.</p>
         </div>
-        <div class="fish-content-panel">
+        <div class="fish-content-panel searchable-item">
           <div>
             <h3>Clean without disturbing the ecosystem</h3>
             <p>Select a filter suited to the aquarium's volume and inhabitants. Filters provide mechanical filtration to trap particles and biological filtration that supports beneficial bacteria. Some setups also use chemical media for specific purposes.</p>
@@ -696,14 +895,14 @@
     </section>
 
     <!-- D. Temperature and Lighting -->
-    <section class="fish-care-section fish-bg-white" id="temperature-lighting">
+    <section class="fish-care-section fish-bg-white searchable-section" id="temperature-lighting" data-category="temperature-lighting">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-temperature-half"></i> Keep Conditions Consistent</span>
           <h2>Temperature <span>and Lighting</span></h2>
           <p>Different fish species have different temperature and lighting needs. Research the requirements of every species in the aquarium and keep conditions consistent.</p>
         </div>
-        <div class="fish-content-panel">
+        <div class="fish-content-panel searchable-item">
           <div>
             <h3>Prevent sudden environmental changes</h3>
             <p>Use an appropriately sized aquarium heater when required and place a reliable thermometer where it can be checked easily. Set the temperature for the needs of the fish rather than relying on a one-size-fits-all setting.</p>
@@ -722,14 +921,14 @@
     </section>
 
     <!-- E. Daily and Weekly Fish Care -->
-    <section class="fish-care-section fish-bg-cream" id="daily-fish-care">
+    <section class="fish-care-section fish-bg-cream searchable-section" id="daily-fish-care" data-category="daily-fish-care">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-calendar-check"></i> Consistent Attention</span>
           <h2>Daily and Weekly <span>Fish Care</span></h2>
           <p>Short, regular checks help you notice changes early and keep feeding, equipment and maintenance routines on track.</p>
         </div>
-        <div class="fish-content-panel">
+        <div class="fish-content-panel searchable-item">
           <div>
             <h3>Make observation part of your routine</h3>
             <p>Observe fish during feeding and at other times of day. Look for normal swimming, breathing, appetite and interaction. Clamped fins, unusual hiding, gasping, loss of appetite or erratic swimming can signal stress or a water-quality problem and should not be ignored.</p>
@@ -748,14 +947,14 @@
     </section>
 
     <!-- F. Fish Acclimation -->
-    <section class="fish-care-section fish-bg-green" id="fish-acclimation">
+    <section class="fish-care-section fish-bg-green searchable-section" id="fish-acclimation" data-category="fish-acclimation">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-water"></i> A Gentle Introduction</span>
           <h2>Fish <span>Acclimation</span></h2>
           <p>Introducing new fish gradually helps reduce the stress caused by differences in water temperature and chemistry.</p>
         </div>
-        <div class="fish-content-panel">
+        <div class="fish-content-panel searchable-item">
           <div>
             <h3>Introduce new fish safely</h3>
             <p>Before purchasing fish, check that the aquarium is cycled, appropriately sized and compatible with the species. Avoid adding too many fish at once. If possible, quarantine new arrivals in a separate, properly equipped tank to observe their health before introducing them to an established community.</p>
@@ -774,7 +973,7 @@
     </section>
 
     <!-- Fish care-tip cards -->
-    <section class="fish-care-section fish-bg-white" id="fish-care-tips">
+    <section class="fish-care-section fish-bg-mint searchable-section" id="fish-care-tips" data-category="fish-care-tips">
       <div class="section-wrap">
         <div class="fish-section-heading">
           <span class="heading-label"><i class="fa-solid fa-lightbulb"></i> Quick Reminders</span>
@@ -782,32 +981,32 @@
           <p>Keep these practical reminders in mind as you build a healthy, stable aquarium routine.</p>
         </div>
         <div class="fish-tip-grid">
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-fish-fins"></i></div>
             <h3>Aquarium Setup Tips</h3>
             <p>Choose a tank suited to adult fish size, provide open swimming space and hiding places, and cycle the aquarium before stocking it.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-droplet"></i></div>
             <h3>Water Quality Tips</h3>
             <p>Test ammonia, nitrite and nitrate, prepare replacement water with a suitable conditioner, and make regular partial water changes.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-broom"></i></div>
             <h3>Cleaning Tips</h3>
             <p>Remove waste and uneaten food, clean aquarium glass with safe tools, and maintain filter media without stripping away beneficial bacteria.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-temperature-half"></i></div>
             <h3>Temperature Tips</h3>
             <p>Use a thermometer, set the heater for your species and maintain a regular lighting schedule while avoiding sudden changes.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-calendar-check"></i></div>
             <h3>Daily Care Tips</h3>
             <p>Observe fish behaviour, check equipment, feed suitable portions and keep a simple schedule for water testing and tank maintenance.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-water"></i></div>
             <h3>Acclimation Tips</h3>
             <p>Prepare the aquarium first, equalise temperature gradually, avoid adding transport water and monitor new fish after introduction.</p>
@@ -838,5 +1037,137 @@
   <div id="footer"></div>
 
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchBox = document.getElementById("care-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchableSections = document.querySelectorAll(".searchable-section");
+      const searchableItems = document.querySelectorAll(".searchable-item");
+      const searchFeedback = document.getElementById("search-feedback");
+
+      let currentFilter = "all";
+      let searchQuery = "";
+
+      function applyFilters() {
+        let matchedItemsCount = 0;
+        const query = searchQuery.trim().toLowerCase();
+
+        searchableItems.forEach((item) => {
+          const itemText = item.textContent.toLowerCase();
+          const parentSection = item.closest(".searchable-section");
+          const sectionCategory = parentSection ? parentSection.getAttribute("data-category") : "";
+          const matchesCategory = currentFilter === "all" || sectionCategory === currentFilter;
+          const matchesQuery = !query || itemText.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.style.display = "";
+            matchedItemsCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        searchableSections.forEach((section) => {
+          const sectionCategory = section.getAttribute("data-category");
+          const visibleChildren = section.querySelectorAll('.searchable-item:not([style*="display: none"])');
+
+          if (currentFilter !== "all" && sectionCategory !== currentFilter) {
+            section.style.display = "none";
+          } else if (query && visibleChildren.length === 0) {
+            section.style.display = "none";
+          } else {
+            section.style.display = "";
+          }
+        });
+
+        if (searchFeedback) {
+          if (query || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            searchFeedback.textContent = matchedItemsCount === 0
+              ? `No fish care topics found matching "${query || currentFilter}". Try another keyword or reset filters.`
+              : `Showing ${matchedItemsCount} matching fish care item${matchedItemsCount === 1 ? "" : "s"}.`;
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query) || currentFilter !== "all");
+        }
+      }
+
+      function resetAllFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+        if (searchBox) searchBox.value = "";
+        filterButtons.forEach((btn) => {
+          const isAll = btn.getAttribute("data-filter") === "all";
+          btn.classList.toggle("active", isAll);
+          btn.setAttribute("aria-pressed", String(isAll));
+        });
+        applyFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          searchQuery = "";
+          applyFilters();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAllFilters);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetFilter = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          currentFilter = targetFilter;
+          applyFilters();
+
+          if (targetFilter !== "all") {
+            const targetSection = document.querySelector(`.searchable-section[data-category="${targetFilter}"]`);
+            if (targetSection) {
+              const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              targetSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      const heroCareBtn = document.getElementById("hero-cta-care");
+      if (heroCareBtn) {
+        heroCareBtn.addEventListener("click", () => {
+          if (currentFilter !== "all" || searchQuery.trim()) {
+            resetAllFilters();
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
