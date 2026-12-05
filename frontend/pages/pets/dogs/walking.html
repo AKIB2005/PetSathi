@@ -659,6 +659,8 @@
       font-weight: 700;
       letter-spacing: 0.065em;
       text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .quick-nav-title {
@@ -677,24 +679,13 @@
       font-weight: 800;
     }
 
-    /* Controls Container */
-    .sf-controls-container {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      width: 100%;
-      margin: 0;
-    }
-
-    /* Quick Nav Search & Reset Row (Matches Canine Nutrition Reference) */
+    /* Quick Nav Search & Reset Row (Matches dogs/index.html) */
     .guides-nav-search-wrap {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 760px;
-      margin: 0 auto 4px;
+      margin: 0 auto 28px;
     }
 
     .guides-nav-search-row {
@@ -804,128 +795,107 @@
 
     .guides-nav-reset-btn:focus-visible,
     .guides-nav-clear-btn:focus-visible,
-    .sf-mini-pill:focus-visible {
-      outline: 3px solid rgba(35, 120, 71, 0.32);
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
       outline-offset: 2px;
     }
 
-    /* Clean Inline Filters (Matched Pill Style) */
-    .sf-clean-filters {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 0;
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
-    .sf-filter-inline-row {
+    /* Navigation Pills Row (Matches dogs/index.html) */
+    .guides-nav-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin: 0;
+    }
+
+    button.guide-nav-item {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 54px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .sf-row-label {
-      font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #1a281f;
-      min-width: 78px;
-      flex-shrink: 0;
-    }
-
-    .sf-mini-pills {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
       gap: 10px;
-    }
-
-    .sf-mini-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-height: 46px;
-      padding: 6px 15px 6px 7px;
-      border-radius: 9999px;
-      font-family: 'DM Sans', 'Manrope', sans-serif !important;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #1f2e24;
+      padding: 6px 16px 6px 7px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
+      border-radius: 9999px;
+      text-decoration: none;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-      white-space: nowrap;
-      user-select: none;
-      line-height: 1.3;
+      font-family: inherit;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .sf-pill-icon {
-      width: 32px;
-      height: 32px;
+    button.guide-nav-item:hover {
+      background: #e4f4e8;
+      border-color: #237847;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    button.guide-nav-item.active,
+    button.guide-nav-item.active-filter {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
+
+    .guide-nav-icon {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
-      flex: 0 0 auto;
-      font-size: 0.85rem;
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .sf-mini-pill:hover {
-      background: #e4f4e8;
-      border-color: #237847;
-      color: #1a251e;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    .guide-nav-icon i {
+      display: inline-block;
+      line-height: 1;
     }
 
-    .sf-mini-pill:hover .sf-pill-icon {
+    button.guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
-    .sf-mini-pill.active {
-      background: #237847;
-      color: #ffffff;
-      border-color: #237847;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
-    }
-
-    .sf-mini-pill.active .sf-pill-icon {
+    button.guide-nav-item.active .guide-nav-icon,
+    button.guide-nav-item.active-filter .guide-nav-icon {
       background: #ffffff;
       color: #237847;
     }
 
-    /* Meta Status Bar */
-    .sf-meta-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed #dceade;
-    }
-
-    .sf-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .guide-nav-label {
       font-family: 'DM Sans', 'Manrope', sans-serif !important;
       font-size: 0.88rem;
-      font-weight: 600;
-      color: #246b43;
-      text-align: center;
+      font-weight: 700;
+      color: #1c2b20;
+      white-space: nowrap;
+      line-height: 1.2;
+      transition: color 0.2s ease;
     }
 
-    .sf-status-badge i {
-      color: #237847;
-      font-size: 0.95rem;
+    button.guide-nav-item.active .guide-nav-label,
+    button.guide-nav-item.active-filter .guide-nav-label {
+      color: #ffffff;
     }
 
 
@@ -2179,16 +2149,28 @@
         width: calc(100% - 32px);
         margin: 20px auto;
       }
+    }
 
-      .sf-row-label {
-        min-width: 72px;
+    @media (max-width: 1100px) {
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      button.guide-nav-item {
+        width: 100%;
+        height: auto;
+        min-height: 54px;
       }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 960px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
-      .quick-nav-header {
-        margin-bottom: 16px;
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
       }
 
       .guides-nav-search-row {
@@ -2199,18 +2181,18 @@
 
       .guides-nav-reset-btn {
         width: 100%;
+        min-height: 46px;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .quick-nav-header {
+        margin-bottom: 16px;
       }
 
-      .sf-filter-inline-row {
-        gap: 6px;
-      }
-
-      .sf-row-label {
-        min-width: 100%;
-      }
-
-      .sf-mini-pills {
-        gap: 6px;
+      .guides-nav-grid {
+        grid-template-columns: 1fr;
       }
 
       .sf-mini-pill {
@@ -2636,88 +2618,62 @@
         <h2 class="quick-nav-title">Explore Canine <span>Walking &amp; Exercise Guide</span></h2>
       </div>
 
-      <!-- Search & Filter Controls -->
-      <div class="sf-controls-container">
-        <!-- 1. Search & Reset Row (Canine Nutrition Style) -->
-        <div class="guides-nav-search-wrap">
-          <div class="guides-nav-search-row">
-            <div class="guides-nav-search-bar">
-              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
-              <input type="text" id="walking-search-input" class="guides-nav-search-input"
-                placeholder="Search walking tips by keyword (e.g. hydration, puppy, jogging, leash, harness, weather)..."
-                aria-label="Search walking tips by keyword" autocomplete="off">
-              <button type="button" id="search-clear-btn" class="guides-nav-clear-btn" aria-label="Clear search input">
-                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-              </button>
-            </div>
-            <button type="button" id="filter-reset-btn" class="guides-nav-reset-btn"
-              aria-label="Reset all filters and search">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-              <span>Reset Filters</span>
+      <!-- Search & Filter Controls (Matching dogs/index.html) -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="walking-search-input" class="guides-nav-search-input"
+              placeholder="Search walking tips, breeds, gear, activities, safety..."
+              aria-label="Search walking tips by keyword" autocomplete="off">
+            <button type="button" id="search-clear-btn" class="guides-nav-clear-btn" aria-label="Clear search input">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
           </div>
+          <button type="button" id="filter-reset-btn" class="guides-nav-reset-btn"
+            aria-label="Reset all filters and search">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
         </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
 
-        <!-- 2. Clean Inline Filter Rows (No boxes, small badges) -->
-        <div class="sf-clean-filters">
-          <!-- Dog size row -->
-          <div class="sf-filter-inline-row">
-            <span class="sf-row-label">Dog size:</span>
-            <div class="sf-mini-pills" id="size-filter-pills" role="tablist">
-              <button type="button" class="sf-mini-pill" data-size="small">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-dog"></i></span>
-                <span>Small Breeds</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-size="medium">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-dog"></i></span>
-                <span>Medium Breeds</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-size="large">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-dog"></i></span>
-                <span>Large Breeds</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-size="puppy">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-bone"></i></span>
-                <span>Puppies</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-size="senior">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-heart"></i></span>
-                <span>Senior Dogs</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-size="high-energy">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
-                <span>High-Energy</span>
-              </button>
-            </div>
-          </div>
+      <div class="guides-nav-grid" role="group" aria-label="Filter dog walking topics">
+        <button class="guide-nav-item filter-trigger active" data-filter="all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
 
-          <!-- Activities row -->
-          <div class="sf-filter-inline-row">
-            <span class="sf-row-label">Activities:</span>
-            <div class="sf-mini-pills" id="activity-filter-pills" role="tablist">
-              <button type="button" class="sf-mini-pill" data-activity="daily-routine">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-calendar-day"></i></span>
-                <span>Daily Routine</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-activity="low-intensity">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-leaf"></i></span>
-                <span>Low Intensity</span>
-              </button>
-              <button type="button" class="sf-mini-pill" data-activity="high-intensity">
-                <span class="sf-pill-icon" aria-hidden="true"><i class="fa-solid fa-person-running"></i></span>
-                <span>High Intensity</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        <button class="guide-nav-item filter-trigger" data-filter="benefits" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Benefits</span>
+        </button>
 
-        <!-- 3. Status Feedback Bar -->
-        <div class="sf-meta-bar">
-          <div class="sf-status-badge" id="filter-status-badge">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <span id="filter-status-text">Showing all daily walking requirements and activities</span>
-          </div>
-        </div>
+        <button class="guide-nav-item filter-trigger" data-filter="requirements" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Requirements</span>
+        </button>
+
+        <button class="guide-nav-item filter-trigger" data-filter="activities" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-person-running" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Activities</span>
+        </button>
+
+        <button class="guide-nav-item filter-trigger" data-filter="accessories" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-shield-dog" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Essential Gear</span>
+        </button>
+
+        <button class="guide-nav-item filter-trigger" data-filter="safety-weather" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Safety &amp; Weather</span>
+        </button>
+
+        <button class="guide-nav-item filter-trigger" data-filter="checklists-alerts" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Checklist &amp; Alerts</span>
+        </button>
       </div>
     </div>
 
@@ -3987,338 +3943,166 @@
   <script src="../../../js/main.js"></script>
 
   <!-- Search & Filter Interactivity -->
-  <!-- Unified Dog Walking Search & Filter Script -->
+  <!-- Unified Dog Walking Search & Quick Navigation Script -->
   <script>
     (function () {
       const searchInput = document.getElementById('walking-search-input');
       const searchClearBtn = document.getElementById('search-clear-btn');
-      const sizeMiniPills = document.querySelectorAll('#size-filter-pills .sf-mini-pill');
-      const activityMiniPills = document.querySelectorAll('#activity-filter-pills .sf-mini-pill');
-      const statusText = document.getElementById('filter-status-text');
       const resetBtn = document.getElementById('filter-reset-btn');
-
+      const searchFeedback = document.getElementById('search-feedback');
+      const filterTriggers = document.querySelectorAll('#search-filter .filter-trigger');
       const reqGrid = document.getElementById('requirements-grid');
-      const actGrid = document.getElementById('activities-grid');
-      const reqCards = reqGrid ? reqGrid.querySelectorAll('.dog-card') : [];
-      const actCards = actGrid ? actGrid.querySelectorAll('.activity-compact-card') : [];
 
-      let selectedSize = null;
-      let selectedActivity = null;
-      let currentQuery = '';
-      let highlightTimers = [];
-      let searchDebounceTimer = null;
+      const sectionGroups = {
+        benefits: ['benefits'],
+        requirements: ['requirements'],
+        activities: ['activities'],
+        accessories: ['accessories'],
+        'safety-weather': ['safety-tips', 'weather'],
+        'checklists-alerts': ['etiquette-and-care', 'warning-signs']
+      };
 
-      function clearActivityHighlights() {
-        highlightTimers.forEach(t => clearTimeout(t));
-        highlightTimers = [];
-        actCards.forEach(card => card.classList.remove('activity-highlighted'));
+      const cardSelectors = [
+        '.benefit-card',
+        '.dog-card',
+        '.activity-compact-card',
+        '.safety-tip-card',
+        '.weather-row-card',
+        '.interactive-checklist-card',
+        '.warning-sign-item'
+      ].join(',');
+
+      let currentFilter = 'all';
+      let searchQuery = '';
+
+      function getAllSections() {
+        return Object.values(sectionGroups).flat().map(id => document.getElementById(id)).filter(Boolean);
       }
 
-      function scrollToRequirements() {
-        const reqSec = document.getElementById('requirements');
-        if (reqSec) {
-          const yOffset = -24;
-          const y = reqSec.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        }
-      }
+      function applyFilters(shouldScroll) {
+        const q = searchQuery.trim().toLowerCase();
+        const allowedIds = currentFilter === 'all' ? null : (sectionGroups[currentFilter] || []);
+        const sections = getAllSections();
+        let totalMatchedCards = 0;
+        let visibleSectionsCount = 0;
+        let firstVisibleSection = null;
 
-      // Check if search mentions any outdoor activity or activity type;
-      // If so, scroll down to activities and highlight matching card(s) for 3 seconds.
-      // Strictly leaves dogs cards and requirements section untouched!
-      function checkAndHighlightActivity(query, shouldScroll = true) {
-        const rawQ = query.trim().toLowerCase();
-        clearActivityHighlights();
-
-        if (!rawQ || rawQ.length < 2) return false;
-
-        const q = rawQ.replace(/[-_]/g, ' ');
-        const matchedActivities = [];
-
-        actCards.forEach(card => {
-          const title = (card.querySelector('h3') ? card.querySelector('h3').textContent : '').toLowerCase();
-          const kw = (card.getAttribute('data-keywords') || '').toLowerCase();
-          const rawTypes = (card.getAttribute('data-activity-types') || '').toLowerCase();
-          const typesNorm = rawTypes.replace(/[-_]/g, ' ');
-          const desc = (card.querySelector('p') ? card.querySelector('p').textContent : '').toLowerCase();
-
-          // Match by title, keywords, normalized types, or description
-          const isMatch = title.includes(rawQ) || title.includes(q) ||
-            kw.includes(rawQ) || kw.includes(q) ||
-            typesNorm.includes(rawQ) || typesNorm.includes(q) ||
-            rawTypes.includes(rawQ) ||
-            (rawQ.length >= 3 && desc.includes(rawQ)) ||
-            (rawQ.length >= 4 && (rawQ.includes('activit') || rawQ.includes('outdoor') || rawQ.includes('exercise')));
-
-          if (isMatch) {
-            matchedActivities.push(card);
+        sections.forEach(sec => {
+          const inCategory = !allowedIds || allowedIds.includes(sec.id);
+          if (!inCategory) {
+            sec.style.display = 'none';
+            return;
           }
-        });
 
-        if (matchedActivities.length > 0) {
-          // Make sure all activities are visible
-          actCards.forEach(card => { card.style.display = 'flex'; });
+          const cards = sec.querySelectorAll(cardSelectors);
+          if (!cards.length) {
+            sec.style.display = '';
+            visibleSectionsCount++;
+            if (!firstVisibleSection) firstVisibleSection = sec;
+            return;
+          }
 
-          // Apply hover-like highlight for not more than 3 seconds
-          matchedActivities.forEach(card => {
-            card.classList.add('activity-highlighted');
-            const timer = setTimeout(() => {
-              card.classList.remove('activity-highlighted');
-            }, 3000);
-            highlightTimers.push(timer);
+          let secMatchedCards = 0;
+          cards.forEach(card => {
+            const text = (card.innerText || '').toLowerCase();
+            const kw = (card.getAttribute('data-keywords') || '').toLowerCase();
+            const sizeAttr = (card.getAttribute('data-size') || '').toLowerCase();
+            const actAttr = (card.getAttribute('data-activity-types') || '').toLowerCase();
+            const matchesQuery = !q || text.includes(q) || kw.includes(q) || sizeAttr.includes(q) || actAttr.includes(q);
+            card.style.display = matchesQuery ? '' : 'none';
+            if (matchesQuery) {
+              secMatchedCards++;
+              totalMatchedCards++;
+            }
           });
 
-          // Scroll down to the matched activity
-          if (shouldScroll) {
-            const target = matchedActivities.length === 1 ? matchedActivities[0] : (document.getElementById('activities') || matchedActivities[0]);
-            const yOffset = matchedActivities.length === 1 ? -120 : -40;
-            const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
-            window.scrollTo({ top: y, behavior: 'smooth' });
-          }
-
-          if (statusText) {
-            const actNames = matchedActivities.map(c => c.querySelector('h3') ? c.querySelector('h3').textContent.trim() : 'Activity');
-            statusText.textContent = `Highlighted ${matchedActivities.length} activity: ${actNames.join(', ')} (highlight active for 3s)`;
-          }
-
-          if (resetBtn) {
-            resetBtn.classList.add('has-filters');
-          }
-
-          // Return true: Dogs requirements are NOT modified!
-          return true;
-        }
-
-        return false;
-      }
-
-      function applyFilter(shouldScroll = false) {
-        const q = currentQuery.trim().toLowerCase();
-        const isFiltered = (selectedSize !== null || selectedActivity !== null || q !== '');
-
-        let visibleReqCount = 0;
-        let visibleActCount = 0;
-
-        // 1. Filter Daily Walking Requirements
-        reqCards.forEach(card => {
-          const cardSize = card.getAttribute('data-size') || '';
-          const cardText = (card.innerText || '').toLowerCase();
-          const cardKw = (card.getAttribute('data-keywords') || '').toLowerCase();
-
-          let matchesSize = true;
-          if (selectedSize !== null) {
-            matchesSize = (cardSize === selectedSize);
-          }
-
-          let matchesActivity = true;
-          if (selectedActivity !== null) {
-            if (selectedActivity === 'daily-routine' || selectedActivity === 'low-intensity') {
-              // Daily routine and Low intensity show all dog types!
-              matchesActivity = true;
-            } else if (selectedActivity === 'high-intensity') {
-              // High intensity shows Medium breeds, Large breed, High energy dogs only!
-              matchesActivity = (cardSize === 'medium' || cardSize === 'large' || cardSize === 'high-energy');
-            }
-          }
-
-          let matchesQuery = true;
-          if (q) {
-            matchesQuery = cardText.includes(q) || cardKw.includes(q) || cardSize.includes(q);
-          }
-
-          const isVisible = matchesSize && matchesActivity && matchesQuery;
-          card.style.display = isVisible ? '' : 'none';
-          if (isVisible) visibleReqCount++;
-        });
-
-        // Horizontal Card Mode: ONLY when exactly 1 dog type is shown (e.g. filtered by Dog Size)
-        // In case when multiple or every dog are shown, keep them in 1 row 3 cards grid!
-        if (reqGrid) {
-          if (visibleReqCount === 1) {
-            reqGrid.classList.add('single-horizontal-card');
+          if (secMatchedCards > 0 || !q) {
+            sec.style.display = '';
+            visibleSectionsCount++;
+            if (!firstVisibleSection) firstVisibleSection = sec;
           } else {
-            reqGrid.classList.remove('single-horizontal-card');
+            sec.style.display = 'none';
+          }
+        });
+
+        if (reqGrid) {
+          const visibleReqCount = [...reqGrid.querySelectorAll('.dog-card')].filter(c => c.style.display !== 'none').length;
+          reqGrid.classList.toggle('single-horizontal-card', q !== '' && visibleReqCount === 1);
+        }
+
+        if (searchFeedback) {
+          if (q || currentFilter !== 'all') {
+            searchFeedback.style.display = 'block';
+            if (totalMatchedCards === 0 && q) {
+              searchFeedback.textContent = `No walking topics found matching "${searchQuery.trim()}". Try another keyword or reset filters.`;
+            } else {
+              searchFeedback.textContent = `Showing ${totalMatchedCards} matching item${totalMatchedCards === 1 ? '' : 's'} across ${visibleSectionsCount} section${visibleSectionsCount === 1 ? '' : 's'}.`;
+            }
+          } else {
+            searchFeedback.style.display = 'none';
+            searchFeedback.textContent = '';
           }
         }
 
-        // 2. Filter Outdoor Activities
-        actCards.forEach(card => {
-          const actTypes = (card.getAttribute('data-activity-types') || '').split(/\s+/);
-          const suitableSizes = (card.getAttribute('data-suitable-sizes') || '').split(/\s+/);
-          const cardText = (card.innerText || '').toLowerCase();
-          const cardKw = (card.getAttribute('data-keywords') || '').toLowerCase();
-
-          let matchesActivity = true;
-          if (selectedActivity !== null) {
-            matchesActivity = actTypes.includes(selectedActivity);
-          }
-
-          let matchesSize = true;
-          if (selectedSize !== null) {
-            matchesSize = suitableSizes.includes(selectedSize);
-          }
-
-          let matchesQuery = true;
-          if (q) {
-            matchesQuery = cardText.includes(q) || cardKw.includes(q) || actTypes.some(t => t.includes(q));
-          }
-
-          const isVisible = matchesActivity && matchesSize && matchesQuery;
-          card.style.display = isVisible ? '' : 'none';
-          if (isVisible) visibleActCount++;
-        });
-
-        // 3. Search Clear Button
         if (searchClearBtn) {
           searchClearBtn.style.display = q ? 'inline-flex' : 'none';
         }
 
-        // 4. Update status & reset button highlight
         if (resetBtn) {
-          resetBtn.classList.toggle('has-filters', isFiltered);
+          resetBtn.classList.toggle('has-filters', Boolean(q) || currentFilter !== 'all');
         }
 
-        if (statusText) {
-          if (!isFiltered) {
-            statusText.textContent = 'Showing all daily walking requirements and activities';
-          } else {
-            const parts = [];
-            if (selectedSize !== null) {
-              const sizeMap = {
-                'small': 'Small Breeds',
-                'medium': 'Medium Breeds',
-                'large': 'Large Breeds',
-                'puppy': 'Puppies',
-                'senior': 'Senior Dogs',
-                'high-energy': 'High-Energy Dogs'
-              };
-              parts.push(`Dog Size: ${sizeMap[selectedSize] || selectedSize}`);
-            }
-            if (selectedActivity !== null) {
-              const actMap = {
-                'daily-routine': 'Daily Routine',
-                'low-intensity': 'Low Intensity',
-                'high-intensity': 'High Intensity'
-              };
-              parts.push(`Activity: ${actMap[selectedActivity] || selectedActivity}`);
-            }
-            if (q) {
-              parts.push(`Keyword: "${q}"`);
-            }
-            statusText.textContent = `Filtered by ${parts.join(' • ')} (${visibleReqCount} routine${visibleReqCount === 1 ? '' : 's'}, ${visibleActCount} activities suggested)`;
-          }
-        }
-
-        // 5. Smooth scroll down to requirements if not activity search
-        if (shouldScroll) {
-          scrollToRequirements();
+        if (shouldScroll && firstVisibleSection) {
+          firstVisibleSection.scrollIntoView({ behavior: 'smooth' });
         }
       }
 
-      // Event Listeners: Dog Size mini pills
-      sizeMiniPills.forEach(pill => {
-        pill.addEventListener('click', function () {
-          clearActivityHighlights();
-          const val = this.getAttribute('data-size');
-          if (selectedSize === val) {
-            selectedSize = null;
-            this.classList.remove('active');
-          } else {
-            sizeMiniPills.forEach(p => p.classList.remove('active'));
-            this.classList.add('active');
-            selectedSize = val;
-            activityMiniPills.forEach(p => p.classList.remove('active'));
-            selectedActivity = null;
-          }
-          applyFilter(true);
+      function resetAllFilters() {
+        currentFilter = 'all';
+        searchQuery = '';
+        if (searchInput) searchInput.value = '';
+        filterTriggers.forEach(t => {
+          const isAll = t.getAttribute('data-filter') === 'all';
+          t.classList.toggle('active', isAll);
+          t.setAttribute('aria-pressed', String(isAll));
         });
-      });
+        applyFilters(false);
+      }
 
-      // Event Listeners: Activity mini pills
-      activityMiniPills.forEach(pill => {
-        pill.addEventListener('click', function () {
-          clearActivityHighlights();
-          const val = this.getAttribute('data-activity');
-          if (selectedActivity === val) {
-            selectedActivity = null;
-            this.classList.remove('active');
-          } else {
-            activityMiniPills.forEach(p => p.classList.remove('active'));
-            this.classList.add('active');
-            selectedActivity = val;
-            sizeMiniPills.forEach(p => p.classList.remove('active'));
-            selectedSize = null;
-          }
-          applyFilter(true);
-        });
-      });
-
-      // Event Listeners: Search input
       if (searchInput) {
         searchInput.addEventListener('input', function () {
-          currentQuery = this.value;
-          clearTimeout(searchDebounceTimer);
-
-          const q = currentQuery.trim().toLowerCase();
-          if (!q) {
-            clearActivityHighlights();
-            if (searchClearBtn) searchClearBtn.style.display = 'none';
-            applyFilter(false);
-            return;
-          }
-
-          if (searchClearBtn) searchClearBtn.style.display = 'inline-flex';
-
-          // Debounce search check (350ms):
-          // If query matches any activity, scroll & highlight for <= 3s without changing dogs
-          searchDebounceTimer = setTimeout(() => {
-            const isActivity = checkAndHighlightActivity(currentQuery, true);
-            if (!isActivity) {
-              applyFilter(false);
-            }
-          }, 350);
-        });
-
-        searchInput.addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            clearTimeout(searchDebounceTimer);
-            const isActivity = checkAndHighlightActivity(this.value, true);
-            if (!isActivity) {
-              applyFilter(true);
-            }
-          }
+          searchQuery = this.value;
+          applyFilters(false);
         });
       }
 
-      // Clear search button
       if (searchClearBtn) {
         searchClearBtn.addEventListener('click', function () {
           if (searchInput) {
             searchInput.value = '';
-            currentQuery = '';
+            searchQuery = '';
+            applyFilters(false);
             searchInput.focus();
           }
-          clearActivityHighlights();
-          this.style.display = 'none';
-          applyFilter(false);
         });
       }
 
-      // Reset button
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          selectedSize = null;
-          selectedActivity = null;
-          currentQuery = '';
-          if (searchInput) searchInput.value = '';
-          clearActivityHighlights();
-
-          sizeMiniPills.forEach(p => p.classList.remove('active'));
-          activityMiniPills.forEach(p => p.classList.remove('active'));
-
-          applyFilter(false);
+      filterTriggers.forEach(trigger => {
+        trigger.addEventListener('click', function () {
+          const cat = this.getAttribute('data-filter') || 'all';
+          filterTriggers.forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-pressed', 'false');
+          });
+          this.classList.add('active');
+          this.setAttribute('aria-pressed', 'true');
+          currentFilter = cat;
+          applyFilters(cat !== 'all');
         });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', resetAllFilters);
       }
     })();
   </script>

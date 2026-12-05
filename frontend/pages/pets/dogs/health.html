@@ -837,53 +837,77 @@
         text-align: left;
       }
 
-      /* FAQ items */
+      /* FAQ Accordion (Matching dogs/food.html reference) */
+      .faq-accordion {
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
       .faq-item {
-        background: white;
+        background: #ffffff;
         border: 1px solid var(--line);
-        border-radius: 14px;
-        margin-bottom: 14px;
+        border-radius: 16px;
         overflow: hidden;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: all 0.2s ease;
       }
       .faq-item:hover {
         border-color: #cbd9ce;
-        box-shadow: 0 4px 14px rgba(35, 75, 45, 0.04);
+      }
+      .faq-item.active {
+        border-color: var(--green);
+        box-shadow: 0 4px 18px rgba(40, 104, 73, 0.08);
       }
       .faq-question {
-        padding: 18px 22px;
-        font-weight: 700;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         width: 100%;
+        padding: 18px 22px;
         background: none;
         border: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
         text-align: left;
-        font: inherit;
+        font-size: 1.02rem;
+        font-weight: 700;
         color: var(--ink);
+        cursor: pointer;
+        font-family: inherit;
       }
-      .faq-question span:last-child {
-        transition: transform 0.3s ease;
-        font-size: 1.2rem;
+      .faq-question:hover {
         color: var(--green);
       }
-      .faq-item.active .faq-question span:last-child {
-        transform: rotate(45deg);
+      .faq-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #eaf2e9;
+        display: grid;
+        place-items: center;
+        font-size: 0.85rem;
+        color: var(--green);
+        transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+        flex-shrink: 0;
+      }
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+        background: var(--green);
+        color: #ffffff;
       }
       .faq-answer {
-        max-height: 0;
-        overflow: hidden;
-        padding: 0 22px;
+        display: none;
+        padding: 14px 22px 18px;
         color: var(--muted);
-        transition:
-          max-height 0.35s ease,
-          padding 0.35s ease;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        border-top: 1px solid #f0f3ee;
+      }
+      .faq-answer p {
+        margin: 0;
       }
       .faq-item.active .faq-answer {
-        max-height: 250px;
-        padding: 0 22px 18px;
+        display: block;
       }
 
       /* Responsive Breakpoints */
@@ -2773,10 +2797,11 @@
             </div>
           </div>
 
+          <div class="faq-accordion">
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How often should I take my dog to the vet?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>1. How often should I take my dog to the vet?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2788,8 +2813,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>Which vaccines are necessary for dogs?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>2. Which vaccines are necessary for dogs?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2801,8 +2827,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How often should dogs be dewormed?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>3. How often should dogs be dewormed?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2813,9 +2840,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>What are common signs of illness in dogs?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>4. What are common signs of illness in dogs?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2826,8 +2853,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How do I know if my dog has a fever?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>5. How do I know if my dog has a fever?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2838,9 +2866,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>What should I do if my dog stops eating?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>6. What should I do if my dog stops eating?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2851,8 +2879,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How can I prevent ticks and fleas?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>7. How can I prevent ticks and fleas?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2863,9 +2892,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>When should I take my dog to an emergency vet?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>8. When should I take my dog to an emergency vet?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2874,6 +2903,7 @@
                 to urinate, or heatstroke.
               </p>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -2953,8 +2983,10 @@
     <script src="../../../js/main.js"></script>
     <script>
       function toggleFaq(btn) {
-        const item = btn.parentElement;
-        item.classList.toggle("active");
+        const item = btn.closest(".faq-item");
+        if (!item) return;
+        const isActive = item.classList.toggle("active");
+        btn.setAttribute("aria-expanded", String(isActive));
       }
 
       document.addEventListener("DOMContentLoaded", () => {
