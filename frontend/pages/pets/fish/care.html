@@ -15,35 +15,45 @@
   <link rel="stylesheet" href="../../../css/global.css">
   <link rel="stylesheet" href="../../../css/home.css">
   <link rel="stylesheet" href="../../../css/inner.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.ttf") format("truetype");
+    }
+
     /* Font Awesome protection */
-    .fa-solid, .fa-regular, .fa-brands, [class*="fa-"] {
+    body .fa-solid,
+    body .fa-regular,
+    body .fa-brands,
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
       font-family: "Font Awesome 6 Free" !important;
       font-style: normal !important;
       font-variant: normal !important;
       text-rendering: auto !important;
       line-height: 1 !important;
     }
-    .fa-solid { font-weight: 900 !important; }
-    .fa-regular { font-weight: 400 !important; }
 
-    /* Hero:*/
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 48px;
-      padding-top: 24px;
-      padding-bottom: 60px;
-    }
-    #fish-care-hero {
-      width: 100%;
-      box-sizing: border-box;
-      padding-inline: max(24px, calc((100% - 1160px) / 2));
-    }
-    @media (min-width: 961px) {
-      #fish-care-hero { min-height: calc(100vh - 84px); }
-    }
+    body .fa-solid,
+    body .fa-solid::before { font-weight: 900 !important; }
+    body .fa-regular,
+    body .fa-regular::before { font-weight: 400 !important; }
+
+    /* Hero: aligns cleanly with global.css & home.css */
     .fish-badge-strip {
       display: inline-flex;
       align-items: center;
@@ -52,19 +62,82 @@
       background: #eaf2e9;
       color: var(--green);
       border-radius: 999px;
-      font-size: .78rem;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       margin-bottom: 16px;
     }
     .hero-copy h1 em { color: var(--green); font-style: normal; }
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .floating-card {
+      border: 1px solid #dceade;
+    }
+    .floating-card > i {
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
 
-    /* Fish care quick navigation */
+    /* Hero Buttons - Exact Match to main index.html */
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      background: #286849;
+      color: #ffffff !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid #286849;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
+      white-space: nowrap;
+    }
+
+    .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    .hero-actions .button.button-outline {
+      background: #ffffff !important;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3 !important;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    .hero-actions .button.button-outline:hover {
+      background: #edf7f0 !important;
+      border-color: #286849 !important;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(40, 104, 73, 0.12);
+    }
+
+    /* Quick Navigation Strip - Exact Match to fish.html, breeds.html & dogs/food.html */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 40px auto;
+      margin: 40px auto 35px;
       max-width: 1200px;
       width: calc(100% - 40px);
       border: 1px solid #dceade;
@@ -72,6 +145,7 @@
       padding: 42px 36px 38px;
       box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
+      box-sizing: border-box;
     }
 
     .quick-nav-decor {
@@ -100,45 +174,22 @@
       border-radius: 100% 0 0 0;
     }
 
-    .decor-fish {
+    .decor-paw {
       position: absolute;
       display: inline-block;
       line-height: 1;
     }
 
-    .decor-fish-1 {
-      top: 18px;
-      left: 27px;
-      font-size: 25px;
-      transform: rotate(-15deg);
-    }
-
-    .decor-fish-2 {
-      top: 48px;
-      left: 13px;
-      font-size: 17px;
-      transform: rotate(15deg);
-    }
-
-    .decor-fish-3 {
-      bottom: 42px;
-      right: 13px;
-      font-size: 17px;
-      transform: rotate(-20deg);
-    }
-
-    .decor-fish-4 {
-      bottom: 16px;
-      right: 27px;
-      font-size: 25px;
-      transform: rotate(15deg);
-    }
+    .decor-paw-1 { top: 14px; left: 28px; font-size: 28px; transform: rotate(-15deg); }
+    .decor-paw-2 { top: 38px; left: 12px; font-size: 19px; transform: rotate(20deg); }
+    .decor-paw-3 { bottom: 36px; right: 14px; font-size: 19px; transform: rotate(-25deg); }
+    .decor-paw-4 { bottom: 14px; right: 28px; font-size: 28px; transform: rotate(15deg); }
 
     .quick-nav-header {
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
@@ -158,6 +209,7 @@
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       padding: 6px 16px;
       background: #f4faf5;
@@ -169,11 +221,12 @@
       font-weight: 700;
       letter-spacing: 1.2px;
       text-transform: uppercase;
+      line-height: 1;
       box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
     }
 
     .quick-nav-badge i {
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       line-height: 1;
       color: #1e6f43;
       flex-shrink: 0;
@@ -195,35 +248,171 @@
       font-weight: 800;
     }
 
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
       margin: 0;
     }
 
-    .guide-nav-item {
+    button.guide-nav-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 16px 9px 9px;
+      padding: 8px 14px 8px 8px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      width: 100%;
       min-width: 0;
+      font-family: inherit;
+      text-align: left;
+      line-height: 1;
       cursor: pointer;
+      box-sizing: border-box;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item:focus-visible {
+    button.guide-nav-item:hover,
+    button.guide-nav-item:focus-visible {
       background: #e4f4e8;
       border-color: #237847;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    button.guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
@@ -245,143 +434,289 @@
       line-height: 1;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item:focus-visible .guide-nav-icon {
+    button.guide-nav-item:hover .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    button.guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow: visible;
+      text-overflow: clip;
     }
 
-    .guides-nav-strip i,
-    .guides-nav-strip [class*="fa-"] {
-      font-family: "Font Awesome 6 Free" !important;
-      font-style: normal !important;
-      font-variant: normal !important;
-      text-rendering: auto !important;
-      line-height: 1 !important;
+    button.guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
-    .guides-nav-strip .fa-solid {
-      font-weight: 900 !important;
+    @media (max-width: 1180px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
-    .guides-nav-strip .fa-regular {
-      font-weight: 400 !important;
+    @media (max-width: 768px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 900px) {
-      .guides-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 560px) {
+    @media (max-width: 768px) {
       .guides-nav-strip {
         width: calc(100% - 28px);
-        padding: 32px 18px 26px;
+        padding: 30px 18px 26px;
         border-radius: 24px;
       }
-      .quick-nav-line { width: 42px; }
-      .quick-nav-eyebrow-wrap { gap: 9px; }
-      .quick-nav-header { margin-bottom: 22px; }
+      .quick-nav-eyebrow-wrap { gap: 10px; }
+      .quick-nav-line { width: auto; flex: 1; }
+      .quick-nav-badge { white-space: nowrap; font-size: 0.68rem; padding: 6px 12px; }
+      .guides-nav-search-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .guides-nav-reset-btn { width: 100%; min-height: 46px; }
+      .quick-nav-header { margin-bottom: 20px; }
+    }
+
+    @media (max-width: 520px) {
       .guides-nav-grid { grid-template-columns: 1fr; gap: 10px; }
       .guide-nav-item { padding-right: 14px; }
     }
 
-    /* Content sections and heading banners */
-    .fish-care-section { padding: 58px 0 64px; scroll-margin-top: 24px; }
-    .fish-bg-white { background: #fff; }
-    .fish-bg-cream { background: #fafcf7; }
-    .fish-bg-green { background: #f4faf5; }
-    .fish-section-heading {
-      max-width: 900px;
-      margin: 0 auto 34px;
+    /* Content Sections & Heading Banners - Consistent #ffffff section canvas matching dogs/index.html */
+    main > section.fish-care-section {
+      padding: 56px 0 64px;
+      scroll-margin-top: 24px;
+      background-color: #ffffff !important;
+    }
+    main > section.fish-care-section > .section-wrap {
+      background-color: transparent !important;
+    }
+    main > section.fish-care-section.fish-bg-white,
+    main > section.fish-care-section.fish-bg-cream,
+    main > section.fish-care-section.fish-bg-green,
+    main > section.fish-care-section.fish-bg-mint {
+      background-color: #ffffff !important;
+      border: none;
+    }
+    main .fish-section-heading {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto 36px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
       text-align: center;
+      background-color: #fafcf7 !important;
+      border: 1px solid #dcebc9;
+      border-radius: 35px;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+    .heading-content {
+      position: relative;
+      z-index: 2;
     }
     .fish-section-heading .heading-label {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      background: #edf7f0;
-      border: 1px solid #cce4d2;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
       color: #246b43;
-      font-size: .76rem;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: .8px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 13px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(36, 107, 67, 0.06);
     }
     .fish-section-heading h2 {
       margin: 0 0 12px;
       color: #263b30;
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
       line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .fish-section-heading h2 span { color: #28764a; }
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+    .heading-burst.left span { right: 0; transform-origin: right center; }
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span { left: 0; transform-origin: left center; }
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
     .fish-section-heading p {
-      max-width: 760px;
+      max-width: 720px;
       margin: 0 auto;
       color: #64736a;
-      font-size: .98rem;
-      line-height: 1.7;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 15px;
+      line-height: 1.65;
     }
-    .fish-content-panel {
+    @media (max-width: 768px) {
+      main .fish-section-heading { padding: 35px 16px 30px; border-radius: 24px; }
+      .wave-tl, .wave-br { width: 160px; height: 95px; }
+      .paw-left-1 { top: 24px; left: 26px; font-size: 34px; }
+      .paw-left-2 { bottom: 14px; left: 16px; font-size: 24px; }
+      .paw-right-1 { top: 24px; right: 24px; font-size: 34px; }
+      .paw-right-2 { bottom: 14px; right: 32px; font-size: 24px; }
+    }
+    /* Structured 3-card care grid per chapter matching PetSathi dogs/index.html & dogs/care.html standards */
+    .fish-care-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
-      gap: 30px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .fish-care-card {
+      background: #ffffff;
+      border: 1px solid #dceade;
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 18px rgba(35, 75, 45, 0.045);
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .fish-care-card:hover {
+      transform: translateY(-6px);
+      border-color: #8fbd9b;
+      box-shadow: 0 12px 30px rgba(35, 120, 71, 0.12);
+    }
+    .fish-care-card-top {
+      display: flex;
       align-items: center;
-      padding: 30px;
-      background: #fff;
-      border: 1px solid #e0eadf;
-      border-radius: 24px;
-      box-shadow: 0 5px 20px rgba(35, 75, 45, .045);
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .fish-content-panel h3 {
-      margin: 0 0 12px;
-      color: #24392c;
-      font-family: Georgia, "Times New Roman", serif !important;
+    .fish-care-icon {
+      width: 54px;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background: #eaf4e9;
+      color: #286849;
       font-size: 1.35rem;
+      flex-shrink: 0;
+      transition: background .25s ease, color .25s ease;
     }
-    .fish-content-panel p {
-      margin: 0 0 12px;
-      color: #58695e;
-      font-size: .94rem;
-      line-height: 1.75;
+    .fish-care-card:hover .fish-care-icon {
+      background: #286849;
+      color: #ffffff;
     }
-    .fish-content-panel p:last-child { margin-bottom: 0; }
-    .fish-content-panel img {
-      display: block;
-      width: 100%;
-      height: 260px;
-      object-fit: cover;
-      border-radius: 18px;
+    .fish-care-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #f3f9f4;
+      border: 1px solid #cde4d3;
+      color: #246b43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
-    .fish-info-list {
-      margin: 14px 0 0;
-      padding: 0;
+    .fish-care-card h3 {
+      margin: 0 0 10px;
+      color: #1a2e22;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .fish-care-card > p {
+      margin: 0 0 16px;
+      color: #55665c;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+    .fish-care-checklist {
+      margin: auto 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid #eaf1ea;
       list-style: none;
       display: grid;
       gap: 9px;
     }
-    .fish-info-list li {
+    .fish-care-checklist li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 9px;
       color: #34483a;
-      font-size: .91rem;
-      line-height: 1.55;
+      font-size: 0.87rem;
+      line-height: 1.5;
     }
-    .fish-info-list i { color: #28764a; margin-top: 4px; }
+    .fish-care-checklist i {
+      color: #28764a;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
 
     /* Six matching care-tip cards */
     .fish-tip-grid {
@@ -424,97 +759,139 @@
     }
     .fish-tip-card h3 {
       margin: 0 0 10px;
-      color: #20372a;
+      color: #1a2e22;
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: 1.2rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.3;
     }
     .fish-tip-card p {
       margin: 0;
-      color: #5b6c61;
-      font-size: .91rem;
+      color: #55665c;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.92rem;
       line-height: 1.65;
     }
 
-    /* Final CTA */
-    .fish-cta {
+    /* Final CTA - Exact Match to main index.html */
+    main > section.cta.fish-cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
+      gap: 36px;
       margin: 30px auto 85px !important;
-      padding: 34px 38px !important;
+      padding: 48px 56px !important;
       border: 1px solid #e6d7c3 !important;
       border-radius: 30px !important;
-      background: #fcecef !important;
+      background: #f2e8d9 !important;
       box-shadow: 0 10px 30px rgba(70, 50, 20, .05);
+      max-width: 1200px;
     }
     .fish-cta .eyebrow {
-      display: block;
-      margin-bottom: 12px;
+      display: block !important;
+      margin-bottom: 12px !important;
       color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: .76rem !important;
       font-weight: 700 !important;
-      letter-spacing: 1.5px !important;
+      letter-spacing: 1.6px !important;
       text-transform: uppercase !important;
+      text-align: left !important;
     }
     .fish-cta h2 {
-      margin: 0 0 12px !important;
+      margin: 0 0 14px 0 !important;
       color: #1a2e22 !important;
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: clamp(1.8rem, 3vw, 2.4rem) !important;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
       line-height: 1.2 !important;
       text-align: left !important;
     }
+    .fish-cta h2 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
     .fish-cta p {
-      max-width: 650px !important;
+      max-width: 620px !important;
       margin: 0 !important;
       color: #4a5c51 !important;
-      font-size: .97rem !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: .98rem !important;
       line-height: 1.7 !important;
       text-align: left !important;
     }
-    .fish-cta .button {
+    .fish-cta .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .fish-cta .button.button-light {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 13px 25px;
-      border-radius: 999px;
-      background: #fff !important;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: #ffffff !important;
       color: #1a2e22 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
       border: 1px solid rgba(0, 0, 0, .08) !important;
       box-shadow: 0 4px 14px rgba(0, 0, 0, .06);
       text-decoration: none;
-      font-weight: 700;
       white-space: nowrap;
-      transition: transform .2s ease, box-shadow .2s ease;
+      transition: all .25s ease;
     }
-    .fish-cta .button:hover {
+    .fish-cta .button.button-light:hover {
+      background: #fdfdfd !important;
       transform: translateY(-2px);
-      box-shadow: 0 7px 18px rgba(0, 0, 0, .1);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .1);
+    }
+    .fish-cta .button.button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 9999px;
+      background: transparent !important;
+      color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #286849 !important;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all .25s ease;
+    }
+    .fish-cta .button.button-outline:hover {
+      background: #286849 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(40, 104, 73, .2);
     }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; gap: 30px; }
-      .fish-hero-photo { height: 380px; }
+      .hero { grid-template-columns: 1fr; gap: 30px; text-align: center; }
+      .hero-copy > p { margin-inline: auto; }
+      .hero-actions, .hero-note { justify-content: center; }
+      .fish-care-grid,
       .fish-tip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .fish-content-panel { grid-template-columns: 1fr  .8fr; }
-      .fish-cta { flex-direction: column; align-items: flex-start; }
+      main > section.cta.fish-cta { flex-direction: column; align-items: flex-start; padding: 36px 30px !important; }
+      .fish-cta .cta-actions { width: 100%; }
     }
     @media (max-width: 640px) {
-      #fish-care-hero { padding-inline: 20px; }
-      .fish-hero-photo { height: 280px; }
+      .fish-care-grid,
       .fish-tip-grid { grid-template-columns: 1fr; gap: 16px; }
-      .fish-content-panel { grid-template-columns: 1fr; padding: 22px; }
-      .fish-content-panel img { height: 210px; }
-      .fish-nav-links { align-items: stretch; flex-direction: column; }
-      .fish-nav-links a { width: 100%; box-sizing: border-box; }
+      .fish-care-card { padding: 24px 20px; }
       .fish-care-section { padding: 44px 0 50px; }
-      .fish-cta { padding: 28px 21px !important; }
-      .fish-cta .button { width: 100%; box-sizing: border-box; }
+      main > section.cta.fish-cta { width: calc(100% - 28px); padding: 28px 21px !important; }
+      .fish-cta .cta-actions .button { width: 100%; box-sizing: border-box; }
     }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -534,40 +911,44 @@
           Responsible fish care starts with understanding the environment your aquatic companions need.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#aquarium-setup">Explore Care Tips <i class="fa-solid fa-arrow-down"></i></a>
-          <a class="button button-outline" href="fish.html">Fish Overview <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="button" href="#aquarium-setup" id="hero-cta-care">Explore Care Tips <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="button button-outline" href="fish.html">Fish Overview</a>
         </div>
-        <div class="hero-note">♥ &nbsp; Clear water, a stable habitat and attentive care help fish thrive.</div>
+        <div class="hero-note">
+          <i class="fa-solid fa-heart" style="color: var(--green);" aria-hidden="true"></i>
+          <span>Clear water, a stable habitat and attentive care help fish thrive.</span>
+        </div>
       </div>
 
       <div class="hero-visual">
         <div class="hero-blob"></div>
         <img
-          src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&amp;fit=crop&amp;w=1200&amp;q=90"
+          src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
           alt="Colourful tropical fish swimming in a planted aquarium"
           class="hero-photo"
-          id="hero-care-fish-image">
+          id="hero-care-fish-image"
+          fetchpriority="high">
         <div class="floating-card card-top">
-          <i class="fa-solid fa-droplet" style="color: #3b9ac5;"></i>
+          <i class="fa-solid fa-droplet" style="color: var(--green);" aria-hidden="true"></i>
           <span><b>Balanced Water</b><small>Stable aquarium conditions</small></span>
         </div>
         <div class="floating-card card-bottom">
-          <i class="fa-solid fa-leaf" style="color: var(--green);"></i>
+          <i class="fa-solid fa-leaf" style="color: var(--green);" aria-hidden="true"></i>
           <span><b>Healthy Habitat</b><small>Space to explore and thrive</small></span>
         </div>
       </div>
     </section>
 
-    <!-- Fish Care Quick Navigation Hub-->
-    <nav class="guides-nav-strip" aria-label="Fish care quick navigation">
+    <!-- Fish Care Quick Navigation & Filter Strip - Matching Dog Food Reference -->
+    <nav class="guides-nav-strip" id="filter-controls-area" aria-label="Fish care quick navigation">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-fish decor-fish decor-fish-1"></i>
-        <i class="fa-solid fa-fish-fins decor-fish decor-fish-2"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
 
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-fish-fins decor-fish decor-fish-3"></i>
-        <i class="fa-solid fa-fish decor-fish decor-fish-4"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
       </div>
 
       <div class="quick-nav-header">
@@ -575,7 +956,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -584,230 +965,526 @@
         </h3>
       </div>
 
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="care-search-box" class="guides-nav-search-input"
+              placeholder="Search aquarium setup, water quality, filtration, ammonia, acclimation..."
+              aria-label="Search Fish Care Guide">
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="guides-nav-grid">
-        <a class="guide-nav-item" href="#aquarium-setup">
+        <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+
+        <button class="guide-nav-item filter-btn" data-filter="aquarium-setup" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-fish-fins" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Aquarium Setup</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#water-quality">
+        <button class="guide-nav-item filter-btn" data-filter="water-quality" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Water Quality</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#filtration-cleaning">
+        <button class="guide-nav-item filter-btn" data-filter="filtration-cleaning" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-filter" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Filtration &amp; Cleaning</span>
-        </a>
+          <span class="guide-nav-label">Filtration</span>
+        </button>
 
-        <a class="guide-nav-item" href="#temperature-lighting">
+        <button class="guide-nav-item filter-btn" data-filter="temperature-lighting" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Temperature &amp; Lighting</span>
-        </a>
+          <span class="guide-nav-label">Temp &amp; Lighting</span>
+        </button>
 
-        <a class="guide-nav-item" href="#daily-fish-care">
+        <button class="guide-nav-item filter-btn" data-filter="daily-fish-care" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Daily Fish Care</span>
-        </a>
-
-        <a class="guide-nav-item" href="#fish-acclimation">
-          <span class="guide-nav-icon"><i class="fa-solid fa-water" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Fish Acclimation</span>
-        </a>
+          <span class="guide-nav-label">Daily Care</span>
+        </button>
       </div>
     </nav>
 
     <!-- A. Aquarium Setup -->
-    <section class="fish-care-section fish-bg-white" id="aquarium-setup">
+    <section class="fish-care-section fish-bg-white searchable-section" id="aquarium-setup" data-category="aquarium-setup">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-fish-fins"></i> Start with the Habitat</span>
-          <h2>Aquarium <span>Setup</span></h2>
-          <p>A thoughtfully planned aquarium gives fish room to swim, places to shelter and a stable environment that is easier to maintain.</p>
-        </div>
-        <div class="fish-content-panel">
-          <div>
-            <h3>Build a safe, suitable home</h3>
-            <p>Choose an aquarium based on the adult size, number and needs of the species you plan to keep. A larger volume of water is generally more stable than a very small tank, but stocking levels and swimming space must still suit the fish.</p>
-            <p>Place the aquarium on a level, sturdy stand that can support its filled weight. Keep it away from direct sunlight, heaters, loud vibrations and busy areas where repeated disturbances may stress fish.</p>
-            <ul class="fish-info-list">
-              <li><i class="fa-solid fa-check-circle"></i> Rinse aquarium-safe substrate before adding it; avoid soaps and household cleaners.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Use aquarium-safe rocks, driftwood and decorations with no sharp edges.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Add suitable live or artificial plants and hiding spaces without overcrowding swimming areas.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Set up and cycle the aquarium before adding fish; do not treat clear-looking water as proof that it is ready.</li>
-            </ul>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-fish-fins" aria-hidden="true"></i> Start with the Habitat</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Aquarium <span>Setup</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>A thoughtfully planned aquarium gives fish room to swim, places to shelter and a stable environment that is easier to maintain.</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-            alt="Aquarium with aquatic plants, rocks and open swimming space" loading="lazy">
+        </div>
+        <div class="fish-care-grid">
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Sizing &amp; Stand</span>
+            </div>
+            <h3>Tank Size &amp; Placement</h3>
+            <p>Choose an aquarium based on adult species size and swimming needs. Larger water volumes stay chemically more stable than nano tanks.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Place on a level stand rated for filled tank weight.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Keep away from direct sunlight, vents, and vibrations.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Aquascape</span>
+            </div>
+            <h3>Substrate, Decor &amp; Plants</h3>
+            <p>Create a safe, calming underwater landscape with aquarium-safe gravel, smooth driftwood or stones, and live or silk sheltering plants.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Rinse substrate cleanly without soaps or cleaners.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Avoid sharp decor edges and preserve open swimming lanes.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-rotate" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Before Stocking</span>
+            </div>
+            <h3>Pre-Stock Tank Cycling</h3>
+            <p>Establish beneficial bacteria colonies through the nitrogen cycle before bringing fish home; clear water alone never proves safety.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Cycle filter and media completely before stocking.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Confirm 0 ppm ammonia and nitrite prior to first fish.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- B. Water Quality -->
-    <section class="fish-care-section fish-bg-cream" id="water-quality">
+    <section class="fish-care-section fish-bg-cream searchable-section" id="water-quality" data-category="water-quality">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-droplet"></i> The Foundation of Fish Health</span>
-          <h2>Water <span>Quality</span></h2>
-          <p>Fish live in the water around them, so regular testing and careful water changes are essential even when the aquarium looks clean.</p>
-        </div>
-        <div class="fish-content-panel">
-          <div>
-            <h3>Test, prepare and refresh the water</h3>
-            <p>Use a reliable aquarium test kit to monitor ammonia, nitrite, nitrate and pH. In a healthy, established freshwater aquarium, ammonia and nitrite should read zero. Nitrate is managed through appropriate water changes, plant growth and sensible stocking; acceptable levels vary with the species and setup.</p>
-            <p>When changing water, use a dechlorinator suitable for the tap water and match the replacement water's temperature as closely as practical. Make partial, regular water changes rather than replacing all the aquarium water at once.</p>
-            <ul class="fish-info-list">
-              <li><i class="fa-solid fa-check-circle"></i> Ammonia and nitrite are toxic to fish and should not be detectable in a stable, cycled tank.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Nitrate is a product of the aquarium nitrogen cycle and can build up over time.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Test more often when establishing a tank, adding fish or investigating unusual behaviour.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Never add untreated tap water directly to an aquarium.</li>
-            </ul>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-droplet" aria-hidden="true"></i> The Foundation of Fish Health</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Water <span>Quality</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Fish live in the water around them, so regular testing and careful water changes are essential even when the aquarium looks clean.</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1691387824643-227cc84127cf?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-            alt="Freshwater aquarium with clear water and healthy fish" loading="lazy">
+        </div>
+        <div class="fish-care-grid">
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-flask-vial" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Parameters</span>
+            </div>
+            <h3>Core Water Testing</h3>
+            <p>Monitor ammonia, nitrite, nitrate, and pH with a dependable aquarium test kit, especially when cycling or noticing unusual fish behaviour.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Keep ammonia and nitrite at 0 ppm in established tanks.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Track nitrate build-up through live plants and testing.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Maintenance</span>
+            </div>
+            <h3>Partial Water Changes</h3>
+            <p>Dilute accumulated nitrates and refresh essential water minerals steadily without stripping the aquarium's established bacterial balance.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Make regular 20–25% partial changes rather than full drains.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Keep replacement schedule steady based on stocking level.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Safety</span>
+            </div>
+            <h3>Dechlorination &amp; Prep</h3>
+            <p>Untreated tap water contains chlorine and chloramines that burn delicate gills and destroy biological filter bacteria within minutes.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Treat all fresh tap water with a proper dechlorinator first.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Match replacement water temperature closely to the tank.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- C. Filtration and Cleaning -->
-    <section class="fish-care-section fish-bg-green" id="filtration-cleaning">
+    <section class="fish-care-section fish-bg-green searchable-section" id="filtration-cleaning" data-category="filtration-cleaning">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-filter"></i> Keep the Aquarium Balanced</span>
-          <h2>Filtration <span>and Cleaning</span></h2>
-          <p>Filtration supports the aquarium's biological balance, while gentle routine cleaning removes debris without disrupting the beneficial bacteria.</p>
-        </div>
-        <div class="fish-content-panel">
-          <div>
-            <h3>Clean without disturbing the ecosystem</h3>
-            <p>Select a filter suited to the aquarium's volume and inhabitants. Filters provide mechanical filtration to trap particles and biological filtration that supports beneficial bacteria. Some setups also use chemical media for specific purposes.</p>
-            <p>Maintain the filter according to its manufacturer's instructions. If filter media needs rinsing, use removed aquarium water rather than untreated tap water, and avoid replacing all biological media at once.</p>
-            <ul class="fish-info-list">
-              <li><i class="fa-solid fa-check-circle"></i> Check that the filter is running and water is flowing properly every day.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Use an aquarium-safe algae pad to clean the inside glass; avoid household detergents.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Siphon visible waste and debris from the substrate during water changes.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Keep the filter intake clear and clean equipment gently to preserve beneficial bacteria.</li>
-            </ul>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-filter" aria-hidden="true"></i> Keep the Aquarium Balanced</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Filtration <span>and Cleaning</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Filtration supports the aquarium's biological balance, while gentle routine cleaning removes debris without disrupting the beneficial bacteria.</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1784766029024-fe0adb02c313?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-            alt="Aquarium filter equipment and a clean planted fish tank" loading="lazy">
+        </div>
+        <div class="fish-care-grid">
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-filter" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Circulation</span>
+            </div>
+            <h3>Right-Sized Filtration</h3>
+            <p>Choose a filter matched to tank volume and bioload, combining mechanical particle trapping with porous biological media for healthy bacteria.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Check filter flow and clear intake screens daily.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Match current strength to your fish's swimming comfort.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-bacteria" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Bio-Media</span>
+            </div>
+            <h3>Protecting Beneficial Bacteria</h3>
+            <p>Friendly nitrifying microbes coat your sponges and bio-rings; harsh cleaning removes your biological cycle and causes ammonia spikes.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Rinse clogged sponges gently in removed aquarium water.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Never wash media in raw tap water or replace all at once.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-broom" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Hygiene</span>
+            </div>
+            <h3>Safe Glass &amp; Gravel Care</h3>
+            <p>Wipe internal algae and siphon settled debris cleanly during water changes using tools dedicated exclusively to your aquarium.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Clean glass with aquarium-safe pads; avoid all soaps.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Siphon visible waste lightly from the substrate surface.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- D. Temperature and Lighting -->
-    <section class="fish-care-section fish-bg-white" id="temperature-lighting">
+    <section class="fish-care-section fish-bg-white searchable-section" id="temperature-lighting" data-category="temperature-lighting">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-temperature-half"></i> Keep Conditions Consistent</span>
-          <h2>Temperature <span>and Lighting</span></h2>
-          <p>Different fish species have different temperature and lighting needs. Research the requirements of every species in the aquarium and keep conditions consistent.</p>
-        </div>
-        <div class="fish-content-panel">
-          <div>
-            <h3>Prevent sudden environmental changes</h3>
-            <p>Use an appropriately sized aquarium heater when required and place a reliable thermometer where it can be checked easily. Set the temperature for the needs of the fish rather than relying on a one-size-fits-all setting.</p>
-            <p>Provide a consistent lighting schedule with a regular dark period so fish and plants have a predictable day-and-night cycle. A timer can help keep the schedule steady. Avoid placing the aquarium in direct sunlight, which can encourage excess algae and cause temperature swings.</p>
-            <ul class="fish-info-list">
-              <li><i class="fa-solid fa-check-circle"></i> Check the thermometer daily and confirm the heater is operating normally.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Match the temperature range to the species you keep.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Use a consistent lighting period and avoid leaving aquarium lights on continuously.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Make temperature adjustments gradually; sudden changes can stress fish.</li>
-            </ul>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i> Keep Conditions Consistent</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Temperature <span>and Lighting</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Different fish species have different temperature and lighting needs. Research the requirements of every species in the aquarium and keep conditions consistent.</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-            alt="Aquarium illuminated to show fish and aquatic plants" loading="lazy">
+        </div>
+        <div class="fish-care-grid">
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Heating</span>
+            </div>
+            <h3>Heater &amp; Thermometer</h3>
+            <p>Use an appropriately sized aquarium heater when needed and place an easy-to-read thermometer away from direct heater outflow.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Check thermometer readings and heater status daily.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Set the thermal range specifically for your kept species.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Lighting</span>
+            </div>
+            <h3>Day &amp; Night Light Cycle</h3>
+            <p>Provide a consistent illumination window with full darkness at night so fish rest naturally and planted tanks stay balanced.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Put aquarium lighting on a steady daily timer.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Avoid leaving tank lights powered on continuously.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Stability</span>
+            </div>
+            <h3>Avoiding Sudden Swings</h3>
+            <p>Rapid heat shifts or harsh sunlight beams stress aquatic immune systems and trigger runaway algae blooms across tank surfaces.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Adjust tank temperatures gradually whenever changes are needed.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Shield the tank from harsh windows and cold drafts.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- E. Daily and Weekly Fish Care -->
-    <section class="fish-care-section fish-bg-cream" id="daily-fish-care">
+    <section class="fish-care-section fish-bg-cream searchable-section" id="daily-fish-care" data-category="daily-fish-care">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-calendar-check"></i> Consistent Attention</span>
-          <h2>Daily and Weekly <span>Fish Care</span></h2>
-          <p>Short, regular checks help you notice changes early and keep feeding, equipment and maintenance routines on track.</p>
-        </div>
-        <div class="fish-content-panel">
-          <div>
-            <h3>Make observation part of your routine</h3>
-            <p>Observe fish during feeding and at other times of day. Look for normal swimming, breathing, appetite and interaction. Clamped fins, unusual hiding, gasping, loss of appetite or erratic swimming can signal stress or a water-quality problem and should not be ignored.</p>
-            <p>Feed an appropriate, varied diet in amounts the fish can consume promptly. Remove uneaten food so it does not decompose and affect water quality. Follow species-specific feeding needs rather than overfeeding.</p>
-            <ul class="fish-info-list">
-              <li><i class="fa-solid fa-check-circle"></i> Daily: observe behaviour, check temperature, confirm filter and heater operation, and feed appropriately.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Daily: check for uneaten food, dead plant matter and visible waste.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Weekly: test water as appropriate for the tank's stability and recent changes.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Weekly: perform a suitable partial water change and clean accessible surfaces as needed.</li>
-            </ul>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Consistent Attention</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Daily and Weekly <span>Fish Care</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Short, regular checks help you notice changes early and keep feeding, equipment and maintenance routines on track.</p>
           </div>
-          <img src="https://plus.unsplash.com/premium_photo-1682091918487-033a8ea72ce7?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-            alt="Person observing fish in a home aquarium" loading="lazy">
+        </div>
+        <div class="fish-care-grid">
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Observation</span>
+            </div>
+            <h3>Daily Health Checks</h3>
+            <p>Watch swimming posture, gill rhythm, and social behaviour during feeding so clamped fins, hiding, or gasping are spotted early.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Check swimming energy, clear eyes, and smooth gills daily.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Test water immediately if appetite drops or fins clamp.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Feeding</span>
+            </div>
+            <h3>Measured Feeding Habits</h3>
+            <p>Offer a varied, species-suited diet in portions fish finish quickly so leftover food does not rot and spike tank ammonia.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Feed measured amounts rather than overfeeding the tank.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Net out uneaten food and decaying plant leaves promptly.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Weekly Schedule</span>
+            </div>
+            <h3>Simple Care Routine</h3>
+            <p>Pairing two-minute daily equipment checks with one scheduled weekly maintenance session keeps any tank stable long-term.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Daily: verify filter flow, heater warmth, and thermometer.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Weekly: test water chemistry and run partial water changes.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- F. Fish Acclimation -->
-    <section class="fish-care-section fish-bg-green" id="fish-acclimation">
+    <section class="fish-care-section fish-bg-green searchable-section" id="fish-acclimation" data-category="fish-acclimation">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-water"></i> A Gentle Introduction</span>
-          <h2>Fish <span>Acclimation</span></h2>
-          <p>Introducing new fish gradually helps reduce the stress caused by differences in water temperature and chemistry.</p>
-        </div>
-        <div class="fish-content-panel">
-          <div>
-            <h3>Introduce new fish safely</h3>
-            <p>Before purchasing fish, check that the aquarium is cycled, appropriately sized and compatible with the species. Avoid adding too many fish at once. If possible, quarantine new arrivals in a separate, properly equipped tank to observe their health before introducing them to an established community.</p>
-            <p>To acclimate, follow guidance suited to the species and the seller's transport method. A common starting step is to float the closed transport bag in the aquarium briefly to equalise temperature. Then gradually mix small amounts of aquarium water into the bag or use a suitable drip-acclimation method when appropriate. Avoid prolonged exposure to transport water, and do not pour shop or transport water into the aquarium.</p>
-            <ul class="fish-info-list">
-              <li><i class="fa-solid fa-check-circle"></i> Dim the aquarium lights and minimise noise and disturbance.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Match temperature gradually and account for species-specific water needs.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Transfer fish gently with a net or suitable container; leave transport water out of the tank.</li>
-              <li><i class="fa-solid fa-check-circle"></i> Monitor new arrivals closely for stress, illness and compatibility issues.</li>
-            </ul>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-water" aria-hidden="true"></i> A Gentle Introduction</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Fish <span>Acclimation</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Introducing new fish gradually helps reduce the stress caused by differences in water temperature and chemistry.</p>
           </div>
-          <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&amp;fit=crop&amp;w=900&amp;q=85"
-            alt="Small tropical fish swimming in a calm aquarium" loading="lazy">
+        </div>
+        <div class="fish-care-grid">
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-house-medical" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Preparation</span>
+            </div>
+            <h3>Tank Readiness &amp; Quarantine</h3>
+            <p>Confirm the display tank is cycled, spacious, and peaceful before shopping; quarantine newcomers in a separate tank when possible.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Add fish gradually instead of all at once.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Observe quarantined arrivals for health before mixing.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Gradual Match</span>
+            </div>
+            <h3>Temperature &amp; Chemistry Sync</h3>
+            <p>Reduce stress by dimming lights and equalizing bag temperature before slowly blending small amounts of tank water for sensitive fish.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Dim tank lighting and float the sealed bag briefly.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Gradually mix tank water or use drip acclimation.</li>
+            </ul>
+          </article>
+
+          <article class="fish-care-card searchable-item">
+            <div class="fish-care-card-top">
+              <div class="fish-care-icon"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
+              <span class="fish-care-tag">Safe Transfer</span>
+            </div>
+            <h3>Clean Release &amp; Watch</h3>
+            <p>Avoid pouring store transport water into your established aquarium, and watch newcomers closely during their first days.</p>
+            <ul class="fish-care-checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Net fish gently into the tank; discard bag water.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Watch closely for compatibility issues or stress signs.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Fish care-tip cards -->
-    <section class="fish-care-section fish-bg-white" id="fish-care-tips">
+    <section class="fish-care-section fish-bg-mint searchable-section" id="fish-care-tips" data-category="fish-care-tips">
       <div class="section-wrap">
         <div class="fish-section-heading">
-          <span class="heading-label"><i class="fa-solid fa-lightbulb"></i> Quick Reminders</span>
-          <h2>Six Essential <span>Fish Care Tips</span></h2>
-          <p>Keep these practical reminders in mind as you build a healthy, stable aquarium routine.</p>
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Quick Reminders</span>
+            <h2>
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Six Essential <span>Fish Care Tips</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>Keep these practical reminders in mind as you build a healthy, stable aquarium routine.</p>
+          </div>
         </div>
         <div class="fish-tip-grid">
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-fish-fins"></i></div>
             <h3>Aquarium Setup Tips</h3>
             <p>Choose a tank suited to adult fish size, provide open swimming space and hiding places, and cycle the aquarium before stocking it.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-droplet"></i></div>
             <h3>Water Quality Tips</h3>
             <p>Test ammonia, nitrite and nitrate, prepare replacement water with a suitable conditioner, and make regular partial water changes.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-broom"></i></div>
             <h3>Cleaning Tips</h3>
             <p>Remove waste and uneaten food, clean aquarium glass with safe tools, and maintain filter media without stripping away beneficial bacteria.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-temperature-half"></i></div>
             <h3>Temperature Tips</h3>
             <p>Use a thermometer, set the heater for your species and maintain a regular lighting schedule while avoiding sudden changes.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-calendar-check"></i></div>
             <h3>Daily Care Tips</h3>
             <p>Observe fish behaviour, check equipment, feed suitable portions and keep a simple schedule for water testing and tank maintenance.</p>
           </article>
-          <article class="fish-tip-card">
+          <article class="fish-tip-card searchable-item">
             <div class="fish-tip-icon"><i class="fa-solid fa-water"></i></div>
             <h3>Acclimation Tips</h3>
             <p>Prepare the aquarium first, equalise temperature gradually, avoid adding transport water and monitor new fish after introduction.</p>
@@ -827,8 +1504,11 @@
         </p>
       </div>
       <div class="cta-actions">
-        <a class="button" href="nutrition.html" id="cta-fish-nutrition">
-          Explore Fish Nutrition <i class="fa-solid fa-arrow-right"></i>
+        <a class="button button-light" href="nutrition.html" id="cta-fish-nutrition">
+          Explore Fish Nutrition <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="fish.html" id="cta-fish-overview">
+          All Fish Overview
         </a>
       </div>
     </section>
@@ -838,5 +1518,137 @@
   <div id="footer"></div>
 
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchBox = document.getElementById("care-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchableSections = document.querySelectorAll(".searchable-section");
+      const searchableItems = document.querySelectorAll(".searchable-item");
+      const searchFeedback = document.getElementById("search-feedback");
+
+      let currentFilter = "all";
+      let searchQuery = "";
+
+      function applyFilters() {
+        let matchedItemsCount = 0;
+        const query = searchQuery.trim().toLowerCase();
+
+        searchableItems.forEach((item) => {
+          const itemText = item.textContent.toLowerCase();
+          const parentSection = item.closest(".searchable-section");
+          const sectionCategory = parentSection ? parentSection.getAttribute("data-category") : "";
+          const matchesCategory = currentFilter === "all" || sectionCategory === currentFilter;
+          const matchesQuery = !query || itemText.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.style.display = "";
+            matchedItemsCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        searchableSections.forEach((section) => {
+          const sectionCategory = section.getAttribute("data-category");
+          const visibleChildren = section.querySelectorAll('.searchable-item:not([style*="display: none"])');
+
+          if (currentFilter !== "all" && sectionCategory !== currentFilter) {
+            section.style.display = "none";
+          } else if (query && visibleChildren.length === 0) {
+            section.style.display = "none";
+          } else {
+            section.style.display = "";
+          }
+        });
+
+        if (searchFeedback) {
+          if (query || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            searchFeedback.textContent = matchedItemsCount === 0
+              ? `No fish care topics found matching "${query || currentFilter}". Try another keyword or reset filters.`
+              : `Showing ${matchedItemsCount} matching fish care item${matchedItemsCount === 1 ? "" : "s"}.`;
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query) || currentFilter !== "all");
+        }
+      }
+
+      function resetAllFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+        if (searchBox) searchBox.value = "";
+        filterButtons.forEach((btn) => {
+          const isAll = btn.getAttribute("data-filter") === "all";
+          btn.classList.toggle("active", isAll);
+          btn.setAttribute("aria-pressed", String(isAll));
+        });
+        applyFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          searchQuery = "";
+          applyFilters();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAllFilters);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetFilter = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          currentFilter = targetFilter;
+          applyFilters();
+
+          if (targetFilter !== "all") {
+            const targetSection = document.querySelector(`.searchable-section[data-category="${targetFilter}"]`);
+            if (targetSection) {
+              const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              targetSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      const heroCareBtn = document.getElementById("hero-cta-care");
+      if (heroCareBtn) {
+        heroCareBtn.addEventListener("click", () => {
+          if (currentFilter !== "all" || searchQuery.trim()) {
+            resetAllFilters();
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>

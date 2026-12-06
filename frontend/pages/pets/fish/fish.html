@@ -26,11 +26,30 @@
       scroll-behavior: smooth;
     }
 
-    /* Font Awesome 6 Free Protection */
-    .fa-solid,
-    .fa-regular,
-    .fa-brands,
-    [class*="fa-"] {
+    /* Font Awesome 6 Free Webfont & Protection - matching dogs/food.html */
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.ttf") format("truetype");
+    }
+
+    body .fa-solid,
+    body .fa-regular,
+    body .fa-brands,
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
       font-family: "Font Awesome 6 Free" !important;
       font-style: normal !important;
       font-variant: normal !important;
@@ -38,11 +57,13 @@
       line-height: 1 !important;
     }
 
-    .fa-solid {
+    body .fa-solid,
+    body .fa-solid::before {
       font-weight: 900 !important;
     }
 
-    .fa-regular {
+    body .fa-regular,
+    body .fa-regular::before {
       font-weight: 400 !important;
     }
 
@@ -67,53 +88,80 @@
       font-style: normal;
     }
 
-    /* Section Backgrounds */
-    .bg-white {
-      background: #ffffff;
+    .floating-card {
+      border: 1px solid #dceade;
     }
 
-    .bg-cream {
-      background: #fafcf7;
+    /* Section Backgrounds - Consistent #ffffff white canvas matching dogs/index.html */
+    main > section.fish-section,
+    main > section.fish-section.bg-white,
+    main > section.fish-section.bg-cream,
+    main > section.fish-section.bg-soft-green {
+      background-color: #ffffff !important;
     }
 
-    .bg-soft-green {
-      background: #f4faf5;
+    main > section.fish-section > .section-wrap {
+      background-color: transparent !important;
     }
 
     .fish-section {
       padding: 60px 0 70px;
     }
 
-    /* Hero Buttons Matching dogs/index.html */
-    .hero-actions .button-outline {
+    /* Hero Buttons - Exact Match to main index.html */
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .hero-actions .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 14px 30px;
       border-radius: 9999px;
-      background: transparent !important;
-      color: #246b43 !important;
-      border: 1.5px solid #246b43 !important;
+      background: #286849;
+      color: #ffffff !important;
       font-family: "DM Sans", "Manrope", sans-serif !important;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       text-decoration: none;
+      border: 2px solid #286849;
       transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(40, 104, 73, 0.22);
       white-space: nowrap;
     }
 
-    .hero-actions .button-outline:hover {
-      background: #246b43 !important;
-      color: #ffffff !important;
+    .hero-actions .button:hover {
+      background: #1f533a;
+      border-color: #1f533a;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(36, 107, 67, 0.2);
+      box-shadow: 0 8px 24px rgba(40, 104, 73, 0.3);
+    }
+
+    .hero-actions .button.button-outline {
+      background: #ffffff !important;
+      color: #286849 !important;
+      border: 1.5px solid #cde4d3 !important;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.05);
+    }
+
+    .hero-actions .button.button-outline:hover {
+      background: #edf7f0 !important;
+      border-color: #286849 !important;
+      color: #1a4530 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(40, 104, 73, 0.12);
     }
 
     /* -------------------------------------------------------------
        Section Headings (EXACT MATCH TO dogs/index.html .dog-topics-heading)
        ------------------------------------------------------------- */
-    .section-heading-wrap {
+    main .section-heading-wrap {
       position: relative;
       max-width: 1400px;
       margin: 0 auto 36px;
@@ -122,14 +170,14 @@
       text-align: center;
       border-radius: 35px;
       border: 1px solid #dcebc9;
-      background: #fafcf7;
+      background-color: #fafcf7 !important;
       box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
     }
 
     .corner-wave {
       position: absolute;
-      width: 190px;
-      height: 110px;
+      width: 220px;
+      height: 130px;
       pointer-events: none;
       z-index: 0;
     }
@@ -294,18 +342,20 @@
     }
 
     /* -------------------------------------------------------------
-       Quick Navigation Strip (EXACT MATCH TO dogs/index.html)
+       Quick Navigation & Filter Strip (EXACT MATCH TO dogs/food.html)
        ------------------------------------------------------------- */
     .guides-nav-strip {
       position: relative;
-      background: #fafcf7;
-      border: 1px solid #dcebc9;
-      border-radius: 35px;
-      padding: 38px 36px 36px;
-      margin: 20px auto 45px;
-      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+      background: #ffffff;
+      margin: 40px auto 35px;
       max-width: 1200px;
+      width: calc(100% - 40px);
+      border: 1px solid #dceade;
+      border-radius: 32px;
+      padding: 42px 36px 38px;
+      box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
       overflow: hidden;
+      box-sizing: border-box;
     }
 
     .quick-nav-decor {
@@ -334,101 +384,216 @@
       border-radius: 100% 0 0 0;
     }
 
-    .decor-icon {
+    .decor-paw {
       position: absolute;
       display: inline-block;
       line-height: 1;
     }
 
-    .decor-fish-1 {
-      top: 14px;
-      left: 28px;
-      font-size: 28px;
-      transform: rotate(-15deg);
-    }
-
-    .decor-wave-1 {
-      top: 48px;
-      left: 12px;
-      font-size: 20px;
-    }
-
-    .decor-wave-2 {
-      bottom: 48px;
-      right: 12px;
-      font-size: 20px;
-    }
-
-    .decor-fish-2 {
-      bottom: 14px;
-      right: 28px;
-      font-size: 28px;
-      transform: rotate(15deg);
-    }
+    .decor-paw-1 { top: 14px; left: 28px; font-size: 28px; transform: rotate(-15deg); }
+    .decor-paw-2 { top: 38px; left: 12px; font-size: 19px; transform: rotate(20deg); }
+    .decor-paw-3 { bottom: 36px; right: 14px; font-size: 19px; transform: rotate(-25deg); }
+    .decor-paw-4 { bottom: 14px; right: 28px; font-size: 28px; transform: rotate(15deg); }
 
     .quick-nav-header {
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .quick-nav-eyebrow-wrap {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
     .quick-nav-line {
-      display: inline-block;
-      width: 44px;
       height: 1px;
-      background: #cce4d2;
+      width: 110px;
+      background: #d6ead9;
     }
 
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 13px;
-      background: #eaf5ed;
-      border: 1px solid #cce4d2;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
       border-radius: 9999px;
-      font-size: 0.72rem;
-      font-weight: 800;
       color: #1e6f43;
-      letter-spacing: 0.08em;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
+      line-height: 1;
+      box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
+    }
+
+    .quick-nav-badge i {
+      font-size: 0.88rem;
+      color: #1e6f43;
     }
 
     .quick-nav-title {
-      font-family: Georgia, serif;
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-      font-weight: 700;
+      font-family: "Manrope", sans-serif !important;
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+      font-weight: 800;
       color: #1a251e;
       margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
       text-align: center;
     }
 
     .quick-nav-title span {
+      color: #1e6f43;
+      font-weight: 800;
+    }
+
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible,
+    button.guide-nav-item:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
       color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
     }
 
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
       margin: 0;
     }
 
-    .guide-nav-item {
+    button.guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       padding: 8px 14px 8px 8px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
@@ -440,43 +605,63 @@
         border-color 0.2s ease,
         background 0.2s ease;
       min-width: 0;
+      width: 100%;
       cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      line-height: 1;
+      box-sizing: border-box;
     }
 
-    .guide-nav-item:hover {
+    button.guide-nav-item:hover {
       background: #e4f4e8;
-      border-color: #246b43;
+      border-color: #237847;
       transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(36, 107, 67, 0.12);
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    button.guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.92rem;
+      font-size: 1rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .guide-nav-item:hover .guide-nav-icon {
-      background: #246b43;
+    button.guide-nav-item:hover .guide-nav-icon {
+      background: #1e6f43;
       color: #ffffff;
+    }
+
+    button.guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
     }
 
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow: visible;
+      text-overflow: clip;
+    }
+
+    button.guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* -------------------------------------------------------------
@@ -558,18 +743,21 @@
     }
 
     .guide-card-body h3 {
-      font-size: 1.25rem;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 1.35rem;
+      line-height: 1.3;
       margin: 0 0 10px;
-      color: #1a251e;
+      color: #1a2e22;
       font-weight: 700;
     }
 
     .guide-card-body p {
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.92rem;
+      line-height: 1.65;
       margin: 0 0 20px;
       flex-grow: 1;
-      color: #55665b;
+      color: #55665c;
     }
 
     .guide-card-link {
@@ -670,16 +858,18 @@
 
     .popular-fish-body h3 {
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: 1.22rem;
+      font-size: 1.35rem;
+      line-height: 1.3;
       font-weight: 700;
-      color: #1a251e;
-      margin: 0 0 8px;
+      color: #1a2e22;
+      margin: 0 0 10px;
     }
 
     .popular-fish-body p {
-      font-size: 0.88rem;
-      line-height: 1.62;
-      color: #55665b;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #55665c;
       margin: 0;
       flex-grow: 1;
     }
@@ -733,8 +923,10 @@
 
     .biome-body h3 {
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: 1.45rem;
-      color: #1a251e;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #1a2e22;
       margin: 0 0 12px;
       display: flex;
       align-items: center;
@@ -746,9 +938,10 @@
     }
 
     .biome-body p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.92rem;
-      line-height: 1.68;
-      color: #55665b;
+      line-height: 1.65;
+      color: #55665c;
       margin: 0 0 18px;
     }
 
@@ -834,16 +1027,18 @@
 
     .basic-card h3 {
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: 1.2rem;
-      color: #1a251e;
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: #1a2e22;
       margin: 0 0 10px;
       font-weight: 700;
     }
 
     .basic-card p {
-      font-size: 0.88rem;
-      line-height: 1.62;
-      color: #55665b;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: #55665c;
       margin: 0;
       flex-grow: 1;
     }
@@ -1005,13 +1200,47 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .guides-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 768px) {
+      .guides-nav-strip {
+        margin: 28px auto;
+        padding: 30px 18px 26px;
+        border-radius: 24px;
       }
 
-      .guides-nav-strip {
-        padding: 22px 18px;
+      .quick-nav-eyebrow-wrap {
+        gap: 10px;
+      }
+
+      .quick-nav-line {
+        width: auto;
+        flex: 1;
+      }
+
+      .quick-nav-badge {
+        white-space: nowrap;
+        font-size: 0.68rem;
+        padding: 6px 12px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .fish-cards-grid {
@@ -1028,6 +1257,12 @@
 
       .section-heading-wrap {
         padding: 35px 16px 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .guides-nav-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -1054,10 +1289,13 @@
           essentials, and responsible husbandry.
         </p>
         <div class="hero-actions">
-          <a class="button" href="breeds.html" id="hero-cta-breeds">Explore Fish Breeds &rarr;</a>
+          <a class="button" href="breeds.html" id="hero-cta-breeds">Explore Fish Breeds <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-outline" href="#fish-guides" id="hero-cta-guides">Explore Fish Guides</a>
         </div>
-        <div class="hero-note">&hearts; &nbsp; Dedicated to vibrant aquariums and thriving aquatic life.</div>
+        <div class="hero-note">
+          <i class="fa-solid fa-heart" style="color: var(--green, #246b43);" aria-hidden="true"></i>
+          <span>Dedicated to vibrant aquariums and thriving aquatic life.</span>
+        </div>
       </div>
 
       <div class="hero-visual">
@@ -1077,18 +1315,17 @@
     </section>
 
     <!-- ========================================================
-         2. QUICK NAVIGATION HUB (Immediately after Hero)
-         Matching dogs/index.html with concise, perfectly fitted labels
+         2. QUICK NAVIGATION & FILTER HUB (Matches Dog Food Reference)
          ======================================================== -->
-    <div class="guides-nav-strip">
+    <div class="guides-nav-strip" id="filter-controls-area">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-fish decor-icon decor-fish-1"></i>
-        <i class="fa-solid fa-water decor-icon decor-wave-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
 
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-water decor-icon decor-wave-2"></i>
-        <i class="fa-solid fa-fish decor-icon decor-fish-2"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
       </div>
 
       <div class="quick-nav-header">
@@ -1096,7 +1333,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1105,37 +1342,56 @@
         </h3>
       </div>
 
-      <!-- 6 Rounded Navigation Buttons Linking to Sections -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="fish-search-box" class="guides-nav-search-input"
+              placeholder="Search guides, species, freshwater, saltwater, tank basics..."
+              aria-label="Search Aquarium Fish Guide">
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
       <div class="guides-nav-grid">
-        <a href="#fish-guides" class="guide-nav-item">
+        <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+
+        <button class="guide-nav-item filter-btn" data-filter="fish-guides" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Fish Guides</span>
-        </a>
+        </button>
 
-        <a href="#popular-fish" class="guide-nav-item">
+        <button class="guide-nav-item filter-btn" data-filter="popular-fish" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-fish" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Popular Fish</span>
-        </a>
+        </button>
 
-        <a href="#freshwater-fish" class="guide-nav-item">
+        <button class="guide-nav-item filter-btn" data-filter="freshwater-fish" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-water" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Freshwater</span>
-        </a>
+          <span class="guide-nav-label">Ecosystems</span>
+        </button>
 
-        <a href="#saltwater-fish" class="guide-nav-item">
-          <span class="guide-nav-icon"><i class="fa-solid fa-water-ladder" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Saltwater</span>
-        </a>
-
-        <a href="#aquarium-basics" class="guide-nav-item">
+        <button class="guide-nav-item filter-btn" data-filter="aquarium-basics" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Tank Basics</span>
-        </a>
+        </button>
 
-        <a href="#responsible-ownership" class="guide-nav-item">
+        <button class="guide-nav-item filter-btn" data-filter="responsible-ownership" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Ownership</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -1143,7 +1399,7 @@
          3. FISH GUIDES – SIX SEPARATE PAGE CARDS
          Matching dogs/index.html .dog-card design with link at bottom
          ======================================================== -->
-    <section class="fish-section bg-white" id="fish-guides">
+    <section class="fish-section bg-white searchable-section" id="fish-guides" data-category="fish-guides">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1159,11 +1415,11 @@
               opacity="0.95" />
           </svg>
 
-          <!-- Floating Fish & Wave Accents matching dogs/index.html paws -->
-          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <!-- Decorative Paws matching dogs/index.html -->
+          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1187,7 +1443,7 @@
         <!-- 6 Separate Page Cards linking to actual HTML pages (Not section IDs) -->
         <div class="fish-cards-grid">
           <!-- Card 1: Fish Breeds -->
-          <article class="fish-guide-card">
+          <article class="fish-guide-card searchable-item">
             <div class="guide-card-media">
               <span class="guide-card-badge">
                 <i class="fa-solid fa-fish" aria-hidden="true"></i>
@@ -1205,7 +1461,7 @@
           </article>
 
           <!-- Card 2: Fish Care -->
-          <article class="fish-guide-card">
+          <article class="fish-guide-card searchable-item">
             <div class="guide-card-media">
               <span class="guide-card-badge">
                 <i class="fa-solid fa-hand-holding-droplet" aria-hidden="true"></i>
@@ -1223,7 +1479,7 @@
           </article>
 
           <!-- Card 3: Fish Nutrition -->
-          <article class="fish-guide-card">
+          <article class="fish-guide-card searchable-item">
             <div class="guide-card-media">
               <span class="guide-card-badge">
                 <i class="fa-solid fa-utensils" aria-hidden="true"></i>
@@ -1241,7 +1497,7 @@
           </article>
 
           <!-- Card 4: Fish Health -->
-          <article class="fish-guide-card">
+          <article class="fish-guide-card searchable-item">
             <div class="guide-card-media">
               <span class="guide-card-badge">
                 <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
@@ -1259,7 +1515,7 @@
           </article>
 
           <!-- Card 5: Fish Behaviour -->
-          <article class="fish-guide-card">
+          <article class="fish-guide-card searchable-item">
             <div class="guide-card-media">
               <span class="guide-card-badge">
                 <i class="fa-solid fa-water" aria-hidden="true"></i>
@@ -1277,7 +1533,7 @@
           </article>
 
           <!-- Card 6: Fish Safety -->
-          <article class="fish-guide-card">
+          <article class="fish-guide-card searchable-item">
             <div class="guide-card-media">
               <span class="guide-card-badge">
                 <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
@@ -1300,7 +1556,7 @@
     <!-- ========================================================
          4. POPULAR FISH SECTION (3x3 Complete Grid)
          ======================================================== -->
-    <section class="fish-section bg-cream" id="popular-fish">
+    <section class="fish-section bg-cream searchable-section" id="popular-fish" data-category="popular-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1316,11 +1572,11 @@
               opacity="0.95" />
           </svg>
 
-          <!-- Floating Fish & Wave Accents matching dogs/index.html paws -->
-          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <!-- Decorative Paws matching dogs/index.html -->
+          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1343,7 +1599,7 @@
 
         <div class="popular-fish-grid">
           <!-- 1. Betta Fish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1359,7 +1615,7 @@
           </article>
 
           <!-- 2. Goldfish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1375,7 +1631,7 @@
           </article>
 
           <!-- 3. Guppy -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1391,7 +1647,7 @@
           </article>
 
           <!-- 4. Neon Tetra -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1407,7 +1663,7 @@
           </article>
 
           <!-- 5. Angelfish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1423,7 +1679,7 @@
           </article>
 
           <!-- 6. Molly Fish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1439,7 +1695,7 @@
           </article>
 
           <!-- 7. Clownfish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water-ladder" style="color: #0284c7;"
                   aria-hidden="true"></i> Saltwater</span>
@@ -1455,7 +1711,7 @@
           </article>
 
           <!-- 8. Platy Fish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1471,7 +1727,7 @@
           </article>
 
           <!-- 9. Discus Fish -->
-          <article class="popular-fish-card">
+          <article class="popular-fish-card searchable-item">
             <div class="popular-fish-media">
               <span class="popular-fish-badge"><i class="fa-solid fa-water" style="color: #1e6f43;"
                   aria-hidden="true"></i> Freshwater</span>
@@ -1493,7 +1749,7 @@
          5. FRESHWATER AND SALTWATER ENVIRONMENTS
          (Points only, continuous clean bulleted lists)
          ======================================================== -->
-    <section class="fish-section bg-white" id="freshwater-fish">
+    <section class="fish-section bg-white searchable-section" id="freshwater-fish" data-category="freshwater-fish">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1509,11 +1765,11 @@
               opacity="0.95" />
           </svg>
 
-          <!-- Floating Fish & Wave Accents matching dogs/index.html paws -->
-          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <!-- Decorative Paws matching dogs/index.html -->
+          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1536,7 +1792,7 @@
 
         <div class="biome-grid">
           <!-- Freshwater Fish -->
-          <article class="biome-card">
+          <article class="biome-card searchable-item">
             <div class="biome-media">
               <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85"
                 alt="Freshwater aquarium biotope with lush green plants" loading="lazy">
@@ -1564,7 +1820,7 @@
           </article>
 
           <!-- Saltwater Fish -->
-          <article class="biome-card" id="saltwater-fish">
+          <article class="biome-card searchable-item" id="saltwater-fish">
             <div class="biome-media">
               <img src="https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?auto=format&fit=crop&w=800&q=85"
                 alt="Vibrant Yellow Tang and marine coral reef with saltwater fish" loading="lazy">
@@ -1597,7 +1853,7 @@
     <!-- ========================================================
          6. AQUARIUM BASICS SECTION
          ======================================================== -->
-    <section class="fish-section bg-soft-green" id="aquarium-basics">
+    <section class="fish-section bg-soft-green searchable-section" id="aquarium-basics" data-category="aquarium-basics">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1613,11 +1869,11 @@
               opacity="0.95" />
           </svg>
 
-          <!-- Floating Fish & Wave Accents matching dogs/index.html paws -->
-          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <!-- Decorative Paws matching dogs/index.html -->
+          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1640,7 +1896,7 @@
 
         <div class="basics-grid">
           <!-- 1. Choosing Aquarium -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-box-open" aria-hidden="true"></i></div>
             <h3>Choosing an Aquarium</h3>
             <p>Select an aquarium with ample swimming footprint. Larger water volumes (20+ gallons) buffer against
@@ -1648,7 +1904,7 @@
           </article>
 
           <!-- 2. Water Quality -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
             <h3>Water Quality &amp; Cycling</h3>
             <p>Establish beneficial bacterial colonies through the Nitrogen Cycle before introducing fish. Maintain 0
@@ -1656,7 +1912,7 @@
           </article>
 
           <!-- 3. Filtration -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-filter" aria-hidden="true"></i></div>
             <h3>Filtration Systems</h3>
             <p>Equip filters providing mechanical debris trapping, chemical adsorption, and porous biological surface
@@ -1664,7 +1920,7 @@
           </article>
 
           <!-- 4. Temperature Requirements -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-temperature-half" aria-hidden="true"></i></div>
             <h3>Temperature Requirements</h3>
             <p>Use a reliable submersible heater and digital thermometer to maintain stable tropical temperatures
@@ -1672,7 +1928,7 @@
           </article>
 
           <!-- 5. Aquarium Maintenance -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-hand-holding-droplet" aria-hidden="true"></i></div>
             <h3>Aquarium Maintenance</h3>
             <p>Perform partial 20–25% weekly water changes using dechlorinated water. Gently siphon substrate waste and
@@ -1680,7 +1936,7 @@
           </article>
 
           <!-- 6. Fish Compatibility -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
             <h3>Fish Compatibility</h3>
             <p>Pair species with matching water parameters, adult sizes, and peaceful temperaments. Distribute community
@@ -1693,7 +1949,7 @@
     <!-- ========================================================
          7. RESPONSIBLE FISH OWNERSHIP
          ======================================================== -->
-    <section class="fish-section bg-white" id="responsible-ownership">
+    <section class="fish-section bg-white searchable-section" id="responsible-ownership" data-category="responsible-ownership">
       <div class="section-wrap">
         <div class="section-heading-wrap">
           <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -1709,11 +1965,11 @@
               opacity="0.95" />
           </svg>
 
-          <!-- Floating Fish & Wave Accents matching dogs/index.html paws -->
-          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-water" aria-hidden="true"></i></div>
-          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-fish" aria-hidden="true"></i></div>
+          <!-- Decorative Paws matching dogs/index.html -->
+          <div class="fish-heading-decor fish-decor-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="fish-heading-decor fish-decor-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1736,7 +1992,7 @@
 
         <div class="basics-grid">
           <!-- 1. Research Species -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
             <h3>Research Species First</h3>
             <p>Understand adult body sizes, lifespans, territorial instincts, and dietary specializations prior to
@@ -1744,7 +2000,7 @@
           </article>
 
           <!-- 2. Understand Space -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-arrows-up-down-left-right" aria-hidden="true"></i></div>
             <h3>Understand Space Needs</h3>
             <p>Reject restrictive fish bowls. All fish require horizontal swimming length, stable heating, and
@@ -1752,7 +2008,7 @@
           </article>
 
           <!-- 3. Maintain Water Conditions -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-vial" aria-hidden="true"></i></div>
             <h3>Maintain Water Chemistry</h3>
             <p>Conduct weekly liquid chemical testing for pH, ammonia, nitrite, and nitrate. Stable water chemistry is
@@ -1760,7 +2016,7 @@
           </article>
 
           <!-- 4. Species-Appropriate Diet -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i></div>
             <h3>Provide Suitable Nutrition</h3>
             <p>Offer varied species-appropriate foods (micro-pellets, spirulina wafers, frozen bloodworms). Feed small
@@ -1768,7 +2024,7 @@
           </article>
 
           <!-- 5. Avoid Overcrowding -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-users-slash" aria-hidden="true"></i></div>
             <h3>Avoid Overcrowding</h3>
             <p>Stock aquariums gradually. Overcrowding elevates bioload, depletes dissolved oxygen, spikes stress
@@ -1776,7 +2032,7 @@
           </article>
 
           <!-- 6. Long-Term Commitment -->
-          <article class="basic-card">
+          <article class="basic-card searchable-item">
             <div class="basic-icon-wrap"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
             <h3>Responsible Long-Term Care</h3>
             <p>Recognize that many fish live 5 to 15+ years. Prepare backup battery air pumps for electrical outages,
@@ -1799,7 +2055,7 @@
         </p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="care.html" id="cta-explore-care">Explore Fish Care &rarr;</a>
+        <a class="button button-light" href="care.html" id="cta-explore-care">Explore Fish Care <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="button button-outline" href="breeds.html" id="cta-explore-breeds">Explore Breeds</a>
       </div>
     </section>
@@ -1810,6 +2066,138 @@
 
   <!-- Shared Scripts -->
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchBox = document.getElementById("fish-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const searchableSections = document.querySelectorAll(".searchable-section");
+      const searchableItems = document.querySelectorAll(".searchable-item");
+      const searchFeedback = document.getElementById("search-feedback");
+
+      let currentFilter = "all";
+      let searchQuery = "";
+
+      function applyFilters() {
+        let matchedItemsCount = 0;
+        const query = searchQuery.trim().toLowerCase();
+
+        searchableItems.forEach((item) => {
+          const itemText = item.textContent.toLowerCase();
+          const parentSection = item.closest(".searchable-section");
+          const sectionCategory = parentSection ? parentSection.getAttribute("data-category") : "";
+          const matchesCategory = currentFilter === "all" || sectionCategory === currentFilter;
+          const matchesQuery = !query || itemText.includes(query);
+
+          if (matchesCategory && matchesQuery) {
+            item.style.display = "";
+            matchedItemsCount++;
+          } else {
+            item.style.display = "none";
+          }
+        });
+
+        searchableSections.forEach((section) => {
+          const sectionCategory = section.getAttribute("data-category");
+          const visibleChildren = section.querySelectorAll('.searchable-item:not([style*="display: none"])');
+
+          if (currentFilter !== "all" && sectionCategory !== currentFilter) {
+            section.style.display = "none";
+          } else if (query && visibleChildren.length === 0) {
+            section.style.display = "none";
+          } else {
+            section.style.display = "";
+          }
+        });
+
+        if (searchFeedback) {
+          if (query || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            searchFeedback.textContent = matchedItemsCount === 0
+              ? `No aquarium items found matching "${query || currentFilter}". Try another keyword or reset filters.`
+              : `Showing ${matchedItemsCount} matching fish guide item${matchedItemsCount === 1 ? "" : "s"}.`;
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle("has-filters", Boolean(query) || currentFilter !== "all");
+        }
+      }
+
+      function resetAllFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+        if (searchBox) searchBox.value = "";
+        filterButtons.forEach((btn) => {
+          const isAll = btn.getAttribute("data-filter") === "all";
+          btn.classList.toggle("active", isAll);
+          btn.setAttribute("aria-pressed", String(isAll));
+        });
+        applyFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          searchQuery = "";
+          applyFilters();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAllFilters);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetFilter = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          currentFilter = targetFilter;
+          applyFilters();
+
+          if (targetFilter !== "all") {
+            const targetSection = document.querySelector(`.searchable-section[data-category="${targetFilter}"]`);
+            if (targetSection) {
+              const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              targetSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+            }
+          }
+        });
+      });
+
+      const heroGuidesBtn = document.getElementById("hero-cta-guides");
+      if (heroGuidesBtn) {
+        heroGuidesBtn.addEventListener("click", () => {
+          if (currentFilter !== "all" || searchQuery.trim()) {
+            resetAllFilters();
+          }
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
