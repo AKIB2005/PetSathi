@@ -701,11 +701,13 @@
 
       .topic-card {
         background: #ffffff;
-        border: 1px solid var(--line);
+        border: 1px solid #dcebc9;
         border-radius: 20px;
         overflow: hidden;
         display: flex;
         flex-direction: column;
+        height: 100%;
+        box-sizing: border-box;
         transition:
           transform 0.28s ease,
           box-shadow 0.28s ease,
@@ -714,7 +716,7 @@
 
       .topic-card:hover {
         transform: translateY(-6px);
-        border-color: #cbd9ce;
+        border-color: #237847;
         box-shadow: var(--shadow);
       }
 
@@ -759,150 +761,117 @@
       }
 
       .topic-card-body {
-        padding: 24px;
+        padding: 26px 24px 28px;
         display: flex;
         flex-direction: column;
+        align-items: center;
+        text-align: center;
         flex-grow: 1;
       }
 
       .topic-card-body h3 {
-        font-size: 1.18rem;
+        font-size: 1.22rem;
+        font-weight: 700;
         margin: 0 0 10px;
-        color: var(--ink);
+        color: #1a2e22;
         line-height: 1.35;
+        text-align: center;
       }
 
       .topic-card-body p {
-        font-size: 0.88rem;
-        line-height: 1.6;
+        font-size: 0.9rem;
+        line-height: 1.65;
         margin: 0;
-        flex-grow: 1;
         color: var(--muted);
+        text-align: center;
       }
 
       /* ------------------------------------------------------------------
-         SECTION 3: Signs Your Reptile May Be Unwell
+         SECTION 3 & 4: Centered Icon Cards (Warning Signs & Prevention)
          ------------------------------------------------------------------ */
       .signs-section {
         background: #ffffff;
         padding-top: 20px;
       }
 
-      .signs-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
-      }
-
-      .sign-card {
-        background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 26px 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        transition:
-          transform 0.25s ease,
-          box-shadow 0.25s ease,
-          border-color 0.25s ease;
-      }
-
-      .sign-card:hover {
-        transform: translateY(-4px);
-        border-color: #cbd9ce;
-        box-shadow: var(--shadow);
-      }
-
-      .sign-icon-wrap {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
-        background: #edf7f0;
-        color: var(--green);
-        display: grid;
-        place-items: center;
-        font-size: 1.35rem;
-        margin-bottom: 16px;
-      }
-
-      .sign-card:hover .sign-icon-wrap {
-        background: var(--green);
-        color: #ffffff;
-      }
-
-      .sign-card h3 {
-        font-size: 1.12rem;
-        font-weight: 700;
-        color: var(--ink);
-        margin: 0 0 8px;
-      }
-
-      .sign-card p {
-        font-size: 0.88rem;
-        line-height: 1.6;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      /* ------------------------------------------------------------------
-         SECTION 4: Reptile Health & Prevention
-         ------------------------------------------------------------------ */
+      .signs-grid,
       .prevention-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 22px;
+        gap: 24px;
+        align-items: stretch;
       }
 
+      .sign-card,
       .prevention-card {
         background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 26px 24px;
+        border: 1px solid #dcebc9;
+        border-radius: 20px;
+        padding: 32px 24px 28px;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
+        height: 100%;
+        box-sizing: border-box;
         transition:
           transform 0.25s ease,
           box-shadow 0.25s ease,
           border-color 0.25s ease;
       }
 
+      .sign-card:hover,
       .prevention-card:hover {
         transform: translateY(-4px);
-        border-color: #cbd9ce;
+        border-color: #237847;
         box-shadow: var(--shadow);
       }
 
+      .sign-icon-wrap,
       .prevention-icon-wrap {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
-        background: #eaf2e9;
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: #edf7f0;
+        border: 1px solid #d5eadb;
         color: var(--green);
         display: grid;
         place-items: center;
-        font-size: 1.35rem;
-        margin-bottom: 16px;
+        font-size: 1.45rem;
+        margin: 0 auto 20px;
+        flex-shrink: 0;
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
       }
 
+      .sign-card:hover .sign-icon-wrap,
       .prevention-card:hover .prevention-icon-wrap {
         background: var(--green);
+        border-color: var(--green);
         color: #ffffff;
+        transform: scale(1.05);
       }
 
+      .sign-card h3,
       .prevention-card h3 {
-        font-size: 1.12rem;
+        font-size: 1.22rem;
         font-weight: 700;
-        color: var(--ink);
-        margin: 0 0 8px;
+        color: #1a2e22;
+        margin: 0 0 10px;
+        line-height: 1.35;
+        text-align: center;
       }
 
+      .sign-card p,
       .prevention-card p {
-        font-size: 0.88rem;
-        line-height: 1.6;
+        font-size: 0.9rem;
+        line-height: 1.65;
         color: var(--muted);
         margin: 0;
+        text-align: center;
       }
 
       /* ------------------------------------------------------------------
@@ -1983,14 +1952,14 @@
           <!-- Scheduling regular veterinary checkups -->
           <article
             class="prevention-card searchable-item"
-            data-title="Scheduling Regular Veterinary Checkups"
-            data-tags="vet checkups regular annual exam exotic veterinarian fecal test"
+            data-title="Regular Veterinary Checkups"
+            data-tags="scheduling vet checkups regular annual exam exotic veterinarian fecal test"
             id="prev-vet"
           >
             <div class="prevention-icon-wrap">
               <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
             </div>
-            <h3>Scheduling Regular Veterinary Checkups</h3>
+            <h3>Regular Veterinary Checkups</h3>
             <p>
               Schedule annual wellness examinations with an experienced exotics/reptile
               veterinarian. Routine fecal float tests, oral cavity inspections, and husbandry reviews
