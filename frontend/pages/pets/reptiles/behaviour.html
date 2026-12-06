@@ -713,191 +713,114 @@
         color: #ffffff;
       }
 
-      /* Section 2: Understanding Reptile Behaviour (8 Cards: 3 per row) */
-      .behaviour-grid {
+      /* Centered Vertical Cards (Icon -> Title -> Description) Across Sections 2–6 */
+      .behaviour-grid,
+      .signs-grid,
+      .stress-grid,
+      .content-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
+        gap: 24px;
+        align-items: stretch;
       }
 
-      .behaviour-card {
+      .behaviour-card,
+      .sign-card,
+      .stress-card,
+      .content-item {
         background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 24px;
+        border: 1px solid #dcebc9;
+        border-radius: 20px;
+        padding: 32px 24px 28px;
         display: flex;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
+        gap: 0;
+        height: 100%;
+        box-sizing: border-box;
+        box-shadow: 0 4px 20px rgba(35, 75, 45, 0.04);
         transition:
-          transform 0.24s ease,
-          box-shadow 0.24s ease,
-          border-color 0.24s ease;
+          transform 0.25s ease,
+          box-shadow 0.25s ease,
+          border-color 0.25s ease;
       }
 
-      .behaviour-card:hover {
-        transform: translateY(-4px);
+      .behaviour-card:hover,
+      .sign-card:hover,
+      .stress-card:hover,
+      .content-item:hover {
+        transform: translateY(-5px);
         box-shadow: var(--shadow);
-        border-color: #cbd9ce;
+        border-color: #237847;
       }
 
-      .behaviour-card-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
+      .behaviour-card-icon,
+      .sign-icon,
+      .stress-icon,
+      .content-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
         background: #eaf2e9;
-        color: var(--green);
+        color: #237847;
+        border: 1px solid #d5eadb;
         display: grid;
         place-items: center;
-        font-size: 1.35rem;
-        margin-bottom: 16px;
+        font-size: 1.4rem;
+        margin: 0 auto 20px;
+        flex-shrink: 0;
         transition:
-          background 0.24s ease,
-          color 0.24s ease;
+          background 0.25s ease,
+          color 0.25s ease,
+          border-color 0.25s ease,
+          transform 0.25s ease;
       }
 
-      .behaviour-card:hover .behaviour-card-icon {
-        background: var(--green);
+      .behaviour-card:hover .behaviour-card-icon,
+      .sign-card:hover .sign-icon,
+      .stress-card:hover .stress-icon,
+      .content-item:hover .content-icon {
+        background: #237847;
+        border-color: #237847;
         color: #ffffff;
+        transform: scale(1.05);
       }
 
-      .behaviour-card h3 {
-        font-size: 1.12rem;
+      .content-item > div:last-child {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .behaviour-card h3,
+      .sign-card h3,
+      .stress-card h3,
+      .content-item h4 {
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 1.3rem;
         font-weight: 700;
-        margin: 0 0 8px;
-        color: var(--ink);
+        margin: 0 0 12px;
+        color: #1a2e22;
         line-height: 1.3;
+        text-align: center;
       }
 
-      .behaviour-card p {
-        font-size: 0.88rem;
-        line-height: 1.6;
+      .behaviour-card p,
+      .sign-card p,
+      .stress-card p,
+      .content-item p {
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 0.92rem;
+        line-height: 1.65;
         margin: 0;
-        color: var(--muted);
+        color: #55665c;
+        text-align: center;
       }
 
-      /* Section 3: Common Behaviour Signs (6 Balanced Cards: 3x2 Grid) */
-      .signs-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-      }
-
-      .sign-card {
-        background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        transition:
-          transform 0.24s ease,
-          box-shadow 0.24s ease,
-          border-color 0.24s ease;
-      }
-
-      .sign-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow);
-        border-color: #cbd9ce;
-      }
-
-      .sign-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
-        background: #edf7f0;
-        color: var(--green);
-        display: grid;
-        place-items: center;
-        font-size: 1.35rem;
-        margin-bottom: 16px;
-        transition:
-          background 0.24s ease,
-          color 0.24s ease;
-      }
-
-      .sign-card:hover .sign-icon {
-        background: var(--green);
-        color: #ffffff;
-      }
-
-      .sign-card h3 {
-        font-size: 1.12rem;
-        font-weight: 700;
-        margin: 0 0 8px;
-        color: var(--ink);
-      }
-
-      .sign-card p {
-        font-size: 0.88rem;
-        line-height: 1.6;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      /* Section 4: Stress & Discomfort Cards (6 Balanced Cards: 3x2 Grid in PetSathi Green Theme) */
-      .stress-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-      }
-
-      .stress-card {
-        background: #ffffff;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 24px;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        transition:
-          transform 0.24s ease,
-          box-shadow 0.24s ease,
-          border-color 0.24s ease;
-      }
-
-      .stress-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--shadow);
-        border-color: #cbd9ce;
-      }
-
-      .stress-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 15px;
-        background: #edf7f0;
-        color: var(--green);
-        display: grid;
-        place-items: center;
-        font-size: 1.35rem;
-        margin-bottom: 16px;
-        transition:
-          background 0.24s ease,
-          color 0.24s ease;
-      }
-
-      .stress-card:hover .stress-icon {
-        background: var(--green);
-        color: #ffffff;
-      }
-
-      .stress-card h3 {
-        font-size: 1.12rem;
-        font-weight: 700;
-        margin: 0 0 8px;
-        color: var(--ink);
-      }
-
-      .stress-card p {
-        font-size: 0.88rem;
-        line-height: 1.6;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      /* Sections 5 & 6: Environment & Safe Handling Cards (3 per row) */
+      /* Section Subheading */
       .section-subheading {
         font-size: 1.35rem;
         font-weight: 700;
@@ -910,56 +833,6 @@
 
       .section-subheading i {
         color: var(--green);
-      }
-
-      .content-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .content-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 14px;
-        padding: 18px;
-        background: #fafcf7;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        transition:
-          transform 0.2s ease,
-          border-color 0.2s ease;
-      }
-
-      .content-item:hover {
-        transform: translateY(-2px);
-        border-color: #cbd9ce;
-      }
-
-      .content-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        background: #eaf2e9;
-        color: var(--green);
-        display: grid;
-        place-items: center;
-        font-size: 1.1rem;
-        flex-shrink: 0;
-      }
-
-      .content-item h4 {
-        font-size: 1rem;
-        font-weight: 700;
-        margin: 0 0 6px;
-        color: var(--ink);
-      }
-
-      .content-item p {
-        font-size: 0.88rem;
-        line-height: 1.6;
-        color: var(--muted);
-        margin: 0;
       }
 
       /* Section 7: Final CTA Section (Exact alignment with cats/index.html) */
