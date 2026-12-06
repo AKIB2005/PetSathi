@@ -784,7 +784,8 @@
     }
 
     .signs-grid,
-    .prevention-grid {
+    .prevention-grid,
+    .vet-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
@@ -792,7 +793,8 @@
     }
 
     .sign-card,
-    .prevention-card {
+    .prevention-card,
+    .vet-card {
       background: #ffffff;
       border: 1px solid #dcebc9;
       border-radius: 20px;
@@ -810,14 +812,16 @@
     }
 
     .sign-card:hover,
-    .prevention-card:hover {
+    .prevention-card:hover,
+    .vet-card:hover {
       transform: translateY(-4px);
       border-color: #237847;
       box-shadow: var(--shadow);
     }
 
     .sign-icon-wrap,
-    .prevention-icon-wrap {
+    .prevention-icon-wrap,
+    .vet-icon-wrap {
       width: 58px;
       height: 58px;
       border-radius: 18px;
@@ -837,7 +841,8 @@
     }
 
     .sign-card:hover .sign-icon-wrap,
-    .prevention-card:hover .prevention-icon-wrap {
+    .prevention-card:hover .prevention-icon-wrap,
+    .vet-card:hover .vet-icon-wrap {
       background: var(--green);
       border-color: var(--green);
       color: #ffffff;
@@ -845,7 +850,8 @@
     }
 
     .sign-card h3,
-    .prevention-card h3 {
+    .prevention-card h3,
+    .vet-card h3 {
       font-size: 1.22rem;
       font-weight: 700;
       color: #1a2e22;
@@ -855,7 +861,8 @@
     }
 
     .sign-card p,
-    .prevention-card p {
+    .prevention-card p,
+    .vet-card p {
       font-size: 0.9rem;
       line-height: 1.65;
       color: var(--muted);
@@ -864,76 +871,7 @@
     }
 
     /* ------------------------------------------------------------------
-         SECTION 5: When to Consult a Veterinarian
-         ------------------------------------------------------------------ */
-    .vet-alert-section {
-      background: linear-gradient(135deg, #f4faf6 0%, #edf7f0 100%);
-      border: 1px solid #cce4d2;
-      border-radius: 24px;
-      padding: 40px;
-      margin: 40px 0;
-      box-shadow: 0 4px 20px rgba(35, 80, 50, 0.05);
-    }
-
-    .vet-alert-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .vet-alert-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: #d1ecda;
-      color: #1e6f43;
-      display: grid;
-      place-items: center;
-      font-size: 1.65rem;
-      flex-shrink: 0;
-    }
-
-    .vet-alert-content h3 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: #263b30;
-      margin: 0 0 8px;
-    }
-
-    .vet-alert-content p {
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-
-    .vet-alert-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px 24px;
-    }
-
-    .vet-alert-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.92rem;
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .vet-alert-list li i {
-      color: #1e6f43;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-      margin-top: 3px;
-    }
-
-    /* ------------------------------------------------------------------
-         SECTION 6: Final CTA Section (Exact Match to cats/index.html)
+         SECTION 6: Final CTA Section (Exact Match to main index.html)
          ------------------------------------------------------------------ */
     .cta {
       margin-top: 0;
@@ -987,16 +925,13 @@
         justify-content: flex-start;
         text-align: left;
       }
-
-      .vet-alert-list {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 960px) {
 
       .signs-grid,
-      .prevention-grid {
+      .prevention-grid,
+      .vet-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
@@ -1095,26 +1030,9 @@
 
       .topics-grid,
       .signs-grid,
-      .prevention-grid {
+      .prevention-grid,
+      .vet-grid {
         grid-template-columns: 1fr;
-      }
-
-      .vet-alert-section {
-        padding: 28px 20px;
-      }
-
-      .vet-alert-header {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-      }
-
-      .vet-alert-content h3 {
-        text-align: center;
-      }
-
-      .vet-alert-content p {
-        text-align: center;
       }
 
       .cta-actions {
@@ -1757,53 +1675,123 @@
 
     <!-- 5. When to Consult a Veterinarian Section -->
     <section class="section section-wrap searchable-section" id="when-vet" data-category="when-vet">
-      <div class="vet-alert-section searchable-item" data-title="When to Consult a Qualified Reptile Veterinarian"
-        data-tags="veterinarian vet consult exotic emergency critical symptoms warning doctor">
-        <div class="vet-alert-header">
-          <div class="vet-alert-icon">
+      <div class="section-heading-wrap">
+        <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+        <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+          <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+          <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+            opacity="0.95" />
+        </svg>
+
+        <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+        <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+        <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+        <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+
+        <div class="heading-content">
+          <span class="heading-label">
             <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-          </div>
-          <div class="vet-alert-content">
-            <h3>When to Consult a Qualified Reptile Veterinarian</h3>
-            <p>
-              Because reptiles mask symptoms until their metabolic reserves are depleted,
-              early veterinary intervention is crucial. Seek prompt care from an exotic or
-              reptile-certified veterinarian whenever you encounter the following symptoms:
-            </p>
-            <ul class="vet-alert-list">
-              <li>
-                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                <span><strong>Breathing Difficulties:</strong> Audible wheezing, open-mouth gasping, clicking noises, or
-                  nasal mucus discharge.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                <span><strong>Severe Weakness:</strong> Inability to lift body or right itself, flaccid limbs, or
-                  prolonged non-responsiveness.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                <span><strong>Injuries &amp; Burns:</strong> Heat lamp thermal burns, rodent bite wounds, shell
-                  fractures, or visible bleeding.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                <span><strong>Persistent Appetite Loss:</strong> Prolonged refusal of food accompanied by progressive
-                  body weight loss.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                <span><strong>Metabolic Crises:</strong> Trembling toes, rubbery or soft jawbones, seizures, or curved
-                  back deformities.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-                <span><strong>Digestive Obstruction:</strong> Swollen distended abdomen, lack of urates or feces, or
-                  suspected substrate impaction.</span>
-              </li>
-            </ul>
-          </div>
+            Urgent Veterinary Guidance
+          </span>
+
+          <h2>
+            <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+            When to Consult a <span>Reptile Veterinarian</span>
+            <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+          </h2>
+
+          <p>
+            Because reptiles mask symptoms until their metabolic reserves are depleted,
+            early veterinary intervention is crucial. Seek prompt care from an exotic or
+            reptile-certified veterinarian whenever you notice these difficulties:
+          </p>
         </div>
+      </div>
+
+      <div class="vet-grid">
+        <article class="vet-card searchable-item" data-title="Breathing Difficulties"
+          data-tags="veterinarian vet consult breathing difficulties wheezing open mouth gasping nasal mucus discharge emergency"
+          id="vet-breathing">
+          <div class="vet-icon-wrap">
+            <i class="fa-solid fa-lungs" aria-hidden="true"></i>
+          </div>
+          <h3>Breathing Difficulties</h3>
+          <p>
+            Audible wheezing, open-mouth gasping, clicking noises, or nasal mucus
+            discharge point to respiratory distress requiring urgent exotic vet evaluation.
+          </p>
+        </article>
+
+        <article class="vet-card searchable-item" data-title="Severe Weakness"
+          data-tags="veterinarian vet consult severe weakness lethargy flaccid limbs unresponsive emergency"
+          id="vet-weakness">
+          <div class="vet-icon-wrap">
+            <i class="fa-solid fa-battery-quarter" aria-hidden="true"></i>
+          </div>
+          <h3>Severe Weakness</h3>
+          <p>
+            Inability to lift the body or right itself, flaccid limbs, or prolonged
+            unresponsiveness signals critical depletion or systemic illness needing prompt care.
+          </p>
+        </article>
+
+        <article class="vet-card searchable-item" data-title="Injuries & Burns"
+          data-tags="veterinarian vet consult injuries burns thermal wounds rodent bite shell fractures bleeding emergency"
+          id="vet-injuries">
+          <div class="vet-icon-wrap">
+            <i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
+          </div>
+          <h3>Injuries &amp; Burns</h3>
+          <p>
+            Heat lamp thermal burns, rodent bite wounds, shell fractures, or active
+            bleeding risk severe infection and must be treated promptly by a specialist.
+          </p>
+        </article>
+
+        <article class="vet-card searchable-item" data-title="Persistent Appetite Loss"
+          data-tags="veterinarian vet consult persistent appetite loss anorexia food refusal weight loss emergency"
+          id="vet-appetite">
+          <div class="vet-icon-wrap">
+            <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+          </div>
+          <h3>Persistent Appetite Loss</h3>
+          <p>
+            Ongoing refusal of food paired with noticeable body weight loss outside normal
+            shed or brumation cycles calls for diagnostic veterinary assessment.
+          </p>
+        </article>
+
+        <article class="vet-card searchable-item" data-title="Metabolic Crises"
+          data-tags="veterinarian vet consult metabolic crises trembling toes rubbery jaw seizures spine calcium emergency"
+          id="vet-metabolic">
+          <div class="vet-icon-wrap">
+            <i class="fa-solid fa-bone" aria-hidden="true"></i>
+          </div>
+          <h3>Metabolic Crises</h3>
+          <p>
+            Trembling toes, soft or rubbery jawbones, seizures, or curved back
+            deformities indicate acute calcium or vitamin D3 deficiency needing rapid care.
+          </p>
+        </article>
+
+        <article class="vet-card searchable-item" data-title="Digestive Obstruction"
+          data-tags="veterinarian vet consult digestive obstruction swollen abdomen impaction lack urates feces emergency"
+          id="vet-obstruction">
+          <div class="vet-icon-wrap">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          </div>
+          <h3>Digestive Obstruction</h3>
+          <p>
+            A swollen, distended abdomen, absence of urates or feces, or suspected
+            substrate impaction requires immediate veterinary imaging and intervention.
+          </p>
+        </article>
       </div>
     </section>
 
