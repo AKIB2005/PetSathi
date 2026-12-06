@@ -76,10 +76,17 @@
         margin-bottom: 16px;
       }
 
-      /* Hero icons in the PetSathi green (replace the old emojis) */
-      #dog-health-hero .floating-card i {
+      /* Hero icons and strong text in PetSathi green */
+      #dog-health-hero .floating-card i,
+      #dog-health-hero .floating-card b {
         color: var(--green);
+      }
+      #dog-health-hero .floating-card i {
         font-size: 1.2rem;
+      }
+
+      .category-section {
+        padding-block: 45px;
       }
 
       /* Search & Filter Styles matching Index */
@@ -147,7 +154,7 @@
       .guides-nav-strip {
         position: relative;
         background: #ffffff;
-        margin: 40px auto 35px;
+        margin: 40px auto;
         max-width: 1200px;
         width: calc(100% - 40px);
         border: 1px solid #dceade;
@@ -388,8 +395,9 @@
       .guides-nav-grid {
         position: relative;
         z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(7, minmax(0, 1fr));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         gap: 10px;
         margin: 0;
       }
@@ -397,14 +405,15 @@
         display: flex;
         align-items: center;
         gap: 9px;
-        padding: 8px 14px 8px 8px;
+        height: 54px;
+        padding: 6px 15px 6px 7px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
         text-decoration: none;
         cursor: pointer;
         font-family: inherit;
-        width: 100%;
+        flex: 1 1 auto;
         text-align: left;
         min-width: 0;
         transition:
@@ -452,11 +461,9 @@
       .guide-nav-label {
         font-family: "DM Sans", "Manrope", sans-serif !important;
         font-weight: 700;
-        font-size: 0.87rem;
+        font-size: 0.9rem;
         color: #1c2b20;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       button.guide-nav-item.active .guide-nav-label {
         color: #ffffff;
@@ -690,11 +697,12 @@
       }
       .health-card h3,
       .warning-card h3 {
-        font-size: 1.18rem;
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 1.3rem;
         font-weight: 700;
-        line-height: 1.35;
+        line-height: 1.3;
         margin: 0 0 10px;
-        color: #263b30;
+        color: #1a2e22;
         text-align: center;
         width: 100%;
       }
@@ -802,9 +810,9 @@
 
       /* CTA Section (Awareness Section 2) - Matching Cat Index */
       .cta {
-        margin-top: 10px;
-        margin-bottom: 90px;
-        border: 1px solid #e6d6c6;
+        margin-top: 20px;
+        margin-bottom: 75px;
+        border: 1px solid #e6d7c3;
       }
       .cta-actions {
         display: flex;
@@ -830,60 +838,88 @@
         text-align: left;
       }
 
-      /* FAQ items */
+      /* FAQ Accordion (Matching dogs/food.html reference) */
+      .faq-accordion {
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
       .faq-item {
-        background: white;
+        background: #ffffff;
         border: 1px solid var(--line);
-        border-radius: 14px;
-        margin-bottom: 14px;
+        border-radius: 16px;
         overflow: hidden;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        transition: all 0.2s ease;
       }
       .faq-item:hover {
         border-color: #cbd9ce;
-        box-shadow: 0 4px 14px rgba(35, 75, 45, 0.04);
+      }
+      .faq-item.active {
+        border-color: var(--green);
+        box-shadow: 0 4px 18px rgba(40, 104, 73, 0.08);
       }
       .faq-question {
-        padding: 18px 22px;
-        font-weight: 700;
-        cursor: pointer;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
         width: 100%;
+        padding: 18px 22px;
         background: none;
         border: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
         text-align: left;
-        font: inherit;
+        font-size: 1.02rem;
+        font-weight: 700;
         color: var(--ink);
+        cursor: pointer;
+        font-family: inherit;
       }
-      .faq-question span:last-child {
-        transition: transform 0.3s ease;
-        font-size: 1.2rem;
+      .faq-question:hover {
         color: var(--green);
       }
-      .faq-item.active .faq-question span:last-child {
-        transform: rotate(45deg);
+      .faq-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #eaf2e9;
+        display: grid;
+        place-items: center;
+        font-size: 0.85rem;
+        color: var(--green);
+        transition: transform 0.3s ease, background-color 0.2s ease, color 0.2s ease;
+        flex-shrink: 0;
+      }
+      .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+        background: var(--green);
+        color: #ffffff;
       }
       .faq-answer {
-        max-height: 0;
-        overflow: hidden;
-        padding: 0 22px;
+        display: none;
+        padding: 14px 22px 18px;
         color: var(--muted);
-        transition:
-          max-height 0.35s ease,
-          padding 0.35s ease;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        border-top: 1px solid #f0f3ee;
+      }
+      .faq-answer p {
+        margin: 0;
       }
       .faq-item.active .faq-answer {
-        max-height: 250px;
-        padding: 0 22px 18px;
+        display: block;
       }
 
       /* Responsive Breakpoints */
       @media (max-width: 1100px) {
         .guides-nav-grid {
+          display: grid;
           grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
           gap: 12px;
+        }
+        button.guide-nav-item {
+          width: 100%;
         }
       }
 
@@ -1004,14 +1040,14 @@
           </p>
           <div class="hero-actions">
             <a class="button" href="#problems-section" id="hero-cta-explore">
-              Explore Health Guide ↗
+              Explore Health Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </a>
             <a class="button button-outline" href="#quick-nav" id="hero-cta-nav">
               Care Topics
             </a>
           </div>
           <div class="hero-note">
-            ♥ &nbsp; Care today. Healthier tomorrows.
+            <i class="fa-solid fa-heart" aria-hidden="true" style="color: #237847;"></i> Care today. Healthier tomorrows.
           </div>
         </div>
 
@@ -2762,10 +2798,11 @@
             </div>
           </div>
 
+          <div class="faq-accordion">
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How often should I take my dog to the vet?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>1. How often should I take my dog to the vet?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2777,8 +2814,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>Which vaccines are necessary for dogs?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>2. Which vaccines are necessary for dogs?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2790,8 +2828,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How often should dogs be dewormed?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>3. How often should dogs be dewormed?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2802,9 +2841,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>What are common signs of illness in dogs?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>4. What are common signs of illness in dogs?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2815,8 +2854,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How do I know if my dog has a fever?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>5. How do I know if my dog has a fever?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2827,9 +2867,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>What should I do if my dog stops eating?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>6. What should I do if my dog stops eating?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2840,8 +2880,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>How can I prevent ticks and fleas?</span> <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>7. How can I prevent ticks and fleas?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2852,9 +2893,9 @@
             </div>
           </div>
           <div class="faq-item">
-            <button class="faq-question" onclick="toggleFaq(this)">
-              <span>When should I take my dog to an emergency vet?</span>
-              <span>+</span>
+            <button class="faq-question" type="button" aria-expanded="false" onclick="toggleFaq(this)">
+              <span>8. When should I take my dog to an emergency vet?</span>
+              <span class="faq-icon"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
             </button>
             <div class="faq-answer">
               <p>
@@ -2863,6 +2904,7 @@
                 to urinate, or heatstroke.
               </p>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -2891,17 +2933,17 @@
 
           <div class="health-priority-points">
             <div class="health-priority-point">
-              <span>✓</span>
+              <i class="fa-solid fa-circle-check" aria-hidden="true" style="color: #237847;"></i>
               <span>Schedule routine veterinary checkups.</span>
             </div>
 
             <div class="health-priority-point">
-              <span>✓</span>
+              <i class="fa-solid fa-circle-check" aria-hidden="true" style="color: #237847;"></i>
               <span>Keep vaccinations and preventive care up to date.</span>
             </div>
 
             <div class="health-priority-point">
-              <span>✓</span>
+              <i class="fa-solid fa-circle-check" aria-hidden="true" style="color: #237847;"></i>
               <span>Notice unusual symptoms and seek professional advice.</span>
             </div>
           </div>
@@ -2927,8 +2969,8 @@
         </div>
         <div class="cta-actions">
           <a class="button button-light" href="index.html" id="cta-dog-guide"
-            >Explore Dog Guide ↗</a
-          >
+            >Explore Dog Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i
+          ></a>
           <a class="button button-outline" href="breeds.html" id="cta-breeds"
             >Browse Dog Breeds</a
           >
@@ -2942,8 +2984,10 @@
     <script src="../../../js/main.js"></script>
     <script>
       function toggleFaq(btn) {
-        const item = btn.parentElement;
-        item.classList.toggle("active");
+        const item = btn.closest(".faq-item");
+        if (!item) return;
+        const isActive = item.classList.toggle("active");
+        btn.setAttribute("aria-expanded", String(isActive));
       }
 
       document.addEventListener("DOMContentLoaded", () => {

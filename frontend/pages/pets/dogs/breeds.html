@@ -99,7 +99,7 @@
 
       .hero {
         min-height: 560px;
-        padding-block: 55px 45px;
+        padding-block: 55px 75px;
         display: grid;
         grid-template-columns: 1fr 1fr;
         align-items: center;
@@ -127,6 +127,7 @@
       }
       .hero-note i,
       .floating-card > i,
+      .floating-card b,
       .category-icon {
         color: var(--green);
       }
@@ -202,9 +203,9 @@
       .guides-nav-strip {
         position: relative;
         background: #ffffff;
-        margin: 40px auto;
-        width: min(1160px, calc(100% - 48px));
-        max-width: 1160px;
+        margin: 40px auto 35px;
+        width: calc(100% - 40px);
+        max-width: 1200px;
         border: 1px solid #dceade;
         border-radius: 32px;
         padding: 42px 36px 38px;
@@ -289,7 +290,9 @@
       }
       .quick-nav-line {
         height: 1px;
-        width: 110px;
+        flex: 1 1 0;
+        max-width: 110px;
+        min-width: 14px;
         background: #d6ead9;
       }
       .quick-nav-badge {
@@ -297,6 +300,8 @@
         align-items: center;
         gap: 8px;
         padding: 6px 16px;
+        white-space: nowrap;
+        flex-shrink: 0;
         background: #f4faf5;
         border: 1px solid #b7deb8;
         border-radius: 9999px;
@@ -331,10 +336,18 @@
       .guides-nav-search-wrap {
         position: relative;
         z-index: 1;
-        max-width: 640px;
+        max-width: 760px;
         margin: 0 auto 28px;
       }
+      .guides-nav-search-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
       .guides-nav-search-bar {
+        flex: 1;
+        min-width: 0;
+        min-height: 50px;
         display: flex;
         align-items: center;
         background: #fafcf7;
@@ -368,21 +381,88 @@
       .guides-nav-search-input::placeholder {
         color: #7a8c80;
       }
+      .guides-nav-clear-btn {
+        background: none;
+        border: none;
+        color: #8fa094;
+        font-size: 1rem;
+        cursor: pointer;
+        padding: 4px 8px;
+        margin-left: 6px;
+        border-radius: 50%;
+        display: none;
+        transition: color 0.2s ease;
+      }
+      .guides-nav-clear-btn:hover {
+        color: #237847;
+      }
+      .guides-nav-reset-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 50px;
+        padding: 0 20px;
+        background: #edf7f0;
+        border: 1.5px solid #cce4d2;
+        border-radius: 9999px;
+        color: #1e6f43;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        flex-shrink: 0;
+        box-shadow: none;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+      }
+      .guides-nav-reset-btn:hover {
+        background: #237847;
+        border-color: #237847;
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+      .guides-nav-reset-btn.has-filters {
+        background: #237847;
+        border-color: #237847;
+        color: #ffffff;
+      }
+      .guides-nav-reset-btn.has-filters:hover {
+        background: #1a5b35;
+        border-color: #1a5b35;
+      }
+      .guides-nav-reset-btn:focus-visible,
+      .guides-nav-clear-btn:focus-visible {
+        outline: 3px solid #b7deb8;
+        outline-offset: 2px;
+      }
+      .search-feedback-text {
+        text-align: center;
+        font-size: 0.88rem;
+        color: #246b43;
+        font-weight: 600;
+        margin-top: 10px;
+        display: none;
+      }
       /* Pill Grid */
       .guides-nav-grid {
         position: relative;
         z-index: 1;
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
         margin: 0;
       }
       /* Individual Pill Buttons */
       .guide-nav-item {
+        flex: 1 1 auto;
+        height: 54px;
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 9px 16px 9px 9px;
+        padding: 6px 16px 6px 7px;
         background: #edf7f0;
         border: 1px solid #cce4d2;
         border-radius: 9999px;
@@ -393,17 +473,22 @@
         box-sizing: border-box;
         font-family: inherit;
       }
-      .guide-nav-item:hover,
-      .guide-nav-item.active-filter {
+      .guide-nav-item:hover {
         background: #e4f4e8;
         border-color: #237847;
         transform: translateY(-2px);
         box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
       }
+      .guide-nav-item.active,
+      .guide-nav-item.active-filter {
+        background: #237847;
+        border-color: #237847;
+        box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+      }
       /* Circular Icon Badge inside the Pill */
       .guide-nav-icon {
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background: #d1ecda;
         color: #1e6f43;
@@ -414,19 +499,27 @@
         line-height: 1;
         transition: background 0.2s ease, color 0.2s ease;
       }
-      .guide-nav-item:hover .guide-nav-icon,
-      .guide-nav-item.active-filter .guide-nav-icon {
+      .guide-nav-item:hover .guide-nav-icon {
         background: #1e6f43;
         color: #ffffff;
       }
+      .guide-nav-item.active .guide-nav-icon,
+      .guide-nav-item.active-filter .guide-nav-icon {
+        background: #ffffff;
+        color: #237847;
+      }
       .guide-nav-label {
-        font-family: "DM Sans", "Manrope", sans-serif;
+        font-family: "DM Sans", "Manrope", sans-serif !important;
         font-size: 0.88rem;
         font-weight: 700;
         color: #1c2b20;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.2;
+        transition: color 0.2s ease;
+      }
+      .guide-nav-item.active .guide-nav-label,
+      .guide-nav-item.active-filter .guide-nav-label {
+        color: #ffffff;
       }
 
       .dog-topics-heading {
@@ -635,9 +728,12 @@
         display: inline-block;
       }
       .category-card h3 {
-        font-size: 1.28rem;
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 1.3rem;
+        font-weight: 700;
+        line-height: 1.3;
         margin: 0 0 10px;
-        color: var(--ink);
+        color: #1a2e22;
       }
       .category-card p {
         font-size: 0.9rem;
@@ -866,9 +962,11 @@
       }
       .breed-name {
         margin: 0;
+        font-family: "Times New Roman", Times, serif !important;
         font-size: 1.35rem;
-        color: var(--ink);
-        font-family: Manrope, sans-serif;
+        font-weight: 700;
+        line-height: 1.3;
+        color: #1a2e22;
       }
       .breed-size-indicator {
         font-size: 0.76rem;
@@ -1204,10 +1302,31 @@
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .guides-nav-grid {
-          grid-template-columns: 1fr;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .guide-nav-item {
+          width: 100%;
+          height: auto;
+          min-height: 54px;
         }
       }
       @media (max-width: 768px) {
+        .guides-nav-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .guides-nav-search-wrap {
+          margin-bottom: 20px;
+        }
+        .guides-nav-search-row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+        }
+        .guides-nav-reset-btn {
+          width: 100%;
+          min-height: 46px;
+        }
         .categories-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -1246,6 +1365,9 @@
           top: 25px;
         }
         .breeds-grid {
+          grid-template-columns: 1fr;
+        }
+        .guides-nav-grid {
           grid-template-columns: 1fr;
         }
         .hero-actions .button {
@@ -1418,42 +1540,36 @@
     text-align: center;
   }
 }
-/* Final Dog Breeds CTA corrections */
+/* Final Dog Breeds CTA corrections - matching dogs/index.html */
 .cta.section-wrap {
-  background: #f4e8d8 !important;
-  border: 1px solid #e6d6c6 !important;
-  border-radius: 35px !important;
+  background: #f2e8d9 !important;
+  border: 1px solid #e6d7c3 !important;
+  border-radius: 30px !important;
+  padding: 48px 56px;
+  margin-bottom: 75px;
 }
 
-/* First button - solid green */
 .cta .button-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px 26px;
-  background: #246b4b !important;
-  color: #ffffff !important;
-  border: 1px solid #246b4b !important;
-  border-radius: 999px;
-  text-decoration: none;
+  background: #ffffff !important;
+  color: var(--dark) !important;
+  border-color: #ffffff !important;
 }
 
 .cta .button-light:hover {
-  background: #174f37 !important;
-  color: #ffffff !important;
+  background: #edf3ec !important;
+  color: var(--dark) !important;
+  border-color: #edf3ec !important;
 }
 
-/* Second button - outlined */
 .cta .button-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px 26px;
   background: transparent !important;
-  color: #246b4b !important;
-  border: 1px solid #246b4b !important;
-  border-radius: 999px;
-  text-decoration: none;
+  color: var(--green) !important;
+  border-color: var(--green) !important;
+}
+
+.cta .button-outline:hover {
+  background: var(--green) !important;
+  color: #ffffff !important;
 }
     </style>
   </head>
@@ -1534,31 +1650,52 @@
           </h3>
         </div>
         <div class="guides-nav-search-wrap">
-          <div class="guides-nav-search-bar">
-            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
-            <input
-              type="search"
-              id="breedSearchInput"
-              class="guides-nav-search-input"
-              placeholder="Search dog breeds, origins, or traits..."
-              aria-label="Search dog breeds"
-            />
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="text"
+                id="breedSearchInput"
+                class="guides-nav-search-input"
+                placeholder="Search dog breeds, origins, or traits..."
+                aria-label="Search dog breeds"
+              />
+              <button
+                id="clear-search-btn"
+                class="guides-nav-clear-btn"
+                aria-label="Clear search input"
+                type="button"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button
+              id="reset-filters-btn"
+              class="guides-nav-reset-btn"
+              type="button"
+              onclick="resetFilters()"
+              aria-label="Reset search and filters"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
           </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
         </div>
         <div class="guides-nav-grid">
-          <button type="button" class="guide-nav-item active-filter" data-category="all" onclick="setBreedFilter('all', true)">
+          <button type="button" class="guide-nav-item active" data-category="all" aria-pressed="true" onclick="setBreedFilter('all', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
             <span class="guide-nav-label">All Breeds</span>
           </button>
-          <button type="button" class="guide-nav-item" data-category="small" onclick="setBreedFilter('small', true)">
+          <button type="button" class="guide-nav-item" data-category="small" aria-pressed="false" onclick="setBreedFilter('small', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Small Breeds</span>
           </button>
-          <button type="button" class="guide-nav-item" data-category="medium" onclick="setBreedFilter('medium', true)">
+          <button type="button" class="guide-nav-item" data-category="medium" aria-pressed="false" onclick="setBreedFilter('medium', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Medium Breeds</span>
           </button>
-          <button type="button" class="guide-nav-item" data-category="large" onclick="setBreedFilter('large', true)">
+          <button type="button" class="guide-nav-item" data-category="large" aria-pressed="false" onclick="setBreedFilter('large', true)">
             <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Large Breeds</span>
           </button>
@@ -3026,7 +3163,7 @@
           </p>
         </div>
         <div class="cta-actions">
-          <a class="button button-light" href="index.html">Back to Dogs Landing Page →</a>
+          <a class="button button-light" href="index.html">Back to Dogs Landing Page <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-outline" href="../../walker/dogs.html">Find a Dog Walker</a>
         </div>
       </section>
@@ -3053,17 +3190,15 @@
         currentCategory = category;
 
         document.querySelectorAll(".guide-nav-item[data-category]").forEach((btn) => {
-          if (btn.getAttribute("data-category") === category) {
-            btn.classList.add("active");
-          } else {
-            btn.classList.remove("active");
-          }
+          const isMatch = btn.getAttribute("data-category") === category;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
         });
 
         applyFilters();
 
         const breedsSection = document.getElementById("popular-breeds");
-        if (breedsSection && category !== "all") {
+        if (breedsSection && shouldScroll && category !== "all") {
           const top =
             breedsSection.getBoundingClientRect().top + window.pageYOffset - 90;
           window.scrollTo({ top: top, behavior: "smooth" });
@@ -3071,9 +3206,11 @@
       }
 
       function applyFilters() {
-        const query = (document.getElementById("breedSearchInput")?.value || "")
-          .trim()
-          .toLowerCase();
+        const searchInput = document.getElementById("breedSearchInput");
+        const clearBtn = document.getElementById("clear-search-btn");
+        const resetBtn = document.getElementById("reset-filters-btn");
+        const searchFeedback = document.getElementById("search-feedback");
+        const query = (searchInput?.value || "").trim().toLowerCase();
         const cards = document.querySelectorAll(".breed-card");
         let visibleCount = 0;
 
@@ -3103,17 +3240,53 @@
         if (noResults) {
           noResults.style.display = visibleCount === 0 ? "block" : "none";
         }
+
+        if (searchFeedback) {
+          if (query || currentCategory !== "all") {
+            searchFeedback.style.display = "block";
+            if (visibleCount === 0) {
+              searchFeedback.textContent = `No breeds found matching "${query || currentCategory}". Try a different keyword or reset filters.`;
+            } else {
+              searchFeedback.textContent = `Showing ${visibleCount} matching dog breed${visibleCount === 1 ? "" : "s"}.`;
+            }
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = query ? "block" : "none";
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle(
+            "has-filters",
+            Boolean(query) || currentCategory !== "all"
+          );
+        }
       }
 
       function resetFilters() {
         const searchInput = document.getElementById("breedSearchInput");
         if (searchInput) searchInput.value = "";
-        setBreedFilter("all");
+        setBreedFilter("all", false);
       }
 
       document
         .getElementById("breedSearchInput")
         ?.addEventListener("input", applyFilters);
+
+      document
+        .getElementById("clear-search-btn")
+        ?.addEventListener("click", () => {
+          const searchInput = document.getElementById("breedSearchInput");
+          if (searchInput) {
+            searchInput.value = "";
+            applyFilters();
+            searchInput.focus();
+          }
+        });
 
       document
         .getElementById("tableFilterInput")

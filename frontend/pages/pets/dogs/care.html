@@ -62,37 +62,16 @@
       margin-bottom: 16px;
     }
 
-    .hero-subtitle {
-      font-family: "DM Sans", "Manrope", sans-serif;
-      font-size: 1.18rem;
-      font-weight: 700;
+    .floating-card > i,
+    .floating-card b {
       color: var(--green);
-      margin: 0 0 14px;
-      line-height: 1.4;
-    }
-
-    .hero-actions .button-outline {
-      background: transparent;
-      color: var(--green);
-      border-color: var(--green);
-    }
-
-    .hero-actions .button-outline:hover {
-      background: var(--green);
-      color: white;
-    }
-
-    .floating-card > i {
-      color: var(--green);
-      font-size: 22px;
-      flex-shrink: 0;
     }
 
     /* Quick Navigation & Filter Strip matching Dog Food Reference */
     .guides-nav-strip {
       position: relative;
       background: #ffffff;
-      margin: 40px auto 35px;
+      margin: 40px auto;
       max-width: 1200px;
       width: calc(100% - 40px);
       border: 1px solid #dceade;
@@ -365,8 +344,9 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin: 0;
     }
@@ -375,14 +355,15 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 8px 14px 8px 8px;
+      height: 54px;
+      padding: 6px 15px 6px 7px;
       background: #edf7f0;
       border: 1px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
-      width: 100%;
+      flex: 1 1 auto;
       text-align: left;
       min-width: 0;
       transition:
@@ -438,12 +419,10 @@
 
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.87rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     button.guide-nav-item.active .guide-nav-label {
@@ -762,7 +741,8 @@
     }
 
     .care-section {
-      margin-bottom: 60px;
+      padding-block: 45px;
+      margin-bottom: 0;
       scroll-margin-top: 35px;
     }
 
@@ -789,6 +769,12 @@
         transform 0.28s ease,
         box-shadow 0.28s ease,
         border-color 0.28s ease;
+    }
+
+    .care-card[hidden],
+    .care-section[hidden],
+    .no-results-box[hidden] {
+      display: none !important;
     }
 
     .care-card:hover {
@@ -821,12 +807,12 @@
     }
 
     .care-card h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.2rem;
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 1.3rem;
       font-weight: 700;
-      color: var(--ink);
+      color: #1a2e22;
       margin: 0 0 10px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .care-card p {
@@ -873,8 +859,8 @@
     }
 
       .cta {
-        margin-top: 0;
-        margin-bottom: 92px;
+        margin-top: 20px;
+        margin-bottom: 75px;
         border: 1px solid #e6d6c6;
       }
 
@@ -909,7 +895,12 @@
     /* Responsive Adjustments */
     @media (max-width: 1100px) {
       .guides-nav-grid {
+        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+
+      button.guide-nav-item {
+        width: 100%;
       }
     }
 
@@ -1090,26 +1081,23 @@
   <section class="hero section-wrap" id="dog-care-hero">
     <div class="hero-copy">
       <div class="dog-badge-strip">
-        🐾 PetSathi • Canine Companion Guide
+        <i class="fa-solid fa-paw" aria-hidden="true"></i> PetSathi &bull; Canine Companion Guide
       </div>
       <h1>Everyday Care &amp; <em>Wellness</em></h1>
-      <p class="hero-subtitle">
-        Better care for a happier, healthier dog.
-      </p>
       <p>
-        Explore practical guidance for daily routines, grooming, nutrition,
+        Better care for a happier, healthier dog. Explore practical guidance for daily routines, grooming, nutrition,
         safety, and preventive care for every stage of your dog's life.
       </p>
       <div class="hero-actions">
         <a class="button" href="#careSections" id="hero-cta-care">
-          Explore Dog Care ↓
+          Explore Dog Care <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
         <a class="button button-outline" href="index.html" id="hero-cta-overview">
-          Dog Overview ↗
+          Dog Overview
         </a>
       </div>
       <div class="hero-note">
-        ♥ &nbsp; Dedicated to happy paws and healthy, thriving companions.
+        <i class="fa-solid fa-heart" aria-hidden="true" style="color: #237847;"></i> Dedicated to happy paws and healthy, thriving companions.
       </div>
     </div>
 
@@ -1261,7 +1249,7 @@
   </div>
   <div class="cta-actions">
     <a class="button button-light" href="care.html" id="cta-care-guide">
-      Explore Dog Care Guide ↗
+      Explore Dog Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
     </a>
     <a class="button button-outline" href="breeds.html" id="cta-breeds">
       Browse Dog Breeds
@@ -1388,7 +1376,7 @@
       cards: [
         ["fa-house-lock", "Home Safety", "Keep bins, cords, small objects, medications, and chemicals out of reach.", "Safety"],
         ["fa-person-walking", "Outdoor Safety", "Use a secure lead where needed, keep ID current, and supervise outdoor time.", "Safety"],
-        ["fa-bottle-medical", "Toxic Foods & Substances", "Keep chocolate, grapes, raisins, xylitol, medicines, cleaners, and pesticides securely out of reach.", "Safety"],
+        ["fa-skull-crossbones", "Toxic Foods & Substances", "Keep chocolate, grapes, raisins, xylitol, medicines, cleaners, and pesticides securely out of reach.", "Safety"],
         ["fa-triangle-exclamation", "Emergency Warning Signs", "Difficulty breathing, collapse, severe bleeding, or suspected poisoning needs urgent veterinary care.", "Safety"],
         ["fa-kit-medical", "First-Aid Basics", "Keep your vet and emergency clinic numbers handy; call for guidance before treatment.", "Safety"]
       ]
