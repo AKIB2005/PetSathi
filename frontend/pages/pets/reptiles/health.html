@@ -873,38 +873,121 @@
     /* ------------------------------------------------------------------
          SECTION 6: Final CTA Section (Exact Match to main index.html)
          ------------------------------------------------------------------ */
-    .cta {
-      margin-top: 0;
-      margin-bottom: 92px;
-      border: 1px solid #e6d6c6;
+    main > .cta {
+      width: min(1240px, calc(100% - 36px));
+      max-width: 1240px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      padding: 48px 56px !important;
+      margin: 30px auto 85px !important;
+      box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    main > .cta > div:first-child {
+      text-align: left;
+    }
+
+    main > .cta .eyebrow {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.6px !important;
+      color: #286849 !important;
+      text-transform: uppercase !important;
+      margin-bottom: 12px !important;
+      display: block !important;
+      text-align: left !important;
+    }
+
+    main > section.cta h2 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: #1a2e22 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
+      text-align: left !important;
+    }
+
+    main > section.cta h2 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    main > section.cta p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: #4a5c51 !important;
+      max-width: 620px !important;
+      margin: 0 !important;
+      text-align: left !important;
     }
 
     .cta-actions {
       display: flex;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .cta .button-outline {
-      background: transparent;
-      color: var(--green);
-      border-color: var(--green);
+    main .cta .button.button-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: #ffffff !important;
+      color: #1a2e22 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.25s ease;
     }
 
-    .cta .button-outline:hover {
-      background: var(--green);
-      color: white;
+    main .cta .button.button-light:hover {
+      background: #fdfdfd !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
     }
 
-    .cta>div:first-child {
-      text-align: left;
+    main .cta .button.button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 9999px;
+      background: transparent !important;
+      color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #286849 !important;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.25s ease;
     }
 
-    .cta>div:first-child .eyebrow,
-    .cta>div:first-child h2,
-    .cta>div:first-child p {
-      text-align: left;
+    main .cta .button.button-outline:hover {
+      background: #286849 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
     }
 
     /* ------------------------------------------------------------------
@@ -937,6 +1020,17 @@
 
       .guides-nav-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      main > .cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 32px !important;
+      }
+
+      main .cta .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
       }
     }
 
@@ -1033,6 +1127,12 @@
       .prevention-grid,
       .vet-grid {
         grid-template-columns: 1fr;
+      }
+
+      main > .cta {
+        width: calc(100% - 34px);
+        padding: 32px 20px !important;
+        margin-bottom: 65px !important;
       }
 
       .cta-actions {
@@ -1795,7 +1895,7 @@
       </div>
     </section>
 
-    <!-- 6. Final CTA Section (Matches frontend/pages/pets/cats/index.html) -->
+    <!-- 6. Final CTA Section (Matches main index.html) -->
     <section class="cta section-wrap">
       <div>
         <div class="eyebrow">YOUR REPTILE'S WELLBEING MATTERS</div>
@@ -1807,7 +1907,7 @@
         </p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="#health-topics" id="cta-topics">Explore Health Topics ↗</a>
+        <a class="button button-light" href="#health-topics" id="cta-topics">Explore Health Topics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="button button-outline" href="#signs-unwell" id="cta-signs">Review Warning Signs</a>
       </div>
     </section>
