@@ -218,7 +218,7 @@
       const tagIcon = document.createElement("i");
       tagIcon.className = "fa-solid fa-tag";
       tagIcon.setAttribute("aria-hidden", "true");
-      service.append(tagIcon, document.createTextNode(" Visitor feedback"));
+      service.append(tagIcon, document.createTextNode(" Visitor preview (unverified)"));
 
       identity.append(heading, service);
       profile.append(avatar, identity);
@@ -235,10 +235,7 @@
 
       top.append(profile, date);
 
-      // Rating & unverified preview badge row
-      const ratingRow = document.createElement("div");
-      ratingRow.className = "review-card-rating-row";
-
+      // Star rating
       const ratingLine = document.createElement("div");
       ratingLine.className = "review-card-rating";
       ratingLine.setAttribute("aria-label", `${rating} out of 5 stars`);
@@ -253,15 +250,6 @@
 
       ratingLine.append(stars, score);
 
-      const statusPill = document.createElement("span");
-      statusPill.className = "review-status-pill status-pending";
-      const clockIcon = document.createElement("i");
-      clockIcon.className = "fa-solid fa-clock";
-      clockIcon.setAttribute("aria-hidden", "true");
-      statusPill.append(clockIcon, document.createTextNode(" Unverified preview"));
-
-      ratingRow.append(ratingLine, statusPill);
-
       // Title
       const titleEl = document.createElement("h4");
       titleEl.className = "review-title";
@@ -272,26 +260,7 @@
       paragraph.className = "review-text";
       paragraph.textContent = message;
 
-      // Footer
-      const footer = document.createElement("div");
-      footer.className = "review-card-footer";
-
-      const label = document.createElement("span");
-      const pawIcon = document.createElement("i");
-      pawIcon.className = "fa-solid fa-paw";
-      pawIcon.setAttribute("aria-hidden", "true");
-      label.append(pawIcon, document.createTextNode(" Session submission (unverified)"));
-
-      const note = document.createElement("span");
-      note.className = "helpful-mark";
-      const shieldIcon = document.createElement("i");
-      shieldIcon.className = "fa-solid fa-hourglass-half";
-      shieldIcon.setAttribute("aria-hidden", "true");
-      note.append(shieldIcon, document.createTextNode(" Pending moderation"));
-
-      footer.append(label, note);
-
-      article.append(top, ratingRow, titleEl, paragraph, footer);
+      article.append(top, ratingLine, titleEl, paragraph);
       return article;
     }
 
