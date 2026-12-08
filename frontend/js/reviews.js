@@ -1,45 +1,48 @@
-/* =========================================
-   PETSATHI REVIEWS & RATINGS
-   Frontend-only demo functionality
-========================================= */
+/* ==========================================================================
+   PETSATHI REVIEWS & COMMUNITY FEEDBACK
+   Frontend-only interactive preview and form validation
+   ========================================================================== */
 
 (() => {
   "use strict";
 
   document.addEventListener("DOMContentLoaded", () => {
-
-    // DOM ELEMENTS
-
     const reviewGrid = document.getElementById("reviewGrid");
-    const filterSelect = document.getElementById("reviewFilter");
-    const emptyState = document.getElementById("emptyReviews");
-    const visibleCount = document.getElementById("visibleReviewCount");
 
     const averageRating = document.getElementById("averageRating");
     const averageStars = document.getElementById("averageStars");
     const reviewCount = document.getElementById("reviewCount");
 
     const form = document.getElementById("reviewForm");
-
-    // Stop safely if the expected page elements do not exist.
     if (!reviewGrid || !form) return;
 
     const nameInput = document.getElementById("reviewerName");
+    const emailInput = document.getElementById("reviewerEmail");
+    const titleInput = document.getElementById("reviewTitle");
     const messageInput = document.getElementById("reviewMessage");
+    const titleCount = document.getElementById("titleCount");
     const messageCount = document.getElementById("messageCount");
 
     const ratingHint = document.getElementById("ratingHint");
     const successMessage = document.getElementById("formSuccess");
+    const successHeading = document.getElementById("formSuccessHeading");
+    const successBody = document.getElementById("formSuccessBody");
 
-    // LOAD SAMPLE REVIEWS
-
-    const initialCards = Array.from(
-      reviewGrid.querySelectorAll(".review-card")
+    const quickNavItems = Array.from(
+      document.querySelectorAll(".guides-nav-grid .guide-nav-item")
     );
 
+    quickNavItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        quickNavItems.forEach((nav) => nav.classList.remove("active"));
+        item.classList.add("active");
+      });
+    });
+
+    const initialCards = Array.from(reviewGrid.querySelectorAll(".review-card"));
     const reviews = initialCards.map((card, index) => ({
       element: card,
-      rating: Number(card.dataset.rating),
+      rating: Number(card.dataset.rating) || 0,
       date: card.dataset.reviewDate || "2026-01-01",
       order: index
     }));
@@ -54,169 +57,118 @@
       5: "5 stars — excellent"
     };
 
-    // GET SELECTED RATING
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     function getSelectedRating() {
-      const selected = form.querySelector(
-        'input[name="rating"]:checked'
-      );
-
+      const selected = form.querySelector('input[name="rating"]:checked');
       return selected ? Number(selected.value) : 0;
     }
 
-    // GENERATE USER INITIALS
-
     function getInitials(name) {
-      return name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(part => part.charAt(0).toUpperCase())
-        .join("") || "P";
+      return (
+        name
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part.charAt(0).toUpperCase())
+          .join("") || "P"
+      );
     }
 
-    // FIELD ERROR HANDLING
+    function createStarIcons(ratingValue) {
+      const fragment = document.createDocumentFragment();
+      const clamped = Math.max(0, Math.min(5, ratingValue));
+
+      for (let i = 1; i <= 5; i += 1) {
+        const star = document.createElement("i");
+        star.className =
+          i <= clamped ? "fa-solid fa-star" : "fa-solid fa-star star-muted";
+        star.setAttribute("aria-hidden", "true");
+        fragment.appendChild(star);
+      }
+      return fragment;
+    }
 
     function setFieldError(field, message, errorId) {
-      const wrapper = field.closest(".form-field");
+      const wrapper = field ? field.closest(".form-field") : null;
       const error = document.getElementById(errorId);
 
       if (wrapper) {
         wrapper.classList.toggle("has-error", Boolean(message));
       }
-
       if (error) {
         error.textContent = message;
       }
     }
 
-    // CHARACTER COUNTER
-
-    function updateMessageCount() {
-      if (messageCount) {
-        messageCount.textContent =
-          `${messageInput.value.length}/500`;
+    function updateCounters() {
+      if (titleCount && titleInput) {
+        titleCount.textContent = `${titleInput.value.length}/80`;
+      }
+      if (messageCount && messageInput) {
+        messageCount.textContent = `${messageInput.value.length}/500`;
       }
     }
 
-    // UPDATE OVERALL RATING
-
     function updateRatingSummary() {
-
       const total = reviews.length;
-
-      const sum = reviews.reduce(
-        (value, review) => value + review.rating,
-        0
-      );
-
+      const sum = reviews.reduce((acc, item) => acc + item.rating, 0);
       const average = total ? sum / total : 0;
 
-      averageRating.textContent = total
-        ? average.toFixed(1)
-        : "0.0";
+      if (averageRating) {
+        averageRating.textContent = total ? average.toFixed(1) : "0.0";
+      }
 
-      averageStars.textContent =
-        "★".repeat(Math.round(average)) +
-        "☆".repeat(5 - Math.round(average));
+      if (averageStars) {
+        averageStars.replaceChildren(createStarIcons(Math.round(average)));
+        averageStars.setAttribute(
+          "aria-label",
+          `Average rating ${average.toFixed(1)} out of 5`
+        );
+      }
 
-      averageStars.setAttribute(
-        "aria-label",
-        `Average rating ${average.toFixed(1)} out of 5`
-      );
-
-      reviewCount.textContent =
-        `${total} ${total === 1 ? "sample review" : "sample reviews"}`;
-
-      // UPDATE RATING DISTRIBUTION
+      if (reviewCount) {
+        reviewCount.textContent = `${total} ${
+          total === 1 ? "community entry" : "community entries"
+        }`;
+      }
 
       for (let value = 5; value >= 1; value -= 1) {
-
-        const matching = reviews.filter(
-          review => review.rating === value
-        ).length;
-
-        const row = document.querySelector(
-          `[data-rating-row="${value}"]`
-        );
-
+        const matching = reviews.filter((r) => r.rating === value).length;
+        const row = document.querySelector(`[data-rating-row="${value}"]`);
         if (!row) continue;
 
         const fill = row.querySelector(".rating-fill");
         const count = row.querySelector("strong");
 
         if (fill) {
-          fill.style.width = total
-            ? `${(matching / total) * 100}%`
-            : "0%";
+          fill.style.width = total ? `${(matching / total) * 100}%` : "0%";
         }
-
         if (count) {
           count.textContent = String(matching);
         }
       }
     }
 
-    // FILTER REVIEWS
-
-    function applyFilter() {
-
-      const filter = filterSelect
-        ? filterSelect.value
-        : "all";
-
-      const visible = reviews.filter(review => {
-        return filter === "all" ||
-          String(review.rating) === filter;
-      });
-
-      reviews.forEach(review => {
-        review.element.hidden = !visible.includes(review);
-      });
-
-      if (emptyState) {
-        emptyState.hidden = visible.length !== 0;
-      }
-
-      if (visibleCount) {
-        visibleCount.textContent =
-          `Showing ${visible.length} ${
-            visible.length === 1 ? "review" : "reviews"
-          }${
-            filter === "all"
-              ? ""
-              : ` · ${filter} star${filter === "1" ? "" : "s"}`
-          }`;
-      }
-    }
-
-    // CREATE A NEW REVIEW CARD
-
-    function makeReviewCard(name, rating, message) {
-
+    function makeReviewCard(name, rating, title, message) {
       const article = document.createElement("article");
-
       article.className = "review-card";
       article.dataset.rating = String(rating);
 
       const today = new Date();
-
       const dateText = today.toLocaleDateString("en-IN", {
         day: "2-digit",
         month: "short",
         year: "numeric"
       });
-
       const dateValue = [
         today.getFullYear(),
         String(today.getMonth() + 1).padStart(2, "0"),
         String(today.getDate()).padStart(2, "0")
       ].join("-");
-
       article.dataset.reviewDate = dateValue;
 
-      // TOP SECTION
-
+      // Top profile & date row
       const top = document.createElement("div");
       top.className = "review-card-top";
 
@@ -236,264 +188,168 @@
 
       const service = document.createElement("span");
       service.className = "review-service";
-      service.textContent = "Community review";
+      const tagIcon = document.createElement("i");
+      tagIcon.className = "fa-solid fa-tag";
+      tagIcon.setAttribute("aria-hidden", "true");
+      service.append(tagIcon, document.createTextNode(" Visitor preview (unverified)"));
 
       identity.append(heading, service);
       profile.append(avatar, identity);
 
       const date = document.createElement("span");
       date.className = "review-date";
-
+      const calIcon = document.createElement("i");
+      calIcon.className = "fa-regular fa-calendar";
+      calIcon.setAttribute("aria-hidden", "true");
       const time = document.createElement("time");
       time.dateTime = dateValue;
       time.textContent = dateText;
+      date.append(calIcon, document.createTextNode(" "), time);
 
-      date.append(time);
       top.append(profile, date);
 
-      // RATING SECTION
-
+      // Star rating
       const ratingLine = document.createElement("div");
-
       ratingLine.className = "review-card-rating";
-
-      ratingLine.setAttribute(
-        "aria-label",
-        `${rating} out of 5 stars`
-      );
+      ratingLine.setAttribute("aria-label", `${rating} out of 5 stars`);
 
       const stars = document.createElement("span");
-
-      stars.textContent =
-        "★".repeat(rating) +
-        "☆".repeat(5 - rating);
+      stars.className = "review-stars";
+      stars.setAttribute("aria-hidden", "true");
+      stars.appendChild(createStarIcons(rating));
 
       const score = document.createElement("b");
-      score.textContent = `${rating}.0`;
+      score.textContent = `${rating}.0 / 5`;
 
       ratingLine.append(stars, score);
 
-      // REVIEW MESSAGE
+      // Title
+      const titleEl = document.createElement("h4");
+      titleEl.className = "review-title";
+      titleEl.textContent = title;
 
+      // Description
       const paragraph = document.createElement("p");
-
       paragraph.className = "review-text";
-
-      // textContent prevents user-entered HTML from being executed.
       paragraph.textContent = message;
 
-      // CARD FOOTER
-
-      const footer = document.createElement("div");
-      footer.className = "review-card-footer";
-
-      const label = document.createElement("span");
-      label.textContent = "🐾 Visitor-submitted demo";
-
-      const note = document.createElement("span");
-      note.className = "helpful-mark";
-      note.textContent = "♥ Frontend only";
-
-      footer.append(label, note);
-
-      article.append(
-        top,
-        ratingLine,
-        paragraph,
-        footer
-      );
-
+      article.append(top, ratingLine, titleEl, paragraph);
       return article;
     }
 
-    // VALIDATE FORM
-
     function validateForm() {
-
       let valid = true;
 
       const name = nameInput.value.trim();
+      const email = emailInput ? emailInput.value.trim() : "";
       const rating = getSelectedRating();
+      const title = titleInput ? titleInput.value.trim() : "";
       const message = messageInput.value.trim();
 
-      // NAME VALIDATION
-
       if (name.length < 2) {
-
-        setFieldError(
-          nameInput,
-          "Please enter a name with at least 2 characters.",
-          "nameError"
-        );
-
+        setFieldError(nameInput, "Please enter your name (at least 2 characters).", "nameError");
         valid = false;
-
       } else if (name.length > 50) {
-
-        setFieldError(
-          nameInput,
-          "Name must be 50 characters or fewer.",
-          "nameError"
-        );
-
+        setFieldError(nameInput, "Name must be 50 characters or fewer.", "nameError");
         valid = false;
-
       } else {
-
-        setFieldError(
-          nameInput,
-          "",
-          "nameError"
-        );
-
+        setFieldError(nameInput, "", "nameError");
       }
 
-      // RATING VALIDATION
+      if (emailInput) {
+        if (!email) {
+          setFieldError(emailInput, "Please enter your email address.", "emailError");
+          valid = false;
+        } else if (!emailPattern.test(email)) {
+          setFieldError(emailInput, "Please enter a valid email address (e.g. name@example.com).", "emailError");
+          valid = false;
+        } else {
+          setFieldError(emailInput, "", "emailError");
+        }
+      }
 
       const ratingError = document.getElementById("ratingError");
-
       if (!rating) {
-
         if (ratingError) {
-          ratingError.textContent =
-            "Please choose a star rating.";
+          ratingError.textContent = "Please choose a star rating.";
         }
-
         valid = false;
-
       } else if (ratingError) {
-
         ratingError.textContent = "";
-
       }
 
-      // MESSAGE VALIDATION
+      if (titleInput) {
+        if (title.length < 3) {
+          setFieldError(titleInput, "Please add a short title (at least 3 characters).", "titleError");
+          valid = false;
+        } else if (title.length > 80) {
+          setFieldError(titleInput, "Review title must be 80 characters or fewer.", "titleError");
+          valid = false;
+        } else {
+          setFieldError(titleInput, "", "titleError");
+        }
+      }
 
       if (message.length < 15) {
-
-        setFieldError(
-          messageInput,
-          "Please write at least 15 characters.",
-          "messageError"
-        );
-
+        setFieldError(messageInput, "Please write at least 15 characters describing your experience.", "messageError");
         valid = false;
-
       } else if (message.length > 500) {
-
-        setFieldError(
-          messageInput,
-          "Review must be 500 characters or fewer.",
-          "messageError"
-        );
-
+        setFieldError(messageInput, "Review must be 500 characters or fewer.", "messageError");
         valid = false;
-
       } else {
-
-        setFieldError(
-          messageInput,
-          "",
-          "messageError"
-        );
-
+        setFieldError(messageInput, "", "messageError");
       }
 
       return valid;
     }
 
-    // FILTER EVENT
-
-    if (filterSelect) {
-      filterSelect.addEventListener(
-        "change",
-        applyFilter
-      );
-    }
-
-    // STAR SELECTION EVENTS
-
-    form.querySelectorAll('input[name="rating"]').forEach(input => {
-
+    form.querySelectorAll('input[name="rating"]').forEach((input) => {
       input.addEventListener("change", () => {
-
         const rating = getSelectedRating();
-
         if (ratingHint) {
-          ratingHint.textContent =
-            starLabels[rating] || "Select a star rating.";
+          ratingHint.textContent = starLabels[rating] || "Select a star rating.";
         }
-
         const error = document.getElementById("ratingError");
-
-        if (error) {
-          error.textContent = "";
-        }
-
+        if (error) error.textContent = "";
       });
-
     });
 
-    // CLEAR FIELD ERRORS WHILE TYPING
+    const inputBindings = [
+      [nameInput, "nameError"],
+      [emailInput, "emailError"],
+      [titleInput, "titleError"],
+      [messageInput, "messageError"]
+    ];
 
-    [nameInput, messageInput].forEach(field => {
-
+    inputBindings.forEach(([field, errorId]) => {
+      if (!field) return;
       field.addEventListener("input", () => {
-
-        const errorId = field === nameInput
-          ? "nameError"
-          : "messageError";
-
         if (field.value.trim()) {
           setFieldError(field, "", errorId);
         }
-
+        updateCounters();
       });
-
     });
 
-    // CHARACTER COUNTER EVENT
-
-    messageInput.addEventListener(
-      "input",
-      updateMessageCount
-    );
-
-    // FORM SUBMISSION
-
-    form.addEventListener("submit", event => {
-
+    form.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      // Stop if validation fails.
       if (!validateForm()) {
-
-        const firstInvalid = form.querySelector(
-          ".has-error input, .has-error textarea"
-        );
-
-        if (firstInvalid) {
-          firstInvalid.focus();
-        }
-
+        const firstInvalid = form.querySelector(".has-error input, .has-error textarea");
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
 
       const name = nameInput.value.trim();
       const rating = getSelectedRating();
+      const title = titleInput ? titleInput.value.trim() : "Visitor feedback";
       const message = messageInput.value.trim();
 
-      // Generate a new review card.
-      const card = makeReviewCard(
-        name,
-        rating,
-        message
-      );
+      // Notice email is validated above but never written into the public DOM card.
+      const card = makeReviewCard(name, rating, title, message);
 
-      // Add the new card to the top of the page.
       reviewGrid.prepend(card);
 
-      // Update local review data.
       reviews.unshift({
         element: card,
         rating,
@@ -501,45 +357,29 @@
         order: nextOrder++
       });
 
-      // Update the overall score and distribution.
       updateRatingSummary();
 
-      // Reset filter to show the new review.
-      if (filterSelect) {
-        filterSelect.value = "all";
-      }
-
-      applyFilter();
-
-      // Clear the form.
       form.reset();
-
-      updateMessageCount();
+      updateCounters();
 
       if (ratingHint) {
         ratingHint.textContent = "Select a star rating.";
       }
 
-      // Show success message.
       if (successMessage) {
-
+        if (successHeading) {
+          successHeading.textContent = `Thank you for sharing, ${name}!`;
+        }
+        if (successBody) {
+          successBody.textContent =
+            "Your feedback was added above as an unverified preview for this browser session (your email is kept private). Reviews are not marked verified until moderated.";
+        }
         successMessage.hidden = false;
-
-        successMessage.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest"
-        });
-
+        successMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
-
     });
 
-    // INITIALIZE PAGE
-
-    updateMessageCount();
+    updateCounters();
     updateRatingSummary();
-    applyFilter();
-
   });
-
 })();
