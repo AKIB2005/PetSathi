@@ -1,6 +1,6 @@
 /* ==========================================================================
    PETSATHI REVIEWS & COMMUNITY FEEDBACK
-   Frontend-only interactive preview, validation, filtering, and sorting
+   Frontend-only interactive preview and form validation
    ========================================================================== */
 
 (() => {
@@ -8,8 +8,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const reviewGrid = document.getElementById("reviewGrid");
-    const sortSelect = document.getElementById("reviewSort");
-    const visibleCount = document.getElementById("visibleReviewCount");
 
     const averageRating = document.getElementById("averageRating");
     const averageStars = document.getElementById("averageStars");
@@ -149,31 +147,6 @@
         if (count) {
           count.textContent = String(matching);
         }
-      }
-    }
-
-    function applySort() {
-      const sortMode = sortSelect ? sortSelect.value : "newest";
-
-      const sorted = [...reviews].sort((a, b) => {
-        if (sortMode === "highest") {
-          if (b.rating !== a.rating) return b.rating - a.rating;
-        } else if (sortMode === "lowest") {
-          if (a.rating !== b.rating) return a.rating - b.rating;
-        }
-        const dateDiff = b.date.localeCompare(a.date);
-        if (dateDiff !== 0) return dateDiff;
-        return b.order - a.order;
-      });
-
-      sorted.forEach((item) => {
-        reviewGrid.appendChild(item.element);
-      });
-
-      if (visibleCount) {
-        visibleCount.textContent = `Showing ${sorted.length} ${
-          sorted.length === 1 ? "review" : "reviews"
-        }`;
       }
     }
 
@@ -330,10 +303,6 @@
       return valid;
     }
 
-    if (sortSelect) {
-      sortSelect.addEventListener("change", applySort);
-    }
-
     form.querySelectorAll('input[name="rating"]').forEach((input) => {
       input.addEventListener("change", () => {
         const rating = getSelectedRating();
@@ -379,6 +348,8 @@
       // Notice email is validated above but never written into the public DOM card.
       const card = makeReviewCard(name, rating, title, message);
 
+      reviewGrid.prepend(card);
+
       reviews.unshift({
         element: card,
         rating,
@@ -387,9 +358,6 @@
       });
 
       updateRatingSummary();
-
-      if (sortSelect) sortSelect.value = "newest";
-      applySort();
 
       form.reset();
       updateCounters();
@@ -413,6 +381,5 @@
 
     updateCounters();
     updateRatingSummary();
-    applySort();
   });
 })();
