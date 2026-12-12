@@ -12,12 +12,12 @@
     .pet-care [id] { scroll-margin-top: 100px; }
     .pet-care .care-section { padding-block: 80px; }
     .pet-care .care-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
-    .pet-care .care-card { display: flex; flex-direction: column; padding: 28px; border: 1px solid #dceade; border-radius: 18px; background: #fff; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .pet-care .care-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px; border: 1px solid #dceade; border-radius: 18px; background: #fff; transition: transform .2s, box-shadow .2s, border-color .2s; }
     .pet-care .care-card:hover { transform: translateY(-3px); border-color: #b8cfbb; box-shadow: 0 10px 24px rgba(35,57,43,.08); }
     .pet-care .care-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 15px; background: #eaf2e9; color: #237847; font-size: 1.35rem; }
     .pet-care .care-card h3 { margin: 20px 0 8px; font-size: 1.35rem; }
     .pet-care .care-card p { margin: 0 0 20px; }
-    .pet-care .care-card a { align-self: flex-start; margin-top: auto; padding: 8px 18px; border-radius: 999px; background: #f4f8f3; color: #176237; font-weight: 700; text-decoration: none; }
+    .pet-care .care-card a { display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: auto; padding: 8px 18px; border-radius: 999px; background: #f4f8f3; color: #176237; font-weight: 700; text-decoration: none; }
     .pet-care .care-card a:hover { text-decoration: underline; }
     .pet-care a:focus-visible { outline: 3px solid #237847; outline-offset: 4px; }
     @media (max-width: 850px) { .pet-care .care-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
@@ -256,6 +256,125 @@
 
     .quick-nav-title span {
       color: #237847;
+    }
+
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin: 10px 0 0;
     }
 
     /* Navigation Pills Row - Exact Match to Reference Image */
@@ -565,6 +684,13 @@
       .paw-left-2, .paw-right-2 { top: 65px; bottom: auto; }
     }
     @media (max-width: 640px) { .quick-nav-line { width: 35px; } .quick-nav-badge { white-space: nowrap; } #care-topics .dog-topics-heading h2, #pet-guides .dog-topics-heading h2 { font-size: 18px; gap: 5px; } .guides-nav-strip { padding: 24px 14px 20px; border-radius: 20px; } .guides-nav-grid { flex-direction: column; gap: 8px; } .guide-nav-item { width: 100%; flex: none; height: 52px; padding: 5px 16px 5px 5px; } .hero-visual.hero-visual--framed { min-height: 340px; } .cta { padding: 32px 20px; } .cta-actions { flex-direction: column; width: 100%; } .cta-actions .button { width: 100%; white-space: normal; } }
+    .pet-care [hidden] { display: none; }
+    .guide-nav-item[aria-pressed="true"] { background: #237847; border-color: #237847; }
+    .guide-nav-item[aria-pressed="true"] .guide-nav-label { color: #fff; }
+    .guide-nav-item[aria-pressed="true"] .guide-nav-icon { background: #fff; color: #237847; }
+    .guides-nav-strip button:focus-visible { outline: 3px solid #237847; outline-offset: 3px; }
+    .search-feedback-text:empty { margin: 0; }
+    @media (max-width: 960px) { .guides-nav-search-row { flex-direction: column; align-items: stretch; } .guides-nav-reset-btn { width: 100%; } }
   </style>
 </head>
 <body>
@@ -592,10 +718,36 @@
       <div class="quick-nav-decor decor-top-left" aria-hidden="true"><i class="fa-solid fa-paw decor-paw decor-paw-1"></i><i class="fa-solid fa-paw decor-paw decor-paw-2"></i></div>
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true"><i class="fa-solid fa-paw decor-paw decor-paw-3"></i><i class="fa-solid fa-paw decor-paw decor-paw-4"></i></div>
       <div class="quick-nav-header"><div class="quick-nav-eyebrow-wrap"><span class="quick-nav-line"></span><div class="quick-nav-badge"><i class="fa-regular fa-compass" aria-hidden="true"></i><span>Quick Navigation</span></div><span class="quick-nav-line"></span></div><h2 class="quick-nav-title">Explore <span>Pet Care</span></h2></div>
-      <div class="guides-nav-grid">
-        <a class="guide-nav-item" href="#care-topics"><span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span><span class="guide-nav-label">Everyday Care</span></a>
-        <a class="guide-nav-item" href="#pet-guides"><span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span><span class="guide-nav-label">Pet Guides</span></a>
-        <a class="guide-nav-item" href="#care-support"><span class="guide-nav-icon"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i></span><span class="guide-nav-label">Care &amp; Support</span></a>
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="care-search" class="guides-nav-search-input"
+              placeholder="Search care topics..." aria-label="Search care topics">
+            <button type="button" id="care-clear" class="guides-nav-clear-btn" aria-label="Clear search input" hidden>
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button type="button" id="care-reset" class="guides-nav-reset-btn">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <p id="care-feedback" class="search-feedback-text" role="status"></p>
+      </div>
+      <div class="guides-nav-grid" role="group" aria-label="Filter care topics">
+        <button type="button" class="guide-nav-item" data-filter="all" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+        <button type="button" class="guide-nav-item" data-filter="care-topics" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Everyday Care</span>
+        </button>
+        <button type="button" class="guide-nav-item" data-filter="pet-guides" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Guides</span>
+        </button>
       </div>
     </nav>
 
@@ -701,6 +853,89 @@
     </section>
   </main>
   <div id="footer"></div>
-  <script src="../../js/main.js"></script>
+  <script>
+  (() => {
+    const search = document.getElementById("care-search");
+    const clear = document.getElementById("care-clear");
+    const reset = document.getElementById("care-reset");
+    const feedback = document.getElementById("care-feedback");
+    const filters = Array.from(document.querySelectorAll(".guides-nav-grid [data-filter]"));
+    const sections = Array.from(document.querySelectorAll(".pet-care .care-grid"), grid => ({
+      section: grid.closest("section"),
+      cards: Array.from(grid.querySelectorAll(".care-card"), card => ({
+        card,
+        title: card.querySelector("h3").textContent.toLowerCase(),
+        description: card.querySelector("p").textContent.toLowerCase()
+      }))
+    }));
+    let category = "all";
+
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      let total = 0;
+
+      sections.forEach(({ section, cards }) => {
+        let count = 0;
+        cards.forEach(({ card, title, description }) => {
+          const matchesCategory = category === "all" || category === section.id;
+          card.hidden = !(matchesCategory && (title.includes(query) || description.includes(query)));
+          if (!card.hidden) count++;
+        });
+        section.hidden = count === 0;
+        total += count;
+      });
+
+      filters.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+      });
+      const hasFilters = Boolean(query) || category !== "all";
+      clear.hidden = search.value === "";
+      reset.classList.toggle("has-filters", hasFilters);
+      const results = total
+        ? "Showing " + total + " matching " + (total === 1 ? "topic." : "topics.")
+        : "No topics found. Try another keyword or reset filters.";
+      feedback.textContent = hasFilters ? results : "";
+    }
+
+    function resetFilters() {
+      search.value = "";
+      category = "all";
+      applyFilters();
+    }
+
+    search.addEventListener("input", applyFilters);
+    clear.addEventListener("click", () => {
+      search.value = "";
+      search.focus();
+      applyFilters();
+    });
+    reset.addEventListener("click", resetFilters);
+    filters.forEach(button => {
+      button.addEventListener("click", () => {
+        category = button.dataset.filter;
+        applyFilters();
+        const section = document.getElementById(category);
+        if (section && !section.hidden) section.scrollIntoView();
+      });
+    });
+
+    function revealAnchorTarget() {
+      const target = sections.find(({ section }) => "#" + section.id === location.hash);
+      if (target && target.section.hidden) {
+        resetFilters();
+        target.section.scrollIntoView();
+      }
+    }
+
+    window.addEventListener("hashchange", revealAnchorTarget);
+    document.querySelectorAll('.hero-actions a[href^="#"]').forEach(link => {
+      link.addEventListener("click", () => {
+        if (document.querySelector(link.hash).hidden) resetFilters();
+      });
+    });
+    applyFilters();
+  })();
+</script>
+<script src="../../js/main.js"></script>
 </body>
 </html>
