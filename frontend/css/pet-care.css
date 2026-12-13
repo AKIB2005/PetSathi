@@ -1,0 +1,858 @@
+/* ==========================================================================
+   PetSathi - Pet Care Services Page Stylesheet
+   Consistent with global.css & home.css theme, typography, and 3-column grid
+   ========================================================================== */
+
+:root {
+  --pc-green: #286849;
+  --pc-green-dark: #1d5039;
+  --pc-green-light: #eaf2e9;
+  --pc-cream: #fcfaf5;
+  --pc-ink: #26372e;
+  --pc-muted: #59675e;
+  --pc-line: #dceade;
+  --pc-shadow: 0 12px 30px rgba(26, 46, 34, 0.06);
+  --pc-shadow-hover: 0 16px 36px rgba(40, 104, 73, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--pc-ink);
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   1. Hero Section (Uses global.css & home.css for typography, layout & visual)
+   ========================================================================== */
+.pc-badge-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--pc-green-light);
+  color: var(--pc-green);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.hero-note i {
+  color: var(--green);
+}
+
+.pc-floating-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--pc-green-light);
+  color: var(--pc-green);
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.pc-floating-text {
+  display: flex !important;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.pc-floating-text b {
+  font-size: 0.85rem;
+  color: var(--pc-ink);
+}
+
+.pc-floating-text small {
+  font-size: 0.74rem;
+  color: var(--pc-muted);
+}
+
+/* ==========================================================================
+   2. Quick Navigation & Filter Strip (Consistent with PetSathi Pages)
+   ========================================================================== */
+.guides-nav-strip {
+  position: relative;
+  background: #ffffff;
+  margin: 34px auto;
+  max-width: 1160px;
+  width: calc(100% - 48px);
+  border: 1px solid #dceade;
+  border-radius: 32px;
+  padding: 36px 32px 28px;
+  box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.quick-nav-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  color: #cde4d3;
+  opacity: 0.55;
+}
+
+.decor-top-left {
+  top: -8px;
+  left: -8px;
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle at 10% 10%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+  border-radius: 0 0 100% 0;
+}
+
+.decor-bottom-right {
+  bottom: -8px;
+  right: -8px;
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle at 90% 90%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+  border-radius: 100% 0 0 0;
+}
+
+.decor-paw {
+  position: absolute;
+  display: inline-block;
+  line-height: 1;
+}
+
+.decor-paw-1 { top: 14px; left: 28px; font-size: 28px; transform: rotate(-15deg); }
+.decor-paw-2 { top: 38px; left: 12px; font-size: 19px; transform: rotate(20deg); }
+.decor-paw-3 { bottom: 36px; right: 14px; font-size: 19px; transform: rotate(-25deg); }
+.decor-paw-4 { bottom: 14px; right: 28px; font-size: 28px; transform: rotate(15deg); }
+
+.quick-nav-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.quick-nav-eyebrow-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.quick-nav-line {
+  height: 1px;
+  width: 110px;
+  background: #d6ead9;
+}
+
+.quick-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: #f4faf5;
+  border: 1px solid #b7deb8;
+  border-radius: 9999px;
+  color: #1e6f43;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.quick-nav-title {
+  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  color: #1a251e;
+  margin: 0;
+}
+
+.quick-nav-title span {
+  color: #1e6f43;
+}
+
+/* Search Bar + Reset Button */
+.pc-search-filter-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 780px;
+  margin: 0 auto 12px;
+}
+
+.pc-search-bar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.pc-search-icon {
+  position: absolute;
+  left: 16px;
+  color: #4f6b5a;
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.pc-search-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 42px 0 44px;
+  border: 1.5px solid #cde4d3;
+  border-radius: 9999px;
+  background: #f8fcf9;
+  color: var(--pc-ink);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pc-search-input:focus {
+  outline: none;
+  border-color: #1e6f43;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(30, 111, 67, 0.1);
+}
+
+.pc-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pc-search-clear {
+  position: absolute;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: #e3f1e7;
+  color: #1e6f43;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pc-search-clear[hidden] {
+  display: none;
+}
+
+.pc-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid #b7deb8;
+  border-radius: 9999px;
+  background: #f4faf5;
+  color: #1e6f43;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.pc-reset-btn:hover {
+  background: #e4f3e8;
+  border-color: #1e6f43;
+  transform: translateY(-1px);
+}
+
+.pc-search-feedback {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #2f5c43;
+  min-height: 20px;
+  margin-bottom: 14px;
+}
+
+.guides-nav-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+}
+
+.guide-nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px 8px 8px;
+  border-radius: 9999px;
+  background: #edf7f0;
+  border: 1px solid #cce4d2;
+  color: #1c2b20;
+  text-align: left;
+  text-decoration: none;
+  font-family: "DM Sans", "Manrope", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guide-nav-item span:last-child {
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.guide-nav-item:hover {
+  transform: translateY(-2px);
+  background: #e4f4e8;
+  border-color: #237847;
+  box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+}
+
+.guide-nav-item.active {
+  background: #237847;
+  border-color: #237847;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+}
+
+.guide-nav-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d1ecda;
+  color: #1e6f43;
+  display: grid;
+  place-items: center;
+  font-size: 0.98rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.guide-nav-item:hover .guide-nav-icon {
+  background: #1e6f43;
+  color: #ffffff;
+}
+
+.guide-nav-item.active .guide-nav-icon {
+  background: #ffffff;
+  color: #237847;
+}
+
+/* ==========================================================================
+   3. Section Headings
+   ========================================================================== */
+.pc-section {
+  padding: 46px 0;
+}
+
+.pc-section.soft-bg {
+  background: var(--pc-cream);
+}
+
+.dog-topics-heading {
+  position: relative;
+  width: 100%;
+  margin: 0 auto 32px;
+  padding: 40px 28px 34px;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 32px;
+  border: 1px solid #dcebc9;
+  background: #fafcf7;
+  box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+  box-sizing: border-box;
+}
+
+.corner-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+.wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
+
+.heading-content {
+  position: relative;
+  z-index: 2;
+}
+
+.heading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: #eef7ea;
+  border: 1px solid #cde4c4;
+  color: var(--pc-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+
+.dog-topics-heading h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--pc-ink);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dog-topics-heading h2 > span:not(.heading-burst) {
+  color: var(--pc-green);
+}
+
+.heading-burst {
+  display: inline-block;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.heading-burst span {
+  position: absolute;
+  display: block;
+  background: #60a872;
+  border-radius: 9999px;
+}
+
+.heading-burst.left span {
+  right: 0;
+  transform-origin: right center;
+}
+
+.heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+.heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+.heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+.heading-burst.right span {
+  left: 0;
+  transform-origin: left center;
+}
+
+.heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+.heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+.heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+/* Decorative two-paw accents on left & right */
+.paw {
+  position: absolute;
+  color: rgba(115, 173, 91, 0.28);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+.paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+.paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+.paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+.dog-topics-heading p {
+  font-size: 0.98rem;
+  color: var(--pc-muted);
+  margin: 0 auto;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   4. Shared 3-Cards-Per-Row Centered Grids
+   ========================================================================== */
+.pc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Service Cards (3 per row, all content centered) */
+.pc-service-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--pc-line);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: var(--pc-shadow);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.pc-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pc-shadow-hover);
+  border-color: #9ec8a9;
+}
+
+.pc-service-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--pc-green-light);
+  color: var(--pc-green);
+  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+.pc-service-card h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--pc-ink);
+  margin: 0 0 10px;
+}
+
+.pc-service-card p {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--pc-muted);
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.pc-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--pc-green);
+  text-decoration: none;
+  margin-top: auto;
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.pc-card-link:hover {
+  color: var(--pc-green-dark);
+  gap: 11px;
+}
+
+/* ==========================================================================
+   5. Practical Pet Care Information (2 Rows x 3 Cards, With Image Each)
+   ========================================================================== */
+.pc-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--pc-line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(26, 46, 34, 0.05);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.pc-info-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pc-shadow-hover);
+  border-color: #a9d1b4;
+}
+
+.pc-info-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--pc-green-light);
+}
+
+.pc-info-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.pc-info-card:hover .pc-info-image {
+  transform: scale(1.04);
+}
+
+.pc-info-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22px 22px 26px;
+  flex: 1;
+}
+
+.pc-info-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--pc-green-light);
+  color: var(--pc-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin: -44px auto 12px;
+  border: 3px solid #ffffff;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(26, 46, 34, 0.08);
+}
+
+.pc-info-body h3 {
+  font-size: 1.14rem;
+  font-weight: 700;
+  color: var(--pc-ink);
+  margin: 0 0 8px;
+}
+
+.pc-info-body p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--pc-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Why Choose PetSathi (3 Cards Per Row, Centered)
+   ========================================================================== */
+.pc-benefit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid var(--pc-line);
+  border-radius: 24px;
+  padding: 28px 24px;
+  box-shadow: 0 6px 18px rgba(26, 46, 34, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.pc-benefit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--pc-shadow-hover);
+}
+
+.pc-benefit-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: var(--pc-green-light);
+  color: var(--pc-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin: 0 auto 14px;
+}
+
+.pc-benefit-card h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--pc-ink);
+  margin: 0 0 8px;
+}
+
+.pc-benefit-card p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--pc-muted);
+  margin: 0;
+}
+
+/* Empty Search Result Box */
+.pc-no-results {
+  text-align: center;
+  padding: 40px 24px;
+  margin: 0 auto 30px;
+  max-width: 620px;
+  border-radius: 24px;
+  background: #f8fcf9;
+  border: 1px dashed #b7deb8;
+}
+
+.pc-no-results[hidden] {
+  display: none;
+}
+
+.pc-no-results h3 {
+  margin: 0 0 8px;
+  color: var(--pc-ink);
+}
+
+.pc-no-results p {
+  margin: 0 0 18px;
+  color: var(--pc-muted);
+}
+
+/* ==========================================================================
+   8. Last CTA Section (Zero Overlapping Buttons)
+   ========================================================================== */
+#pet-care-cta.cta {
+  width: min(1160px, calc(100% - 48px));
+  margin: 24px auto 64px;
+  padding: 40px 44px;
+  border-radius: 26px;
+  background: #f2e9dc !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  box-sizing: border-box;
+}
+
+#pet-care-cta .cta-copy {
+  flex: 1;
+  min-width: 0;
+  text-align: left !important;
+}
+
+#pet-care-cta .eyebrow {
+  text-align: left !important;
+}
+
+#pet-care-cta h2 {
+  margin: 8px 0 10px;
+  color: var(--pc-ink) !important;
+  text-align: left !important;
+}
+
+#pet-care-cta h2 span {
+  color: var(--pc-green);
+}
+
+#pet-care-cta p {
+  margin: 0;
+  color: var(--pc-muted) !important;
+  max-width: 580px;
+  text-align: left !important;
+}
+
+#pet-care-cta .cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+#pet-care-cta .cta-actions .button {
+  margin-top: 0 !important;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   9. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pc-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #pet-care-cta.cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 28px;
+  }
+
+  #pet-care-cta .cta-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .guides-nav-strip {
+    width: calc(100% - 32px);
+    padding: 28px 18px 22px;
+    border-radius: 24px;
+  }
+
+  .pc-search-filter-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pc-reset-btn {
+    justify-content: center;
+  }
+
+  .floating-card {
+    display: none;
+  }
+
+  .pc-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+  .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+  .paw-right-1 { right: 25px; top: 20px; font-size: 32px; }
+  .paw-right-2 { right: 40px; bottom: 15px; font-size: 24px; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dog-topics-heading {
+    padding: 28px 18px 24px;
+    border-radius: 22px;
+  }
+
+  .heading-burst {
+    width: 16px;
+    height: 18px;
+  }
+
+  #pet-care-cta.cta {
+    width: calc(100% - 32px);
+    padding: 28px 20px;
+  }
+
+  #pet-care-cta .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #pet-care-cta .cta-actions .button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
