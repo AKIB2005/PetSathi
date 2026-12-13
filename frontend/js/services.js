@@ -1,19 +1,22 @@
 /**
  * PetSathi — Services Page Functionality (services.js)
- * Provides interactive category filtering, live search, reset handlers,
- * and accessible FAQ accordion behavior for frontend/pages/services.html
+ * Provides interactive Quick Navigation category filtering, live search,
+ * reset handlers, and accessible FAQ accordion behavior for frontend/pages/services.html
  */
 
 document.addEventListener("DOMContentLoaded", () => {
   // -------------------------------------------------------------------------
-  // 1. Service Cards Filtering & Real-time Search
+  // 1. Quick Navigation Filtering, Real-time Search & Reset
   // -------------------------------------------------------------------------
   const filterTabs = document.querySelectorAll(".filter-tab");
   const serviceCards = document.querySelectorAll(".service-card");
   const searchInput = document.getElementById("serviceSearchInput");
   const clearSearchBtn = document.getElementById("clearSearchBtn");
+  const navResetBtn = document.getElementById("navResetFiltersBtn");
+  const searchFeedback = document.getElementById("searchFeedback");
   const noResults = document.getElementById("servicesNoResults");
   const resetBtn = document.getElementById("resetFilterBtn");
+  const directorySection = document.getElementById("services-directory");
 
   let activeCategory = "all";
   let searchQuery = "";
@@ -42,19 +45,50 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    const hasActiveFilter = Boolean(searchQuery) || activeCategory !== "all";
+
+    // Update live search/filter feedback
+    if (searchFeedback) {
+      if (hasActiveFilter) {
+        searchFeedback.style.display = "block";
+        searchFeedback.textContent =
+          visibleCount === 0
+            ? `No services found matching "${searchQuery || activeCategory}". Try another keyword or reset filters.`
+            : `Showing ${visibleCount} matching service${visibleCount === 1 ? "" : "s"}.`;
+      } else {
+        searchFeedback.style.display = "none";
+        searchFeedback.textContent = "";
+      }
+    }
+
     // Update No Results display
     if (noResults) {
-      if (visibleCount === 0) {
-        noResults.classList.add("visible");
-      } else {
-        noResults.classList.remove("visible");
-      }
+      noResults.classList.toggle("visible", visibleCount === 0);
     }
 
     // Toggle clear search button visibility
     if (clearSearchBtn) {
-      clearSearchBtn.style.display = searchQuery ? "grid" : "none";
+      clearSearchBtn.style.display = searchQuery ? "inline-flex" : "none";
     }
+
+    // Highlight Quick Navigation reset button when filters or search are active
+    if (navResetBtn) {
+      navResetBtn.classList.toggle("has-filters", hasActiveFilter);
+    }
+  }
+
+  function resetAllFilters() {
+    activeCategory = "all";
+    searchQuery = "";
+    if (searchInput) searchInput.value = "";
+
+    filterTabs.forEach((tab) => {
+      const isAll = tab.getAttribute("data-filter") === "all";
+      tab.classList.toggle("active", isAll);
+      tab.setAttribute("aria-pressed", isAll ? "true" : "false");
+    });
+
+    applyFilters();
   }
 
   // Filter Tabs Event Listeners
@@ -71,6 +105,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         activeCategory = tab.getAttribute("data-filter") || "all";
         applyFilters();
+
+        if (activeCategory !== "all" && directorySection) {
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          directorySection.scrollIntoView({
+            behavior: reducedMotion ? "auto" : "smooth",
+            block: "start"
+          });
+        }
       });
     });
   }
@@ -104,22 +146,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Reset All Filters Button
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      activeCategory = "all";
-      searchQuery = "";
-      if (searchInput) searchInput.value = "";
-
-      filterTabs.forEach((tab) => {
-        const isAll = tab.getAttribute("data-filter") === "all";
-        tab.classList.toggle("active", isAll);
-        tab.setAttribute("aria-pressed", isAll ? "true" : "false");
-      });
-
-      applyFilters();
-    });
+  // Reset Filters Buttons (Quick Navigation + Empty State)
+  if (navResetBtn) {
+    navResetBtn.addEventListener("click", resetAllFilters);
   }
+  if (resetBtn) {
+    resetBtn.addEventListener("click", resetAllFilters);
+  }
+
+  applyFilters();
 
   // -------------------------------------------------------------------------
   // 2. Interactive Accessible FAQ Accordion
@@ -134,7 +169,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const isExpanded = button.getAttribute("aria-expanded") === "true";
 
-      // Optional: Close other open accordion items for clean accordion behavior
       document.querySelectorAll(".faq-item").forEach((otherItem) => {
         if (otherItem !== item && otherItem.classList.contains("active")) {
           otherItem.classList.remove("active");
@@ -145,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      // Toggle current item
       if (isExpanded) {
         item.classList.remove("active");
         button.setAttribute("aria-expanded", "false");
@@ -174,4 +207,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
-

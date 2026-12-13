@@ -297,7 +297,7 @@
     .quick-nav-header {
       position: relative;
       z-index: 1;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       text-align: center;
     }
 
@@ -310,7 +310,9 @@
     }
 
     .quick-nav-line {
-      width: 100px;
+      flex: 1 1 0;
+      max-width: 110px;
+      min-width: 14px;
       height: 1px;
       background: #d6ead9;
     }
@@ -320,10 +322,13 @@
       align-items: center;
       gap: 8px;
       padding: 6px 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
       border: 1px solid #b7deb8;
       border-radius: 999px;
       background: #f4faf5;
       color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 1.2px;
@@ -340,6 +345,7 @@
     .quick-nav-title {
       margin: 0;
       color: #1a251e;
+      font-family: "Manrope", sans-serif !important;
       font-size: clamp(1.45rem, 2.4vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -352,33 +358,174 @@
       font-weight: 800;
     }
 
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
     }
 
     .guide-nav-item {
-      display: flex;
+      flex: 1 0 auto;
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
-      padding: 9px 16px 9px 9px;
-      border: 1px solid #cce4d2;
+      justify-content: flex-start;
+      gap: 9px;
+      height: 52px;
+      padding: 6px 14px 6px 6px;
+      border: 1.5px solid #cce4d2;
       border-radius: 999px;
       background: #edf7f0;
       text-decoration: none;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      box-sizing: border-box;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    .guide-nav-item:hover,
-    .guide-nav-item.active {
+    .guide-nav-item:hover {
       border-color: #237847;
       background: #e4f4e8;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+    }
+
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
     }
 
     .guide-nav-icon {
@@ -395,19 +542,26 @@
       transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .guide-nav-item:hover .guide-nav-icon,
-    .guide-nav-item.active .guide-nav-icon {
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
 
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
+
     .guide-nav-label {
-      overflow: hidden;
       color: #1c2b20;
-      font-size: 0.9rem;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.88rem;
       font-weight: 700;
-      text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* =========================================
@@ -600,31 +754,31 @@
     }
 
     .decor-left-1 {
-      top: 60px;
-      left: 96px;
-      font-size: 48px;
-      transform: rotate(18deg);
+      top: 66px;
+      left: 108px;
+      font-size: 58px;
+      transform: rotate(20deg);
     }
 
     .decor-left-2 {
-      bottom: 26px;
-      left: 76px;
-      font-size: 32px;
+      bottom: 24px;
+      left: 82px;
+      font-size: 38px;
       transform: rotate(-15deg);
     }
 
     .decor-right-1 {
-      top: 54px;
-      right: 82px;
-      font-size: 48px;
-      transform: rotate(-18deg);
+      top: 60px;
+      right: 75px;
+      font-size: 56px;
+      transform: rotate(18deg);
     }
 
     .decor-right-2 {
-      right: 120px;
-      bottom: 28px;
-      font-size: 32px;
-      transform: rotate(15deg);
+      right: 140px;
+      bottom: 35px;
+      font-size: 38px;
+      transform: rotate(-15deg);
     }
 
     /* =========================================
@@ -901,58 +1055,6 @@
       color: #53675a;
       font-size: 0.9rem;
       line-height: 1.65;
-    }
-
-    /* =========================================
-       HAPPY HABITAT BANNER
-    ========================================= */
-
-    .habitat-banner {
-      display: grid;
-      grid-template-columns: 110px minmax(0, 1fr);
-      align-items: center;
-      gap: 24px;
-      margin-top: 28px;
-      padding: 28px 32px;
-      border: 1px solid #dcebc9;
-      border-radius: 22px;
-      background: #edf6df !important;
-    }
-
-    .habitat-icon {
-      display: grid;
-      place-items: center;
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--green);
-      font-size: 2.1rem;
-      box-shadow: 0 6px 18px rgba(35, 57, 43, 0.06);
-    }
-
-    .habitat-label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--green);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-
-    .habitat-banner h3 {
-      margin: 0 0 7px;
-      color: var(--dark);
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
-    .habitat-banner p {
-      margin: 0;
-      color: #53675a;
-      font-size: 0.92rem;
-      line-height: 1.75;
     }
 
     /* =========================================
@@ -1360,7 +1462,7 @@
       border: 1px solid #ecd9d2;
     }
 
-    main > .cta {
+    main>.cta {
       background: #f9eae6 !important;
     }
 
@@ -1388,50 +1490,14 @@
       border-color: #edf3ec !important;
     }
 
-    .cta > div:first-child {
+    .cta>div:first-child {
       text-align: left;
     }
 
-    .cta > div:first-child .eyebrow,
-    .cta > div:first-child h2,
-    .cta > div:first-child p {
+    .cta>div:first-child .eyebrow,
+    .cta>div:first-child h2,
+    .cta>div:first-child p {
       text-align: left;
-    }
-
-    /* =========================================
-       BACK TO TOP
-    ========================================= */
-
-    .back-to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 30;
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border: none;
-      border-radius: 50%;
-      background: var(--green);
-      color: #ffffff;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 5px 18px rgba(35, 57, 43, 0.2);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.25s ease;
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .back-to-top:hover {
-      background: var(--dark);
     }
 
     /* =========================================
@@ -1503,9 +1569,41 @@
       }
     }
 
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        flex: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .guides-nav-strip {
+        padding: 30px 18px 24px;
+        border-radius: 24px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+    }
+
     @media (max-width: 700px) {
       .guides-nav-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .birdcare-grid,
@@ -1524,20 +1622,6 @@
 
       .resource-grid {
         grid-template-columns: 1fr;
-      }
-
-      .habitat-banner {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 24px;
-        text-align: center;
-      }
-
-      .habitat-icon {
-        width: 72px;
-        height: 72px;
-        margin: 0 auto;
-        font-size: 1.7rem;
       }
 
       .care-topics-heading {
@@ -1574,8 +1658,28 @@
         width: 13px;
       }
 
-      .heading-decor {
-        display: none;
+      .decor-left-1 {
+        left: 35px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .decor-left-2 {
+        left: 18px;
+        bottom: 14px;
+        font-size: 24px;
+      }
+
+      .decor-right-1 {
+        right: 25px;
+        top: 25px;
+        font-size: 34px;
+      }
+
+      .decor-right-2 {
+        right: 35px;
+        bottom: 14px;
+        font-size: 24px;
       }
 
       .birdcare-section {
@@ -1605,7 +1709,25 @@
       }
 
       .floating-card {
-        display: none;
+        padding: 9px 13px;
+      }
+
+      .floating-card b {
+        font-size: 0.78rem;
+      }
+
+      .floating-card small {
+        font-size: 0.66rem;
+      }
+
+      #bird-care-hero .floating-card.card-top {
+        top: 18px;
+        right: 0;
+      }
+
+      #bird-care-hero .floating-card.card-bottom {
+        bottom: 18px;
+        left: 0;
       }
 
       #bird-care-hero {
@@ -1662,16 +1784,11 @@
         padding: 0 16px 18px;
       }
 
-      main > .cta {
+      main>.cta {
         width: calc(100% - 34px);
         max-width: none;
         margin-bottom: 65px;
         padding: 30px 22px;
-      }
-
-      .back-to-top {
-        right: 17px;
-        bottom: 17px;
       }
     }
 
@@ -1738,27 +1855,24 @@
 
         <div class="hero-actions">
           <a class="button" href="#daily-care" id="hero-cta-guide">
-            Explore the Care Guide <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            Explore the Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
           <a class="button button-outline" href="index.html" id="hero-cta-home">
-            Birds Home <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            Birds Home
           </a>
         </div>
 
         <div class="hero-note">
-          &hearts; &nbsp; Dedicated to happy chirps and healthy feathers.
+          <i class="fa-solid fa-heart" aria-hidden="true"></i> &nbsp; Dedicated to happy chirps and healthy feathers.
         </div>
       </div>
 
       <div class="hero-visual">
         <div class="hero-blob" aria-hidden="true"></div>
 
-        <img
-          class="hero-photo"
-          id="hero-bird-image"
-          src="../../../assets/images/birds/bird-perching.png"
-          alt="Robin perched comfortably on a mossy branch, showing its complete body"
-          width="2048" height="1362" fetchpriority="high">
+        <img class="hero-photo" id="hero-bird-image" src="../../../assets/images/birds/bird-perching.png"
+          alt="Robin perched comfortably on a mossy branch, showing its complete body" width="2048" height="1362"
+          fetchpriority="high">
 
         <div class="floating-card card-top">
           <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i>
@@ -1784,13 +1898,13 @@
 
     <nav class="guides-nav-strip" aria-label="Bird care sections">
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-feather-pointed decor-feather decor-feather-1"></i>
-        <i class="fa-solid fa-dove decor-feather decor-feather-2"></i>
+        <i class="fa-solid fa-paw decor-feather decor-feather-1"></i>
+        <i class="fa-solid fa-paw decor-feather decor-feather-2"></i>
       </div>
 
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-feather-pointed decor-feather decor-feather-3"></i>
-        <i class="fa-solid fa-dove decor-feather decor-feather-4"></i>
+        <i class="fa-solid fa-paw decor-feather decor-feather-3"></i>
+        <i class="fa-solid fa-paw decor-feather decor-feather-4"></i>
       </div>
 
       <div class="quick-nav-header">
@@ -1798,7 +1912,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass" aria-hidden="true"></i>
-            <span>Quick Navigation</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1807,27 +1921,55 @@
         </h2>
       </div>
 
-      <div class="guides-nav-grid">
-        <a class="guide-nav-item" href="#daily-care">
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="care-search-box" class="guides-nav-search-input"
+              placeholder="Search daily care, housing, health signs, safety, vet visits..."
+              aria-label="Search Bird Care Guide" />
+            <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="guides-nav-grid" role="group" aria-label="Filter bird care sections">
+        <button class="guide-nav-item filter-btn active" data-filter="all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="daily-care" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Daily Care</span>
-        </a>
-        <a class="guide-nav-item" href="#housing">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="housing" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-house-chimney" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Housing</span>
-        </a>
-        <a class="guide-nav-item" href="#health">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="health" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Health</span>
-        </a>
-        <a class="guide-nav-item" href="#safety">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="safety" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Safety</span>
-        </a>
-        <a class="guide-nav-item" href="#vet">
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="vet" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Vet Visits</span>
-        </a>
+        </button>
+        <button class="guide-nav-item filter-btn" data-filter="bird-faqs" type="button" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">FAQs</span>
+        </button>
       </div>
     </nav>
 
@@ -1845,10 +1987,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1868,7 +2014,7 @@
           </div>
         </div>
 
-        <div class="birdcare-grid four">
+        <div class="birdcare-grid">
           <article class="birdcare-card">
             <div class="birdcare-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
             <h3>Fresh, Clean Water</h3>
@@ -2019,10 +2165,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2104,22 +2254,6 @@
             </p>
           </article>
         </div>
-
-        <div class="habitat-banner">
-          <div class="habitat-icon" aria-hidden="true">
-            <i class="fa-solid fa-seedling"></i>
-          </div>
-          <div>
-            <span class="habitat-label">A Happy Habitat</span>
-            <h3>More than just a cage.</h3>
-            <p>
-              Birds are active and intelligent animals. A thoughtful
-              environment should include room to move, suitable perches,
-              enrichment, social interaction, and a predictable routine.
-              Adapt the setup to your bird's individual species and needs.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -2137,10 +2271,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2159,86 +2297,69 @@
           </div>
         </div>
 
-        <div class="health-layout">
-          <div>
-            <div class="health-signs">
-              <div class="health-sign">
-                <span class="sign-icon"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i></span>
-                <div>Unusually fluffed-up feathers or a change in appearance.</div>
-              </div>
-
-              <div class="health-sign">
-                <span class="sign-icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></span>
-                <div>Sleeping more than usual or appearing unusually quiet.</div>
-              </div>
-
-              <div class="health-sign">
-                <span class="sign-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
-                <div>Eating or drinking noticeably more or less than usual.</div>
-              </div>
-
-              <div class="health-sign">
-                <span class="sign-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
-                <div>Changes in the colour, amount, or consistency of droppings.</div>
-              </div>
-
-              <div class="health-sign">
-                <span class="sign-icon"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></span>
-                <div>Sitting at the bottom of the cage, weakness, or poor balance.</div>
-              </div>
-
-              <div class="health-sign">
-                <span class="sign-icon"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></span>
-                <div>Reduced singing, talking, interaction, or normal activity.</div>
-              </div>
-            </div>
-
-            <div class="vet-checkup">
-              <h3>
-                <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
-                Preventive Veterinary Checkups
-              </h3>
-              <p>
-                Schedule routine wellness visits with an avian veterinarian.
-                They can assess your bird's weight, diet, feathers, beak,
-                nails, and general condition, and recommend a suitable
-                follow-up schedule.
-              </p>
-            </div>
-          </div>
-
-          <aside class="vet-panel">
-            <h3>
-              <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
-              Don't ignore these signs
-            </h3>
+        <div class="birdcare-grid">
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-feather-pointed" aria-hidden="true"></i></div>
+            <h3>Fluffed Feathers &amp; Appearance</h3>
             <p>
-              Contact an avian veterinarian promptly if you notice a
-              significant change in your bird's health or behaviour.
+              Unusually fluffed-up feathers for long periods or a sudden change in
+              plumage and overall appearance may signal discomfort or illness.
             </p>
-            <ul>
-              <li>Wheezing, open-mouth breathing, or tail bobbing while breathing.</li>
-              <li>Loss of balance, severe weakness, or collapse.</li>
-              <li>Repeated vomiting or major changes in droppings.</li>
-              <li>Sudden loss of appetite or marked lethargy.</li>
-              <li>Bleeding, injury, or suspected poisoning.</li>
-            </ul>
-          </aside>
-        </div>
+          </article>
 
-        <div class="care-tip">
-          <span class="tip-icon-wrap" aria-hidden="true">
-            <i class="fa-solid fa-scissors"></i>
-          </span>
-          <div>
-            <strong>Feather and beak care</strong>
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-bed" aria-hidden="true"></i></div>
+            <h3>Extra Sleep &amp; Quietness</h3>
             <p>
-              Monitor feather condition, skin, beak shape, and nail length.
-              Do not trim feathers, beaks, or nails yourself without proper
-              training and veterinary guidance. Unusual overgrowth,
-              breakage, or damaged feathers should be assessed by a vet.
+              Sleeping much more than usual, hiding its head during daytime hours,
+              or appearing unusually quiet deserves prompt attention.
             </p>
-          </div>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div>
+            <h3>Appetite &amp; Water Changes</h3>
+            <p>
+              Eating or drinking noticeably more or less than normal, or ignoring
+              favourite fresh foods, can indicate early health concerns.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></div>
+            <h3>Changes in Droppings</h3>
+            <p>
+              Watch daily for unusual changes in the colour, volume, frequency, or
+              watery consistency of droppings on clean cage liners.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i></div>
+            <h3>Low Perching &amp; Weakness</h3>
+            <p>
+              Sitting low at the bottom of the cage, showing weakness, or losing
+              balance on perches requires prompt veterinary assessment.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></div>
+            <h3>Reduced Singing &amp; Activity</h3>
+            <p>
+              A noticeable drop in singing, whistling, talking, playful movement, or
+              daily social interaction often appears before more obvious symptoms.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></div>
+            <h3>Preventive Vet Checkups</h3>
+            <p>
+              Schedule routine wellness visits with an avian veterinarian to check
+              weight, diet, breathing, feathers, beak, and nail condition.
+            </p>
+          </article>
         </div>
       </div>
     </section>
@@ -2257,10 +2378,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2279,114 +2404,58 @@
           </div>
         </div>
 
-        <div class="warning-panel">
-          <h3>
-            <i class="fa-solid fa-ban" aria-hidden="true"></i>
-            Household hazards to avoid
-          </h3>
-
-          <div class="hazard-grid">
-            <article class="hazard-item">
-              <span class="hazard-icon"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i></span>
-              <div>
-                <strong>Non-stick cookware fumes</strong>
-                <p>
-                  Overheated non-stick cookware and appliances with
-                  PTFE-type coatings can release fumes that are dangerous
-                  to birds. Keep birds away from kitchens and cooking fumes.
-                </p>
-              </div>
-            </article>
-
-            <article class="hazard-item">
-              <span class="hazard-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></span>
-              <div>
-                <strong>Smoke, sprays, and strong fragrances</strong>
-                <p>
-                  Keep birds away from cigarette smoke, aerosol sprays,
-                  perfumes, paint fumes, and other airborne irritants.
-                </p>
-              </div>
-            </article>
-
-            <article class="hazard-item">
-              <span class="hazard-icon"><i class="fa-solid fa-spray-can" aria-hidden="true"></i></span>
-              <div>
-                <strong>Household chemicals and pesticides</strong>
-                <p>
-                  Store cleaning products, insecticides, rodent poison,
-                  and medicines securely. Never use chemicals near a bird
-                  unless a veterinarian confirms they are safe.
-                </p>
-              </div>
-            </article>
-
-            <article class="hazard-item">
-              <span class="hazard-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
-              <div>
-                <strong>Unsafe foods</strong>
-                <p>
-                  Avoid offering chocolate, caffeine, alcohol, avocado,
-                  onion, garlic, or spoiled and mouldy food. Check unfamiliar
-                  foods with an avian veterinarian first.
-                </p>
-              </div>
-            </article>
-
-            <article class="hazard-item">
-              <span class="hazard-icon"><i class="fa-solid fa-fan" aria-hidden="true"></i></span>
-              <div>
-                <strong>Open windows and ceiling fans</strong>
-                <p>
-                  Secure doors and windows before allowing supervised
-                  movement outside the cage. Switch off ceiling fans and
-                  cover large mirrors or windows where needed.
-                </p>
-              </div>
-            </article>
-
-            <article class="hazard-item">
-              <span class="hazard-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></span>
-              <div>
-                <strong>Electrical wires and hot surfaces</strong>
-                <p>
-                  Keep birds away from exposed wires, open flames, hot
-                  cookware, and kitchen appliances. Never leave a bird
-                  unattended near cooking areas.
-                </p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="birdcare-grid spaced three">
+        <div class="birdcare-grid">
           <article class="birdcare-card">
-            <div class="birdcare-icon"><i class="fa-solid fa-hands" aria-hidden="true"></i></div>
-            <h3>Gentle Handling</h3>
+            <div class="birdcare-icon"><i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i></div>
+            <h3>Non-Stick Cookware Fumes</h3>
             <p>
-              Allow your bird to become comfortable with you gradually.
-              Use calm movements and positive reinforcement. Never squeeze
-              its body or restrict its chest while handling.
+              Overheated non-stick cookware and appliances with PTFE coatings can
+              release fumes dangerous to birds. Keep birds far from cooking areas.
             </p>
           </article>
 
           <article class="birdcare-card">
-            <div class="birdcare-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
-            <h3>Supervise Out-of-Cage Time</h3>
+            <div class="birdcare-icon"><i class="fa-solid fa-wind" aria-hidden="true"></i></div>
+            <h3>Smoke, Sprays &amp; Fragrances</h3>
             <p>
-              Keep windows and doors closed, remove nearby hazards, and
-              supervise your bird throughout its time outside the cage.
-              Keep other pets at a safe distance.
+              Keep birds away from cigarette smoke, aerosol sprays, perfumes,
+              scented candles, paint fumes, and other airborne irritants.
             </p>
           </article>
 
           <article class="birdcare-card">
-            <div class="birdcare-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></div>
-            <h3>Plan for Emergencies</h3>
+            <div class="birdcare-icon"><i class="fa-solid fa-spray-can" aria-hidden="true"></i></div>
+            <h3>Household Chemicals</h3>
             <p>
-              Keep the contact details of an avian veterinarian and an
-              emergency clinic accessible. Know how to transport your
-              bird safely if urgent care is needed.
+              Store cleaning products, insecticides, and medicines securely. Never
+              use chemical sprays near a bird unless a veterinarian confirms safety.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></div>
+            <h3>Unsafe Foods</h3>
+            <p>
+              Avoid offering chocolate, caffeine, alcohol, avocado, onion, garlic,
+              or mouldy food. Check unfamiliar foods with an avian vet first.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-fan" aria-hidden="true"></i></div>
+            <h3>Windows &amp; Ceiling Fans</h3>
+            <p>
+              Secure doors and windows before supervised out-of-cage activity. Switch
+              off ceiling fans and cover large mirrors or glass panes where needed.
+            </p>
+          </article>
+
+          <article class="birdcare-card">
+            <div class="birdcare-icon"><i class="fa-solid fa-plug" aria-hidden="true"></i></div>
+            <h3>Wires &amp; Hot Surfaces</h3>
+            <p>
+              Keep birds away from exposed electrical wires, open flames, hot
+              cookware, and kitchen appliances, and never leave them unattended.
             </p>
           </article>
         </div>
@@ -2407,10 +2476,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2500,10 +2573,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2600,10 +2677,14 @@
             <use href="#bird-wave-br"></use>
           </svg>
 
-          <div class="heading-decor decor-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="heading-decor decor-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="heading-decor decor-right-2"><i class="fa-solid fa-dove"></i></div>
+          <div class="heading-decor decor-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
+          <div class="heading-decor decor-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i>
+          </div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -2623,8 +2704,7 @@
         </div>
 
         <div class="resource-grid">
-          <a class="resource-card"
-            href="https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment"
+          <a class="resource-card" href="https://www.rspca.org.uk/adviceandwelfare/pets/birds/environment"
             target="_blank" rel="noopener noreferrer">
             <div class="resource-icon">
               <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
@@ -2676,7 +2756,8 @@
           </a>
         </div>
 
-        <p class="resources-note">External resources open in a new tab. PetSathi is not responsible for the content of third-party websites.</p>
+        <p class="resources-note">External resources open in a new tab. PetSathi is not responsible for the content of
+          third-party websites.</p>
       </div>
     </section>
 
@@ -2697,7 +2778,7 @@
 
       <div class="cta-actions">
         <a class="button button-light" href="index.html" id="cta-bird-info">
-          Explore Bird Information ↗
+          Explore Bird Information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
         <a class="button button-outline" href="species.html" id="cta-bird-species">
           Browse Bird Species
@@ -2706,14 +2787,6 @@
     </section>
 
   </main>
-
-  <!-- =========================================
-       BACK TO TOP (unchanged behavior)
-  ========================================= -->
-
-  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
-  </button>
 
   <!-- =========================================
        FOOTER (unchanged)
@@ -2816,38 +2889,134 @@
       updateChecklist();
 
       /* =====================================
-         2. ACTIVE QUICK NAVIGATION
+         2. QUICK NAVIGATION, SEARCH, FILTER & RESET (matching dogs/food.html)
       ===================================== */
-      const navigationLinks = document.querySelectorAll(
-        ".guides-nav-strip a[href^='#']"
-      );
+      const careSearchBox = document.getElementById("care-search-box");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      const resetFiltersBtn = document.getElementById("reset-filters-btn");
+      const filterButtons = Array.from(document.querySelectorAll(".guides-nav-grid .filter-btn"));
+      const careSections = Array.from(document.querySelectorAll("section.birdcare-section"));
+      const searchFeedback = document.getElementById("search-feedback");
 
-      const observedSections = Array.from(navigationLinks)
-        .map((link) => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean);
+      let currentFilter = "all";
+      let searchQuery = "";
 
-      if ("IntersectionObserver" in window) {
-        const sectionObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                navigationLinks.forEach((link) => {
-                  const isActive =
-                    link.getAttribute("href") === "#" + entry.target.id;
-                  link.classList.toggle("active", isActive);
-                });
+      function applyCareFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        let matchedCount = 0;
+
+        careSections.forEach((sec) => {
+          const secId = sec.id || "";
+          const matchesCat = currentFilter === "all" || secId === currentFilter;
+          const items = Array.from(sec.querySelectorAll(".birdcare-card, .hazard-item, .faq-item, .resource-card"));
+
+          if (!matchesCat) {
+            sec.style.display = "none";
+            return;
+          }
+
+          if (!q) {
+            sec.style.display = "";
+            items.forEach((item) => { item.style.display = ""; });
+            matchedCount += items.length || 1;
+            return;
+          }
+
+          let secVisibleItems = 0;
+          if (items.length > 0) {
+            items.forEach((item) => {
+              const hit = item.textContent.toLowerCase().includes(q);
+              item.style.display = hit ? "" : "none";
+              if (hit) {
+                secVisibleItems++;
+                matchedCount++;
               }
             });
-          },
-          {
-            rootMargin: "-20% 0px -65% 0px",
+            sec.style.display = secVisibleItems > 0 ? "" : "none";
+          } else {
+            const hit = sec.textContent.toLowerCase().includes(q);
+            sec.style.display = hit ? "" : "none";
+            if (hit) matchedCount++;
           }
-        );
+        });
 
-        observedSections.forEach((section) => {
-          sectionObserver.observe(section);
+        if (searchFeedback) {
+          if (q || currentFilter !== "all") {
+            searchFeedback.style.display = "block";
+            searchFeedback.textContent =
+              matchedCount === 0
+                ? `No items found matching "${q || currentFilter}". Try a different keyword or reset filters.`
+                : `Showing ${matchedCount} matching care item${matchedCount === 1 ? "" : "s"}.`;
+          } else {
+            searchFeedback.style.display = "none";
+            searchFeedback.textContent = "";
+          }
+        }
+
+        if (clearSearchBtn) {
+          clearSearchBtn.style.display = q ? "block" : "none";
+        }
+
+        if (resetFiltersBtn) {
+          resetFiltersBtn.classList.toggle("has-filters", Boolean(q) || currentFilter !== "all");
+        }
+      }
+
+      function resetAllCareFilters() {
+        currentFilter = "all";
+        searchQuery = "";
+        if (careSearchBox) careSearchBox.value = "";
+        filterButtons.forEach((btn) => {
+          const isAll = btn.getAttribute("data-filter") === "all";
+          btn.classList.toggle("active", isAll);
+          btn.setAttribute("aria-pressed", String(isAll));
+        });
+        careSections.forEach((sec) => {
+          sec.style.display = "";
+          sec.querySelectorAll(".birdcare-card, .hazard-item, .faq-item, .resource-card").forEach((el) => {
+            el.style.display = "";
+          });
+        });
+        applyCareFilters();
+      }
+
+      if (careSearchBox) {
+        careSearchBox.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyCareFilters();
         });
       }
+
+      if (clearSearchBtn && careSearchBox) {
+        clearSearchBtn.addEventListener("click", () => {
+          careSearchBox.value = "";
+          searchQuery = "";
+          applyCareFilters();
+          careSearchBox.focus();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener("click", resetAllCareFilters);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-pressed", String(isActive));
+          });
+          applyCareFilters();
+          if (currentFilter !== "all") {
+            const targetSection = document.getElementById(currentFilter);
+            if (targetSection) {
+              targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
 
       /* =====================================
          3. FAQ ACCORDION
@@ -2866,31 +3035,6 @@
         });
       });
 
-      /* =====================================
-         4. BACK TO TOP BUTTON
-      ===================================== */
-      const backToTop = document.getElementById("backToTop");
-
-      if (backToTop) {
-        window.addEventListener(
-          "scroll",
-          () => {
-            backToTop.classList.toggle("visible", window.scrollY > 450);
-          },
-          { passive: true }
-        );
-
-        backToTop.addEventListener("click", () => {
-          const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-          ).matches;
-
-          window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth",
-          });
-        });
-      }
     });
   </script>
 

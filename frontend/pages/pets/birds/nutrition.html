@@ -270,43 +270,49 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 24px;
     }
     .quick-nav-eyebrow-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
     .quick-nav-line {
       height: 1px;
-      width: 90px;
+      flex: 1 1 0;
+      max-width: 110px;
+      min-width: 14px;
       background: #d6ead9;
     }
     .quick-nav-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 18px;
-      background: #edf6df;
-      border: 1px solid #dcebc9;
+      padding: 6px 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
       border-radius: 9999px;
-      color: #246b43;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 1.2px;
       text-transform: uppercase;
+      box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
     }
     .quick-nav-badge i {
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       line-height: 1;
       color: #1e6f43;
       flex-shrink: 0;
     }
     .quick-nav-title {
       font-family: "Manrope", sans-serif !important;
-      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
       font-weight: 800;
       color: #1a251e;
       margin: 0;
@@ -318,26 +324,142 @@
       color: #1e6f43;
       font-weight: 800;
     }
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: #fafcf7;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+      transition: all 0.25s ease;
+    }
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: #237847;
+      box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+    }
+    .guides-nav-search-icon {
+      color: #237847;
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.95rem;
+      color: #1a251e;
+      padding: 8px 0;
+    }
+    .guides-nav-search-input::placeholder {
+      color: #7a8c80;
+    }
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: #8fa094;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+    .guides-nav-clear-btn:hover {
+      color: #237847;
+    }
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .guides-nav-reset-btn:hover {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+    .guides-nav-reset-btn.has-filters {
+      background: #237847;
+      border-color: #237847;
+      color: #ffffff;
+    }
+    .guides-nav-reset-btn.has-filters:hover {
+      background: #1a5b35;
+      border-color: #1a5b35;
+    }
+    .guides-nav-reset-btn:focus-visible,
+    .guides-nav-clear-btn:focus-visible {
+      outline: 3px solid #b7deb8;
+      outline-offset: 2px;
+    }
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #246b43;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
     .guides-nav-grid {
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
       margin: 0;
     }
     .guide-nav-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 16px 9px 9px;
+      gap: 9px;
+      padding: 7px 12px 7px 7px;
       background: #edf7f0;
-      border: 1px solid #cce4d2;
+      border: 1.5px solid #cce4d2;
       border-radius: 9999px;
       text-decoration: none;
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
       transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       min-width: 0;
       cursor: pointer;
+      box-sizing: border-box;
     }
     .guide-nav-item:hover {
       background: #e4f4e8;
@@ -345,31 +467,41 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
     }
+    .guide-nav-item.active {
+      background: #237847;
+      border-color: #237847;
+      box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+    }
     .guide-nav-icon {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       background: #d1ecda;
       color: #1e6f43;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1;
       transition: background 0.2s ease, color 0.2s ease;
     }
-    .guide-nav-item:hover .guide-nav-icon {
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
       background: #1e6f43;
       color: #ffffff;
     }
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #237847;
+    }
     .guide-nav-label {
       font-family: "DM Sans", "Manrope", sans-serif !important;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #1c2b20;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     /* Section Foundations & Alternating Backgrounds */
@@ -627,43 +759,6 @@
       transform: translateX(4px);
     }
 
-    /* Warning Cards Styling - Matching Reviewer Specification */
-    .nutrition-card.warning-highlight {
-      background: #fffcf8;
-      border: 1.5px solid #f6d8ae;
-      box-shadow: 0 4px 18px rgba(181, 106, 0, 0.06);
-    }
-    .nutrition-card.warning-highlight:hover {
-      border-color: #d97706;
-      box-shadow: 0 10px 26px rgba(181, 106, 0, 0.12);
-    }
-    .nutrition-card.warning-highlight .nutrition-card-icon {
-      background: #fff3e0;
-      border: 1px solid #f7dfbe;
-      color: #b56a00;
-    }
-    .nutrition-card.warning-highlight:hover .nutrition-card-icon {
-      background: #b56a00;
-      color: #ffffff;
-      border-color: #b56a00;
-    }
-    .nutrition-card.warning-highlight h3 {
-      color: #263b30;
-    }
-    .nutrition-card.warning-highlight p {
-      color: #5d6e64;
-    }
-    .nutrition-card.warning-highlight strong {
-      color: #92400e;
-    }
-    .nutrition-card.warning-highlight .nutrition-card-link {
-      color: #b56a00;
-    }
-    .nutrition-card.warning-highlight .nutrition-card-link:hover {
-      color: #d97706;
-      transform: translateX(4px);
-    }
-
     /* Visual Diet Ratio Bar */
     .ratio-bar-wrap {
       background: white;
@@ -842,85 +937,122 @@
       color: #4a5c52;
     }
 
-    /* Final Light Pink CTA Section - Exactly Two Buttons Matching Reference */
-    .bird-pink-cta {
-      position: relative;
-      background: var(--bird-pink-bg);
-      border: 1px solid var(--bird-pink-border);
-      border-radius: 32px;
-      padding: 44px 48px;
+    /* Final CTA Section (Matching PetSathi index.html) */
+    main > .cta {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      margin: 50px auto 75px;
-      max-width: 1200px;
-      width: 100%;
-      box-shadow: 0 4px 24px rgba(214, 51, 108, 0.04);
+      gap: 36px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 30px !important;
+      padding: 48px 56px !important;
+      margin: 30px auto 85px !important;
+      box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+      position: relative;
       overflow: hidden;
     }
-    .bird-pink-cta .eyebrow {
+    .cta .eyebrow {
       display: block !important;
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
       padding: 0 !important;
       margin: 0 0 12px 0 !important;
       width: auto !important;
-      color: var(--bird-pink-text) !important;
-      font-size: 0.75rem !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.76rem !important;
       font-weight: 700 !important;
-      letter-spacing: 1.5px !important;
+      letter-spacing: 1.6px !important;
+      color: #286849 !important;
       text-transform: uppercase !important;
       text-align: left !important;
-      justify-content: flex-start !important;
     }
-    .bird-pink-cta h2 {
+    .cta h2 {
       font-family: Georgia, "Times New Roman", serif !important;
-      font-size: clamp(1.7rem, 2.7vw, 2.25rem);
-      margin: 0 0 10px;
-      color: #1a251e;
-      line-height: 1.25;
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: #1a2e22 !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
       text-align: left !important;
     }
-    .bird-pink-cta h2 em {
-      color: var(--green);
-      font-style: normal;
+    .cta h2 em {
+      color: #286849 !important;
+      font-style: normal !important;
     }
-    .bird-pink-cta p {
-      color: #55665b;
-      font-size: 0.95rem;
-      max-width: 620px;
-      margin: 0;
-      line-height: 1.65;
+    .cta p {
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: #4a5c51 !important;
+      max-width: 620px !important;
+      margin: 0 !important;
       text-align: left !important;
     }
-    .bird-pink-cta-actions {
+    .cta-actions {
       display: flex;
+      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
-    .bird-pink-cta-actions .button {
-      background: var(--green);
-      color: white;
-      border-color: var(--green);
+    .cta .button.button-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 9999px;
+      background: #ffffff !important;
+      color: #1a2e22 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
     }
-    .bird-pink-cta-actions .button:hover {
-      background: var(--dark);
-      border-color: var(--dark);
+    .cta .button.button-light:hover {
+      background: #fdfdfd !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
     }
-    .bird-pink-cta-actions .button-outline {
-      background: white;
-      color: var(--green);
-      border-color: var(--green);
+    .cta .button.button-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 9999px;
+      background: transparent !important;
+      color: #286849 !important;
+      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #286849 !important;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      white-space: nowrap;
     }
-    .bird-pink-cta-actions .button-outline:hover {
-      background: #edf7f0;
-      color: var(--dark);
+    .cta .button.button-outline:hover {
+      background: #286849 !important;
+      color: #ffffff !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
     }
 
     /* Responsive Design */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 960px) {
       .hero {
         grid-template-columns: 1fr;
@@ -930,21 +1062,48 @@
         grid-template-columns: repeat(2, 1fr);
       }
       .guides-nav-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .guides-nav-grid .guide-nav-item:nth-child(9) {
-        grid-column: span 2;
-      }
-      .bird-pink-cta {
+      main > .cta {
         flex-direction: column;
         align-items: flex-start;
-        padding: 34px 28px;
+        padding: 40px 32px !important;
+      }
+      .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
       }
       .bird-topics-heading {
         padding: 35px 20px 30px;
       }
-      .paw-left-1, .paw-left-2, .paw-right-1, .paw-right-2 {
-        display: none;
+      .paw-left-1 { left: 35px; top: 25px; font-size: 34px; }
+      .paw-left-2 { left: 18px; bottom: 14px; font-size: 24px; }
+      .paw-right-1 { right: 25px; top: 25px; font-size: 34px; }
+      .paw-right-2 { right: 35px; bottom: 14px; font-size: 24px; }
+    }
+
+    @media (max-width: 768px) {
+      .guides-nav-strip {
+        padding: 30px 18px 24px;
+        border-radius: 24px;
+      }
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+      .quick-nav-line {
+        width: 34px;
+      }
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
       }
     }
 
@@ -955,26 +1114,24 @@
       .guides-nav-grid {
         grid-template-columns: 1fr;
       }
-      .guides-nav-grid .guide-nav-item:nth-child(9) {
-        grid-column: span 1;
-      }
       .hero-photo {
         height: 280px;
       }
-      .bird-pink-cta {
-        padding: 26px 20px;
+      main > .cta {
+        padding: 32px 20px !important;
       }
-      .bird-pink-cta-actions {
+      .cta-actions {
         width: 100%;
         flex-direction: column;
       }
-      .bird-pink-cta-actions .button {
+      .cta-actions .button {
         width: 100%;
         text-align: center;
         justify-content: center;
       }
       .guides-nav-strip {
-        padding: 24px 18px;
+        padding: 24px 16px;
+        width: calc(100% - 34px);
       }
       .ratio-legend {
         flex-direction: column;
@@ -1003,11 +1160,11 @@
             Nourish your feathered companion with scientifically balanced diets, vibrant fresh greens, seasonal fruits, and vital hydration. Learn why species-specific nutrition is essential for brilliant plumage, sharp minds, and long, healthy lives.
           </p>
           <div class="hero-actions">
-            <a class="button" href="#balanced-diet" id="hero-cta-diet">Explore Balanced Diet ↗</a>
+            <a class="button" href="#balanced-diet" id="hero-cta-diet">Explore Balanced Diet <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a class="button button-outline" href="#quick-nav" id="hero-cta-nav">Quick Navigation</a>
           </div>
           <div class="hero-note">
-            ♥ &nbsp; Dedicated to healthy feathers and joyful songs.
+            <i class="fa-solid fa-heart" style="color: var(--green);" aria-hidden="true"></i> &nbsp; Dedicated to healthy feathers and joyful songs.
           </div>
         </div>
 
@@ -1035,13 +1192,13 @@
     <div class="guides-nav-strip" id="quick-nav">
       <!-- Decorative Corner Accents -->
       <div class="quick-nav-decor decor-top-left" aria-hidden="true">
-        <i class="fa-solid fa-feather-pointed decor-paw decor-paw-1"></i>
-        <i class="fa-solid fa-dove decor-paw decor-paw-2"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
 
       <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
-        <i class="fa-solid fa-feather-pointed decor-paw decor-paw-3"></i>
-        <i class="fa-solid fa-dove decor-paw decor-paw-4"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
       </div>
 
       <!-- Centered Header -->
@@ -1050,7 +1207,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION HUB</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -1059,52 +1216,91 @@
         </h3>
       </div>
 
-      <!-- Navigation Links Grid -->
-      <div class="guides-nav-grid">
-        <a href="#nutrition-basics" class="guide-nav-item" id="hub-link-basics">
+      <!-- Search & Reset Controls matching dogs/food.html -->
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="nutrition-search-box"
+              class="guides-nav-search-input"
+              placeholder="Search pellets, greens, seeds, toxic foods, feeding schedules..."
+              aria-label="Search Bird Nutrition Guide"
+            />
+            <button
+              id="clear-search-btn"
+              class="guides-nav-clear-btn"
+              aria-label="Clear search input"
+              type="button"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button
+            id="reset-filters-btn"
+            class="guides-nav-reset-btn"
+            type="button"
+            aria-label="Reset search and filters"
+          >
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Navigation & Filter Pills Grid -->
+      <div class="guides-nav-grid" role="group" aria-label="Filter bird nutrition sections">
+        <button class="guide-nav-item filter-btn active" data-filter="all" id="hub-link-all" type="button" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Topics</span>
+        </button>
+
+        <button class="guide-nav-item filter-btn" data-filter="nutrition-basics" id="hub-link-basics" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Nutrition Basics</span>
-        </a>
+        </button>
 
-        <a href="#balanced-diet" class="guide-nav-item" id="hub-link-diet">
+        <button class="guide-nav-item filter-btn" data-filter="balanced-diet" id="hub-link-diet" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Balanced Diet</span>
-        </a>
+        </button>
 
-        <a href="#seeds-grains" class="guide-nav-item" id="hub-link-seeds">
+        <button class="guide-nav-item filter-btn" data-filter="seeds-grains" id="hub-link-seeds" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Seeds &amp; Grains</span>
-        </a>
+        </button>
 
-        <a href="#fruits-vegetables" class="guide-nav-item" id="hub-link-produce">
+        <button class="guide-nav-item filter-btn" data-filter="fruits-vegetables" id="hub-link-produce" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Fruits &amp; Vegetables</span>
-        </a>
+          <span class="guide-nav-label">Fruits &amp; Veggies</span>
+        </button>
 
-        <a href="#pellets-food" class="guide-nav-item" id="hub-link-pellets">
+        <button class="guide-nav-item filter-btn" data-filter="pellets-food" id="hub-link-pellets" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Pellets &amp; Food</span>
-        </a>
+        </button>
 
-        <a href="#feeding-guide" class="guide-nav-item" id="hub-link-guide">
+        <button class="guide-nav-item filter-btn" data-filter="feeding-guide" id="hub-link-guide" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Feeding Guide</span>
-        </a>
+        </button>
 
-        <a href="#foods-to-avoid" class="guide-nav-item" id="hub-link-avoid">
+        <button class="guide-nav-item filter-btn" data-filter="foods-to-avoid" id="hub-link-avoid" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Foods to Avoid</span>
-        </a>
+        </button>
 
-        <a href="#feeding-schedule" class="guide-nav-item" id="hub-link-schedule">
+        <button class="guide-nav-item filter-btn" data-filter="feeding-schedule" id="hub-link-schedule" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Feeding Schedule</span>
-        </a>
+        </button>
 
-        <a href="#hydration" class="guide-nav-item" id="hub-link-hydration">
+        <button class="guide-nav-item filter-btn" data-filter="hydration" id="hub-link-hydration" type="button" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-droplet" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Hydration</span>
-        </a>
+        </button>
       </div>
     </div>
 
@@ -1121,11 +1317,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1146,42 +1342,42 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></div>
             <h3>Budgies &amp; Parakeets</h3>
             <p>Nomadic granivores requiring 50%–60% micro-pellets, daily green chop, controlled millet treats, and essential dietary iodine to prevent goiter.</p>
-            <a href="species.html" class="nutrition-card-link">View Species Guide →</a>
+            <a href="species.html" class="nutrition-card-link">View Species Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></div>
             <h3>Cockatiels &amp; Conures</h3>
             <p>Prone to seed addiction and Vitamin A deficiency; thrive on 60% small pellets, orange veggies (squash, carrots), and cuttlebone calcium.</p>
-            <a href="species.html" class="nutrition-card-link">View Species Guide →</a>
+            <a href="species.html" class="nutrition-card-link">View Species Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
             <h3>Lovebirds &amp; Small Hookbills</h3>
             <p>High energetic metabolic rates; benefit from 60%–70% pellets, shredded zucchini, sweet corn, sprouted pulses, and foraging puzzle toys.</p>
-            <a href="species.html" class="nutrition-card-link">View Species Guide →</a>
+            <a href="species.html" class="nutrition-card-link">View Species Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
             <h3>African Greys &amp; Amazons</h3>
             <p>African Greys require high bioavailable calcium and UV lighting; Amazons require lean vegetable chop to prevent hepatic lipidosis.</p>
-            <a href="species.html" class="nutrition-card-link">View Species Guide →</a>
+            <a href="species.html" class="nutrition-card-link">View Species Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-tree" aria-hidden="true"></i></div>
             <h3>Macaws &amp; Large Parrots</h3>
             <p>Naturally adapted to tropical canopy nuts; require higher healthy lipid rations including raw walnuts, macadamias, and palm fruit oils.</p>
-            <a href="species.html" class="nutrition-card-link">View Species Guide →</a>
+            <a href="species.html" class="nutrition-card-link">View Species Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i></div>
             <h3>Lories &amp; Softbills</h3>
             <p>Specialized nectarivores requiring formulated commercial nectar and pollen; Eclectus require high-fiber fresh produce with minimal fortification.</p>
-            <a href="care.html" class="nutrition-card-link">View Care Guide →</a>
+            <a href="care.html" class="nutrition-card-link">View Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1200,11 +1396,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1225,21 +1421,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div>
             <h3>Pellet Core (50%–70%)</h3>
             <p>Forms the complete daily baseline, delivering uniform calcium, trace minerals, and vitamins without selective seed sorting.</p>
-            <a href="#pellets-food" class="nutrition-card-link">Explore Pellets →</a>
+            <a href="#pellets-food" class="nutrition-card-link">Explore Pellets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></div>
             <h3>Fresh Veggies (20%–30%)</h3>
             <p>Nutrient-rich dark leafy greens, carrots, broccoli, and peppers provide vital beta-carotene, living enzymes, and hydration.</p>
-            <a href="#fruits-vegetables" class="nutrition-card-link">Explore Veggies →</a>
+            <a href="#fruits-vegetables" class="nutrition-card-link">Explore Veggies <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></div>
             <h3>Fruits &amp; Seeds (10%–15%)</h3>
             <p>Reserved as high-value training rewards and foraging treats, keeping natural fruit sugars and dietary lipids balanced.</p>
-            <a href="#seeds-grains" class="nutrition-card-link">Seeds &amp; Fruits →</a>
+            <a href="#seeds-grains" class="nutrition-card-link">Seeds &amp; Fruits <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
 
@@ -1290,11 +1486,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1315,21 +1511,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
             <h3>Controlled Portions</h3>
             <p>Restrict dry seeds to 5%–10% for parrots and up to 15%–20% for active budgies to safeguard against obesity and hepatic lipidosis.</p>
-            <a href="#feeding-guide" class="nutrition-card-link">Portion Sizes →</a>
+            <a href="#feeding-guide" class="nutrition-card-link">Portion Sizes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-spa" aria-hidden="true"></i></div>
             <h3>Sprouted Living Seeds</h3>
             <p>Soaking and sprouting seeds drastically reduces fat levels while increasing living enzymes, digestible proteins, and bioavailable vitamins.</p>
-            <a href="#feeding-schedule" class="nutrition-card-link">Sprout Hygiene →</a>
+            <a href="#feeding-schedule" class="nutrition-card-link">Sprout Hygiene <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i></div>
             <h3>Wholesome Whole Grains</h3>
             <p>Cooked organic quinoa, brown rice, whole oat groats, and barley deliver complex carbohydrates and dietary fiber for energetic birds.</p>
-            <a href="#balanced-diet" class="nutrition-card-link">Diet Pillars →</a>
+            <a href="#balanced-diet" class="nutrition-card-link">Diet Pillars <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1348,11 +1544,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1373,21 +1569,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
             <h3>Dark Leafy Greens</h3>
             <p>Kale, dandelion greens, broccoli florets, and collards protect respiratory membranes and strengthen immune health with natural Vitamin A.</p>
-            <a href="#nutrition-basics" class="nutrition-card-link">Nutrient Basics →</a>
+            <a href="#nutrition-basics" class="nutrition-card-link">Nutrient Basics <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-pepper-hot" aria-hidden="true"></i></div>
             <h3>Crunchy Veggies &amp; Peppers</h3>
             <p>Bell peppers and spicy chili peppers (birds do not register capsaicin heat!) deliver high carotenoids and stimulating textures.</p>
-            <a href="#feeding-schedule" class="nutrition-card-link">Serving Schedule →</a>
+            <a href="#feeding-schedule" class="nutrition-card-link">Serving Schedule <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-lemon" aria-hidden="true"></i></div>
             <h3>Antioxidant-Rich Berries</h3>
             <p>Blueberries, blackberries, papaya, and sliced apples offer vitamins; always core apples and discard pits containing toxic cyanogenic seeds.</p>
-            <a href="#foods-to-avoid" class="nutrition-card-link">Check Unsafe Foods →</a>
+            <a href="#foods-to-avoid" class="nutrition-card-link">Check Unsafe Foods <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1406,11 +1602,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1431,21 +1627,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
             <h3>Organic Dye-Free Pellets</h3>
             <p>Select cold-pressed or extruded pellets formulated specifically for your bird’s beak size without artificial food dyes that trigger feather plucking.</p>
-            <a href="#balanced-diet" class="nutrition-card-link">Daily Ratios →</a>
+            <a href="#balanced-diet" class="nutrition-card-link">Daily Ratios <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
             <h3>Complete Fortification</h3>
             <p>Fortified with vital Vitamin D3, calcium, zinc, and amino acids that raw seeds critically lack, preventing metabolic bone disorders.</p>
-            <a href="#feeding-guide" class="nutrition-card-link">Portion Calibration →</a>
+            <a href="#feeding-guide" class="nutrition-card-link">Portion Calibration <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></div>
             <h3>Gentle Pellet Conversion</h3>
             <p>Gradually introduce pellets over 4 to 8 weeks by blending with familiar seeds; never attempt to starve a bird into accepting new food.</p>
-            <a href="#feeding-tips" class="nutrition-card-link">Conversion Guide →</a>
+            <a href="#feeding-tips" class="nutrition-card-link">Conversion Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1464,11 +1660,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1489,21 +1685,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
             <h3>10%–15% Body Weight Rule</h3>
             <p>Most companion birds consume approximately 10% to 15% of their total body weight daily across measured pellets and fresh vegetables.</p>
-            <a href="#feeding-schedule" class="nutrition-card-link">View Schedule →</a>
+            <a href="#feeding-schedule" class="nutrition-card-link">View Schedule <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-weight-scale" aria-hidden="true"></i></div>
             <h3>Digital Gram Scale Weighing</h3>
             <p>Weigh your bird weekly every morning before feeding; subtle weight reduction is often the earliest indicator of illness or diet refusal.</p>
-            <a href="care.html#health" class="nutrition-card-link">Health Tracking →</a>
+            <a href="care.html#health" class="nutrition-card-link">Health Tracking <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></div>
             <h3>Foraging Enrichment</h3>
             <p>Conceal daily pellets and healthy seeds inside puzzle toys, woven palm strips, and skewers to stimulate natural intelligence and wild foraging.</p>
-            <a href="behaviour.html" class="nutrition-card-link">Enrichment Guide →</a>
+            <a href="behaviour.html" class="nutrition-card-link">Enrichment Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
 
@@ -1533,11 +1729,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1554,67 +1750,67 @@
         </div>
 
         <div class="nutrition-card-grid">
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-ban" aria-hidden="true"></i></div>
             <h3>Avocado (Persin Toxin)</h3>
             <p><strong>Persin toxin</strong> in avocado skin, flesh, and pit causes acute heart muscle necrosis, fluid around the heart, respiratory failure, and sudden death within 12–24 hours.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i></div>
             <h3>Chocolate &amp; Cocoa</h3>
             <p><strong>Theobromine &amp; caffeine</strong> cause severe vomiting, rapid hyperactivity, heart arrhythmias, tremors, seizures, and fatal nervous system breakdown.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
             <h3>Caffeine (Coffee &amp; Teas)</h3>
             <p><strong>Caffeine alkaloids</strong> dramatically spike avian heart rates, inducing dangerous metabolic hyperactivity, cardiac arrhythmias, and sudden cardiac arrest.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-wine-glass" aria-hidden="true"></i></div>
             <h3>Alcohol &amp; Spirits</h3>
             <p><strong>Ethanol depressant</strong> mere drops cause hypothermia, severe loss of coordination, acute respiratory failure, irreversible liver damage, and death.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></div>
             <h3>Apple Seeds &amp; Stone Pits</h3>
             <p><strong>Cyanogenic glycosides</strong> in apple seeds, pear cores, and stone fruit pits break down into lethal cyanide when crushed by beaks; always core fruit.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-burst" aria-hidden="true"></i></div>
             <h3>Onions &amp; Garlic</h3>
             <p><strong>Thiosulfates &amp; disulfides</strong> in allium family plants rupture avian red blood cells, causing severe hemolytic anemia, crop ulcers, and gastric damage.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-cubes-stacked" aria-hidden="true"></i></div>
             <h3>High-Sodium Table Food</h3>
             <p><strong>Excessive sodium ion load</strong> from chips, crackers, and salted snacks severely upsets avian electrolyte balances, causing kidney strain and dehydration.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
             <h3>Rhubarb Stems &amp; Leaves</h3>
             <p><strong>Soluble oxalates</strong> bind essential circulating calcium in the bloodstream, forming insoluble crystals that damage renal tubules and cause acute kidney failure.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
-          <article class="nutrition-card warning-highlight">
+          <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-candy-cane" aria-hidden="true"></i></div>
             <h3>Xylitol &amp; Sweeteners</h3>
             <p><strong>Synthetic sugar replacers</strong> in baked diet goods and gums cause severe metabolic distress, rapid hepatic necrosis, and life-threatening hypoglycemia.</p>
-            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details →</a>
+            <a href="care.html#health" class="nutrition-card-link">Toxic Alert Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1633,11 +1829,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1658,21 +1854,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
             <h3>Morning Fresh Chop Feast</h3>
             <p>Serve fresh vegetables, sprouted seeds, and cooked grains early in the morning during peak natural wild foraging hours.</p>
-            <a href="#fruits-vegetables" class="nutrition-card-link">Vegetable Ideas →</a>
+            <a href="#fruits-vegetables" class="nutrition-card-link">Vegetable Ideas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></div>
             <h3>1-to-2 Hour Removal Rule</h3>
             <p>Discard uneaten fresh food after 1 to 2 hours (up to 4 hours in cool rooms) to prevent rapid growth of Salmonella and fungal molds.</p>
-            <a href="#feeding-tips" class="nutrition-card-link">Hygiene Details →</a>
+            <a href="#feeding-tips" class="nutrition-card-link">Hygiene Details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i></div>
             <h3>All-Day Clean Pellets</h3>
             <p>Maintain measured, dry formulated pellets in a separate dish throughout the day for steady, clean, non-perishable nourishment.</p>
-            <a href="#pellets-food" class="nutrition-card-link">Pellet Guide →</a>
+            <a href="#pellets-food" class="nutrition-card-link">Pellet Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1691,11 +1887,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1716,21 +1912,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-faucet-drip" aria-hidden="true"></i></div>
             <h3>Twice-Daily Water Changes</h3>
             <p>Birds frequently bathe or dunk pellets in their dishes; refresh drinking water every morning and late afternoon to ensure cleanliness.</p>
-            <a href="#feeding-schedule" class="nutrition-card-link">Daily Routine →</a>
+            <a href="#feeding-schedule" class="nutrition-card-link">Daily Routine <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-shield" aria-hidden="true"></i></div>
             <h3>Stainless Steel or Glass</h3>
             <p>Use non-porous stainless steel or heavy glazed ceramic bowls that resist microscopic scratches and stop bacterial biofilms from forming.</p>
-            <a href="#feeding-tips" class="nutrition-card-link">Sanitization Tips →</a>
+            <a href="#feeding-tips" class="nutrition-card-link">Sanitization Tips <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-pump-soap" aria-hidden="true"></i></div>
             <h3>Daily Disinfection</h3>
             <p>Wash water dishes daily using hot water and bird-safe, unscented soap; rinse thoroughly until zero slippery residue remains.</p>
-            <a href="#feeding-tips" class="nutrition-card-link">Cleaning Tips →</a>
+            <a href="#feeding-tips" class="nutrition-card-link">Cleaning Tips <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
       </div>
@@ -1749,11 +1945,11 @@
             <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95"/>
           </svg>
 
-          <!-- Decorative Paws / Accents matching Bird Index -->
-          <div class="paw paw-left-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-left-2"><i class="fa-solid fa-dove"></i></div>
-          <div class="paw paw-right-1"><i class="fa-solid fa-feather-pointed"></i></div>
-          <div class="paw paw-right-2"><i class="fa-solid fa-dove"></i></div>
+          <!-- Decorative Paws (Two Paws Design matching index.html) -->
+          <div class="paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
 
           <div class="heading-content">
             <span class="heading-label">
@@ -1774,21 +1970,21 @@
             <div class="nutrition-card-icon"><i class="fa-solid fa-soap" aria-hidden="true"></i></div>
             <h3>Dish &amp; Food Hygiene</h3>
             <p>Store dry pellets in airtight containers in a cool pantry. Divide batch-prepped vegetable chop into silicone trays and freeze until needed.</p>
-            <a href="#feeding-schedule" class="nutrition-card-link">View Schedule →</a>
+            <a href="#feeding-schedule" class="nutrition-card-link">View Schedule <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i></div>
             <h3>Converting Seed Addicts</h3>
             <p>Mix crushed pellets into familiar seeds so seed coats absorb pellet flavor. Never withhold food completely to force transition.</p>
-            <a href="#feeding-guide" class="nutrition-card-link">Portion Control →</a>
+            <a href="#feeding-guide" class="nutrition-card-link">Portion Control <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
 
           <article class="nutrition-card">
             <div class="nutrition-card-icon"><i class="fa-solid fa-user-doctor" aria-hidden="true"></i></div>
             <h3>Veterinary Checkups</h3>
             <p>Schedule an annual checkup with an avian vet for baseline blood chemistry, beak condition examination, and body condition scoring.</p>
-            <a href="care.html" class="nutrition-card-link">Bird Care Guide →</a>
+            <a href="care.html" class="nutrition-card-link">Bird Care Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
 
@@ -1857,20 +2053,18 @@
       </div>
     </section>
 
-    <!-- 13. Final CTA Section - Retaining Exactly Two Buttons Matching Reference -->
-    <section class="section-wrap" aria-labelledby="cta-heading">
-      <div class="bird-pink-cta">
-        <div>
-          <div class="eyebrow">HEALTHY NUTRITION FOR HAPPY BIRDS</div>
-          <h2 id="cta-heading">Every Feathered Friend Deserves <em>Healthy Nutrition</em></h2>
-          <p>
-            From wholesome daily pellets and fresh greens to vital hydration, providing species-tailored nutrition is the key to brilliant plumage, enthusiastic singing, and a long, joyful life together.
-          </p>
-        </div>
-        <div class="bird-pink-cta-actions">
-          <a class="button" href="index.html" id="cta-birds-overview">Explore Birds Overview ↗</a>
-          <a class="button button-outline" href="care.html" id="cta-bird-care">Explore Bird Care</a>
-        </div>
+    <!-- 13. Final CTA Section (Matching PetSathi index.html) -->
+    <section class="cta section-wrap" aria-labelledby="cta-heading">
+      <div>
+        <div class="eyebrow">HEALTHY NUTRITION FOR HAPPY BIRDS</div>
+        <h2 id="cta-heading">Every Feathered Friend Deserves <em>Healthy Nutrition</em></h2>
+        <p>
+          From wholesome daily pellets and fresh greens to vital hydration, providing species-tailored nutrition is the key to brilliant plumage, enthusiastic singing, and a long, joyful life together.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="index.html" id="cta-birds-overview">Explore Birds Overview <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button-outline" href="care.html" id="cta-bird-care">Explore Bird Care</a>
       </div>
     </section>
 
@@ -1909,14 +2103,128 @@
         });
       });
 
-      // Quick Nav Smooth Scroll Handling
-      document.querySelectorAll('.guide-nav-item').forEach(link => {
-        link.addEventListener('click', (e) => {
-          const targetId = link.getAttribute('href');
-          if (targetId && targetId.startsWith('#')) {
-            const targetEl = document.querySelector(targetId);
+      // Quick Nav Search, Filter & Reset Handling (matching dogs/food.html)
+      const searchBox = document.getElementById('nutrition-search-box');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const filterButtons = Array.from(document.querySelectorAll('.guides-nav-grid .filter-btn'));
+      const nutritionSections = Array.from(document.querySelectorAll('section.nutrition-section'));
+      const searchFeedback = document.getElementById('search-feedback');
+
+      let currentFilter = 'all';
+      let searchQuery = '';
+
+      function applyNutritionFilters() {
+        const q = searchQuery.trim().toLowerCase();
+        let matchedItems = 0;
+
+        nutritionSections.forEach(sec => {
+          const secId = sec.id || '';
+          const matchesCat = currentFilter === 'all' || secId === currentFilter;
+          const items = Array.from(sec.querySelectorAll('.nutrition-card, .faq-item'));
+
+          if (!matchesCat) {
+            sec.style.display = 'none';
+            return;
+          }
+
+          if (!q) {
+            sec.style.display = '';
+            items.forEach(el => { el.style.display = ''; });
+            matchedItems += items.length || 1;
+            return;
+          }
+
+          let secVisible = 0;
+          if (items.length > 0) {
+            items.forEach(el => {
+              const hit = el.textContent.toLowerCase().includes(q);
+              el.style.display = hit ? '' : 'none';
+              if (hit) {
+                secVisible++;
+                matchedItems++;
+              }
+            });
+            sec.style.display = secVisible > 0 ? '' : 'none';
+          } else {
+            const hit = sec.textContent.toLowerCase().includes(q);
+            sec.style.display = hit ? '' : 'none';
+            if (hit) matchedItems++;
+          }
+        });
+
+        if (searchFeedback) {
+          if (q || currentFilter !== 'all') {
+            searchFeedback.style.display = 'block';
+            searchFeedback.textContent =
+              matchedItems === 0
+                ? `No nutrition topics found matching "${q || currentFilter}". Try a different keyword or reset filters.`
+                : `Showing ${matchedItems} matching nutrition item${matchedItems === 1 ? '' : 's'}.`;
+          } else {
+            searchFeedback.style.display = 'none';
+            searchFeedback.textContent = '';
+          }
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = q ? 'block' : 'none';
+        }
+
+        if (resetBtn) {
+          resetBtn.classList.toggle('has-filters', Boolean(q) || currentFilter !== 'all');
+        }
+      }
+
+      function resetNutritionFilters() {
+        currentFilter = 'all';
+        searchQuery = '';
+        if (searchBox) searchBox.value = '';
+        filterButtons.forEach(btn => {
+          const isAll = btn.getAttribute('data-filter') === 'all';
+          btn.classList.toggle('active', isAll);
+          btn.setAttribute('aria-pressed', String(isAll));
+        });
+        nutritionSections.forEach(sec => {
+          sec.style.display = '';
+          sec.querySelectorAll('.nutrition-card, .faq-item').forEach(el => {
+            el.style.display = '';
+          });
+        });
+        applyNutritionFilters();
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          applyNutritionFilters();
+        });
+      }
+
+      if (clearBtn && searchBox) {
+        clearBtn.addEventListener('click', () => {
+          searchBox.value = '';
+          searchQuery = '';
+          applyNutritionFilters();
+          searchBox.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', resetNutritionFilters);
+      }
+
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', String(isActive));
+          });
+          applyNutritionFilters();
+          if (currentFilter !== 'all') {
+            const targetEl = document.getElementById(currentFilter);
             if (targetEl) {
-              e.preventDefault();
               targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
           }

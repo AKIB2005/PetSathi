@@ -1,9 +1,2302 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Search Walker | PetSathi</title>
+  <meta name="description"
+    content="Discover PetSathi Pet Walking services, daily walking benefits, service types, step-by-step routines, essential safety tips, and walking FAQs for happier, healthier pets." />
+  <title>Pet Walker Services &amp; Walking Guide | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* Font Awesome 6 Free safeguard matching index.html and services/index.html */
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src:
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src:
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.ttf") format("truetype");
+    }
+
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-style: normal !important;
+      font-variant: normal !important;
+      text-rendering: auto !important;
+      line-height: 1 !important;
+    }
+
+    body .fa-solid,
+    body .fa-solid::before {
+      font-weight: 900 !important;
+    }
+
+    body .fa-regular,
+    body .fa-regular::before {
+      font-weight: 400 !important;
+    }
+
+    /* Smooth scroll & fixed header offset; colors, typography, and buttons inherit from global.css */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #why-walking-matters,
+    #walking-benefits,
+    #walking-services,
+    #how-it-works,
+    #safety-tips,
+    #walking-faq,
+    #walker-cta {
+      scroll-margin-top: 90px;
+    }
+
+    /* Section canvas matching global.css clean white canvas */
+    main>section {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    main>section.soft-bg,
+    main>section.white-bg {
+      background: #ffffff !important;
+      padding: 64px 0 72px;
+    }
+
+    main>section.cta-band {
+      background: #ffffff !important;
+      padding: 20px 0 8px;
+    }
+
+    .section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       1. HERO SECTION (Uses global.css & home.css hero / hero-visual styles)
+       ========================================================================== */
+    .walker-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .walker-badge-strip i {
+      color: var(--green);
+      font-size: 0.88rem;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .hero-copy h1 em {
+      color: var(--green);
+      font-style: normal;
+    }
+
+    .hero-copy>p {
+      max-width: 550px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-note i {
+      color: var(--green);
+    }
+
+    .floating-card-icon {
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       2. QUICK NAVIGATION & FILTER STRIP (Exact Match to index.html)
+       ========================================================================== */
+    .guides-nav-strip {
+      position: relative;
+      background: #ffffff;
+      margin: 40px auto 35px;
+      max-width: 1200px;
+      width: calc(100% - 40px);
+      border: 1px solid #dceade;
+      border-radius: 32px;
+      padding: 42px 36px 38px;
+      box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
+      overflow: hidden;
+    }
+
+    .quick-nav-decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      color: #cde4d3;
+      opacity: 0.55;
+    }
+
+    .decor-top-left {
+      top: -8px;
+      left: -8px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 10% 10%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+      border-radius: 0 0 100% 0;
+    }
+
+    .decor-bottom-right {
+      bottom: -8px;
+      right: -8px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 90% 90%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+      border-radius: 100% 0 0 0;
+    }
+
+    .decor-paw {
+      position: absolute;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .decor-paw-1 {
+      top: 14px;
+      left: 28px;
+      font-size: 28px;
+      transform: rotate(-15deg);
+    }
+
+    .decor-paw-2 {
+      top: 38px;
+      left: 12px;
+      font-size: 19px;
+      transform: rotate(20deg);
+    }
+
+    .decor-paw-3 {
+      bottom: 36px;
+      right: 14px;
+      font-size: 19px;
+      transform: rotate(-25deg);
+    }
+
+    .decor-paw-4 {
+      bottom: 14px;
+      right: 28px;
+      font-size: 28px;
+      transform: rotate(15deg);
+    }
+
+    .quick-nav-header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .quick-nav-eyebrow-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quick-nav-line {
+      height: 1px;
+      width: 110px;
+      background: #d6ead9;
+    }
+
+    .quick-nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
+    }
+
+    .quick-nav-badge i {
+      font-size: 0.95rem;
+      line-height: 1;
+      color: #1e6f43;
+      flex-shrink: 0;
+    }
+
+    .quick-nav-title {
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+      font-weight: 700;
+      color: #1a2e22;
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .quick-nav-title span {
+      color: #237847;
+      font-weight: 700;
+    }
+
+    /* Quick Nav Search & Reset Row matching PetSathi Knowledge Hub */
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: var(--green);
+      box-shadow: 0 4px 18px rgba(40, 104, 73, 0.14);
+    }
+
+    .guides-nav-search-icon {
+      color: var(--green);
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: var(--green);
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .guides-nav-reset-btn.has-filters:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .guides-nav-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      width: 100%;
+    }
+
+    .guide-nav-item {
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 16px 5px 5px;
+      height: 54px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .guide-nav-item:hover {
+      background: #e4f4e8;
+      border-color: #237847;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
+    }
+
+    .guide-nav-item.active {
+      background: #1e6f43;
+      border-color: #1e6f43;
+      box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
+    }
+
+    .guide-nav-item.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
+    }
+
+    .guide-nav-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #d1ecda;
+      color: #1e6f43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: all 0.22s ease;
+    }
+
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
+      background: #1e6f43;
+      color: #ffffff;
+    }
+
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #1e6f43;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .guide-nav-label {
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #1c2b20;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
+    }
+
+    .walker-empty-search {
+      width: min(1160px, calc(100% - 48px));
+      margin: 12px auto 48px;
+      padding: 36px 24px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .walker-empty-search[hidden],
+    [data-search-item][hidden],
+    .faq-item[hidden],
+    main>section[hidden] {
+      display: none !important;
+    }
+
+    .walker-empty-search h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .walker-empty-search p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    /* ==========================================================================
+       SIGNATURE SECTION HEADINGS (Matches index.html & walker/index.html)
+       ========================================================================== */
+    .dog-topics-heading {
+      position: relative;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 42px 35px 36px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 28px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .heading-label i {
+      font-size: 14px;
+      color: var(--green);
+    }
+
+    .dog-topics-heading h2 {
+      color: var(--ink);
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: var(--green);
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .heading-burst.left span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.left span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.right span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 {
+      top: 64px;
+      left: 96px;
+      font-size: 56px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 22px;
+      left: 74px;
+      font-size: 36px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 58px;
+      right: 74px;
+      font-size: 54px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 30px;
+      right: 132px;
+      font-size: 36px;
+      transform: rotate(-15deg);
+    }
+
+    /* ==========================================================================
+       3 & 4. SHARED 3-COLUMN CARDS (Why It Matters & Walking Benefits)
+       ========================================================================== */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .walker-info-card {
+      background: #ffffff;
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .walker-matter-card {
+      background: #ffffff;
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .card-icon-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .walker-info-card:hover .card-icon-badge,
+    .walker-matter-card:hover .card-icon-badge,
+    .walking-service-card:hover .card-icon-badge {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+      transform: scale(1.06);
+    }
+
+    .walker-info-card h3,
+    .walker-matter-card h3 {
+      font-size: 1.28rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+
+    .walker-info-card p,
+    .walker-matter-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       5. OUR PET WALKING SERVICES (6 Cards, 3 Columns)
+       ========================================================================== */
+    .walking-service-card {
+      background: #ffffff;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .service-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .walking-service-card .card-icon-badge {
+      margin-bottom: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      font-size: 1.2rem;
+    }
+
+    .service-tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: #edf7f0;
+      border: 1px solid #cce4d2;
+      color: var(--green);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .walking-service-card h3 {
+      font-size: 1.28rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .walking-service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       6. HOW PET WALKING WORKS (Left-Aligned 3-Col Grid Matching PetSathi Standards)
+       ========================================================================== */
+    .steps-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .how-step-card {
+      background: #ffffff;
+      padding: 30px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .how-step-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      background: #eaf2e9;
+      border: 1px solid #cce5d4;
+      border-radius: 9999px;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .how-step-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      font-size: 1.45rem;
+      display: grid;
+      place-items: center;
+      margin: 18px auto 18px;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .how-step-card:hover .how-step-icon {
+      transform: scale(1.06);
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .how-step-card h3 {
+      font-size: 1.28rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .how-step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       7. PET WALKING SAFETY TIPS (Left-Aligned 3-Col Grid)
+       ========================================================================== */
+    .safety-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .safety-tip-card {
+      background: #ffffff;
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .safety-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-bottom: 18px;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .safety-tip-card:hover .safety-icon-box {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+      transform: scale(1.06);
+    }
+
+    .safety-tip-card h3 {
+      font-size: 1.24rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+
+    .safety-tip-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       8. FAQ ACCORDION SECTION
+       ========================================================================== */
+    .faq-container {
+      max-width: 100%;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .faq-item.active {
+      border-color: #b8cfbb;
+      box-shadow: 0 10px 24px rgba(35, 57, 43, 0.08);
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .faq-question i {
+      color: var(--green);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-answer p {
+      margin: 0;
+      padding: 0 26px 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       9. CLOSING CTA BANNER (Matches index.html & walker/index.html)
+       ========================================================================== */
+    main>.cta-band>.cta.section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      max-width: 1160px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 28px !important;
+      padding: 48px 52px !important;
+      margin: 24px auto 76px !important;
+      box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+    }
+
+    .cta .eyebrow {
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.6px !important;
+      color: var(--green) !important;
+      text-transform: uppercase !important;
+      margin: 0 0 12px 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      display: block !important;
+      text-align: left !important;
+      width: auto !important;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: var(--ink) !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
+      text-align: left !important;
+      letter-spacing: -0.5px !important;
+    }
+
+    .cta h2 em {
+      color: var(--green) !important;
+      font-style: normal !important;
+    }
+
+    .cta p {
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: var(--muted) !important;
+      max-width: 600px !important;
+      margin: 0 !important;
+      text-align: left !important;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .cta .button {
+      white-space: nowrap;
+    }
+
+    .cta .button-light {
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .cta .button-outline {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        flex: 1 1 calc(33.333% - 10px);
+      }
+    }
+
+    @media (max-width: 1024px) {
+
+      .cards-grid-3,
+      .steps-grid-5,
+      .safety-tips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-copy>p,
+      .hero-actions,
+      .hero-note {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .hero-photo {
+        width: 85%;
+        max-width: 460px;
+        height: 330px;
+      }
+
+      main>.cta-band>.cta.section-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 32px !important;
+      }
+
+      .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+
+      main>section.soft-bg,
+      main>section.white-bg {
+        padding: 50px 0 56px;
+      }
+
+      .guides-nav-strip {
+        width: calc(100% - 34px);
+        padding: 30px 18px 24px;
+        border-radius: 24px;
+      }
+
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
+      }
+
+      .quick-nav-line {
+        width: 34px;
+      }
+
+      .dog-topics-heading {
+        padding: 34px 18px 28px;
+        border-radius: 24px;
+        margin-bottom: 26px;
+      }
+
+      .corner-wave {
+        width: 165px;
+        height: 105px;
+      }
+
+      .paw-left-1 {
+        left: 26px;
+        top: 22px;
+        font-size: 32px;
+      }
+
+      .paw-left-2 {
+        left: 14px;
+        bottom: 14px;
+        font-size: 22px;
+      }
+
+      .paw-right-1 {
+        right: 22px;
+        top: 22px;
+        font-size: 32px;
+      }
+
+      .paw-right-2 {
+        right: 26px;
+        bottom: 14px;
+        font-size: 22px;
+      }
+
+      .guides-nav-grid {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        flex: 1 1 calc(50% - 8px);
+        height: 50px;
+        padding: 4px 14px 4px 4px;
+      }
+
+      .guide-nav-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .guide-nav-label {
+        font-size: 0.88rem;
+      }
+
+      .cards-grid-3,
+      .steps-grid-5,
+      .safety-tips-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .faq-question {
+        padding: 18px 20px;
+        font-size: 0.98rem;
+      }
+
+      .faq-answer p {
+        padding: 0 20px 18px;
+      }
+
+      main>.cta-band>.cta.section-wrap {
+        width: calc(100% - 34px);
+        padding: 32px 20px !important;
+        margin-bottom: 65px !important;
+      }
+
+      .cta-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .cta-actions .button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-wrap {
+        width: calc(100% - 34px);
+      }
+
+      .guides-nav-strip {
+        padding: 24px 14px 20px;
+        border-radius: 20px;
+      }
+
+      .dog-topics-heading h2 {
+        font-size: clamp(1.38rem, 5.2vw, 1.8rem);
+        gap: 8px;
+      }
+
+      .heading-burst {
+        display: none;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+      }
+
+      .guides-nav-grid {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        flex: none;
+        height: 52px;
+        padding: 5px 16px 5px 5px;
+      }
+
+      .hero-photo {
+        height: 290px;
+        width: 88%;
+      }
+
+      .floating-card {
+        padding: 9px 13px;
+      }
+
+      .floating-card b {
+        font-size: 0.78rem;
+      }
+
+      .floating-card small {
+        font-size: 0.66rem;
+      }
+
+      .card-top {
+        top: 20px;
+        right: 0;
+      }
+
+      .card-bottom {
+        bottom: 20px;
+        left: 0;
+      }
+
+      .service-availability-note {
+        padding: 14px 18px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .walker-info-card,
+      .walking-service-card,
+      .how-step-card,
+      .safety-tip-card,
+      .guide-nav-item,
+      .hero-photo,
+      .floating-card {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
 </head>
-<body></body>
+
+<body>
+  <!-- Header injected dynamically by main.js -->
+  <div id="header"></div>
+
+  <main>
+
+    <!-- 1. MAIN HERO SECTION -->
+    <section class="hero section-wrap" id="walker-hero">
+      <div class="hero-copy">
+        <div class="walker-badge-strip">
+          <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+          PetSathi Services &bull; Pet Walking
+        </div>
+
+        <h1>Every Walk, <em>A Happier Tail!</em></h1>
+
+        <p>
+          Regular outdoor walks are one of the simplest ways to keep companion dogs fit, mentally engaged, and
+          emotionally balanced. Explore PetSathi's pet walking services overview, structured routines, and safety
+          essentials designed around joyful daily exercise.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#walking-benefits" id="hero-explore-benefits">
+            Explore Walking Benefits <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="../walker/index.html" id="hero-find-walker">
+            Find a Walker
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          Dedicated to healthy routines, confident strides, and happy pets.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1000&q=85"
+          alt="Happy dog running and walking joyfully outdoors across green grass" class="hero-photo" loading="eager" />
+
+        <div class="floating-card card-top" aria-hidden="true">
+          <i class="fa-solid fa-person-walking floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span>
+            <b>Daily Exercise</b>
+            <small>Tailored pace &amp; routine</small>
+          </span>
+        </div>
+
+        <div class="floating-card card-bottom" aria-hidden="true">
+          <i class="fa-solid fa-heart floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span>
+            <b>Care &amp; Safety First</b>
+            <small>Hydration &amp; attentive walks</small>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK NAVIGATION SECTION (Matches index.html Quick Navigation Strip) -->
+    <div class="guides-nav-strip" id="quick-navigation" role="region" aria-label="Quick Navigation">
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+      </div>
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
+
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
+          </div>
+          <span class="quick-nav-line"></span>
+        </div>
+        <h2 class="quick-nav-title">
+          Explore Pet Walking <span>Guide Chapters</span>
+        </h2>
+      </div>
+
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="walkerSearchInput" class="guides-nav-search-input"
+              placeholder="Search walking benefits, services, safety tips, or FAQs..."
+              aria-label="Search Pet Walking guide content" />
+            <button type="button" id="clearWalkerSearchBtn" class="guides-nav-clear-btn"
+              aria-label="Clear search input">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button type="button" id="resetWalkerFilterBtn" class="guides-nav-reset-btn"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="walkerSearchFeedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <nav class="guides-nav-grid" aria-label="Pet Walker page sections">
+        <a href="#why-walking-matters" class="guide-nav-item active">
+          <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Why It Matters</span>
+        </a>
+
+        <a href="#walking-benefits" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Walking Benefits</span>
+        </a>
+
+        <a href="#walking-services" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Walking Services</span>
+        </a>
+
+        <a href="#how-it-works" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">How It Works</span>
+        </a>
+
+        <a href="#safety-tips" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Safety Tips</span>
+        </a>
+
+        <a href="#walking-faq" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">FAQs</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="walker-empty-search" id="walkerEmptySearch" hidden>
+      <h3>No matching walking topics found</h3>
+      <p>Try searching a keyword like "puppy", "senior", "water", or reset filters to browse every chapter.</p>
+      <button type="button" class="button" id="walkerEmptyResetBtn">Reset Filters</button>
+    </div>
+
+    <!-- 3. WHY PET WALKING MATTERS -->
+    <section class="soft-bg" id="why-walking-matters" aria-labelledby="matters-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+              The Value of Daily Walks
+            </span>
+            <h2 id="matters-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Why Pet Walking <span>Matters</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Consistent outdoor walks support far more than bathroom breaks — they nourish physical strength,
+              curiosity, calm indoor habits, and lifelong happiness.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="walker-matter-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h3>Physical Fitness &amp; Health</h3>
+            <p>Keeps joints mobile, supports healthy muscle tone, strengthens heart endurance, and helps maintain an
+              ideal body weight.</p>
+          </article>
+
+          <article class="walker-matter-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>Daily Mental Stimulation</h3>
+            <p>Fresh sights, outdoor sounds, and intriguing scent trails keep curious minds active and prevent indoor
+              restlessness.</p>
+          </article>
+
+          <article class="walker-matter-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <h3>Calmer Social Behaviour</h3>
+            <p>Regular exposure to neighborhood environments helps dogs respond calmly to people, everyday sounds, and
+              fellow pets.</p>
+          </article>
+
+          <article class="walker-matter-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3>Consistent Daily Routine</h3>
+            <p>Predictable morning and evening outings support digestion, steady energy release, restorative sleep
+              patterns, and house habits.</p>
+          </article>
+
+          <article class="walker-matter-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3>Happier Everyday Mood</h3>
+            <p>Balanced outdoor exercise eases pent-up stress and leaves companions relaxed, confident, and genuinely
+              content at home.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WALKING BENEFITS CARDS -->
+    <section class="white-bg" id="walking-benefits" aria-labelledby="benefits-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              Key Advantages
+            </span>
+            <h2 id="benefits-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Walking <span>Benefits</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Six core ways thoughtful daily walking elevates your pet's health, confidence, and everyday comfort.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="walker-info-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3>Physical Fitness</h3>
+            <p>Supports cardiovascular endurance, steady joint mobility, and healthy weight control across life stages.
+            </p>
+          </article>
+
+          <article class="walker-info-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-brain"></i>
+            </div>
+            <h3>Mental Stimulation</h3>
+            <p>Natural scent exploration engages sensory curiosity and relieves pent-up boredom from staying indoors.
+            </p>
+          </article>
+
+          <article class="walker-info-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-dog"></i>
+            </div>
+            <h3>Better Behaviour</h3>
+            <p>Helps burn excess energy constructively, reducing excessive barking, pacing, and destructive chewing at
+              home.</p>
+          </article>
+
+          <article class="walker-info-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3>Social Interaction</h3>
+            <p>Builds relaxed confidence around pedestrians, traffic sounds, and polite greetings with fellow dogs.</p>
+          </article>
+
+          <article class="walker-info-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <h3>Healthy Routine</h3>
+            <p>Establishes reliable timing for bathroom breaks, digestion, mealtimes, and restorative afternoon naps.
+            </p>
+          </article>
+
+          <article class="walker-info-card importance-card" data-search-item>
+            <div class="card-icon-badge" aria-hidden="true">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h3>Stronger Bond</h3>
+            <p>Shared outdoor time deepens trust, communication, and responsiveness between companion and caregiver.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR PET WALKING SERVICES -->
+    <section class="soft-bg" id="walking-services" aria-labelledby="services-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+              Service Overview
+            </span>
+            <h2 id="services-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Our Pet Walking <span>Services</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Explore the types of walking routines designed around different life stages, daily schedules, and
+              companion energy levels.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="walking-service-card service-card" data-search-item>
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-calendar-day"></i>
+              </div>
+              <span class="service-tag-pill">Daily Habit</span>
+            </div>
+            <h3>Daily Dog Walking</h3>
+            <p>Consistent weekday and weekend outings built to keep your dog active, balanced, and engaged as part of a
+              reliable everyday care routine.</p>
+          </article>
+
+          <article class="walking-service-card service-card" data-search-item>
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-sun"></i>
+              </div>
+              <span class="service-tag-pill">Morning Energy</span>
+            </div>
+            <h3>Morning Walks</h3>
+            <p>Fresh early-day walks that take advantage of cooler temperatures to refresh your dog, encourage bathroom
+              habits, and set a calm tone for the workday.</p>
+          </article>
+
+          <article class="walking-service-card service-card" data-search-item>
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-moon"></i>
+              </div>
+              <span class="service-tag-pill">Evening Wind-Down</span>
+            </div>
+            <h3>Evening Walks</h3>
+            <p>Relaxing late-afternoon or evening strolls helping companions release leftover energy, unwind from the
+              day, and settle comfortably before bedtime.</p>
+          </article>
+
+          <article class="walking-service-card service-card" data-search-item>
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-bone"></i>
+              </div>
+              <span class="service-tag-pill">Gentle Pace</span>
+            </div>
+            <h3>Puppy Walking</h3>
+            <p>Short, age-appropriate outings tailored for growing joints and developing stamina, pairing gentle
+              socialization with calm leash habits.</p>
+          </article>
+
+          <article class="walking-service-card service-card" data-search-item>
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-shield-dog"></i>
+              </div>
+              <span class="service-tag-pill">Low Impact</span>
+            </div>
+            <h3>Senior Dog Walking</h3>
+            <p>Unhurried, supportive walks scaled to older dogs' comfort, prioritizing flat shaded paths, frequent sniff
+              stops, and joint-friendly distances.</p>
+          </article>
+
+          <article class="walking-service-card service-card" data-search-item>
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true">
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <span class="service-tag-pill">Custom Routine</span>
+            </div>
+            <h3>Personalized Walks</h3>
+            <p>Adaptable routes, durations, and rest intervals shaped around a pet's unique personality, weather
+              sensitivity, and everyday energy requirements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HOW PET WALKING WORKS (5 STEPS) -->
+    <section class="white-bg" id="how-it-works" aria-labelledby="how-works-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-route" aria-hidden="true"></i>
+              Step-by-Step Guide
+            </span>
+            <h2 id="how-works-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              How Pet Walking <span>Works</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Five clear stages to turn every walk into a calm, prepared, and rewarding part of your companion's day.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-grid-5">
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 01</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3>Understand Your Pet</h3>
+            <p>Consider your dog's age, breed characteristics, energy level, weather tolerance, and any special mobility
+              needs.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 02</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h3>Choose a Walking Routine</h3>
+            <p>Pick a consistent daily schedule and walk duration that suits your companion's fitness without
+              overworking them.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 03</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3>Prepare for the Walk</h3>
+            <p>Check leash clips, collar or harness fit, ID tag details, waste bags, and drinking water before stepping
+              outside.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 04</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <i class="fa-solid fa-person-walking"></i>
+            </div>
+            <h3>Enjoy the Walk</h3>
+            <p>Keep a steady, comfortable pace along safe routes, allowing healthy sniffing breaks while staying alert
+              to surroundings.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 05</span>
+            <div class="how-step-icon" aria-hidden="true">
+              <i class="fa-solid fa-notes-medical"></i>
+            </div>
+            <h3>Post-Walk Care</h3>
+            <p>Offer clean water, wipe muddy paws, inspect toes for debris or ticks, and let your pet cool down
+              comfortably.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PET WALKING SAFETY TIPS -->
+    <section class="soft-bg" id="safety-tips" aria-labelledby="safety-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              Safe &amp; Responsible Care
+            </span>
+            <h2 id="safety-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Pet Walking <span>Safety Tips</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Essential everyday precautions to protect paws, prevent heat strain, and keep every outing stress-free.
+            </p>
+          </div>
+        </div>
+
+        <div class="safety-tips-grid">
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-link"></i>
+            </div>
+            <h3>Proper Leash &amp; Harness</h3>
+            <p>Fit a sturdy 4 to 6-foot leash with a snug, comfortable harness or collar carrying current
+              identification before heading out.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <h3>Carry Drinking Water</h3>
+            <p>Always bring fresh water and a collapsible bowl on warm days or longer strolls so your companion can
+              rehydrate comfortably.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-temperature-high"></i>
+            </div>
+            <h3>Avoid Hot Surfaces</h3>
+            <p>Skip midday summer heat and test pavement with the back of your hand for seven seconds — if it feels
+              hot, stick to cool grass or wait until evening.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <h3>Safe Walking Routes</h3>
+            <p>Prefer shaded sidewalks, quiet parks, and well-lit walkways free from heavy traffic, broken glass, or
+              stagnant hazards.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <h3>Traffic &amp; Pet Awareness</h3>
+            <p>Keep headphones low, pause at street crossings, and allow generous personal space before greeting
+              unfamiliar dogs.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-gauge-high"></i>
+            </div>
+            <h3>Follow Your Pet's Pace</h3>
+            <p>Watch breathing, posture, and enthusiasm. Rest in the shade if your dog slows down or pants heavily to
+              avoid overexertion.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true">
+              <i class="fa-solid fa-hand-sparkles"></i>
+            </div>
+            <h3>Clean Up After Your Pet</h3>
+            <p>Carry biodegradable waste bags on every single walk and dispose of waste properly in designated bins to
+              keep shared parks and neighborhoods clean.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FREQUENTLY ASKED QUESTIONS -->
+    <section class="white-bg" id="walking-faq" aria-labelledby="faq-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+              Help &amp; Answers
+            </span>
+            <h2 id="faq-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Frequently Asked <span>Questions</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Quick, practical answers to everyday questions about pet walking frequency, safety gear, puppies, and
+              senior companions.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true" type="button">
+              <span>How often should I walk my dog?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Most healthy adult dogs thrive on at least one to two walks per day, adjusted for breed energy, age, and
+                home environment. High-energy working breeds often enjoy two structured outings plus active play, while
+                calmer or smaller dogs may do well with shorter, gentle strolls.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>How long should a daily walk last?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                A typical walk lasts between 20 and 45 minutes depending on your dog's size, fitness, and weather
+                conditions. Small and flat-faced breeds prefer shorter 20–30 minute sessions, while athletic medium and
+                large breeds often need 45–60+ minutes divided across the day.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>Can puppies go for walks?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes, once cleared by a veterinarian after core vaccinations. Because puppy growth plates are still
+                developing, keep walks gentle and brief — many caregivers follow a guideline of roughly 5 minutes of
+                structured walking per month of age, once or twice daily.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>Are walks suitable for senior dogs?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes! Gentle daily movement helps senior dogs keep joints lubricated, manage healthy weight, and enjoy
+                comforting sensory enrichment. Keep routes flat, choose mild times of day, watch closely for stiffness,
+                and shorten distances whenever needed.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>What should I carry during a walk?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Always carry waste bags, fresh drinking water with a travel bowl, a properly fitted leash and ID-tagged
+                collar or harness, small training treats for calm focus, and a flashlight or reflective strip when
+                walking after dusk.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>How can I make walks safer for my pet?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Inspect harness clips before leaving home, walk during cooler hours, test hot pavement with your hand,
+                use standard non-retractable leashes near roadways, ask before dogs greet each other, and bring fresh
+                water to avoid heat exhaustion.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CALL-TO-ACTION SECTION -->
+    <section class="cta-band" aria-label="Explore Walking Resources">
+      <div class="cta section-wrap" id="walker-cta">
+        <div>
+          <div class="eyebrow">MAKE WALKING A DAILY JOY</div>
+          <h2>Make Every Walk Part of <em>Their Daily Routine.</em></h2>
+          <p>
+            Explore PetSathi's complete Dog Walking &amp; Exercise Guide, browse our planned walker directory, and
+            support healthier, happier moments together every day.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-light" href="../pets/dogs/walking.html" id="cta-walking-guide">
+            Explore Walking Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="../walker/index.html" id="cta-find-walker">
+            Find a Walker
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer injected dynamically by main.js -->
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const searchInput = document.getElementById("walkerSearchInput");
+        const clearBtn = document.getElementById("clearWalkerSearchBtn");
+        const resetBtn = document.getElementById("resetWalkerFilterBtn");
+        const emptyResetBtn = document.getElementById("walkerEmptyResetBtn");
+        const searchFeedback = document.getElementById("walkerSearchFeedback");
+        const emptyBox = document.getElementById("walkerEmptySearch");
+
+        const searchableSections = Array.from(
+          document.querySelectorAll(
+            "#why-walking-matters, #walking-benefits, #walking-services, #how-it-works, #safety-tips, #walking-faq"
+          )
+        );
+        const navItems = Array.from(
+          document.querySelectorAll(".guides-nav-grid .guide-nav-item")
+        );
+
+        const applyWalkerSearch = (rawQuery) => {
+          const query = (rawQuery || "").trim().toLowerCase();
+          if (clearBtn) {
+            clearBtn.style.display = query ? "inline-flex" : "none";
+          }
+          if (resetBtn) {
+            resetBtn.classList.toggle("has-filters", Boolean(query));
+          }
+
+          let totalMatches = 0;
+          searchableSections.forEach((sec) => {
+            const items = Array.from(
+              sec.querySelectorAll("[data-search-item], .faq-item")
+            );
+            let sectionMatches = 0;
+            items.forEach((item) => {
+              const text = (item.textContent || "").toLowerCase();
+              const matched = !query || text.includes(query);
+              item.hidden = !matched;
+              if (matched) sectionMatches += 1;
+            });
+            sec.hidden = Boolean(query) && sectionMatches === 0;
+            totalMatches += sectionMatches;
+          });
+
+          if (emptyBox) {
+            emptyBox.hidden = !(query && totalMatches === 0);
+          }
+
+          if (searchFeedback) {
+            if (!query) {
+              searchFeedback.style.display = "none";
+              searchFeedback.textContent = "";
+            } else {
+              searchFeedback.style.display = "block";
+              searchFeedback.textContent =
+                totalMatches > 0
+                  ? `Showing ${totalMatches} matching ${totalMatches === 1 ? "item" : "items"} for "${rawQuery.trim()}".`
+                  : `No walking topics found matching "${rawQuery.trim()}".`;
+            }
+          }
+        };
+
+        const resetSearchAndFilters = () => {
+          if (searchInput) searchInput.value = "";
+          applyWalkerSearch("");
+          navItems.forEach((el, idx) => el.classList.toggle("active", idx === 0));
+        };
+
+        if (searchInput) {
+          searchInput.addEventListener("input", () => applyWalkerSearch(searchInput.value));
+        }
+
+        if (clearBtn) {
+          clearBtn.addEventListener("click", () => {
+            if (searchInput) searchInput.value = "";
+            applyWalkerSearch("");
+            if (searchInput) searchInput.focus();
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", resetSearchAndFilters);
+        }
+
+        if (emptyResetBtn) {
+          emptyResetBtn.addEventListener("click", resetSearchAndFilters);
+        }
+
+        // Quick Navigation active state highlight
+        navItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            if (searchInput && searchInput.value.trim()) {
+              searchInput.value = "";
+              applyWalkerSearch("");
+            }
+            navItems.forEach((el) => el.classList.remove("active"));
+            item.classList.add("active");
+          });
+        });
+
+        // FAQ Accordion Interaction
+        const faqButtons = document.querySelectorAll(".faq-question");
+        faqButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const item = button.closest(".faq-item");
+            const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+            document.querySelectorAll(".faq-item.active").forEach((openItem) => {
+              if (openItem !== item) {
+                openItem.classList.remove("active");
+                const openBtn = openItem.querySelector(".faq-question");
+                if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+              }
+            });
+
+            if (isExpanded) {
+              item.classList.remove("active");
+              button.setAttribute("aria-expanded", "false");
+            } else {
+              item.classList.add("active");
+              button.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+
 </html>

@@ -13,7 +13,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="../../../css/global.css">
@@ -42,6 +43,7 @@
             --bird-pink-text: #9d2b45;
         }
 
+        html,
         body {
             background: #ffffff;
             overflow-x: hidden;
@@ -56,9 +58,11 @@
             font-style: normal !important;
             line-height: 1 !important;
         }
+
         body .fa-solid {
             font-weight: 900 !important;
         }
+
         body .fa-regular {
             font-weight: 400 !important;
         }
@@ -80,7 +84,7 @@
             margin: 0 0 20px;
         }
 
-        .hero-copy > p {
+        .hero-copy>p {
             max-width: 550px;
             font-size: 1.05rem;
             line-height: 1.85;
@@ -124,43 +128,41 @@
 
         .hero-blob {
             position: absolute;
-            width: 102%;
-            height: 104%;
-            background: radial-gradient(circle at 40% 40%, #d8ebd2 0%, #e8f4e5 55%, #daf0d7 100%);
+            width: 85%;
+            height: 88%;
+            background: #e8f0e4;
             border-radius: 48% 52% 42% 58%;
-            transform: scale(1.12) translate(14px, -10px);
             z-index: 0;
-            box-shadow: inset 0 0 35px rgba(40, 104, 73, 0.08);
         }
 
         .hero-photo {
             position: relative;
             z-index: 1;
-            width: 82%;
-            height: 380px;
+            width: 78%;
+            height: 370px;
             object-fit: cover;
             object-position: center 25%;
             border-radius: 48% 48% 24px 24px;
-            box-shadow: 0 18px 45px rgba(35, 57, 43, 0.15);
+            box-shadow: var(--shadow);
         }
 
         .floating-card {
             position: absolute;
-            z-index: 3;
+            z-index: 2;
             display: flex;
             align-items: center;
             gap: 10px;
             background: white;
-            padding: 12px 18px;
-            border-radius: 16px;
-            box-shadow: 0 10px 28px rgba(35, 57, 43, 0.12);
+            padding: 13px 17px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
             font-size: 1.15rem;
-            border: 1px solid rgba(220, 235, 201, 0.8);
         }
 
         .floating-card i {
             color: var(--green);
-            font-size: 1.25rem;
+            font-size: 1.05rem;
+            flex-shrink: 0;
         }
 
         .floating-card span {
@@ -169,23 +171,24 @@
         }
 
         .floating-card b {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 700;
             color: var(--ink);
         }
 
         .floating-card small {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: var(--muted);
         }
 
         .card-top {
-            top: 25px;
-            right: -10px;
+            top: 48px;
+            right: 0;
         }
 
         .card-bottom {
-            bottom: 20px;
-            left: -10px;
+            bottom: 30px;
+            left: 0;
         }
 
         /* =========================================
@@ -383,58 +386,374 @@
             transform: rotate(-15deg);
         }
 
-        /* Filter Controls */
-        .species-filter-strip {
+        /* Quick Navigation & Filter Strip matching dogs/food.html */
+        .guides-nav-strip {
+            position: relative;
+            background: #ffffff;
+            margin: 40px auto;
+            max-width: 1200px;
+            width: calc(100% - 40px);
+            border: 1px solid #dceade;
+            border-radius: 32px;
+            padding: 42px 36px 38px;
+            box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .quick-nav-decor {
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+            color: #cde4d3;
+            opacity: 0.55;
+        }
+
+        .decor-top-left {
+            top: -8px;
+            left: -8px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle at 10% 10%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+            border-radius: 0 0 100% 0;
+        }
+
+        .decor-bottom-right {
+            bottom: -8px;
+            right: -8px;
+            width: 130px;
+            height: 130px;
+            background: radial-gradient(circle at 90% 90%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+            border-radius: 100% 0 0 0;
+        }
+
+        .decor-paw {
+            position: absolute;
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .decor-paw-1 {
+            top: 14px;
+            left: 28px;
+            font-size: 28px;
+            transform: rotate(-15deg);
+        }
+
+        .decor-paw-2 {
+            top: 38px;
+            left: 12px;
+            font-size: 19px;
+            transform: rotate(20deg);
+        }
+
+        .decor-paw-3 {
+            bottom: 36px;
+            right: 14px;
+            font-size: 19px;
+            transform: rotate(-25deg);
+        }
+
+        .decor-paw-4 {
+            bottom: 14px;
+            right: 28px;
+            font-size: 28px;
+            transform: rotate(15deg);
+        }
+
+        .quick-nav-header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .quick-nav-eyebrow-wrap {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin: 0 auto 30px;
-            max-width: 1160px;
-            padding: 0 24px;
+            gap: 16px;
+            margin-bottom: 14px;
         }
 
-        .species-filter-btn {
+        .quick-nav-line {
+            height: 1px;
+            flex: 1 1 0;
+            max-width: 110px;
+            min-width: 14px;
+            background: #d6ead9;
+        }
+
+        .quick-nav-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 18px;
-            border-radius: 999px;
-            background: #ffffff;
-            border: 1px solid #d0ded1;
-            color: #3b5042;
-            font-size: 0.86rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .species-filter-btn:hover {
-            border-color: var(--green);
-            color: var(--green);
+            padding: 6px 16px;
+            white-space: nowrap;
+            flex-shrink: 0;
             background: #f4faf5;
+            border: 1px solid #b7deb8;
+            border-radius: 9999px;
+            color: #1e6f43;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
         }
 
-        .species-filter-btn.active {
-            background: var(--green);
-            border-color: var(--green);
+        .quick-nav-badge i {
+            font-size: 0.95rem;
+            line-height: 1;
+            color: #1e6f43;
+            flex-shrink: 0;
+        }
+
+        .quick-nav-title {
+            font-family: "Manrope", sans-serif !important;
+            font-size: clamp(1.45rem, 2.4vw, 1.95rem);
+            font-weight: 800;
+            color: #1a251e;
+            margin: 0;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .quick-nav-title span {
+            color: #1e6f43;
+            font-weight: 800;
+        }
+
+        .guides-nav-search-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            margin: 0 auto 28px;
+        }
+
+        .guides-nav-search-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guides-nav-search-bar {
+            flex: 1;
+            min-width: 0;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            background: #fafcf7;
+            border: 1.5px solid #cce4d2;
+            border-radius: 9999px;
+            padding: 6px 18px;
+            box-shadow: 0 2px 10px rgba(35, 80, 50, 0.05);
+            transition: all 0.25s ease;
+        }
+
+        .guides-nav-search-bar:focus-within {
+            background: #ffffff;
+            border-color: #237847;
+            box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+        }
+
+        .guides-nav-search-icon {
+            color: #237847;
+            font-size: 1rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .guides-nav-search-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.95rem;
+            color: #1a251e;
+            padding: 8px 0;
+        }
+
+        .guides-nav-search-input::placeholder {
+            color: #7a8c80;
+        }
+
+        .guides-nav-clear-btn {
+            background: none;
+            border: none;
+            color: #8fa094;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 4px 8px;
+            margin-left: 6px;
+            border-radius: 50%;
+            display: none;
+            transition: color 0.2s ease;
+        }
+
+        .guides-nav-clear-btn:hover {
+            color: #237847;
+        }
+
+        .guides-nav-reset-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 50px;
+            padding: 0 20px;
+            background: #edf7f0;
+            border: 1.5px solid #cce4d2;
+            border-radius: 9999px;
+            color: #1e6f43;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+        }
+
+        .guides-nav-reset-btn:hover {
+            background: #237847;
+            border-color: #237847;
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(40, 104, 73, 0.16);
+            transform: translateY(-2px);
         }
 
-        .filter-count {
-            display: inline-block;
-            font-size: 0.72rem;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: #edf5eb;
+        .guides-nav-reset-btn.has-filters {
+            background: #237847;
+            border-color: #237847;
+            color: #ffffff;
+        }
+
+        .guides-nav-reset-btn.has-filters:hover {
+            background: #1a5b35;
+            border-color: #1a5b35;
+        }
+
+        .guides-nav-reset-btn:focus-visible,
+        .guides-nav-clear-btn:focus-visible {
+            outline: 3px solid #b7deb8;
+            outline-offset: 2px;
+        }
+
+        .search-feedback-text {
+            text-align: center;
+            font-size: 0.88rem;
+            color: #246b43;
+            font-weight: 600;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .guides-nav-grid {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            width: 100%;
+        }
+
+        .guide-nav-item {
+            flex: 1 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px;
+            padding: 6px 14px 6px 6px;
+            height: 52px;
+            background: #edf7f0;
+            border: 1.5px solid #cce4d2;
+            border-radius: 9999px;
+            text-decoration: none;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: left;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .guide-nav-item:hover {
+            background: #e4f4e8;
+            border-color: #237847;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+        }
+
+        .guide-nav-item.active {
+            background: #237847;
+            border-color: #237847;
+            box-shadow: 0 6px 18px rgba(35, 100, 55, 0.2);
+        }
+
+        .guide-nav-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #d1ecda;
+            color: #1e6f43;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+            line-height: 1;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .guide-nav-item:hover:not(.active) .guide-nav-icon {
+            background: #1e6f43;
+            color: #ffffff;
+        }
+
+        .guide-nav-item.active .guide-nav-icon {
+            background: #ffffff;
+            color: #237847;
+        }
+
+        .guide-nav-label {
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #1c2b20;
+            white-space: nowrap;
+        }
+
+        .guide-nav-item.active .guide-nav-label {
+            color: #ffffff;
+        }
+
+        .species-no-results {
+            padding: 35px 20px;
+            margin: 0 0 24px;
+            border: 1px dashed #cbd9ce;
+            border-radius: 16px;
+            background: #fafcf7;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .species-no-results i {
+            display: block;
+            margin-bottom: 10px;
             color: var(--green);
+            font-size: 1.4rem;
         }
 
-        .species-filter-btn.active .filter-count {
-            background: rgba(255, 255, 255, 0.25);
-            color: #ffffff;
+        .species-no-results[hidden] {
+            display: none;
         }
 
         /* =========================================
@@ -921,114 +1240,172 @@
         }
 
         /* =========================================
-           FINAL LIGHT PINK CTA SECTION
+           FINAL CTA SECTION (Matching PetSathi index.html)
         ========================================= */
-        main section.species-pink-cta-wrap,
-        main .species-pink-cta-wrap,
-        section.species-pink-cta-wrap,
-        .species-pink-cta-wrap {
-            padding: 20px 0 80px;
-            background-color: transparent !important;
-            background: transparent !important;
-        }
-
-        main .bird-pink-cta,
-        .bird-pink-cta {
-            position: relative;
-            background-color: var(--bird-pink-bg) !important;
-            background: var(--bird-pink-bg) !important;
-            border: 1px solid var(--bird-pink-border);
-            border-radius: 32px;
-            padding: 44px 48px;
+        main>.cta {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 32px;
-            margin: 0 auto;
-            max-width: 1160px;
-            width: calc(100% - 48px);
-            box-shadow: none !important;
+            gap: 36px;
+            background: #f2e8d9 !important;
+            border: 1px solid #e6d7c3 !important;
+            border-radius: 30px !important;
+            padding: 48px 56px !important;
+            margin: 30px auto 85px !important;
+            box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+            position: relative;
             overflow: hidden;
         }
 
-        .bird-pink-cta .eyebrow {
-            display: block !important;
-            background: transparent !important;
-            border: none !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            text-shadow: none !important;
-            padding: 0 !important;
-            margin: 0 0 12px 0 !important;
-            width: auto !important;
-            color: var(--bird-pink-text) !important;
-            font-size: 0.75rem !important;
+        .cta .eyebrow {
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.76rem !important;
             font-weight: 700 !important;
-            letter-spacing: 1.5px !important;
+            letter-spacing: 1.6px !important;
+            color: #286849 !important;
             text-transform: uppercase !important;
+            margin-bottom: 12px !important;
+            display: block !important;
             text-align: left !important;
-            justify-content: flex-start !important;
         }
 
-        .bird-pink-cta h2 {
+        .cta h2 {
             font-family: Georgia, "Times New Roman", serif !important;
-            font-size: clamp(1.7rem, 2.7vw, 2.25rem);
-            margin: 0 0 10px;
-            color: #1a251e;
-            line-height: 1.25;
+            font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+            font-weight: 700 !important;
+            color: #1a2e22 !important;
+            line-height: 1.2 !important;
+            margin: 0 0 14px 0 !important;
             text-align: left !important;
         }
 
-        .bird-pink-cta h2 em {
-            color: var(--green);
-            font-style: normal;
+        .cta h2 em {
+            color: #286849 !important;
+            font-style: normal !important;
         }
 
-        .bird-pink-cta p {
-            color: #55665b;
-            font-size: 0.95rem;
-            max-width: 620px;
-            margin: 0;
-            line-height: 1.65;
+        .cta p {
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-size: 0.98rem !important;
+            line-height: 1.7 !important;
+            color: #4a5c51 !important;
+            max-width: 620px !important;
+            margin: 0 !important;
             text-align: left !important;
         }
 
-        .bird-pink-cta-actions {
+        .cta-actions {
             display: flex;
+            align-items: center;
             gap: 14px;
             flex-wrap: wrap;
             flex-shrink: 0;
         }
 
-        .bird-pink-cta-actions .button {
-            background: var(--green);
-            color: white;
-            border-color: var(--green);
+        .cta .button.button-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: 9999px;
+            background: #ffffff !important;
+            color: #1a2e22 !important;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1px solid rgba(0, 0, 0, 0.08) !important;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            text-decoration: none;
+            transition: all 0.25s ease;
+            white-space: nowrap;
         }
 
-        .bird-pink-cta-actions .button:hover {
-            background: var(--dark);
-            border-color: var(--dark);
+        .cta .button.button-light:hover {
+            background: #fdfdfd !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
         }
 
-        .bird-pink-cta-actions .button-outline {
-            background: white;
-            color: var(--green);
-            border-color: var(--green);
+        .cta .button.button-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 9999px;
+            background: transparent !important;
+            color: #286849 !important;
+            font-family: "DM Sans", "Manrope", sans-serif !important;
+            font-weight: 700;
+            font-size: 0.92rem;
+            border: 1.5px solid #286849 !important;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            white-space: nowrap;
         }
 
-        .bird-pink-cta-actions .button-outline:hover {
-            background: #edf7f0;
-            color: var(--dark);
+        .cta .button.button-outline:hover {
+            background: #286849 !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px rgba(40, 104, 73, 0.2);
         }
 
         /* =========================================
            RESPONSIVE DESIGN BREAKPOINTS
         ========================================= */
+        @media (max-width: 1120px) {
+            .guides-nav-grid {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .guide-nav-item {
+                width: 100%;
+                flex: none;
+            }
+        }
+
         @media (max-width: 1100px) {
             .bird-grid {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .guides-nav-strip {
+                padding: 30px 18px 24px;
+                border-radius: 24px;
+            }
+
+            .quick-nav-line {
+                width: 34px;
+            }
+
+            .quick-nav-badge {
+                padding: 5px 12px;
+                font-size: 0.68rem;
+                letter-spacing: 0.9px;
+            }
+
+            .guides-nav-search-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .guides-nav-reset-btn {
+                width: 100%;
+                min-height: 46px;
+            }
+
+            .guides-nav-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
             }
         }
 
@@ -1043,7 +1420,7 @@
                 text-align: center;
             }
 
-            .hero-copy > p {
+            .hero-copy>p {
                 margin-inline: auto;
             }
 
@@ -1060,8 +1437,28 @@
                 padding: 35px 20px 30px;
             }
 
-            .paw-left-1, .paw-left-2, .paw-right-1, .paw-right-2 {
-                display: none;
+            .paw-left-1 {
+                left: 35px;
+                top: 25px;
+                font-size: 34px;
+            }
+
+            .paw-left-2 {
+                left: 18px;
+                bottom: 14px;
+                font-size: 24px;
+            }
+
+            .paw-right-1 {
+                right: 25px;
+                top: 25px;
+                font-size: 34px;
+            }
+
+            .paw-right-2 {
+                right: 35px;
+                bottom: 14px;
+                font-size: 24px;
             }
 
             .ownership-pillars {
@@ -1069,14 +1466,31 @@
                 gap: 14px;
             }
 
-            .bird-pink-cta {
+            main>.cta {
                 flex-direction: column;
                 align-items: flex-start;
-                padding: 34px 28px;
+                padding: 40px 32px !important;
+            }
+
+            .cta-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-wrap: wrap;
             }
         }
 
         @media (max-width: 640px) {
+            .guides-nav-strip {
+                width: calc(100% - 34px);
+                padding: 24px 16px;
+                border-radius: 20px;
+            }
+
+            .guides-nav-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
             .bird-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
@@ -1090,13 +1504,22 @@
                 padding: 20px 18px;
             }
 
+            .hero-visual {
+                min-height: 340px;
+            }
+
             .hero-photo {
-                width: 90%;
+                width: 82%;
                 height: 300px;
             }
 
+            .hero-blob {
+                width: 85%;
+                height: 88%;
+            }
+
             .card-top {
-                top: 20px;
+                top: 25px;
                 right: 0;
             }
 
@@ -1113,17 +1536,16 @@
                 display: block;
             }
 
-            .bird-pink-cta {
-                padding: 26px 20px;
-                width: calc(100% - 32px);
+            main>.cta {
+                padding: 32px 20px !important;
             }
 
-            .bird-pink-cta-actions {
+            .cta-actions {
                 width: 100%;
                 flex-direction: column;
             }
 
-            .bird-pink-cta-actions .button {
+            .cta-actions .button {
                 width: 100%;
                 text-align: center;
                 justify-content: center;
@@ -1149,25 +1571,26 @@
                 </div>
                 <h1>Explore Popular Pet Bird <em>Species</em></h1>
                 <p>
-                    From cheerful whistling budgies and affectionate cockatiels to intelligent parrots and songful canaries, discover the unique personalities, lifespans, approximate adult sizes, and care needs of 10 popular companion bird species.
+                    From cheerful whistling budgies and affectionate cockatiels to intelligent parrots and songful
+                    canaries, discover the unique personalities, lifespans, approximate adult sizes, and care needs of
+                    10 popular companion bird species.
                 </p>
                 <div class="hero-actions">
-                    <a class="button" href="#bird-species" id="hero-cta-species">Explore Bird Species ↓</a>
-                    <a class="button button-outline" href="#comparison" id="hero-cta-compare">Compare Species ↗</a>
+                    <a class="button" href="#bird-species" id="hero-cta-species">Explore Bird Species <i
+                            class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="button button-outline" href="#comparison" id="hero-cta-compare">Compare Species </a>
                 </div>
                 <div class="hero-note">
-                    <i class="fa-solid fa-heart" aria-hidden="true"></i> &nbsp; Dedicated to happy wings and healthy feathers.
+                    <i class="fa-solid fa-heart" aria-hidden="true"></i> &nbsp; Dedicated to happy wings and healthy
+                    feathers.
                 </div>
             </div>
 
             <div class="hero-visual">
                 <div class="hero-blob"></div>
-                <img
-                    src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1000&q=85"
-                    alt="Colourful companion parrot perched elegantly with vibrant plumage"
-                    class="hero-photo"
-                    id="hero-bird-image"
-                />
+                <img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1000&q=85"
+                    alt="Colourful companion parrot perched elegantly with vibrant plumage" class="hero-photo"
+                    id="hero-bird-image" />
                 <div class="floating-card card-top">
                     <i class="fa-solid fa-sun" aria-hidden="true"></i>
                     <span>
@@ -1186,45 +1609,101 @@
         </section>
 
         <!-- =========================================
+             QUICK NAVIGATION & FILTER HUB (Matches dogs/food.html)
+        ========================================= -->
+        <div class="guides-nav-strip" id="filter-controls-area">
+            <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+                <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+                <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+            </div>
+
+            <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+                <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+                <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+            </div>
+
+            <div class="quick-nav-header">
+                <div class="quick-nav-eyebrow-wrap">
+                    <span class="quick-nav-line"></span>
+                    <div class="quick-nav-badge">
+                        <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
+                        <span>QUICK NAVIGATION &amp; FILTER</span>
+                    </div>
+                    <span class="quick-nav-line"></span>
+                </div>
+                <h3 class="quick-nav-title">Explore Companion <span>Bird Species &amp; Filters</span></h3>
+            </div>
+
+            <div class="guides-nav-search-wrap">
+                <div class="guides-nav-search-row">
+                    <div class="guides-nav-search-bar">
+                        <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+                        <input type="text" id="species-search-box" class="guides-nav-search-input"
+                            placeholder="Search bird species, temperament, size, lifespan, care..."
+                            aria-label="Search Bird Species Directory" />
+                        <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input"
+                            type="button">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+                        aria-label="Reset search and filters">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <span>Reset Filters</span>
+                    </button>
+                </div>
+                <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="guides-nav-grid" role="group" aria-label="Bird species quick navigation and filters">
+                <button class="guide-nav-item quick-filter-pill active" data-filter="all" type="button"
+                    aria-pressed="true">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">All Birds</span>
+                </button>
+                <button class="guide-nav-item quick-filter-pill" data-filter="parakeet" type="button"
+                    aria-pressed="false">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-feather" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Parakeets</span>
+                </button>
+                <button class="guide-nav-item quick-filter-pill" data-filter="parrot" type="button"
+                    aria-pressed="false">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Parrots</span>
+                </button>
+                <button class="guide-nav-item quick-filter-pill" data-filter="songbird" type="button"
+                    aria-pressed="false">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Songbirds</span>
+                </button>
+                <a class="guide-nav-item" href="#comparison">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Compare Table</span>
+                </a>
+                <a class="guide-nav-item" href="#bird-care-pillars">
+                    <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+                    <span class="guide-nav-label">Care Pillars</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- =========================================
              2. SECTION TITLE: BIRD SPECIES CARDS
         ========================================= -->
         <div class="section-wrap">
             <div class="species-topics-heading" id="bird-species">
-                <svg
-                    class="corner-wave wave-tl"
-                    viewBox="0 0 220 130"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z"
-                        fill="#d8e8ce"
-                        opacity="0.7"
-                    />
-                    <path
-                        d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
-                        fill="#edf6e6"
-                        opacity="0.95"
-                    />
+                <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+                    <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                        opacity="0.95" />
                 </svg>
-                <svg
-                    class="corner-wave wave-br"
-                    viewBox="0 0 220 130"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                >
-                    <path
-                        d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z"
-                        fill="#d8e8ce"
-                        opacity="0.7"
-                    />
-                    <path
-                        d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
-                        fill="#edf6e6"
-                        opacity="0.95"
-                    />
+                <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce"
+                        opacity="0.7" />
+                    <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
+                        fill="#edf6e6" opacity="0.95" />
                 </svg>
                 <div class="paw paw-left-1">
                     <i class="fa-solid fa-paw" aria-hidden="true"></i>
@@ -1254,43 +1733,28 @@
                         </div>
                     </h2>
                     <p>
-                        Every bird has unique social, dietary, environmental, and enrichment needs. Explore each companion bird profile below to understand their personality, lifespan, size, and care level.
+                        Every bird has unique social, dietary, environmental, and enrichment needs. Explore each
+                        companion bird profile below to understand their personality, lifespan, size, and care level.
                     </p>
                 </div>
             </div>
-        </div>
-
-        <!-- Filter Buttons -->
-        <div class="species-filter-strip">
-            <button class="species-filter-btn active" data-filter="all">
-                <i class="fa-solid fa-border-all"></i> All Birds <span class="filter-count">10</span>
-            </button>
-            <button class="species-filter-btn" data-filter="parakeet">
-                <i class="fa-solid fa-feather"></i> Parakeets <span class="filter-count">3</span>
-            </button>
-            <button class="species-filter-btn" data-filter="parrot">
-                <i class="fa-solid fa-dove"></i> Parrots <span class="filter-count">5</span>
-            </button>
-            <button class="species-filter-btn" data-filter="songbird">
-                <i class="fa-solid fa-music"></i> Songbirds <span class="filter-count">2</span>
-            </button>
         </div>
 
         <!-- =========================================
              3. BIRD SPECIES CARDS (Consistent Dog & Cat Card Structure)
         ========================================= -->
         <section class="section-wrap species-section">
+            <p class="species-no-results" id="species-no-results" hidden>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                No bird species matched your search or filter. Click Reset Filters to view all species.
+            </p>
             <div class="bird-grid">
 
                 <!-- 01 BUDGERIGAR -->
                 <article class="bird-card" data-category="parakeet">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1470662061953-318cd8c6c152?auto=format&fit=crop&w=900&q=85"
-                            alt="Budgerigar perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1470662061953-318cd8c6c152?auto=format&fit=crop&w=900&q=85"
+                            alt="Budgerigar perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Small Parakeet
                         </span>
@@ -1299,7 +1763,8 @@
                     <div class="bird-card-body">
                         <h3>Budgerigar (Budgie)</h3>
                         <p class="bird-description">
-                            Small, cheerful Australian parakeets celebrated for their playful spirit, vocal whistles, and sociable nature.
+                            Small, cheerful Australian parakeets celebrated for their playful spirit, vocal whistles,
+                            and sociable nature.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1327,12 +1792,8 @@
                 <!-- 02 COCKATIEL -->
                 <article class="bird-card" data-category="parrot">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1759384278309-cef132b5db63?auto=format&fit=crop&w=900&q=85"
-                            alt="Cockatiel with a distinctive crest"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1759384278309-cef132b5db63?auto=format&fit=crop&w=900&q=85"
+                            alt="Cockatiel with a distinctive crest" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Small Parrot
                         </span>
@@ -1341,7 +1802,8 @@
                     <div class="bird-card-body">
                         <h3>Cockatiel</h3>
                         <p class="bird-description">
-                            Recognised by expressive crests and orange cheeks, cockatiels enjoy gentle interaction, whistling, and human company.
+                            Recognised by expressive crests and orange cheeks, cockatiels enjoy gentle interaction,
+                            whistling, and human company.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1369,12 +1831,8 @@
                 <!-- 03 LOVEBIRD -->
                 <article class="bird-card" data-category="parrot">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1748693783835-12e6d1cddbf1?auto=format&fit=crop&w=900&q=85"
-                            alt="Colourful lovebird perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1748693783835-12e6d1cddbf1?auto=format&fit=crop&w=900&q=85"
+                            alt="Colourful lovebird perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Small Parrot
                         </span>
@@ -1383,7 +1841,8 @@
                     <div class="bird-card-body">
                         <h3>Lovebird</h3>
                         <p class="bird-description">
-                            Small African parrots renowned for intense bonds, brilliant colour palettes, curiosity, and vibrant energy.
+                            Small African parrots renowned for intense bonds, brilliant colour palettes, curiosity, and
+                            vibrant energy.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1411,12 +1870,9 @@
                 <!-- 04 AFRICAN GREY -->
                 <article class="bird-card" data-category="parrot">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1557001232-8b87133123dc?auto=format&fit=crop&w=900&q=85"
-                            alt="African grey parrot perched with distinctive grey plumage"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1557001232-8b87133123dc?auto=format&fit=crop&w=900&q=85"
+                            alt="African grey parrot perched with distinctive grey plumage" loading="lazy"
+                            decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Large Parrot
                         </span>
@@ -1425,7 +1881,8 @@
                     <div class="bird-card-body">
                         <h3>African Grey Parrot</h3>
                         <p class="bird-description">
-                            Extraordinarily intelligent avian companions famous for cognitive problem-solving, speech mimicry, and sensitivity.
+                            Extraordinarily intelligent avian companions famous for cognitive problem-solving, speech
+                            mimicry, and sensitivity.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1453,12 +1910,8 @@
                 <!-- 05 MACAW -->
                 <article class="bird-card" data-category="parrot">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1706859686040-35c1fb6bf2dd?auto=format&fit=crop&w=900&q=85"
-                            alt="Blue and yellow macaw perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1706859686040-35c1fb6bf2dd?auto=format&fit=crop&w=900&q=85"
+                            alt="Blue and yellow macaw perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Large Parrot
                         </span>
@@ -1467,7 +1920,8 @@
                     <div class="bird-card-body">
                         <h3>Macaw</h3>
                         <p class="bird-description">
-                            Magnificent, colourful parrots native to tropical Americas demanding spacious aviaries, foraging toys, and devotion.
+                            Magnificent, colourful parrots native to tropical Americas demanding spacious aviaries,
+                            foraging toys, and devotion.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1495,12 +1949,8 @@
                 <!-- 06 COCKATOO -->
                 <article class="bird-card" data-category="parrot">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1611081915537-f2991009d941?auto=format&fit=crop&w=900&q=85"
-                            alt="White cockatoo with an expressive crest"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1611081915537-f2991009d941?auto=format&fit=crop&w=900&q=85"
+                            alt="White cockatoo with an expressive crest" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Large Parrot
                         </span>
@@ -1509,7 +1959,8 @@
                     <div class="bird-card-body">
                         <h3>Cockatoo</h3>
                         <p class="bird-description">
-                            Charismatic birds with mobile crests requiring substantial attention, active enrichment, and affectionate routine care.
+                            Charismatic birds with mobile crests requiring substantial attention, active enrichment, and
+                            affectionate routine care.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1537,12 +1988,8 @@
                 <!-- 07 CANARY -->
                 <article class="bird-card" data-category="songbird">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?auto=format&fit=crop&w=900&q=85"
-                            alt="Yellow canary perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?auto=format&fit=crop&w=900&q=85"
+                            alt="Yellow canary perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Songbird
                         </span>
@@ -1551,7 +1998,8 @@
                     <div class="bird-card-body">
                         <h3>Canary</h3>
                         <p class="bird-description">
-                            Delightful songbirds famous for their melodious singing, cheerful dispositions, and preference for gentle observation.
+                            Delightful songbirds famous for their melodious singing, cheerful dispositions, and
+                            preference for gentle observation.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1579,12 +2027,8 @@
                 <!-- 08 FINCH -->
                 <article class="bird-card" data-category="songbird">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1757955242837-8ab07990f8aa?auto=format&fit=crop&w=900&q=85"
-                            alt="Small zebra finches perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1757955242837-8ab07990f8aa?auto=format&fit=crop&w=900&q=85"
+                            alt="Small zebra finches perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Small Songbird
                         </span>
@@ -1593,7 +2037,8 @@
                     <div class="bird-card-body">
                         <h3>Finch (Zebra Finch)</h3>
                         <p class="bird-description">
-                            Tiny, active flock birds popular for gentle beeping chirps, bustling social activities, and low-handling lifestyles.
+                            Tiny, active flock birds popular for gentle beeping chirps, bustling social activities, and
+                            low-handling lifestyles.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1621,12 +2066,8 @@
                 <!-- 09 CONURE -->
                 <article class="bird-card" data-category="parrot">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1705603476680-1d87835e8850?auto=format&fit=crop&w=900&q=85"
-                            alt="Green-cheeked conure perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1705603476680-1d87835e8850?auto=format&fit=crop&w=900&q=85"
+                            alt="Green-cheeked conure perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Small Parrot
                         </span>
@@ -1635,7 +2076,8 @@
                     <div class="bird-card-body">
                         <h3>Green-cheeked Conure</h3>
                         <p class="bird-description">
-                            Inquisitive, acrobatic small parrots that thrive on puzzle toys, playful interaction, and warm companionship.
+                            Inquisitive, acrobatic small parrots that thrive on puzzle toys, playful interaction, and
+                            warm companionship.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1663,12 +2105,8 @@
                 <!-- 10 INDIAN RINGNECK -->
                 <article class="bird-card" data-category="parakeet">
                     <div class="bird-card-media">
-                        <img
-                            src="https://images.unsplash.com/photo-1628083371314-729e1291a595?auto=format&fit=crop&w=900&q=85"
-                            alt="Green rose-ringed parakeet perched on a branch"
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        <img src="https://images.unsplash.com/photo-1628083371314-729e1291a595?auto=format&fit=crop&w=900&q=85"
+                            alt="Green rose-ringed parakeet perched on a branch" loading="lazy" decoding="async" />
                         <span class="bird-card-badge">
                             <i class="fa-solid fa-feather-pointed" aria-hidden="true"></i> Parakeet
                         </span>
@@ -1677,7 +2115,8 @@
                     <div class="bird-card-body">
                         <h3>Indian Ringneck Parakeet</h3>
                         <p class="bird-description">
-                            Graceful, intelligent parakeets celebrated for long tail plumes, vocal clarity, and curious independent minds.
+                            Graceful, intelligent parakeets celebrated for long tail plumes, vocal clarity, and curious
+                            independent minds.
                         </p>
                         <div class="bird-facts">
                             <div class="bird-fact">
@@ -1712,41 +2151,18 @@
             <div class="section-wrap">
 
                 <div class="species-topics-heading" style="margin-top: 0;">
-                    <svg
-                        class="corner-wave wave-tl"
-                        viewBox="0 0 220 130"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z"
-                            fill="#d8e8ce"
-                            opacity="0.7"
-                        />
-                        <path
-                            d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
-                            fill="#edf6e6"
-                            opacity="0.95"
-                        />
+                    <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+                        <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
+                            fill="#edf6e6" opacity="0.95" />
                     </svg>
-                    <svg
-                        class="corner-wave wave-br"
-                        viewBox="0 0 220 130"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z"
-                            fill="#d8e8ce"
-                            opacity="0.7"
-                        />
-                        <path
-                            d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
-                            fill="#edf6e6"
-                            opacity="0.95"
-                        />
+                    <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce"
+                            opacity="0.7" />
+                        <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
+                            fill="#edf6e6" opacity="0.95" />
                     </svg>
                     <div class="paw paw-left-1">
                         <i class="fa-solid fa-paw" aria-hidden="true"></i>
@@ -1776,7 +2192,8 @@
                             </div>
                         </h2>
                         <p>
-                            Compare approximate adult sizes, typical lifespans, personality traits, and overall care levels across species at a glance.
+                            Compare approximate adult sizes, typical lifespans, personality traits, and overall care
+                            levels across species at a glance.
                         </p>
                     </div>
                 </div>
@@ -1784,11 +2201,13 @@
                 <div class="comparison-table-wrap">
                     <div class="comparison-table-controls">
                         <div style="font-size: 0.84rem; color: var(--muted); font-weight: 600;">
-                            <i class="fa-solid fa-table-list" aria-hidden="true"></i> Showing <span id="table-row-count">10</span> companion bird species
+                            <i class="fa-solid fa-table-list" aria-hidden="true"></i> Showing <span
+                                id="table-row-count">10</span> companion bird species
                         </div>
                         <div class="table-search-input-wrap">
                             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                            <input type="text" id="tableSearchInput" class="table-search-input" placeholder="Filter species comparison table..." aria-label="Filter comparison table" />
+                            <input type="text" id="tableSearchInput" class="table-search-input"
+                                placeholder="Filter species comparison table..." aria-label="Filter comparison table" />
                         </div>
                     </div>
 
@@ -1796,9 +2215,11 @@
                         <thead>
                             <tr>
                                 <th scope="col"><i class="fa-solid fa-dove" aria-hidden="true"></i> Bird Species</th>
-                                <th scope="col"><i class="fa-solid fa-ruler-vertical" aria-hidden="true"></i> Approximate Size</th>
+                                <th scope="col"><i class="fa-solid fa-ruler-vertical" aria-hidden="true"></i>
+                                    Approximate Size</th>
                                 <th scope="col"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Lifespan</th>
-                                <th scope="col"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Personality</th>
+                                <th scope="col"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Personality
+                                </th>
                                 <th scope="col"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Care Level</th>
                             </tr>
                         </thead>
@@ -1806,133 +2227,166 @@
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1470662061953-318cd8c6c152?auto=format&fit=crop&w=120&q=80" alt="Budgerigar" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1470662061953-318cd8c6c152?auto=format&fit=crop&w=120&q=80"
+                                            alt="Budgerigar" loading="lazy" />
                                         <span>Budgerigar (Budgie)</span>
                                     </div>
                                 </td>
                                 <td>18 cm</td>
                                 <td>5–10 years</td>
                                 <td>Social and playful</td>
-                                <td><span class="care-badge moderate"><i class="fa-solid fa-check" aria-hidden="true"></i> Moderate</span></td>
+                                <td><span class="care-badge moderate"><i class="fa-solid fa-check"
+                                            aria-hidden="true"></i> Moderate</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1759384278309-cef132b5db63?auto=format&fit=crop&w=120&q=80" alt="Cockatiel" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1759384278309-cef132b5db63?auto=format&fit=crop&w=120&q=80"
+                                            alt="Cockatiel" loading="lazy" />
                                         <span>Cockatiel</span>
                                     </div>
                                 </td>
                                 <td>30–33 cm</td>
                                 <td>15–20 years</td>
                                 <td>Gentle and expressive</td>
-                                <td><span class="care-badge moderate"><i class="fa-solid fa-check" aria-hidden="true"></i> Moderate</span></td>
+                                <td><span class="care-badge moderate"><i class="fa-solid fa-check"
+                                            aria-hidden="true"></i> Moderate</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1748693783835-12e6d1cddbf1?auto=format&fit=crop&w=120&q=80" alt="Lovebird" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1748693783835-12e6d1cddbf1?auto=format&fit=crop&w=120&q=80"
+                                            alt="Lovebird" loading="lazy" />
                                         <span>Lovebird</span>
                                     </div>
                                 </td>
                                 <td>13–17 cm</td>
                                 <td>10–20 years</td>
                                 <td>Energetic and affectionate</td>
-                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Intermediate</span></td>
+                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot"
+                                            aria-hidden="true"></i> Intermediate</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1557001232-8b87133123dc?auto=format&fit=crop&w=120&q=80" alt="African Grey" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1557001232-8b87133123dc?auto=format&fit=crop&w=120&q=80"
+                                            alt="African Grey" loading="lazy" />
                                         <span>African Grey Parrot</span>
                                     </div>
                                 </td>
                                 <td>30–40 cm</td>
                                 <td>40–60 years</td>
                                 <td>Intelligent and sensitive</td>
-                                <td><span class="care-badge advanced"><i class="fa-solid fa-star" aria-hidden="true"></i> Advanced</span></td>
+                                <td><span class="care-badge advanced"><i class="fa-solid fa-star"
+                                            aria-hidden="true"></i> Advanced</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1706859686040-35c1fb6bf2dd?auto=format&fit=crop&w=120&q=80" alt="Macaw" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1706859686040-35c1fb6bf2dd?auto=format&fit=crop&w=120&q=80"
+                                            alt="Macaw" loading="lazy" />
                                         <span>Macaw</span>
                                     </div>
                                 </td>
                                 <td>Up to 86 cm*</td>
                                 <td>30–60 years</td>
                                 <td>Playful and expressive</td>
-                                <td><span class="care-badge advanced"><i class="fa-solid fa-star" aria-hidden="true"></i> Advanced</span></td>
+                                <td><span class="care-badge advanced"><i class="fa-solid fa-star"
+                                            aria-hidden="true"></i> Advanced</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1611081915537-f2991009d941?auto=format&fit=crop&w=120&q=80" alt="Cockatoo" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1611081915537-f2991009d941?auto=format&fit=crop&w=120&q=80"
+                                            alt="Cockatoo" loading="lazy" />
                                         <span>Cockatoo</span>
                                     </div>
                                 </td>
                                 <td>30–60 cm*</td>
                                 <td>25–50 years</td>
                                 <td>Affectionate and social</td>
-                                <td><span class="care-badge advanced"><i class="fa-solid fa-star" aria-hidden="true"></i> Advanced</span></td>
+                                <td><span class="care-badge advanced"><i class="fa-solid fa-star"
+                                            aria-hidden="true"></i> Advanced</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?auto=format&fit=crop&w=120&q=80" alt="Canary" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?auto=format&fit=crop&w=120&q=80"
+                                            alt="Canary" loading="lazy" />
                                         <span>Canary</span>
                                     </div>
                                 </td>
                                 <td>12–13 cm</td>
                                 <td>10–15 years</td>
                                 <td>Active and musical</td>
-                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Intermediate</span></td>
+                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot"
+                                            aria-hidden="true"></i> Intermediate</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1757955242837-8ab07990f8aa?auto=format&fit=crop&w=120&q=80" alt="Zebra Finch" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1757955242837-8ab07990f8aa?auto=format&fit=crop&w=120&q=80"
+                                            alt="Zebra Finch" loading="lazy" />
                                         <span>Zebra Finch</span>
                                     </div>
                                 </td>
                                 <td>10–12 cm</td>
                                 <td>5–10 years</td>
                                 <td>Social and active</td>
-                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Intermediate</span></td>
+                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot"
+                                            aria-hidden="true"></i> Intermediate</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1705603476680-1d87835e8850?auto=format&fit=crop&w=120&q=80" alt="Conure" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1705603476680-1d87835e8850?auto=format&fit=crop&w=120&q=80"
+                                            alt="Conure" loading="lazy" />
                                         <span>Green-cheeked Conure</span>
                                     </div>
                                 </td>
                                 <td>25–27 cm</td>
                                 <td>15–25 years</td>
                                 <td>Curious and playful</td>
-                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> Intermediate</span></td>
+                                <td><span class="care-badge intermediate"><i class="fa-solid fa-circle-dot"
+                                            aria-hidden="true"></i> Intermediate</span></td>
                             </tr>
                             <tr>
                                 <td>
                                     <div class="table-bird-name-cell">
-                                        <img class="table-bird-avatar" src="https://images.unsplash.com/photo-1628083371314-729e1291a595?auto=format&fit=crop&w=120&q=80" alt="Indian Ringneck" loading="lazy" />
+                                        <img class="table-bird-avatar"
+                                            src="https://images.unsplash.com/photo-1628083371314-729e1291a595?auto=format&fit=crop&w=120&q=80"
+                                            alt="Indian Ringneck" loading="lazy" />
                                         <span>Indian Ringneck Parakeet</span>
                                     </div>
                                 </td>
                                 <td>38–42 cm*</td>
                                 <td>25–30 years</td>
                                 <td>Independent and intelligent</td>
-                                <td><span class="care-badge advanced"><i class="fa-solid fa-star" aria-hidden="true"></i> Advanced</span></td>
+                                <td><span class="care-badge advanced"><i class="fa-solid fa-star"
+                                            aria-hidden="true"></i> Advanced</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <p class="table-scroll-hint">
-                    ← Swipe horizontally to view all comparison details →
+                    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Swipe horizontally to view all comparison
+                    details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </p>
 
                 <p class="comparison-note">
-                    *All measurements are approximate adult estimates. Size and lifespan vary by species, subspecies, individual health, and living conditions. Care levels are general guidance rather than a measure of how easy a bird is to keep.
+                    *All measurements are approximate adult estimates. Size and lifespan vary by species, subspecies,
+                    individual health, and living conditions. Care levels are general guidance rather than a measure of
+                    how easy a bird is to keep.
                 </p>
             </div>
         </section>
@@ -1944,41 +2398,18 @@
             <div class="section-wrap">
 
                 <div class="species-topics-heading">
-                    <svg
-                        class="corner-wave wave-tl"
-                        viewBox="0 0 220 130"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z"
-                            fill="#d8e8ce"
-                            opacity="0.7"
-                        />
-                        <path
-                            d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
-                            fill="#edf6e6"
-                            opacity="0.95"
-                        />
+                    <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+                        <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z"
+                            fill="#edf6e6" opacity="0.95" />
                     </svg>
-                    <svg
-                        class="corner-wave wave-br"
-                        viewBox="0 0 220 130"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z"
-                            fill="#d8e8ce"
-                            opacity="0.7"
-                        />
-                        <path
-                            d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
-                            fill="#edf6e6"
-                            opacity="0.95"
-                        />
+                    <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none"
+                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce"
+                            opacity="0.7" />
+                        <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z"
+                            fill="#edf6e6" opacity="0.95" />
                     </svg>
                     <div class="paw paw-left-1">
                         <i class="fa-solid fa-paw" aria-hidden="true"></i>
@@ -2008,7 +2439,8 @@
                             </div>
                         </h2>
                         <p>
-                            Birds require specialized knowledge, long-term commitment, and daily environmental enrichment. True care extends far beyond food and cage maintenance:
+                            Birds require specialized knowledge, long-term commitment, and daily environmental
+                            enrichment. True care extends far beyond food and cage maintenance:
                         </p>
                     </div>
                 </div>
@@ -2020,7 +2452,8 @@
                             <i class="fa-solid fa-house-chimney-window" aria-hidden="true"></i>
                         </div>
                         <h4>Spacious Flight & Safety</h4>
-                        <p>Provide the largest enclosure possible with varied natural perches, bird-proofed free-flight space, and freedom from toxic fumes (non-stick cookware, aerosol sprays).</p>
+                        <p>Provide the largest enclosure possible with varied natural perches, bird-proofed free-flight
+                            space, and freedom from toxic fumes (non-stick cookware, aerosol sprays).</p>
                     </div>
 
                     <div class="ownership-pillar">
@@ -2028,7 +2461,8 @@
                             <i class="fa-solid fa-bowl-rice" aria-hidden="true"></i>
                         </div>
                         <h4>Species-Tailored Nutrition</h4>
-                        <p>Supplement formulated pellets with vitamin-rich fresh vegetables, leafy chop, sprouted seeds, and clean drinking water daily to prevent deficiency disease.</p>
+                        <p>Supplement formulated pellets with vitamin-rich fresh vegetables, leafy chop, sprouted seeds,
+                            and clean drinking water daily to prevent deficiency disease.</p>
                     </div>
 
                     <div class="ownership-pillar">
@@ -2036,26 +2470,30 @@
                             <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
                         </div>
                         <h4>Enrichment & Avian Care</h4>
-                        <p>Birds mask symptoms of illness instinctively. Schedule annual checkups with an experienced avian veterinarian and rotate stimulating foraging and puzzle toys.</p>
+                        <p>Birds mask symptoms of illness instinctively. Schedule annual checkups with an experienced
+                            avian veterinarian and rotate stimulating foraging and puzzle toys.</p>
                     </div>
                 </div>
 
                 <div class="legal-note">
-                    <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Important for readers in India:</strong>
-                    The Indian Ringneck profile is included for educational identification, not as a recommendation to keep one. The Rose-ringed Parakeet is listed under Schedule II of India's Wildlife (Protection) Act. Never capture wild birds. Always adhere to official Forest Department guidelines and legal mandates.
+                    <strong><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Important for readers in
+                        India:</strong>
+                    The Indian Ringneck profile is included for educational identification, not as a recommendation to
+                    keep one. The Rose-ringed Parakeet is listed under Schedule II of India's Wildlife (Protection) Act.
+                    Never capture wild birds. Always adhere to official Forest Department guidelines and legal mandates.
                     <a href="https://stateofindiasbirds.in/species/rorpar/" target="_blank" rel="noopener noreferrer">
-                        View conservation information ↗
+                        View conservation information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
 
                 <p class="ownership-links">
                     Learn more about avian health:
                     <a href="https://www.aav.org/" target="_blank" rel="noopener noreferrer">
-                        Association of Avian Veterinarians ↗
+                        Association of Avian Veterinarians <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                     ·
                     <a href="https://www.merckvetmanual.com/bird-owners" target="_blank" rel="noopener noreferrer">
-                        Merck Veterinary Manual ↗
+                        Merck Veterinary Manual <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </p>
 
@@ -2063,22 +2501,22 @@
         </section>
 
         <!-- =========================================
-             6. FINAL LIGHT PINK CTA SECTION
-             Heading: "Every Feathered Friend Deserves Care"
+             6. FINAL CTA SECTION (Matching PetSathi index.html)
         ========================================= -->
-        <section class="species-pink-cta-wrap" aria-labelledby="cta-heading">
-            <div class="bird-pink-cta">
-                <div>
-                    <div class="eyebrow">COMPASSIONATE BIRD CARE & COMPANIONSHIP</div>
-                    <h2 id="cta-heading">Every Feathered Friend Deserves <em>Care</em></h2>
-                    <p>
-                        From balanced daily nutrition and engaging foraging activities to proper cage hygiene and regular veterinary wellness checks, explore PetSathi's dedicated resources to give your companion birds the happiest, healthiest life.
-                    </p>
-                </div>
-                <div class="bird-pink-cta-actions">
-                    <a class="button" href="care.html" id="cta-bird-care">Explore Bird Care Guide ↗</a>
-                    <a class="button button-outline" href="index.html" id="cta-birds-index">Birds Overview</a>
-                </div>
+        <section class="cta section-wrap" aria-labelledby="cta-heading">
+            <div>
+                <div class="eyebrow">COMPASSIONATE BIRD CARE &amp; COMPANIONSHIP</div>
+                <h2 id="cta-heading">Every Feathered Friend Deserves <em>Care</em></h2>
+                <p>
+                    From balanced daily nutrition and engaging foraging activities to proper cage hygiene and regular
+                    veterinary wellness checks, explore PetSathi's dedicated resources to give your companion birds the
+                    happiest, healthiest life.
+                </p>
+            </div>
+            <div class="cta-actions">
+                <a class="button button-light" href="care.html" id="cta-bird-care">Explore Bird Care Guide <i
+                        class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a class="button button-outline" href="index.html" id="cta-birds-index">Birds Overview</a>
             </div>
         </section>
 
@@ -2089,34 +2527,132 @@
 
     <script src="../../../js/main.js"></script>
     <script>
-        // Category Filter for Bird Cards
-        const filterBtns = document.querySelectorAll('.species-filter-btn');
+        // Category Filter, Search & Reset for Bird Species Page (matching dogs/food.html)
+        const quickFilterPills = document.querySelectorAll('.quick-filter-pill');
         const birdCards = document.querySelectorAll('.bird-card');
+        const speciesSearchBox = document.getElementById('species-search-box');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const searchFeedback = document.getElementById('search-feedback');
+        const speciesNoResults = document.getElementById('species-no-results');
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-
-                const filter = btn.getAttribute('data-filter');
-                birdCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    if (filter === 'all' || category === filter) {
-                        card.style.display = 'flex';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
-        });
-
-        // Filter for Comparison Table
-        const searchInput = document.getElementById('tableSearchInput');
+        const tableSearchInput = document.getElementById('tableSearchInput');
         const tableRows = document.querySelectorAll('#speciesComparisonTable tbody tr');
         const countSpan = document.getElementById('table-row-count');
 
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
+        let currentFilter = 'all';
+        let currentQuery = '';
+
+        function updateActiveButtons() {
+            quickFilterPills.forEach(pill => {
+                const isMatch = (pill.getAttribute('data-filter') || 'all') === currentFilter;
+                pill.classList.toggle('active', isMatch);
+                pill.setAttribute('aria-pressed', String(isMatch));
+            });
+        }
+
+        function applySpeciesFilters() {
+            const q = currentQuery.trim().toLowerCase();
+            let visibleCount = 0;
+
+            birdCards.forEach(card => {
+                const category = card.getAttribute('data-category') || '';
+                const text = card.textContent.toLowerCase();
+                const matchesCat = currentFilter === 'all' || category === currentFilter;
+                const matchesQuery = !q || text.includes(q);
+
+                if (matchesCat && matchesQuery) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (speciesNoResults) {
+                speciesNoResults.hidden = visibleCount !== 0;
+            }
+
+            if (searchFeedback) {
+                if (q || currentFilter !== 'all') {
+                    searchFeedback.style.display = 'block';
+                    searchFeedback.textContent =
+                        visibleCount === 0
+                            ? `No species found matching "${q || currentFilter}". Click Reset Filters to restore all 10 species.`
+                            : `Showing ${visibleCount} matching bird species.`;
+                } else {
+                    searchFeedback.style.display = 'none';
+                    searchFeedback.textContent = '';
+                }
+            }
+
+            if (clearSearchBtn) {
+                clearSearchBtn.style.display = q ? 'block' : 'none';
+            }
+
+            if (resetFiltersBtn) {
+                resetFiltersBtn.classList.toggle('has-filters', Boolean(q) || currentFilter !== 'all' || Boolean(tableSearchInput && tableSearchInput.value.trim()));
+            }
+        }
+
+        function resetAllSpeciesFilters() {
+            currentFilter = 'all';
+            currentQuery = '';
+            if (speciesSearchBox) speciesSearchBox.value = '';
+            if (tableSearchInput) {
+                tableSearchInput.value = '';
+                tableRows.forEach(row => { row.style.display = ''; });
+                if (countSpan) countSpan.textContent = String(tableRows.length);
+            }
+            updateActiveButtons();
+            applySpeciesFilters();
+        }
+
+        quickFilterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                currentFilter = pill.getAttribute('data-filter') || 'all';
+                updateActiveButtons();
+                applySpeciesFilters();
+                if (currentFilter !== 'all') {
+                    const targetEl = document.getElementById('bird-species');
+                    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        if (speciesSearchBox) {
+            speciesSearchBox.addEventListener('input', (e) => {
+                currentQuery = e.target.value;
+                applySpeciesFilters();
+            });
+        }
+
+        if (clearSearchBtn && speciesSearchBox) {
+            clearSearchBtn.addEventListener('click', () => {
+                speciesSearchBox.value = '';
+                currentQuery = '';
+                applySpeciesFilters();
+                speciesSearchBox.focus();
+            });
+        }
+
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', resetAllSpeciesFilters);
+        }
+
+        // Smooth scroll for anchor Quick Nav items
+        document.querySelectorAll('.guides-nav-grid a[href^="#"]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const targetEl = document.querySelector(link.getAttribute('href'));
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        if (tableSearchInput) {
+            tableSearchInput.addEventListener('input', (e) => {
                 const query = e.target.value.toLowerCase().trim();
                 let visibleCount = 0;
 
@@ -2133,8 +2669,12 @@
                 if (countSpan) {
                     countSpan.textContent = visibleCount;
                 }
+                if (resetFiltersBtn) {
+                    resetFiltersBtn.classList.toggle('has-filters', Boolean(currentQuery.trim()) || currentFilter !== 'all' || Boolean(query));
+                }
             });
         }
     </script>
 </body>
+
 </html>

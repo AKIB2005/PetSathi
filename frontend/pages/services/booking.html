@@ -1,9 +1,3519 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Booking | PetSathi</title>
+  <meta name="description"
+    content="Arrange a PetSathi walking request by selecting a walking service, previewing sample walkers, adding pet details, and reviewing your live booking summary." />
+  <title>Pet Service Booking | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    /* Font Awesome 6 Free safeguard matching index.html and services pages */
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src:
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src:
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.ttf") format("truetype");
+    }
+
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-style: normal !important;
+      font-variant: normal !important;
+      text-rendering: auto !important;
+      line-height: 1 !important;
+    }
+
+    body .fa-solid,
+    body .fa-solid::before {
+      font-weight: 900 !important;
+    }
+
+    body .fa-regular,
+    body .fa-regular::before {
+      font-weight: 400 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #available-services,
+    #choose-walker,
+    #pet-details,
+    #booking-form-section,
+    #booking-form,
+    #how-it-works,
+    #booking-safety,
+    #booking-faq,
+    #booking-cta {
+      scroll-margin-top: 90px;
+    }
+
+    /* Clean white page canvas matching global.css */
+    main>section {
+      border-top: none !important;
+      border-bottom: none !important;
+    }
+
+    main>section.white-bg {
+      background: #ffffff !important;
+      padding: 64px 0 72px;
+    }
+
+    main>section.cta-band {
+      background: #ffffff !important;
+      padding: 20px 0 8px;
+    }
+
+    .section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       1. HERO SECTION (Uses global.css & home.css hero / hero-visual styles)
+       ========================================================================== */
+    .booking-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .booking-badge-strip i {
+      color: var(--green);
+      font-size: 0.88rem;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 20px;
+      color: var(--ink);
+    }
+
+    .hero-copy h1 em {
+      color: var(--green);
+      font-style: normal;
+    }
+
+    .hero-copy>p {
+      max-width: 550px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-note i {
+      color: var(--green);
+    }
+
+    .floating-card-icon {
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       2. QUICK NAVIGATION & FILTER STRIP (Exact Match to index.html)
+       ========================================================================== */
+    .guides-nav-strip {
+      position: relative;
+      background: #ffffff;
+      margin: 40px auto 35px;
+      max-width: 1160px;
+      width: calc(100% - 48px);
+      border: 1px solid #dceade;
+      border-radius: 32px;
+      padding: 42px 36px 38px;
+      box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
+      overflow: hidden;
+    }
+
+    .quick-nav-decor {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      color: #cde4d3;
+      opacity: 0.55;
+    }
+
+    .decor-top-left {
+      top: -8px;
+      left: -8px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 10% 10%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+      border-radius: 0 0 100% 0;
+    }
+
+    .decor-bottom-right {
+      bottom: -8px;
+      right: -8px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 90% 90%, #eaf5ed 0%, rgba(234, 245, 237, 0) 70%);
+      border-radius: 100% 0 0 0;
+    }
+
+    .decor-paw {
+      position: absolute;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .decor-paw-1 {
+      top: 14px;
+      left: 28px;
+      font-size: 28px;
+      transform: rotate(-15deg);
+    }
+
+    .decor-paw-2 {
+      top: 38px;
+      left: 12px;
+      font-size: 19px;
+      transform: rotate(20deg);
+    }
+
+    .decor-paw-3 {
+      bottom: 36px;
+      right: 14px;
+      font-size: 19px;
+      transform: rotate(-25deg);
+    }
+
+    .decor-paw-4 {
+      bottom: 14px;
+      right: 28px;
+      font-size: 28px;
+      transform: rotate(15deg);
+    }
+
+    .quick-nav-header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .quick-nav-eyebrow-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quick-nav-line {
+      height: 1px;
+      width: 110px;
+      background: #d6ead9;
+    }
+
+    .quick-nav-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: #f4faf5;
+      border: 1px solid #b7deb8;
+      border-radius: 9999px;
+      color: #1e6f43;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
+    }
+
+    .quick-nav-badge i {
+      font-size: 0.95rem;
+      line-height: 1;
+      color: #1e6f43;
+      flex-shrink: 0;
+    }
+
+    .quick-nav-title {
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+      font-weight: 700;
+      color: #1a2e22;
+      margin: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .quick-nav-title span {
+      color: #237847;
+      font-weight: 700;
+    }
+
+    .guides-nav-search-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+
+    .guides-nav-search-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .guides-nav-search-bar {
+      flex: 1;
+      min-width: 0;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
+      transition: all 0.25s ease;
+    }
+
+    .guides-nav-search-bar:focus-within {
+      background: #ffffff;
+      border-color: var(--green);
+      box-shadow: 0 4px 18px rgba(40, 104, 73, 0.14);
+    }
+
+    .guides-nav-search-icon {
+      color: var(--green);
+      font-size: 1rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .guides-nav-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.95rem;
+      color: var(--ink);
+      padding: 8px 0;
+    }
+
+    .guides-nav-search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .guides-nav-clear-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      margin-left: 6px;
+      border-radius: 50%;
+      display: none;
+      transition: color 0.2s ease;
+    }
+
+    .guides-nav-clear-btn:hover {
+      color: var(--green);
+    }
+
+    .guides-nav-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 20px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .guides-nav-reset-btn:hover,
+    .guides-nav-reset-btn.has-filters {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .search-feedback-text {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .guides-nav-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      width: 100%;
+    }
+
+    .guide-nav-item {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: 6px 14px 6px 6px;
+      height: 52px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .guide-nav-item:hover {
+      background: #e4f4e8;
+      border-color: #237847;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
+    }
+
+    .guide-nav-item.active {
+      background: #1e6f43;
+      border-color: #1e6f43;
+      box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
+    }
+
+    .guide-nav-item.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
+    }
+
+    .guide-nav-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #d1ecda;
+      color: #1e6f43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.02rem;
+      line-height: 1;
+      transition: all 0.22s ease;
+    }
+
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
+      background: #1e6f43;
+      color: #ffffff;
+    }
+
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #1e6f43;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .guide-nav-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1c2b20;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
+    }
+
+    .booking-empty-search {
+      width: min(1160px, calc(100% - 48px));
+      margin: 12px auto 48px;
+      padding: 36px 24px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-empty-search[hidden],
+    [data-search-item][hidden],
+    .faq-item[hidden],
+    main>section[hidden] {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       SIGNATURE SECTION HEADINGS (Matches index.html & walker.html)
+       ========================================================================== */
+    .dog-topics-heading {
+      position: relative;
+      width: 100%;
+      margin: 0 auto 36px;
+      padding: 42px 35px 36px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 28px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .heading-label i {
+      font-size: 14px;
+      color: var(--green);
+    }
+
+    .dog-topics-heading h2 {
+      color: var(--ink);
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dog-topics-heading h2 span {
+      color: var(--green);
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .heading-burst.left span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.left span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.right span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .dog-topics-heading p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.28);
+      z-index: 1;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .paw-left-1 {
+      top: 64px;
+      left: 96px;
+      font-size: 56px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 22px;
+      left: 74px;
+      font-size: 36px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 58px;
+      right: 74px;
+      font-size: 54px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 30px;
+      right: 132px;
+      font-size: 36px;
+      transform: rotate(-15deg);
+    }
+
+    /* ==========================================================================
+       SHARED GRIDS
+       ========================================================================== */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* ==========================================================================
+       3. AVAILABLE WALKING SERVICES CARDS
+       ========================================================================== */
+    .booking-service-card {
+      background: #ffffff;
+      padding: 30px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .booking-service-card.is-selected {
+      border-color: var(--green) !important;
+      box-shadow: 0 14px 32px rgba(40, 104, 73, 0.14) !important;
+      background: #fafdf9;
+    }
+
+    .service-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card-icon-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .booking-service-card:hover .card-icon-badge,
+    .booking-service-card.is-selected .card-icon-badge {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .booking-service-card h3 {
+      font-size: 1.28rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .booking-service-card>p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .service-meta {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .service-meta i {
+      color: var(--green);
+    }
+
+    .service-select-btn {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .booking-service-card.is-selected .service-select-btn {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    /* ==========================================================================
+       4. CHOOSE A WALKER CARDS (Demonstration Profiles)
+       ========================================================================== */
+    .walker-profile-card {
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .walker-profile-card.is-selected {
+      border-color: var(--green) !important;
+      box-shadow: 0 14px 32px rgba(40, 104, 73, 0.14) !important;
+      background: #fafdf9;
+    }
+
+    .walker-media {
+      position: relative;
+      height: 220px;
+      background: #eef4ec;
+      overflow: hidden;
+    }
+
+    .walker-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.35s ease;
+    }
+
+    .walker-profile-card:hover .walker-media img {
+      transform: scale(1.04);
+    }
+
+    .walker-body {
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .walker-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .walker-body h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    .walker-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .walker-rating-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      background: #fcfaf1;
+      border: 1px solid #e7dec0;
+      color: #6f5516;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      align-self: flex-start;
+    }
+
+    .walker-rating-row i {
+      color: #d99b18;
+    }
+
+    .walker-details-list {
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .walker-details-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
+    }
+
+    .walker-details-list i {
+      color: var(--green);
+      margin-top: 4px;
+      font-size: 0.88rem;
+      width: 16px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .walker-details-list strong {
+      color: var(--ink);
+    }
+
+    .walker-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .walker-card-actions .button {
+      min-height: 44px;
+      padding: 0 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .walker-profile-card.is-selected .walker-select-btn {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       5 & 6 & 7. FORMS & BOOKING WORKSPACE
+       ========================================================================== */
+    .pet-details-card,
+    .booking-form-card,
+    .booking-summary-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px 30px;
+      box-shadow: 0 6px 24px rgba(35, 57, 43, 0.04);
+    }
+
+    .form-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .form-card-head .card-icon-badge {
+      width: 48px;
+      height: 48px;
+    }
+
+    .form-card-head h3 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+
+    .form-card-head p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .form-field.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .req-star {
+      color: #b43c32;
+    }
+
+    .opt-tag {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 15px;
+      border: 1.5px solid #d5e5d4;
+      border-radius: 14px;
+      background-color: #fafcf7;
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 500;
+      outline: none;
+      box-shadow: 0 2px 8px rgba(35, 75, 45, 0.03);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-right: 44px;
+      cursor: pointer;
+      font-weight: 600;
+      background-color: #edf7f0;
+      border-color: #cce4d2;
+      color: var(--ink);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.75L10 12.25L14.5 7.75' stroke='%23286849' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 18px 18px;
+    }
+
+    .form-field input:hover,
+    .form-field textarea:hover {
+      border-color: #a4c6ae;
+    }
+
+    .form-field select:hover {
+      background-color: #e4f4e8;
+      border-color: var(--green);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      background-color: #ffffff;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.14);
+    }
+
+    .form-field select option {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .form-field.has-error input,
+    .form-field.has-error select,
+    .form-field.has-error textarea {
+      border-color: #c24035;
+      background-color: #fff9f8;
+    }
+
+    .field-error {
+      min-height: 16px;
+      font-size: 0.8rem;
+      color: #b43c32;
+      font-weight: 600;
+    }
+
+    .booking-workspace {
+      display: grid;
+      grid-template-columns: 1.38fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .form-submit-row .button {
+      cursor: pointer;
+    }
+
+    .form-status-banner {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .form-status-banner[hidden] {
+      display: none !important;
+    }
+
+    .form-status-banner.is-error {
+      background: #fff5f4;
+      border: 1px solid #e7bab5;
+      color: #8b2b23;
+    }
+
+    .form-status-banner.is-success {
+      background: #edf7f0;
+      border: 1px solid #b8dcbf;
+      color: #1a472e;
+    }
+
+    .form-status-banner h4 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-status-banner p {
+      margin: 0 0 8px;
+      color: inherit;
+    }
+
+    .form-status-banner p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Live Summary Card */
+    .booking-summary-card {
+      position: sticky;
+      top: 100px;
+      background: #fafcf7;
+      border-color: #d6e4d2;
+    }
+
+    .summary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .summary-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .summary-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .summary-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .summary-value.is-placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .summary-footnote {
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px dashed #c8d9c5;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .summary-footnote i {
+      color: var(--green);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       8. HOW IT WORKS STEP CARDS (Left-aligned grid, badge left, content centered)
+       ========================================================================== */
+    .steps-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .how-step-card {
+      background: #ffffff;
+      padding: 30px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .how-step-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      background: #eaf2e9;
+      border: 1px solid #cce5d4;
+      border-radius: 9999px;
+      color: var(--green);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .how-step-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      font-size: 1.45rem;
+      display: grid;
+      place-items: center;
+      margin: 18px auto 18px;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .how-step-card:hover .how-step-icon {
+      transform: scale(1.06);
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .how-step-card h3 {
+      font-size: 1.26rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .how-step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       9. BOOKING SAFETY & IMPORTANT INFO (Centered Vertical Cards)
+       ========================================================================== */
+    .safety-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .safety-tip-card {
+      background: #ffffff;
+      padding: 28px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .safety-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #eaf2e9;
+      border: 1px solid #d5e5d4;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-bottom: 18px;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .safety-tip-card:hover .safety-icon-box {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+      transform: scale(1.06);
+    }
+
+    .safety-tip-card h3 {
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin: 0 0 10px;
+      line-height: 1.3;
+      letter-spacing: -0.3px;
+    }
+
+    .safety-tip-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       10. FAQ ACCORDION
+       ========================================================================== */
+    .faq-container {
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .faq-item.active {
+      border-color: #b8cfbb;
+      box-shadow: 0 10px 24px rgba(35, 57, 43, 0.08);
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .faq-question i {
+      color: var(--green);
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-answer p {
+      margin: 0;
+      padding: 0 26px 20px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       11. CLOSING CTA BANNER
+       ========================================================================== */
+    main>.cta-band>.cta.section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      max-width: 1160px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      background: #f2e8d9 !important;
+      border: 1px solid #e6d7c3 !important;
+      border-radius: 28px !important;
+      padding: 48px 52px !important;
+      margin: 24px auto 76px !important;
+      box-shadow: 0 10px 30px rgba(70, 50, 20, 0.05);
+    }
+
+    .cta .eyebrow {
+      font-size: 0.76rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 1.6px !important;
+      color: var(--green) !important;
+      text-transform: uppercase !important;
+      margin: 0 0 12px 0 !important;
+      padding: 0 !important;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      display: block !important;
+      text-align: left !important;
+      width: auto !important;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
+      font-weight: 700 !important;
+      color: var(--ink) !important;
+      line-height: 1.2 !important;
+      margin: 0 0 14px 0 !important;
+      text-align: left !important;
+      letter-spacing: -0.5px !important;
+    }
+
+    .cta h2 em {
+      color: var(--green) !important;
+      font-style: normal !important;
+    }
+
+    .cta p {
+      font-size: 0.98rem !important;
+      line-height: 1.7 !important;
+      color: var(--muted) !important;
+      max-width: 600px !important;
+      margin: 0 !important;
+      text-align: left !important;
+    }
+
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .cta .button {
+      white-space: nowrap;
+    }
+
+    .cta .button-light {
+      border-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .cta .button-outline {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* ==========================================================================
+       WALKER PROFILE PREVIEW MODAL
+       ========================================================================== */
+    .profile-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(20, 35, 25, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .profile-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .profile-modal-dialog {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 30, 20, 0.25);
+      position: relative;
+    }
+
+    .profile-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      color: var(--ink);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .profile-modal-close:hover {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .profile-modal-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding-right: 40px;
+    }
+
+    .profile-modal-top img {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid #d5e5d4;
+      flex-shrink: 0;
+    }
+
+    .profile-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .profile-modal-actions .button {
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        flex: none;
+      }
+    }
+
+    @media (max-width: 1024px) {
+
+      .cards-grid-3,
+      .steps-grid-5,
+      .safety-tips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .booking-workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-summary-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-copy>p,
+      .hero-actions,
+      .hero-note {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 360px;
+      }
+
+      .hero-photo {
+        width: 85%;
+        max-width: 460px;
+        height: 330px;
+      }
+
+      main>.cta-band>.cta.section-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 32px !important;
+      }
+
+      .cta-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      main>section.white-bg {
+        padding: 50px 0 56px;
+      }
+
+      .guides-nav-strip {
+        width: calc(100% - 34px);
+        padding: 30px 18px 24px;
+        border-radius: 24px;
+      }
+
+      .quick-nav-badge {
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        letter-spacing: 0.9px;
+      }
+
+      .quick-nav-line {
+        width: 34px;
+      }
+
+      .dog-topics-heading {
+        padding: 34px 18px 28px;
+        border-radius: 24px;
+        margin-bottom: 26px;
+      }
+
+      .corner-wave {
+        width: 165px;
+        height: 105px;
+      }
+
+      .paw-left-1 {
+        left: 26px;
+        top: 22px;
+        font-size: 32px;
+      }
+
+      .paw-left-2 {
+        left: 14px;
+        bottom: 14px;
+        font-size: 22px;
+      }
+
+      .paw-right-1 {
+        right: 22px;
+        top: 22px;
+        font-size: 32px;
+      }
+
+      .paw-right-2 {
+        right: 26px;
+        bottom: 14px;
+        font-size: 22px;
+      }
+
+      .guides-nav-search-wrap {
+        margin-bottom: 20px;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+        min-height: 46px;
+      }
+
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        height: 50px;
+        padding: 4px 14px 4px 4px;
+      }
+
+      .guide-nav-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+
+      .guide-nav-label {
+        font-size: 0.88rem;
+      }
+
+      .cards-grid-3,
+      .steps-grid-5,
+      .safety-tips-grid,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .pet-details-card,
+      .booking-form-card,
+      .booking-summary-card {
+        padding: 24px 20px;
+      }
+
+      .faq-question {
+        padding: 18px 20px;
+        font-size: 0.98rem;
+      }
+
+      .faq-answer p {
+        padding: 0 20px 18px;
+      }
+
+      main>.cta-band>.cta.section-wrap {
+        width: calc(100% - 34px);
+        padding: 32px 20px !important;
+        margin-bottom: 65px !important;
+      }
+
+      .cta-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .cta-actions .button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-wrap {
+        width: calc(100% - 34px);
+      }
+
+      .guides-nav-strip {
+        padding: 24px 14px 20px;
+        border-radius: 20px;
+      }
+
+      .dog-topics-heading h2 {
+        font-size: clamp(1.38rem, 5.2vw, 1.8rem);
+        gap: 8px;
+      }
+
+      .heading-burst {
+        display: none;
+      }
+
+      .guides-nav-search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .guides-nav-reset-btn {
+        width: 100%;
+      }
+
+      .guides-nav-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        height: 52px;
+        padding: 5px 16px 5px 5px;
+      }
+
+      .hero-photo {
+        height: 290px;
+        width: 88%;
+      }
+
+      .floating-card {
+        padding: 9px 13px;
+      }
+
+      .floating-card b {
+        font-size: 0.78rem;
+      }
+
+      .floating-card small {
+        font-size: 0.66rem;
+      }
+
+      .card-top {
+        top: 20px;
+        right: 0;
+      }
+
+      .card-bottom {
+        bottom: 20px;
+        left: 0;
+      }
+
+      .walker-card-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+
+      .hero-actions,
+      .form-submit-row,
+      .profile-modal-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .button,
+      .form-submit-row .button,
+      .profile-modal-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-<body></body>
+
+<body>
+  <!-- Header injected dynamically by main.js -->
+  <div id="header"></div>
+
+  <main>
+
+    <!-- 1. MAIN HERO SECTION -->
+    <section class="hero section-wrap" id="booking-hero">
+      <div class="hero-copy">
+        <div class="booking-badge-strip">
+          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+          PetSathi Services &bull; Service Booking Preview
+        </div>
+
+        <h1>Book a Walk, <em>Make a Tail Wag!</em></h1>
+
+        <p>
+          Arrange a comfortable walking session tailored to your companion's pace and daily routine. Choose a walking
+          service category, explore demonstration walker profiles, enter your pet's requirements, and prepare your
+          booking request with a live summary.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button" href="#booking-form-section" id="hero-book-service">
+            Book a Service <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="#choose-walker" id="hero-explore-walkers">
+            Explore Walkers
+          </a>
+        </div>
+
+        <div class="hero-note">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          Interactive booking request preview with safety notes and live summary.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1000&q=85"
+          alt="Cheerful dog enjoying a structured outdoor walk on a bright day" class="hero-photo" loading="eager" />
+
+        <div class="floating-card card-top" aria-hidden="true">
+          <i class="fa-solid fa-clock floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span>
+            <b>Flexible Routines</b>
+            <small>Morning, evening &amp; daily slots</small>
+          </span>
+        </div>
+
+        <div class="floating-card card-bottom" aria-hidden="true">
+          <i class="fa-solid fa-clipboard-check floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <span>
+            <b>Live Summary</b>
+            <small>Pet needs &amp; schedule synced</small>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUICK NAVIGATION SECTION (Matches index.html Quick Navigation Strip) -->
+    <div class="guides-nav-strip" id="quick-navigation" role="region" aria-label="Quick Navigation">
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+      </div>
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
+
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
+          </div>
+          <span class="quick-nav-line"></span>
+        </div>
+        <h2 class="quick-nav-title">
+          Navigate Your <span>Walking Booking</span>
+        </h2>
+      </div>
+
+      <div class="guides-nav-search-wrap">
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input type="text" id="bookingSearchInput" class="guides-nav-search-input"
+              placeholder="Search walking services, sample walkers, safety notes, or FAQs..."
+              aria-label="Search booking options and help" />
+            <button type="button" id="clearBookingSearchBtn" class="guides-nav-clear-btn"
+              aria-label="Clear search input">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button type="button" id="resetBookingFilterBtn" class="guides-nav-reset-btn"
+            aria-label="Reset search and filters">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="bookingSearchFeedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <nav class="guides-nav-grid" aria-label="Booking page sections">
+        <a href="#available-services" class="guide-nav-item active">
+          <span class="guide-nav-icon"><i class="fa-solid fa-person-walking" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Available Services</span>
+        </a>
+
+        <a href="#choose-walker" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-id-badge" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Choose a Walker</span>
+        </a>
+
+        <a href="#pet-details" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Details</span>
+        </a>
+
+        <a href="#booking-form-section" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Booking Form</span>
+        </a>
+
+        <a href="#how-it-works" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">How It Works</span>
+        </a>
+
+        <a href="#booking-faq" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">FAQs</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="booking-empty-search" id="bookingEmptySearch" hidden>
+      <h3>No matching booking options found</h3>
+      <p>Try searching "puppy", "Riya", "morning", "date", or reset filters to view all booking sections.</p>
+      <button type="button" class="button" id="bookingEmptyResetBtn">Reset Filters</button>
+    </div>
+
+    <!-- 3. AVAILABLE SERVICES SECTION -->
+    <section class="white-bg" id="available-services" aria-labelledby="services-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-person-walking" aria-hidden="true"></i>
+              Sample Service Options
+            </span>
+            <h2 id="services-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Available Walking <span>Services</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Select a sample walking routine below to pre-fill the booking form and summary according to your pet's
+              schedule and energy level.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="booking-service-card service-card" data-search-item data-service-name="Daily Dog Walking"
+            data-duration="45 Minutes (Active Walk)">
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-calendar-day"></i></div>
+            </div>
+            <h3>Daily Dog Walking</h3>
+            <p>Reliable weekday or weekend strolls designed to keep active dogs healthy, stimulated, and comfortable on
+              a
+              predictable everyday schedule.</p>
+            <div class="service-meta">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Suggested Duration: 45 mins</span>
+            </div>
+            <button type="button" class="button button-outline service-select-btn"
+              data-select-service="Daily Dog Walking">
+              Select Service
+            </button>
+          </article>
+
+          <article class="booking-service-card service-card" data-search-item data-service-name="Morning Walks"
+            data-duration="30 Minutes (Standard Walk)">
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-sun"></i></div>
+            </div>
+            <h3>Morning Walks</h3>
+            <p>Refreshing early outings during cooler morning hours to help your dog start the day calmly with outdoor
+              sniffs and bathroom breaks.</p>
+            <div class="service-meta">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Suggested Duration: 30–45 mins</span>
+            </div>
+            <button type="button" class="button button-outline service-select-btn" data-select-service="Morning Walks">
+              Select Service
+            </button>
+          </article>
+
+          <article class="booking-service-card service-card" data-search-item data-service-name="Evening Walks"
+            data-duration="30 Minutes (Standard Walk)">
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-moon"></i></div>
+            </div>
+            <h3>Evening Walks</h3>
+            <p>Relaxed late-afternoon or sunset walks that gently burn off leftover energy and encourage settled evening
+              rest indoors.</p>
+            <div class="service-meta">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Suggested Duration: 30–45 mins</span>
+            </div>
+            <button type="button" class="button button-outline service-select-btn" data-select-service="Evening Walks">
+              Select Service
+            </button>
+          </article>
+
+          <article class="booking-service-card service-card" data-search-item data-service-name="Puppy Walking"
+            data-duration="20 Minutes (Gentle / Puppy / Senior)">
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-bone"></i></div>
+            </div>
+            <h3>Puppy Walking</h3>
+            <p>Short, unhurried outings built around developing joints, gentle confidence building, and positive leash
+              habits for young dogs.</p>
+            <div class="service-meta">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Suggested Duration: 20–30 mins</span>
+            </div>
+            <button type="button" class="button button-outline service-select-btn" data-select-service="Puppy Walking">
+              Select Service
+            </button>
+          </article>
+
+          <article class="booking-service-card service-card" data-search-item data-service-name="Senior Dog Walking"
+            data-duration="20 Minutes (Gentle / Puppy / Senior)">
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-shield-dog"></i></div>
+            </div>
+            <h3>Senior Dog Walking</h3>
+            <p>Low-impact, shaded walks tailored to older companions' joints, slower pacing preferences, and frequent
+              hydration pauses.</p>
+            <div class="service-meta">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Suggested Duration: 20–30 mins</span>
+            </div>
+            <button type="button" class="button button-outline service-select-btn"
+              data-select-service="Senior Dog Walking">
+              Select Service
+            </button>
+          </article>
+
+          <article class="booking-service-card service-card" data-search-item
+            data-service-name="Personalized Walking Sessions" data-duration="60 Minutes (Extended Session)">
+            <div class="service-card-top">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-sliders"></i></div>
+            </div>
+            <h3>Personalized Walking Sessions</h3>
+            <p>Custom walking durations, quieter neighborhood paths, and attentive care notes shaped around individual
+              temperament and needs.</p>
+            <div class="service-meta">
+              <i class="fa-regular fa-clock" aria-hidden="true"></i>
+              <span>Suggested Duration: 30–60 mins</span>
+            </div>
+            <button type="button" class="button button-outline service-select-btn"
+              data-select-service="Personalized Walking Sessions">
+              Select Service
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHOOSE A WALKER SECTION -->
+    <section class="white-bg" id="choose-walker" aria-labelledby="walker-choice-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+              Sample Caregivers
+            </span>
+            <h2 id="walker-choice-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Choose a <span>Walker</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Preview PetSathi's sample walker profiles and select a walker to reflect your choice directly inside the
+              booking form and live summary.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid-3">
+          <!-- Walker 1 -->
+          <article class="walker-profile-card importance-card" data-search-item data-walker-name="Riya K. (Demo)">
+            <div class="walker-media">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85"
+                alt="Portrait photo representing walker Riya K." loading="eager" />
+            </div>
+            <div class="walker-body">
+              <div class="walker-title-row">
+                <h3>Riya K.</h3>
+              </div>
+              <div class="walker-location">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Kothrud, Pune</span>
+              </div>
+              <div class="walker-rating-row">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>4.9 / 5.0</span>
+              </div>
+              <ul class="walker-details-list">
+                <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> 4+ years
+                    neighborhood pet care</span></li>
+                <li><i class="fa-solid fa-person-walking" aria-hidden="true"></i><span><strong>Services:</strong> Daily
+                    Dog Walking, Morning Walks, Evening Walks</span></li>
+                <li><i class="fa-solid fa-paw" aria-hidden="true"></i><span><strong>Preferred Sizes:</strong> Small
+                    &amp; Medium dogs</span></li>
+              </ul>
+              <div class="walker-card-actions">
+                <button type="button" class="button walker-select-btn" data-select-walker="Riya K. (Demo)">
+                  Select Walker
+                </button>
+                <button type="button" class="button button-outline walker-view-btn" data-view-walker="riya">
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Walker 2 -->
+          <article class="walker-profile-card importance-card" data-search-item data-walker-name="Sahil P. (Demo)">
+            <div class="walker-media">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85"
+                alt="Portrait photo representing walker Sahil P." loading="eager" />
+            </div>
+            <div class="walker-body">
+              <div class="walker-title-row">
+                <h3>Sahil P.</h3>
+              </div>
+              <div class="walker-location">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Baner, Pune</span>
+              </div>
+              <div class="walker-rating-row">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>4.8 / 5.0</span>
+              </div>
+              <ul class="walker-details-list">
+                <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> 3+ years
+                    active dog handling</span></li>
+                <li><i class="fa-solid fa-person-walking" aria-hidden="true"></i><span><strong>Services:</strong>
+                    Morning Walks, Daily Dog Walking, Personalized Sessions</span></li>
+                <li><i class="fa-solid fa-paw" aria-hidden="true"></i><span><strong>Preferred Sizes:</strong> Medium
+                    &amp; Large dogs</span></li>
+              </ul>
+              <div class="walker-card-actions">
+                <button type="button" class="button walker-select-btn" data-select-walker="Sahil P. (Demo)">
+                  Select Walker
+                </button>
+                <button type="button" class="button button-outline walker-view-btn" data-view-walker="sahil">
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Walker 3 -->
+          <article class="walker-profile-card importance-card" data-search-item data-walker-name="Aditi M. (Demo)">
+            <div class="walker-media">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+                alt="Portrait photo representing walker Aditi M." loading="eager" />
+            </div>
+            <div class="walker-body">
+              <div class="walker-title-row">
+                <h3>Aditi M.</h3>
+              </div>
+              <div class="walker-location">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Viman Nagar, Pune</span>
+              </div>
+              <div class="walker-rating-row">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span>4.9 / 5.0</span>
+              </div>
+              <ul class="walker-details-list">
+                <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> 5+ years
+                    puppy &amp; senior care</span></li>
+                <li><i class="fa-solid fa-person-walking" aria-hidden="true"></i><span><strong>Services:</strong> Puppy
+                    Walking, Senior Dog Walking, Evening Walks</span></li>
+                <li><i class="fa-solid fa-paw" aria-hidden="true"></i><span><strong>Preferred Sizes:</strong> Small,
+                    Puppy &amp; Senior dogs</span></li>
+              </ul>
+              <div class="walker-card-actions">
+                <button type="button" class="button walker-select-btn" data-select-walker="Aditi M. (Demo)">
+                  Select Walker
+                </button>
+                <button type="button" class="button button-outline walker-view-btn" data-view-walker="aditi">
+                  View Profile
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PET DETAILS FORM SECTION -->
+    <section class="white-bg" id="pet-details" aria-labelledby="pet-details-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              Companion Details
+            </span>
+            <h2 id="pet-details-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Enter Your Pet's <span>Details</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Share your companion's breed, age, size, and handling notes. Your pet's name and requirements sync
+              directly
+              into the booking request and summary below.
+            </p>
+          </div>
+        </div>
+
+        <div class="pet-details-card">
+          <div class="form-card-head">
+            <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-dog"></i></div>
+            <div>
+              <h3>Pet Profile &amp; Care Notes</h3>
+              <p>Fields marked <span class="req-star">*</span> carry directly into your booking request.</p>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="petName">Pet Name <span class="req-star">*</span></label>
+              <input type="text" id="petName" name="petName" placeholder="e.g. Max, Bruno, or Luna" maxlength="50" />
+              <small class="field-error" id="err-petName"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="petType">Pet Type <span class="req-star">*</span></label>
+              <select id="petType" name="petType">
+                <option value="Dog">Dog</option>
+                <option value="Cat (Leash/Harness Trained)">Cat (Leash/Harness Trained)</option>
+                <option value="Rabbit (Supervised Outdoor Play)">Rabbit (Supervised Outdoor Play)</option>
+                <option value="Other Companion Pet">Other Companion Pet</option>
+              </select>
+              <small class="field-error" id="err-petType"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="petBreed">Breed <span class="req-star">*</span></label>
+              <input type="text" id="petBreed" name="petBreed" placeholder="e.g. Golden Retriever, Indie, Beagle"
+                maxlength="60" />
+              <small class="field-error" id="err-petBreed"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="petAge">Age <span class="req-star">*</span></label>
+              <input type="text" id="petAge" name="petAge" placeholder="e.g. 2 years or 6 months" maxlength="40" />
+              <small class="field-error" id="err-petAge"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="petSize">Pet Size <span class="req-star">*</span></label>
+              <select id="petSize" name="petSize">
+                <option value="Small (Up to 10 kg)">Small (Up to 10 kg)</option>
+                <option value="Medium (10–25 kg)" selected>Medium (10–25 kg)</option>
+                <option value="Large (25–40 kg)">Large (25–40 kg)</option>
+                <option value="Extra Large (40+ kg)">Extra Large (40+ kg)</option>
+              </select>
+              <small class="field-error" id="err-petSize"></small>
+            </div>
+
+            <div class="form-field">
+              <label for="petGender">Gender <span class="opt-tag">(Optional)</span></label>
+              <select id="petGender" name="petGender">
+                <option value="">Prefer not to say</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <small class="field-error" id="err-petGender"></small>
+            </div>
+
+            <div class="form-field full-span">
+              <label for="petSpecialReq">Special Requirements <span class="opt-tag">(Optional)</span></label>
+              <textarea id="petSpecialReq" name="petSpecialReq" rows="3" maxlength="400"
+                placeholder="Allergies, no-treat rules, paw sensitivity, hydration pauses, or shaded route needs..."></textarea>
+            </div>
+
+            <div class="form-field full-span">
+              <label for="petBehaviour">Behaviour &amp; Handling Instructions <span
+                  class="opt-tag">(Optional)</span></label>
+              <textarea id="petBehaviour" name="petBehaviour" rows="3" maxlength="400"
+                placeholder="How your pet responds around other dogs, vehicles, strangers, or harness clips..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. BOOKING FORM & LIVE BOOKING SUMMARY SECTION -->
+    <section class="white-bg" id="booking-form-section" aria-labelledby="booking-form-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+              Booking Schedule
+            </span>
+            <h2 id="booking-form-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Complete Your <span>Booking Request</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Fill out your contact info and preferred walk timing while reviewing every detail dynamically in your
+              Booking Summary.
+            </p>
+          </div>
+        </div>
+
+        <div class="booking-workspace">
+          <!-- Booking Request Form -->
+          <div class="booking-form-card">
+            <div class="form-card-head">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-file-signature"></i></div>
+              <div>
+                <h3>Walk Booking Form</h3>
+                <p>Interactive validation &amp; preview submission (no live payment or server dispatch).</p>
+              </div>
+            </div>
+
+            <form id="booking-form" novalidate>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="ownerName">Owner's Full Name <span class="req-star">*</span></label>
+                  <input type="text" id="ownerName" name="ownerName" autocomplete="name" placeholder="e.g. Aarav Sharma"
+                    maxlength="70" required />
+                  <small class="field-error" id="err-ownerName"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="ownerEmail">Email Address <span class="req-star">*</span></label>
+                  <input type="email" id="ownerEmail" name="ownerEmail" autocomplete="email"
+                    placeholder="you@example.com" maxlength="90" required />
+                  <small class="field-error" id="err-ownerEmail"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="ownerPhone">Mobile Number <span class="req-star">*</span></label>
+                  <input type="tel" id="ownerPhone" name="ownerPhone" autocomplete="tel"
+                    placeholder="e.g. +91 98765 43210" maxlength="20" required />
+                  <small class="field-error" id="err-ownerPhone"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="bookingPetName">Pet Name <span class="req-star">*</span></label>
+                  <input type="text" id="bookingPetName" name="bookingPetName" placeholder="Synced from Pet Details"
+                    maxlength="50" required />
+                  <small class="field-error" id="err-bookingPetName"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="serviceSelect">Select Service <span class="req-star">*</span></label>
+                  <select id="serviceSelect" name="serviceSelect" required>
+                    <option value="">Choose a walking service...</option>
+                    <option value="Daily Dog Walking">Daily Dog Walking</option>
+                    <option value="Morning Walks">Morning Walks</option>
+                    <option value="Evening Walks">Evening Walks</option>
+                    <option value="Puppy Walking">Puppy Walking</option>
+                    <option value="Senior Dog Walking">Senior Dog Walking</option>
+                    <option value="Personalized Walking Sessions">Personalized Walking Sessions</option>
+                  </select>
+                  <small class="field-error" id="err-serviceSelect"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="walkerSelect">Select Walker <span class="req-star">*</span></label>
+                  <select id="walkerSelect" name="walkerSelect" required>
+                    <option value="">Choose a walker...</option>
+                    <option value="Riya K. (Demo)">Riya K. — Kothrud, Pune</option>
+                    <option value="Sahil P. (Demo)">Sahil P. — Baner, Pune</option>
+                    <option value="Aditi M. (Demo)">Aditi M. — Viman Nagar, Pune</option>
+                  </select>
+                  <small class="field-error" id="err-walkerSelect"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="bookingDate">Booking Date <span class="req-star">*</span></label>
+                  <input type="date" id="bookingDate" name="bookingDate" required />
+                  <small class="field-error" id="err-bookingDate"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="bookingTime">Preferred Time <span class="req-star">*</span></label>
+                  <select id="bookingTime" name="bookingTime" required>
+                    <option value="">Select preferred slot...</option>
+                    <option value="Morning (6:30 AM – 8:30 AM)">Morning (6:30 AM – 8:30 AM)</option>
+                    <option value="Mid-Morning (9:00 AM – 11:00 AM)">Mid-Morning (9:00 AM – 11:00 AM)</option>
+                    <option value="Afternoon (4:00 PM – 5:30 PM)">Afternoon (4:00 PM – 5:30 PM)</option>
+                    <option value="Evening (6:00 PM – 8:00 PM)">Evening (6:00 PM – 8:00 PM)</option>
+                  </select>
+                  <small class="field-error" id="err-bookingTime"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="bookingDuration">Walking Duration <span class="req-star">*</span></label>
+                  <select id="bookingDuration" name="bookingDuration" required>
+                    <option value="">Select duration...</option>
+                    <option value="20 Minutes (Gentle / Puppy / Senior)">20 Minutes (Gentle / Puppy / Senior)</option>
+                    <option value="30 Minutes (Standard Walk)">30 Minutes (Standard Walk)</option>
+                    <option value="45 Minutes (Active Walk)">45 Minutes (Active Walk)</option>
+                    <option value="60 Minutes (Extended Session)">60 Minutes (Extended Session)</option>
+                  </select>
+                  <small class="field-error" id="err-bookingDuration"></small>
+                </div>
+
+                <div class="form-field">
+                  <label for="pickupLocation">Pickup Location <span class="req-star">*</span></label>
+                  <input type="text" id="pickupLocation" name="pickupLocation"
+                    placeholder="e.g. Gate 2, Maple Apartments, Kothrud" maxlength="120" required />
+                  <small class="field-error" id="err-pickupLocation"></small>
+                </div>
+
+                <div class="form-field full-span">
+                  <label for="additionalInstructions">Additional Instructions <span
+                      class="opt-tag">(Optional)</span></label>
+                  <textarea id="additionalInstructions" name="additionalInstructions" rows="3" maxlength="500"
+                    placeholder="Any gate instructions, leash location, emergency contact details, or walking preferences..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="button" id="submitBookingBtn">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                  Submit Booking Request
+                </button>
+                <button type="button" class="button button-outline" id="resetBookingFormBtn">
+                  Reset Form
+                </button>
+              </div>
+
+              <div id="bookingFormStatus" class="form-status-banner" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+
+          <!-- 7. LIVE BOOKING SUMMARY -->
+          <aside class="booking-summary-card" id="booking-summary" aria-labelledby="summary-title">
+            <div class="form-card-head">
+              <div class="card-icon-badge" aria-hidden="true"><i class="fa-solid fa-receipt"></i></div>
+              <div>
+                <h3 id="summary-title">Booking Summary</h3>
+                <p>Updates live as you select options.</p>
+              </div>
+            </div>
+
+            <ul class="summary-list">
+              <li>
+                <span class="summary-label">Selected Service</span>
+                <span class="summary-value is-placeholder" id="sum-service">Not selected yet</span>
+              </li>
+              <li>
+                <span class="summary-label">Selected Walker</span>
+                <span class="summary-value is-placeholder" id="sum-walker">Not selected yet</span>
+              </li>
+              <li>
+                <span class="summary-label">Pet Name</span>
+                <span class="summary-value is-placeholder" id="sum-pet">Not entered yet</span>
+              </li>
+              <li>
+                <span class="summary-label">Booking Date</span>
+                <span class="summary-value is-placeholder" id="sum-date">Not chosen yet</span>
+              </li>
+              <li>
+                <span class="summary-label">Preferred Time</span>
+                <span class="summary-value is-placeholder" id="sum-time">Not chosen yet</span>
+              </li>
+              <li>
+                <span class="summary-label">Walking Duration</span>
+                <span class="summary-value is-placeholder" id="sum-duration">Not chosen yet</span>
+              </li>
+              <li>
+                <span class="summary-label">Pickup Location</span>
+                <span class="summary-value is-placeholder" id="sum-location">Not entered yet</span>
+              </li>
+            </ul>
+
+            <div class="summary-footnote">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <span>No prices or live payment totals are displayed because checkout and live booking dispatch are not
+                active on this demonstration page.</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. HOW IT WORKS SECTION -->
+    <section class="white-bg" id="how-it-works" aria-labelledby="how-works-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-route" aria-hidden="true"></i>
+              Step-by-Step Process
+            </span>
+            <h2 id="how-works-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              How Booking <span>Works</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Five straightforward steps to prepare a safe, well-matched walking request for your companion.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-grid-5">
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 01</span>
+            <div class="how-step-icon" aria-hidden="true"><i class="fa-solid fa-list-ul"></i></div>
+            <h3>Choose a Service</h3>
+            <p>Select the walking service category that matches your dog's age, stamina, and daily routine.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 02</span>
+            <div class="how-step-icon" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+            <h3>Select a Walker</h3>
+            <p>Explore demonstration walker profiles, preferred pet sizes, and experience areas to choose a match.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 03</span>
+            <div class="how-step-icon" aria-hidden="true"><i class="fa-solid fa-paw"></i></div>
+            <h3>Add Pet Details</h3>
+            <p>Enter your pet's name, breed, size, special care notes, and behaviour instructions for calm handling.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 04</span>
+            <div class="how-step-icon" aria-hidden="true"><i class="fa-solid fa-calendar-days"></i></div>
+            <h3>Schedule a Walk</h3>
+            <p>Pick your preferred date, walking time slot, duration, and clear pickup location in the booking form.</p>
+          </article>
+
+          <article class="how-step-card step-card" data-search-item>
+            <span class="how-step-badge">Step 05</span>
+            <div class="how-step-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h3>Submit Booking Request</h3>
+            <p>Review everything inside the live Booking Summary and submit your request preview with instant
+              validation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. BOOKING SAFETY & IMPORTANT INFORMATION -->
+    <section class="white-bg" id="booking-safety" aria-labelledby="booking-safety-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              Before Your Walk
+            </span>
+            <h2 id="booking-safety-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Booking Safety &amp; <span>Important Notes</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Essential checklists every pet owner should prepare prior to arranging an outdoor walk.
+            </p>
+          </div>
+        </div>
+
+        <div class="safety-tips-grid">
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></div>
+            <h3>Provide Accurate Pet Info</h3>
+            <p>Share truthful details about breed, age, weight, vaccination status, and mobility needs before every
+              session.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></div>
+            <h3>Mention Handling Needs</h3>
+            <p>Highlight shyness, leash pulling, sensitivity around traffic or other dogs, and dietary treat rules.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true"><i class="fa-solid fa-phone-volume"></i></div>
+            <h3>Share Emergency Contacts</h3>
+            <p>Keep an active mobile number and backup family or veterinarian contact accessible throughout the walk.
+            </p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true"><i class="fa-solid fa-house-circle-check"></i></div>
+            <h3>Confirm Pickup Arrangements</h3>
+            <p>Verify apartment gate codes, handover timing, key/intercom steps, and drop-off instructions clearly.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true"><i class="fa-solid fa-route"></i></div>
+            <h3>Discuss Walking Preferences</h3>
+            <p>Agree ahead of time on shaded neighborhood paths, bathroom break habits, and hydration stops.</p>
+          </article>
+
+          <article class="safety-tip-card importance-card" data-search-item>
+            <div class="safety-icon-box" aria-hidden="true"><i class="fa-solid fa-link"></i></div>
+            <h3>Verify Collar or Harness</h3>
+            <p>Check buckles, D-rings, leash clasps, and updated pet ID tags so gear stays snug and secure outdoors.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FREQUENTLY ASKED QUESTIONS SECTION -->
+    <section class="white-bg" id="booking-faq" aria-labelledby="booking-faq-title">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
+              Help &amp; Questions
+            </span>
+            <h2 id="booking-faq-title">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Booking <span>FAQs</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              Answers to common questions about selecting services, demonstration walker profiles, pet details, and
+              submitting requests.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-item active">
+            <button class="faq-question" aria-expanded="true" type="button">
+              <span>How can I book a pet walking service?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Choose a walking service category and sample walker above, fill in your pet's details, select a future
+                date, time, duration, and pickup address in the Booking Form, and click "Submit Booking Request" to
+                preview your validated summary.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>Can I choose my preferred walker?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Clicking "Select Walker" on any profile card—or picking a walker from the dropdown inside the
+                Booking Form—immediately updates both your form selection and the Booking Summary.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>Can I change my booking date?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Before submitting, you can freely change the date, time slot, duration, or walker at any time; past
+                dates are disabled automatically so only today or upcoming dates can be picked.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>What details are required about my pet?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Pet Name, Pet Type, Breed, Age, and Pet Size help ensure a well-suited routine. You can also include
+                optional gender notes, health requirements, and leash-handling instructions.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>Can I add special instructions?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! Use the Special Requirements and Behaviour &amp; Handling fields in Pet Details as well as the
+                Additional Instructions box inside the Booking Form to note gate access, triggers, or treat rules.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>How will I know whether my booking request was submitted?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Once all required fields pass validation, an inline confirmation banner appears right beneath the form
+                displaying your request preview reference. Because live server booking is not enabled yet, requests are
+                verified locally in the browser rather than saved to a live backend.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false" type="button">
+              <span>Are the displayed walkers actual service providers?</span>
+              <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              <p>No. Riya K., Sahil P., and Aditi M. are demonstration placeholder profiles used to showcase how
+                PetSathi
+                displays walker specialties, locations, preferred dog sizes, and sample ratings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. CALL-TO-ACTION SECTION -->
+    <section class="cta-band" aria-label="Arrange Your Walk">
+      <div class="cta section-wrap" id="booking-cta">
+        <div>
+          <div class="eyebrow">PLAN A HAPPIER DAILY WALK</div>
+          <h2>Ready to Arrange Your Pet's <em>Next Walk?</em></h2>
+          <p>
+            Select a walking routine, add your companion's care preferences, and review everything in your live Booking
+            Summary before submitting your request preview.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-light" href="#booking-form-section" id="cta-go-form">
+            Go to Booking Form <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="../walker/index.html" id="cta-walker-dir">
+            Browse Walker Directory
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sample Walker Profile Modal -->
+  <div class="profile-modal-backdrop" id="walkerProfileModal" role="dialog" aria-modal="true"
+    aria-labelledby="modalWalkerName" hidden>
+    <div class="profile-modal-dialog">
+      <button type="button" class="profile-modal-close" id="closeWalkerModalBtn" aria-label="Close walker profile">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="profile-modal-top">
+        <img id="modalWalkerImg" src="" alt="Walker profile photo" />
+        <div>
+          <h3 id="modalWalkerName" style="margin: 0 0 4px;"></h3>
+          <div class="walker-location" id="modalWalkerLoc" style="margin: 0;"></div>
+        </div>
+      </div>
+      <div class="walker-rating-row" id="modalWalkerRating"></div>
+      <p id="modalWalkerBio" style="color: var(--muted); line-height: 1.65; margin: 0 0 14px;"></p>
+      <ul class="walker-details-list" id="modalWalkerSpecs"></ul>
+      <div class="profile-modal-actions">
+        <button type="button" class="button" id="modalSelectWalkerBtn">
+          <i class="fa-solid fa-check" aria-hidden="true"></i> Select This Walker
+        </button>
+        <a class="button button-outline" href="../walker/index.html">Open Walker Directory</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer injected dynamically by main.js -->
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const SAMPLE_WALKERS = {
+        riya: {
+          value: "Riya K. (Demo)",
+          name: "Riya K.",
+          location: "Kothrud, Pune",
+          rating: "4.9 / 5.0",
+          image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85",
+          bio: "Sample caregiver profile focused on calm morning and evening neighborhood strolls, gentle leash guidance, and hydration routines.",
+          experience: "4+ years neighborhood pet care",
+          services: "Daily Dog Walking, Morning Walks, Evening Walks",
+          sizes: "Small & Medium dogs"
+        },
+        sahil: {
+          value: "Sahil P. (Demo)",
+          name: "Sahil P.",
+          location: "Baner, Pune",
+          rating: "4.8 / 5.0",
+          image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85",
+          bio: "Sample caregiver profile suited for energetic medium and large breeds needing steady exercise pacing and structured daily activity.",
+          experience: "3+ years active dog handling",
+          services: "Morning Walks, Daily Dog Walking, Personalized Walking Sessions",
+          sizes: "Medium & Large dogs"
+        },
+        aditi: {
+          value: "Aditi M. (Demo)",
+          name: "Aditi M.",
+          location: "Viman Nagar, Pune",
+          rating: "4.9 / 5.0",
+          image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85",
+          bio: "Sample caregiver profile highlighting patient, low-impact routines for puppies learning leash confidence and senior dogs needing shaded rest.",
+          experience: "5+ years puppy & senior care",
+          services: "Puppy Walking, Senior Dog Walking, Evening Walks",
+          sizes: "Small, Puppy & Senior dogs"
+        }
+      };
+
+      document.addEventListener("DOMContentLoaded", () => {
+        // Elements
+        const serviceCards = Array.from(document.querySelectorAll(".booking-service-card"));
+        const serviceBtns = Array.from(document.querySelectorAll("[data-select-service]"));
+        const walkerCards = Array.from(document.querySelectorAll(".walker-profile-card"));
+        const walkerSelectBtns = Array.from(document.querySelectorAll("[data-select-walker]"));
+        const walkerViewBtns = Array.from(document.querySelectorAll("[data-view-walker]"));
+
+        const petNameInput = document.getElementById("petName");
+        const petBreedInput = document.getElementById("petBreed");
+        const petAgeInput = document.getElementById("petAge");
+        const petTypeSelect = document.getElementById("petType");
+        const petSizeSelect = document.getElementById("petSize");
+        const petSpecialReq = document.getElementById("petSpecialReq");
+        const petBehaviour = document.getElementById("petBehaviour");
+
+        const bookingForm = document.getElementById("booking-form");
+        const ownerNameInput = document.getElementById("ownerName");
+        const ownerEmailInput = document.getElementById("ownerEmail");
+        const ownerPhoneInput = document.getElementById("ownerPhone");
+        const bookingPetNameInput = document.getElementById("bookingPetName");
+        const serviceSelect = document.getElementById("serviceSelect");
+        const walkerSelect = document.getElementById("walkerSelect");
+        const bookingDateInput = document.getElementById("bookingDate");
+        const bookingTimeSelect = document.getElementById("bookingTime");
+        const bookingDurationSelect = document.getElementById("bookingDuration");
+        const pickupLocationInput = document.getElementById("pickupLocation");
+        const additionalInstructions = document.getElementById("additionalInstructions");
+        const resetBookingFormBtn = document.getElementById("resetBookingFormBtn");
+        const formStatus = document.getElementById("bookingFormStatus");
+
+        // Quick Nav Search & Filter elements
+        const searchInput = document.getElementById("bookingSearchInput");
+        const clearSearchBtn = document.getElementById("clearBookingSearchBtn");
+        const resetFilterBtn = document.getElementById("resetBookingFilterBtn");
+        const emptyResetBtn = document.getElementById("bookingEmptyResetBtn");
+        const searchFeedback = document.getElementById("bookingSearchFeedback");
+        const emptySearchBox = document.getElementById("bookingEmptySearch");
+        const searchableSections = Array.from(
+          document.querySelectorAll(
+            "#available-services, #choose-walker, #how-it-works, #booking-safety, #booking-faq"
+          )
+        );
+        const navItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+
+        // Modal elements
+        const walkerModal = document.getElementById("walkerProfileModal");
+        const closeWalkerModalBtn = document.getElementById("closeWalkerModalBtn");
+        const modalSelectWalkerBtn = document.getElementById("modalSelectWalkerBtn");
+        let activeModalWalkerValue = "";
+
+        // Set minimum booking date = today (local calendar YYYY-MM-DD)
+        const getTodayLocalISO = () => {
+          const d = new Date();
+          const year = d.getFullYear();
+          const month = String(d.getMonth() + 1).padStart(2, "0");
+          const day = String(d.getDate()).padStart(2, "0");
+          return `${year}-${month}-${day}`;
+        };
+        const todayISO = getTodayLocalISO();
+        if (bookingDateInput) {
+          bookingDateInput.min = todayISO;
+        }
+
+        // Helper: update summary field formatting
+        const setSummaryText = (id, value, placeholder) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const clean = (value || "").trim();
+          if (clean) {
+            el.textContent = clean;
+            el.classList.remove("is-placeholder");
+          } else {
+            el.textContent = placeholder;
+            el.classList.add("is-placeholder");
+          }
+        };
+
+        const formatDateReadable = (iso) => {
+          if (!iso) return "";
+          const parts = iso.split("-");
+          if (parts.length !== 3) return iso;
+          const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          if (Number.isNaN(dt.getTime())) return iso;
+          return dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+        };
+
+        const updateSummary = () => {
+          setSummaryText("sum-service", serviceSelect?.value, "Not selected yet");
+          setSummaryText("sum-walker", walkerSelect?.value, "Not selected yet");
+
+          const petNameVal = (bookingPetNameInput?.value || petNameInput?.value || "").trim();
+          const petExtra = petNameVal && petTypeSelect?.value ? `${petNameVal} (${petTypeSelect.value})` : petNameVal;
+          setSummaryText("sum-pet", petExtra, "Not entered yet");
+
+          setSummaryText("sum-date", formatDateReadable(bookingDateInput?.value), "Not chosen yet");
+          setSummaryText("sum-time", bookingTimeSelect?.value, "Not chosen yet");
+          setSummaryText("sum-duration", bookingDurationSelect?.value, "Not chosen yet");
+          setSummaryText("sum-location", pickupLocationInput?.value, "Not entered yet");
+        };
+
+        // Service card selection sync
+        const syncSelectedServiceCard = (serviceName) => {
+          serviceCards.forEach((card) => {
+            const match = card.dataset.serviceName === serviceName;
+            card.classList.toggle("is-selected", match);
+            const btn = card.querySelector("[data-select-service]");
+            if (btn) {
+              btn.innerHTML = match
+                ? '<i class="fa-solid fa-check" aria-hidden="true"></i> Selected'
+                : "Select Service";
+            }
+          });
+        };
+
+        serviceBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const serviceName = btn.getAttribute("data-select-service") || "";
+            const card = btn.closest(".booking-service-card");
+            if (serviceSelect) {
+              serviceSelect.value = serviceName;
+              clearFieldError(serviceSelect, "err-serviceSelect");
+            }
+            if (bookingDurationSelect && card?.dataset.duration && !bookingDurationSelect.value) {
+              bookingDurationSelect.value = card.dataset.duration;
+              clearFieldError(bookingDurationSelect, "err-bookingDuration");
+            }
+            syncSelectedServiceCard(serviceName);
+            updateSummary();
+            document.getElementById("booking-form-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        });
+
+        serviceSelect?.addEventListener("change", () => {
+          syncSelectedServiceCard(serviceSelect.value);
+          clearFieldError(serviceSelect, "err-serviceSelect");
+          updateSummary();
+        });
+
+        // Walker card selection sync
+        const syncSelectedWalkerCard = (walkerValue) => {
+          walkerCards.forEach((card) => {
+            const match = card.dataset.walkerName === walkerValue;
+            card.classList.toggle("is-selected", match);
+            const btn = card.querySelector("[data-select-walker]");
+            if (btn) {
+              btn.innerHTML = match
+                ? '<i class="fa-solid fa-check" aria-hidden="true"></i> Selected'
+                : "Select Walker";
+            }
+          });
+        };
+
+        const selectWalkerByValue = (walkerValue, scrollToForm = true) => {
+          if (walkerSelect) {
+            walkerSelect.value = walkerValue;
+            clearFieldError(walkerSelect, "err-walkerSelect");
+          }
+          syncSelectedWalkerCard(walkerValue);
+          updateSummary();
+          if (scrollToForm) {
+            document.getElementById("booking-form-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        };
+
+        walkerSelectBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectWalkerByValue(btn.getAttribute("data-select-walker") || "");
+          });
+        });
+
+        walkerSelect?.addEventListener("change", () => {
+          syncSelectedWalkerCard(walkerSelect.value);
+          clearFieldError(walkerSelect, "err-walkerSelect");
+          updateSummary();
+        });
+
+        // Two-way Pet Name sync between #pet-details and #booking-form
+        petNameInput?.addEventListener("input", () => {
+          if (bookingPetNameInput) {
+            bookingPetNameInput.value = petNameInput.value;
+            clearFieldError(bookingPetNameInput, "err-bookingPetName");
+          }
+          clearFieldError(petNameInput, "err-petName");
+          updateSummary();
+        });
+
+        bookingPetNameInput?.addEventListener("input", () => {
+          if (petNameInput) {
+            petNameInput.value = bookingPetNameInput.value;
+            clearFieldError(petNameInput, "err-petName");
+          }
+          clearFieldError(bookingPetNameInput, "err-bookingPetName");
+          updateSummary();
+        });
+
+        // Live sync other fields into summary
+        [petTypeSelect, bookingDateInput, bookingTimeSelect, bookingDurationSelect, pickupLocationInput].forEach(
+          (el) => {
+            el?.addEventListener("input", updateSummary);
+            el?.addEventListener("change", updateSummary);
+          }
+        );
+
+        // Validation helpers
+        const setFieldError = (inputEl, errorId, message) => {
+          const errEl = document.getElementById(errorId);
+          const wrap = inputEl?.closest(".form-field");
+          if (wrap) wrap.classList.add("has-error");
+          if (errEl) errEl.textContent = message;
+        };
+
+        const clearFieldError = (inputEl, errorId) => {
+          const errEl = document.getElementById(errorId);
+          const wrap = inputEl?.closest(".form-field");
+          if (wrap) wrap.classList.remove("has-error");
+          if (errEl) errEl.textContent = "";
+        };
+
+        const clearAllErrors = () => {
+          document.querySelectorAll(".form-field.has-error").forEach((el) => el.classList.remove("has-error"));
+          document.querySelectorAll(".field-error").forEach((el) => (el.textContent = ""));
+        };
+
+        // Clear inline field error when user edits
+        [
+          [ownerNameInput, "err-ownerName"],
+          [ownerEmailInput, "err-ownerEmail"],
+          [ownerPhoneInput, "err-ownerPhone"],
+          [petBreedInput, "err-petBreed"],
+          [petAgeInput, "err-petAge"],
+          [bookingDateInput, "err-bookingDate"],
+          [bookingTimeSelect, "err-bookingTime"],
+          [bookingDurationSelect, "err-bookingDuration"],
+          [pickupLocationInput, "err-pickupLocation"]
+        ].forEach(([el, errId]) => {
+          el?.addEventListener("input", () => clearFieldError(el, errId));
+          el?.addEventListener("change", () => clearFieldError(el, errId));
+        });
+
+        // Form submission with thorough validation
+        bookingForm?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          clearAllErrors();
+          if (formStatus) {
+            formStatus.hidden = true;
+            formStatus.className = "form-status-banner";
+            formStatus.innerHTML = "";
+          }
+
+          let firstInvalid = null;
+          const flag = (el, errId, msg) => {
+            setFieldError(el, errId, msg);
+            if (!firstInvalid && el) firstInvalid = el;
+          };
+
+          const ownerName = (ownerNameInput?.value || "").trim();
+          const ownerEmail = (ownerEmailInput?.value || "").trim();
+          const ownerPhone = (ownerPhoneInput?.value || "").trim();
+          const petNameVal = (bookingPetNameInput?.value || petNameInput?.value || "").trim();
+          const petBreedVal = (petBreedInput?.value || "").trim();
+          const petAgeVal = (petAgeInput?.value || "").trim();
+          const serviceVal = serviceSelect?.value || "";
+          const walkerVal = walkerSelect?.value || "";
+          const dateVal = bookingDateInput?.value || "";
+          const timeVal = bookingTimeSelect?.value || "";
+          const durationVal = bookingDurationSelect?.value || "";
+          const pickupVal = (pickupLocationInput?.value || "").trim();
+
+          // Required Pet Details check (Section 5)
+          if (!petNameVal) {
+            flag(bookingPetNameInput, "err-bookingPetName", "Please enter your pet's name.");
+            if (petNameInput && !petNameInput.value.trim()) {
+              setFieldError(petNameInput, "err-petName", "Please enter your pet's name.");
+            }
+          }
+          if (!petBreedVal) {
+            flag(petBreedInput, "err-petBreed", "Please enter your pet's breed.");
+          }
+          if (!petAgeVal) {
+            flag(petAgeInput, "err-petAge", "Please enter your pet's age.");
+          }
+
+          // Required Booking Fields check (Section 6)
+          if (ownerName.length < 2) {
+            flag(ownerNameInput, "err-ownerName", "Please enter the owner's full name.");
+          }
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+          if (!emailPattern.test(ownerEmail)) {
+            flag(ownerEmailInput, "err-ownerEmail", "Please enter a valid email address.");
+          }
+          const phoneDigits = ownerPhone.replace(/\D/g, "");
+          if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+            flag(ownerPhoneInput, "err-ownerPhone", "Please enter a valid mobile number (10–15 digits).");
+          }
+          if (!serviceVal) {
+            flag(serviceSelect, "err-serviceSelect", "Please select a walking service.");
+          }
+          if (!walkerVal) {
+            flag(walkerSelect, "err-walkerSelect", "Please select a sample walker.");
+          }
+          if (!dateVal) {
+            flag(bookingDateInput, "err-bookingDate", "Please select a booking date.");
+          } else if (dateVal < todayISO) {
+            flag(bookingDateInput, "err-bookingDate", "Past dates cannot be selected. Choose today or a future date.");
+          }
+          if (!timeVal) {
+            flag(bookingTimeSelect, "err-bookingTime", "Please select a preferred walking time.");
+          }
+          if (!durationVal) {
+            flag(bookingDurationSelect, "err-bookingDuration", "Please select a walking duration.");
+          }
+          if (pickupVal.length < 4) {
+            flag(pickupLocationInput, "err-pickupLocation", "Please enter a clear pickup location.");
+          }
+
+          if (firstInvalid) {
+            if (formStatus) {
+              formStatus.hidden = false;
+              formStatus.className = "form-status-banner is-error";
+              formStatus.innerHTML = `
+                <h4><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Please review highlighted fields</h4>
+                <p>Complete all required pet and booking fields (including a valid email, mobile number, and current/future date) before submitting.</p>
+              `;
+            }
+            firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+            firstInvalid.focus({ preventScroll: true });
+            return;
+          }
+
+          const previewRef = "DEMO-" + Math.floor(100000 + Math.random() * 900000);
+          const careNotes = [petSpecialReq?.value.trim(), petBehaviour?.value.trim(), additionalInstructions?.value.trim()]
+            .filter(Boolean)
+            .join(" | ");
+
+          if (formStatus) {
+            formStatus.hidden = false;
+            formStatus.className = "form-status-banner is-success";
+            formStatus.innerHTML = `
+              <h4><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Booking Request Prepared (${previewRef})</h4>
+              <p><strong>${ownerName}</strong>, your walk request preview for <strong>${petNameVal}</strong> (${petBreedVal}, ${petAgeVal}) using <strong>${serviceVal}</strong> with <strong>${walkerVal}</strong> on <strong>${formatDateReadable(dateVal)}</strong> (${timeVal}, ${durationVal}) at <strong>${pickupVal}</strong> passed validation.</p>
+              ${careNotes ? `<p><strong>Care &amp; Handling Notes:</strong> ${careNotes.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>` : ""}
+              <p><strong>Important Demonstration Notice:</strong> PetSathi does not currently save bookings permanently, process payments, or dispatch live requests to walkers from this page.</p>
+            `;
+            formStatus.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+
+        // Form reset button
+        resetBookingFormBtn?.addEventListener("click", () => {
+          bookingForm?.reset();
+          if (petNameInput) petNameInput.value = "";
+          if (petBreedInput) petBreedInput.value = "";
+          if (petAgeInput) petAgeInput.value = "";
+          if (petSpecialReq) petSpecialReq.value = "";
+          if (petBehaviour) petBehaviour.value = "";
+          if (petTypeSelect) petTypeSelect.selectedIndex = 0;
+          if (petSizeSelect) petSizeSelect.value = "Medium (10–25 kg)";
+          const petGender = document.getElementById("petGender");
+          if (petGender) petGender.value = "";
+
+          syncSelectedServiceCard("");
+          syncSelectedWalkerCard("");
+          clearAllErrors();
+          if (formStatus) {
+            formStatus.hidden = true;
+            formStatus.innerHTML = "";
+          }
+          updateSummary();
+        });
+
+        // Walker Profile Modal
+        const openWalkerModal = (key) => {
+          const data = SAMPLE_WALKERS[key];
+          if (!data || !walkerModal) return;
+          activeModalWalkerValue = data.value;
+          document.getElementById("modalWalkerImg").src = data.image;
+          document.getElementById("modalWalkerImg").alt = `Portrait representing ${data.name}`;
+          document.getElementById("modalWalkerName").textContent = data.name;
+          document.getElementById("modalWalkerLoc").innerHTML = `<i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${data.location}`;
+          document.getElementById("modalWalkerRating").innerHTML = `<i class="fa-solid fa-star" aria-hidden="true"></i> ${data.rating}`;
+          document.getElementById("modalWalkerBio").textContent = data.bio;
+          document.getElementById("modalWalkerSpecs").innerHTML = `
+            <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>Experience:</strong> ${data.experience}</span></li>
+            <li><i class="fa-solid fa-person-walking" aria-hidden="true"></i><span><strong>Services Offered:</strong> ${data.services}</span></li>
+            <li><i class="fa-solid fa-paw" aria-hidden="true"></i><span><strong>Preferred Pet Sizes:</strong> ${data.sizes}</span></li>
+          `;
+          walkerModal.hidden = false;
+          closeWalkerModalBtn?.focus();
+        };
+
+        const closeWalkerModal = () => {
+          if (walkerModal) walkerModal.hidden = true;
+        };
+
+        walkerViewBtns.forEach((btn) => {
+          btn.addEventListener("click", () => openWalkerModal(btn.getAttribute("data-view-walker")));
+        });
+
+        closeWalkerModalBtn?.addEventListener("click", closeWalkerModal);
+        walkerModal?.addEventListener("click", (ev) => {
+          if (ev.target === walkerModal) closeWalkerModal();
+        });
+        document.addEventListener("keydown", (ev) => {
+          if (ev.key === "Escape" && walkerModal && !walkerModal.hidden) closeWalkerModal();
+        });
+
+        modalSelectWalkerBtn?.addEventListener("click", () => {
+          if (activeModalWalkerValue) {
+            selectWalkerByValue(activeModalWalkerValue, true);
+          }
+          closeWalkerModal();
+        });
+
+        // Quick Nav Search & Filter + Chapter Highlighting
+        const applyBookingSearch = (rawQuery) => {
+          const query = (rawQuery || "").trim().toLowerCase();
+          if (clearSearchBtn) {
+            clearSearchBtn.style.display = query ? "inline-flex" : "none";
+          }
+          if (resetFilterBtn) {
+            resetFilterBtn.classList.toggle("has-filters", Boolean(query));
+          }
+
+          let totalMatches = 0;
+          searchableSections.forEach((sec) => {
+            const items = Array.from(sec.querySelectorAll("[data-search-item], .faq-item"));
+            let secCount = 0;
+            items.forEach((item) => {
+              const matched = !query || (item.textContent || "").toLowerCase().includes(query);
+              item.hidden = !matched;
+              if (matched) secCount += 1;
+            });
+            sec.hidden = Boolean(query) && secCount === 0;
+            totalMatches += secCount;
+          });
+
+          if (emptySearchBox) {
+            emptySearchBox.hidden = !(query && totalMatches === 0);
+          }
+
+          if (searchFeedback) {
+            if (!query) {
+              searchFeedback.style.display = "none";
+              searchFeedback.textContent = "";
+            } else {
+              searchFeedback.style.display = "block";
+              searchFeedback.textContent =
+                totalMatches > 0
+                  ? `Showing ${totalMatches} matching ${totalMatches === 1 ? "item" : "items"} for "${rawQuery.trim()}".`
+                  : `No booking options matched "${rawQuery.trim()}".`;
+            }
+          }
+        };
+
+        const resetQuickNavSearch = () => {
+          if (searchInput) searchInput.value = "";
+          applyBookingSearch("");
+          navItems.forEach((el, idx) => el.classList.toggle("active", idx === 0));
+        };
+
+        searchInput?.addEventListener("input", () => applyBookingSearch(searchInput.value));
+        clearSearchBtn?.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          applyBookingSearch("");
+          searchInput?.focus();
+        });
+        resetFilterBtn?.addEventListener("click", resetQuickNavSearch);
+        emptyResetBtn?.addEventListener("click", resetQuickNavSearch);
+
+        navItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            if (searchInput && searchInput.value.trim()) {
+              searchInput.value = "";
+              applyBookingSearch("");
+            }
+            navItems.forEach((el) => el.classList.remove("active"));
+            item.classList.add("active");
+          });
+        });
+
+        // FAQ Accordion
+        const faqButtons = document.querySelectorAll(".faq-question");
+        faqButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const item = button.closest(".faq-item");
+            const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+            document.querySelectorAll(".faq-item.active").forEach((openItem) => {
+              if (openItem !== item) {
+                openItem.classList.remove("active");
+                const openBtn = openItem.querySelector(".faq-question");
+                if (openBtn) openBtn.setAttribute("aria-expanded", "false");
+              }
+            });
+
+            if (isExpanded) {
+              item.classList.remove("active");
+              button.setAttribute("aria-expanded", "false");
+            } else {
+              item.classList.add("active");
+              button.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+
+        // Initialize summary state cleanly on load
+        updateSummary();
+      });
+    })();
+  </script>
+</body>
+
 </html>
