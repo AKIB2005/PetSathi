@@ -16,7 +16,6 @@
       reviewsCount: 38,
       services: ["Daily Leash Walks", "Solo Walks", "Senior Dog Strolls"],
       petSizes: ["Medium", "Large"],
-      availability: ["Weekdays", "Morning", "Evening"],
       timingsText: "Mon–Sat · 6:30 AM – 9:30 AM & 5:00 PM – 8:00 PM",
       languages: "English, Hindi, Marathi",
       skills: "Pet First Aid Certified, Leash Reactivity Handling",
@@ -41,7 +40,6 @@
       reviewsCount: 52,
       services: ["Puppy Care", "Daily Leash Walks", "Pet Sitting"],
       petSizes: ["Small", "Medium"],
-      availability: ["Weekdays", "Weekends", "Morning"],
       timingsText: "Daily · 7:00 AM – 11:00 AM",
       languages: "English, Hindi, Malayalam",
       skills: "Positive Reinforcement Basics, Puppy Socialization",
@@ -66,7 +64,6 @@
       reviewsCount: 29,
       services: ["Daily Leash Walks", "Solo Walks", "Pet Sitting"],
       petSizes: ["Small", "Medium", "Large"],
-      availability: ["Weekdays", "Evening"],
       timingsText: "Mon–Fri · 4:30 PM – 8:30 PM",
       languages: "English, Hindi, Kannada",
       skills: "Shelter Volunteer (2 yrs), High-Energy Breed Conditioning",
@@ -91,7 +88,6 @@
       reviewsCount: 61,
       services: ["Senior Dog Strolls", "Puppy Care", "Daily Leash Walks"],
       petSizes: ["Small", "Medium"],
-      availability: ["Weekdays", "Weekends", "Morning", "Evening"],
       timingsText: "Daily · 6:30 AM – 9:30 AM & 5:30 PM – 7:30 PM",
       languages: "English, Marathi, Hindi",
       skills: "Senior Mobility Care, Canine Body Language",
@@ -116,7 +112,6 @@
       reviewsCount: 19,
       services: ["Daily Leash Walks", "Solo Walks"],
       petSizes: ["Medium", "Large"],
-      availability: ["Weekends", "Morning", "Evening"],
       timingsText: "Sat–Sun · 6:00 AM – 10:00 AM & 5:00 PM – 8:00 PM",
       languages: "English, Telugu, Hindi",
       skills: "Large Breed Harness Handling, Hydration & Heat Safety",
@@ -141,7 +136,6 @@
       reviewsCount: 44,
       services: ["Puppy Care", "Pet Sitting", "Daily Leash Walks", "Senior Dog Strolls"],
       petSizes: ["Small", "Medium", "Large"],
-      availability: ["Weekdays", "Morning", "Evening"],
       timingsText: "Mon–Sat · 7:00 AM – 9:30 AM & 5:00 PM – 7:30 PM",
       languages: "English, Hindi, Punjabi",
       skills: "Pet First Aid, Multi-Dog Household Experience",
@@ -160,23 +154,18 @@
 
   let walkers = [...SAMPLE_WALKERS];
   let uploadedPhotoDataUrl = "";
+  let activeQuickSize = "all";
+  let activeQuickService = "all";
 
-  // DOM References
   const gridEl = document.getElementById("walkerProfilesGrid");
   const resultCountEl = document.getElementById("walkerResultCount");
   const emptyStateEl = document.getElementById("walkerEmptyState");
-
+  const filterForm = document.getElementById("walkerFilterForm");
   const searchInput = document.getElementById("walkerSearchInput");
-  const filterLocation = document.getElementById("filterLocation");
-  const filterExperience = document.getElementById("filterExperience");
-  const filterService = document.getElementById("filterService");
-  const filterPetSize = document.getElementById("filterPetSize");
-  const filterAvailability = document.getElementById("filterAvailability");
   const resetFiltersBtn = document.getElementById("resetFiltersBtn");
   const emptyResetBtn = document.getElementById("emptyResetBtn");
-  const categoryPills = document.querySelectorAll(".wp-cat-pill");
+  const categoryPills = document.querySelectorAll(".guides-nav-grid .guide-nav-item");
 
-  // Registration & Photo Upload DOM
   const regForm = document.getElementById("walkerRegistrationForm");
   const successBanner = document.getElementById("registrationSuccessBanner");
   const successText = document.getElementById("registrationSuccessText");
@@ -193,7 +182,6 @@
   const leftProfilePanel = document.getElementById("groupProfilePhoto");
   const photoDropzone = document.getElementById("photoDropzone");
 
-  // Live Card Preview DOM
   const liveCardAvatar = document.getElementById("liveCardAvatar");
   const liveCardPlaceholder = document.getElementById("liveCardPlaceholder");
   const liveCardName = document.getElementById("liveCardName");
@@ -204,7 +192,6 @@
   const liveCardAvail = document.getElementById("liveCardAvail");
   const liveCardTags = document.getElementById("liveCardTags");
 
-  // Modal DOM
   const detailModal = document.getElementById("walkerDetailModal");
   const modalContent = document.getElementById("walkerModalContent");
   const closeModalBtn = document.getElementById("closeWalkerModalBtn");
@@ -218,9 +205,6 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* ------------------------------------------------------------------------
-     1. RENDER WALKER CARDS
-     ------------------------------------------------------------------------ */
   function renderWalkers(list) {
     if (!gridEl) return;
 
@@ -296,16 +280,8 @@
       .join("");
   }
 
-  /* ------------------------------------------------------------------------
-     2. FILTER & RESET LOGIC
-     ------------------------------------------------------------------------ */
   function applyFilters() {
     const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    const loc = filterLocation ? filterLocation.value : "all";
-    const exp = filterExperience ? filterExperience.value : "all";
-    const service = filterService ? filterService.value : "all";
-    const petSize = filterPetSize ? filterPetSize.value : "all";
-    const avail = filterAvailability ? filterAvailability.value : "all";
 
     const filtered = walkers.filter((walker) => {
       if (query) {
@@ -325,26 +301,11 @@
         if (!haystack.includes(query)) return false;
       }
 
-      if (loc !== "all") {
-        const locMatch =
-          walker.city.toLowerCase() === loc.toLowerCase() ||
-          walker.location.toLowerCase().includes(loc.toLowerCase());
-        if (!locMatch) return false;
-      }
-
-      if (exp !== "all" && walker.experienceYears < Number(exp)) {
+      if (activeQuickSize !== "all" && !walker.petSizes.includes(activeQuickSize)) {
         return false;
       }
 
-      if (service !== "all" && !walker.services.includes(service)) {
-        return false;
-      }
-
-      if (petSize !== "all" && !walker.petSizes.includes(petSize)) {
-        return false;
-      }
-
-      if (avail !== "all" && !walker.availability.includes(avail)) {
+      if (activeQuickService !== "all" && !walker.services.includes(activeQuickService)) {
         return false;
       }
 
@@ -356,57 +317,39 @@
 
   function resetAllFilters() {
     if (searchInput) searchInput.value = "";
-    if (filterLocation) filterLocation.value = "all";
-    if (filterExperience) filterExperience.value = "all";
-    if (filterService) filterService.value = "all";
-    if (filterPetSize) filterPetSize.value = "all";
-    if (filterAvailability) filterAvailability.value = "all";
+    activeQuickSize = "all";
+    activeQuickService = "all";
 
     categoryPills.forEach((pill, index) => {
-      pill.classList.toggle("is-active", index === 0);
+      pill.classList.toggle("active", index === 0);
     });
 
     renderWalkers(walkers);
   }
 
-  if (searchInput) searchInput.addEventListener("input", applyFilters);
-  if (filterLocation) filterLocation.addEventListener("change", applyFilters);
-  if (filterExperience) filterExperience.addEventListener("change", applyFilters);
-  if (filterService) {
-    filterService.addEventListener("change", () => {
-      categoryPills.forEach((p) => p.classList.remove("is-active"));
+  if (filterForm) {
+    filterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
       applyFilters();
     });
   }
-  if (filterPetSize) {
-    filterPetSize.addEventListener("change", () => {
-      categoryPills.forEach((p) => p.classList.remove("is-active"));
-      applyFilters();
-    });
-  }
-  if (filterAvailability) filterAvailability.addEventListener("change", applyFilters);
 
+  if (searchInput) searchInput.addEventListener("input", applyFilters);
   if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", resetAllFilters);
   if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
 
   categoryPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      categoryPills.forEach((p) => p.classList.remove("is-active"));
-      pill.classList.add("is-active");
+      categoryPills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
 
-      const quickSize = pill.getAttribute("data-quick-size") || "all";
-      const quickService = pill.getAttribute("data-quick-service") || "all";
-
-      if (filterPetSize) filterPetSize.value = quickSize;
-      if (filterService) filterService.value = quickService;
+      activeQuickSize = pill.getAttribute("data-quick-size") || "all";
+      activeQuickService = pill.getAttribute("data-quick-service") || "all";
 
       applyFilters();
     });
   });
 
-  /* ------------------------------------------------------------------------
-     3. PROFILE PHOTO UPLOAD & LIVE PREVIEW
-     ------------------------------------------------------------------------ */
   function setPhotoPreview(dataUrl, fileName) {
     uploadedPhotoDataUrl = dataUrl;
 
@@ -509,9 +452,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     4. LIVE CARD PREVIEW SYNC & FORM VALIDATION
-     ------------------------------------------------------------------------ */
   function getCheckedValues(name) {
     return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
   }
@@ -673,10 +613,6 @@
       const intro = document.getElementById("regIntro").value.trim();
       const skills = (document.getElementById("regSkills")?.value || "").trim();
 
-      const availTags = ["Weekdays", "Weekends"];
-      if (timings.includes("Morning")) availTags.push("Morning");
-      if (timings.includes("Evening")) availTags.push("Evening");
-
       const newWalker = {
         id: `session-${Date.now()}`,
         name: fullName,
@@ -687,7 +623,6 @@
         reviewsCount: 0,
         services,
         petSizes,
-        availability: availTags,
         timingsText: `${days.join(", ")} · ${timings}`,
         languages,
         skills: skills || "Caring & Attentive Pet Handling",
@@ -720,9 +655,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     5. INDIVIDUAL WALKER PROFILE MODAL
-     ------------------------------------------------------------------------ */
   function openWalkerModal(walkerId) {
     const walker = walkers.find((w) => w.id === walkerId);
     if (!walker || !detailModal || !modalContent) return;
@@ -845,9 +777,6 @@
     }
   });
 
-  /* ------------------------------------------------------------------------
-     6. FAQ ACCORDION & QUICK NAV ACTIVE STATE
-     ------------------------------------------------------------------------ */
   const accordionTriggers = document.querySelectorAll(".wp-accordion-trigger");
   accordionTriggers.forEach((trigger) => {
     trigger.addEventListener("click", () => {
@@ -871,15 +800,6 @@
     });
   });
 
-  const quickTabs = document.querySelectorAll(".wp-quick-tab");
-  quickTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      quickTabs.forEach((t) => t.classList.remove("active"));
-      tab.classList.add("active");
-    });
-  });
-
-  // Initial Render
   renderWalkers(walkers);
   updateLivePreviewCard();
 })();
