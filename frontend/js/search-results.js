@@ -15,15 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const noResults = document.getElementById("no-results");
   const resetButton = document.getElementById("reset-search");
 
-  const suggestionButtons = document.querySelectorAll("[data-suggestion]");
-
-  if (
-    !searchForm ||
-    !searchInput ||
-    !resultsGrid ||
-    !resultsHeading ||
-    !resultsCount
-  ) {
+  if (!searchForm || !searchInput || !resultsGrid || !resultsHeading) {
     console.error("PetSathi search page: Required elements were not found.");
     return;
   }
@@ -168,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const totalResults = matchingCards.length;
 
     if (totalResults === 0) {
-      resultsCount.textContent = "No matching guides found.";
+      if (resultsCount) resultsCount.textContent = "No matching guides found.";
       noResults.hidden = false;
       resultsGrid.hidden = true;
       if (searchFeedback) {
@@ -183,20 +175,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (query) {
         const msg = `Found ${totalResults} helpful result${totalResults === 1 ? "" : "s"} for "${searchInput.value.trim()}".`;
-        resultsCount.textContent = msg;
+        if (resultsCount) resultsCount.textContent = msg;
         if (searchFeedback) {
           searchFeedback.style.display = "block";
           searchFeedback.textContent = msg;
         }
       } else if (activeCategory !== "all") {
         const msg = `Showing ${totalResults} result${totalResults === 1 ? "" : "s"} in this category.`;
-        resultsCount.textContent = msg;
+        if (resultsCount) resultsCount.textContent = msg;
         if (searchFeedback) {
           searchFeedback.style.display = "none";
           searchFeedback.textContent = "";
         }
       } else {
-        resultsCount.textContent = `Showing all ${totalResults} pet guides and services.`;
+        if (resultsCount) {
+          resultsCount.textContent = `Showing all ${totalResults} pet guides and services.`;
+        }
         if (searchFeedback) {
           searchFeedback.style.display = "none";
           searchFeedback.textContent = "";
@@ -241,16 +235,6 @@ document.addEventListener("DOMContentLoaded", () => {
       searchInput.focus();
     });
   }
-
-  suggestionButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      searchInput.value = button.dataset.suggestion || "";
-      activeCategory = "all";
-      renderResults();
-      const target = document.getElementById("search-topics");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
 
   if (resetFiltersBtn) {
     resetFiltersBtn.addEventListener("click", resetAllFilters);
