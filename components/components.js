@@ -210,7 +210,7 @@
             </a>
           </li>
           <li>
-            <a href="#privacy">
+            <a href="frontend/pages/privacy-policy.html">
               <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
               <span>Privacy Policy</span>
             </a>
