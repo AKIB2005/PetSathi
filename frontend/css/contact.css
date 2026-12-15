@@ -1001,7 +1001,7 @@ a.contact-item-value:hover {
 /* Social Channels */
 .social-links-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
@@ -1009,17 +1009,18 @@ a.contact-item-value:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   min-height: 48px;
-  padding: 10px 14px;
+  padding: 10px 10px;
   background: #fafcf7;
   border: 1px solid #dce6da;
   border-radius: 12px;
   text-decoration: none;
   color: #1a2e22;
   font-family: "DM Sans", "Manrope", sans-serif !important;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 
@@ -1033,52 +1034,6 @@ a.contact-item-value:hover {
 .social-button .social-icon {
   font-size: 1.1rem;
   color: var(--contact-green);
-}
-
-/* Emergency Notice */
-.emergency-card {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  overflow: hidden;
-  border: 1.5px solid #efc96f;
-  background: #fffaf0 !important;
-}
-
-.emergency-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 5px;
-  background: #d99013;
-}
-
-.emergency-icon {
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #fff0c9;
-  color: #a56c09;
-  font-size: 1.2rem;
-}
-
-.emergency-card h4 {
-  font-family: "Times New Roman", Times, serif !important;
-  margin: 0 0 6px;
-  font-size: 1.1rem;
-  color: #8b5b00;
-}
-
-.emergency-card p {
-  font-family: "DM Sans", "Manrope", sans-serif !important;
-  margin: 0;
-  font-size: 0.85rem;
-  color: #725219;
-  line-height: 1.6;
 }
 
 @keyframes fadeIn {
@@ -1256,18 +1211,18 @@ body.contact-page main #contact-cta.cta {
   }
 
   .contact-info-column {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 20px;
-  }
-
-  .contact-info-card {
-    grid-column: 1 / -1;
   }
 
   .contact-items-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   body.contact-page main #contact-cta.cta {
@@ -1360,8 +1315,7 @@ body.contact-page main #contact-cta.cta {
 
   .contact-form-card,
   .contact-info-card,
-  .contact-social-card,
-  .emergency-card {
+  .contact-social-card {
     padding: 22px 18px;
   }
 
