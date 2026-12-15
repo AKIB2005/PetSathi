@@ -277,6 +277,113 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Quick Navigation Search & Filter for Contact Channels
+  const searchForm = document.getElementById("contact-search-form");
+  const searchInput = document.getElementById("contact-search-input");
+  const clearSearchBtn = document.getElementById("clear-search-btn");
+  const resetFiltersBtn = document.getElementById("reset-filters-btn");
+  const resetEmptyBtn = document.getElementById("reset-contact-search");
+  const searchFeedback = document.getElementById("search-feedback");
+  const filterButtons = document.querySelectorAll("[data-contact-category]");
+  const contactGrid = document.getElementById("contact-grid");
+  const infoColumn = document.getElementById("contact-info-column");
+  const formPanel = document.getElementById("contact-form-panel");
+  const noResultsBox = document.getElementById("contact-no-results");
+  const filterCards = Array.from(document.querySelectorAll(".contact-filter-card"));
+
+  let activeContactCategory = "all";
+
+  function applyContactFilter(shouldScroll) {
+    if (!filterCards.length) return;
+    const rawQuery = (searchInput?.value || "").trim();
+    const query = rawQuery.toLowerCase();
+    const tokens = query.split(/\s+/).filter(Boolean);
+
+    filterButtons.forEach((btn) => {
+      const isActive = btn.dataset.contactCategory === activeContactCategory;
+      btn.classList.toggle("is-active", isActive);
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle("visible", Boolean(rawQuery));
+    }
+    if (resetFiltersBtn) {
+      resetFiltersBtn.classList.toggle("has-filters", Boolean(rawQuery) || activeContactCategory !== "all");
+    }
+
+    let visibleCount = 0;
+    filterCards.forEach((card) => {
+      const cat = card.dataset.contactFilter || "";
+      const hay = `${card.dataset.search || ""} ${card.textContent || ""}`.toLowerCase();
+      const catMatch = activeContactCategory === "all" || cat === activeContactCategory;
+      const textMatch = tokens.length === 0 || tokens.every((t) => hay.includes(t));
+      const show = catMatch && textMatch;
+      card.hidden = !show;
+      if (show) visibleCount += 1;
+    });
+
+    const formVisible = formPanel && !formPanel.hidden;
+    const rightVisible = filterCards.some((card) => card !== formPanel && !card.hidden);
+    if (infoColumn) infoColumn.hidden = !rightVisible;
+    if (contactGrid) {
+      contactGrid.hidden = visibleCount === 0;
+      contactGrid.classList.toggle("is-single-col", (formVisible && !rightVisible) || (!formVisible && rightVisible));
+    }
+    if (noResultsBox) noResultsBox.hidden = visibleCount > 0;
+
+    if (searchFeedback) {
+      if (visibleCount === 0) {
+        searchFeedback.style.display = "block";
+        searchFeedback.textContent = `No contact options matching "${rawQuery}".`;
+      } else if (rawQuery) {
+        searchFeedback.style.display = "block";
+        searchFeedback.textContent = `Showing ${visibleCount} matching support section${visibleCount === 1 ? "" : "s"} for "${rawQuery}".`;
+      } else {
+        searchFeedback.style.display = "none";
+        searchFeedback.textContent = "";
+      }
+    }
+
+    if (shouldScroll && visibleCount > 0) {
+      const target = document.getElementById("contact-topics");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  function resetContactFilters() {
+    if (searchInput) searchInput.value = "";
+    activeContactCategory = "all";
+    applyContactFilter(false);
+    searchInput?.focus();
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => applyContactFilter(false));
+  }
+  if (searchForm) {
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      applyContactFilter(true);
+    });
+  }
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeContactCategory = btn.dataset.contactCategory || "all";
+      applyContactFilter(activeContactCategory !== "all");
+    });
+  });
+  if (clearSearchBtn) {
+    clearSearchBtn.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      applyContactFilter(false);
+      searchInput?.focus();
+    });
+  }
+  if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", resetContactFilters);
+  if (resetEmptyBtn) resetEmptyBtn.addEventListener("click", resetContactFilters);
+
   // --------------------------------------------------------------------------
   // 5. Utility: Simple HTML Escaper
   // --------------------------------------------------------------------------

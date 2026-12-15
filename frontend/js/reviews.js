@@ -31,6 +31,10 @@
     const quickNavItems = Array.from(
       document.querySelectorAll(".guides-nav-grid .guide-nav-item")
     );
+    const searchBox = document.getElementById("guide-search-box");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+    const resetFiltersBtn = document.getElementById("reset-filters-btn");
+    const searchFeedback = document.getElementById("search-feedback");
 
     quickNavItems.forEach((item) => {
       item.addEventListener("click", () => {
@@ -46,6 +50,75 @@
       date: card.dataset.reviewDate || "2026-01-01",
       order: index
     }));
+
+    function applyReviewSearch() {
+      if (!searchBox) return;
+      const rawQuery = searchBox.value.trim();
+      const query = rawQuery.toLowerCase();
+
+      if (clearSearchBtn) {
+        clearSearchBtn.style.display = query ? "block" : "none";
+      }
+      if (resetFiltersBtn) {
+        resetFiltersBtn.classList.toggle("has-filters", Boolean(query));
+      }
+
+      if (!query) {
+        if (searchFeedback) {
+          searchFeedback.style.display = "none";
+          searchFeedback.textContent = "";
+        }
+        quickNavItems.forEach((item) => {
+          item.style.display = "";
+        });
+        reviews.forEach((item) => {
+          item.element.style.display = "";
+        });
+        return;
+      }
+
+      quickNavItems.forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(query) ? "inline-flex" : "none";
+      });
+
+      let matchCount = 0;
+      reviews.forEach((item) => {
+        const text = item.element.textContent.toLowerCase();
+        const isMatch = text.includes(query);
+        item.element.style.display = isMatch ? "" : "none";
+        if (isMatch) matchCount += 1;
+      });
+
+      if (searchFeedback) {
+        searchFeedback.style.display = "block";
+        searchFeedback.textContent =
+          matchCount === 0
+            ? `No reviews matching "${rawQuery}". Try searching "walking", "care", "guides", or a reviewer name.`
+            : `Showing ${matchCount} matching review${matchCount === 1 ? "" : "s"}.`;
+      }
+    }
+
+    if (searchBox) {
+      searchBox.addEventListener("input", applyReviewSearch);
+    }
+
+    if (clearSearchBtn && searchBox) {
+      clearSearchBtn.addEventListener("click", () => {
+        searchBox.value = "";
+        applyReviewSearch();
+        searchBox.focus();
+      });
+    }
+
+    if (resetFiltersBtn && searchBox) {
+      resetFiltersBtn.addEventListener("click", () => {
+        searchBox.value = "";
+        quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+        applyReviewSearch();
+        searchBox.focus();
+      });
+    }
 
     let nextOrder = reviews.length;
 
@@ -358,6 +431,7 @@
       });
 
       updateRatingSummary();
+      applyReviewSearch();
 
       form.reset();
       updateCounters();
