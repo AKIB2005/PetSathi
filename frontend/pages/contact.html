@@ -30,7 +30,7 @@
     <!-- 1. HERO SECTION (Exact Match to search-results.html & global.css) -->
     <section class="hero section-wrap" id="contact-hero">
       <div class="hero-copy">
-        <div class="dog-badge-strip hero-badge-strip">
+        <div class="dog-badge-strip">
           <i class="fa-solid fa-paw" aria-hidden="true"></i>
           PetSathi &bull; Community Support &amp; Care
         </div>
@@ -57,17 +57,16 @@
         </div>
       </div>
 
-      <div class="hero-visual hero-visual--framed hero-visual--tinted">
-        <div class="hero-blob"></div>
+      <div class="hero-visual hero-visual--framed">
         <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1000&q=85"
           alt="Friendly smiling fluffy dog sitting calmly outdoors ready to welcome pet parents"
           class="hero-photo" id="hero-contact-image" loading="eager" />
         <div class="floating-card card-top">
-          <i class="fa-solid fa-bolt floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
+          <i class="fa-solid fa-bolt floating-card-icon" style="color: #f59e0b;" aria-hidden="true"></i>
           <span><b>Quick Replies</b><small>Within 12–24 hours</small></span>
         </div>
         <div class="floating-card card-bottom">
-          <i class="fa-solid fa-headset floating-card-icon" style="color: #f59e0b;" aria-hidden="true"></i>
+          <i class="fa-solid fa-headset floating-card-icon" style="color: #286849;" aria-hidden="true"></i>
           <span><b>Helpful Support</b><small>Dedicated pet care team</small></span>
         </div>
       </div>
@@ -90,7 +89,7 @@
           <span class="quick-nav-line"></span>
           <div class="quick-nav-badge">
             <i class="fa-regular fa-compass quick-nav-badge-icon" aria-hidden="true"></i>
-            <span>QUICK NAVIGATION</span>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
           </div>
           <span class="quick-nav-line"></span>
         </div>
@@ -99,26 +98,55 @@
         </h2>
       </div>
 
-      <div class="guides-nav-grid" role="navigation" aria-label="Contact sections quick navigation">
-        <a class="guide-nav-item is-active" href="#contact-form-panel">
+      <!-- Search Bar & Reset Control matching index.html -->
+      <div class="guides-nav-search-wrap">
+        <form id="contact-search-form" role="search">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <label class="visually-hidden" for="contact-search-input">Search support channels</label>
+              <input type="search" id="contact-search-input" class="guides-nav-search-input"
+                placeholder="Search email, helpline, message form, social links, vet notice..." autocomplete="off"
+                aria-label="Search Contact Channels and Support" />
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+              aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+        </form>
+        <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="guides-nav-grid" role="group" aria-label="Contact sections quick navigation and filter">
+        <button class="guide-nav-item is-active active" type="button" data-contact-category="all" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Support</span>
+        </button>
+
+        <button class="guide-nav-item" type="button" data-contact-category="form" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Message Form</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#contact-channels">
+        <button class="guide-nav-item" type="button" data-contact-category="channels" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Email &amp; Helpline</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#social-connect">
+        <button class="guide-nav-item" type="button" data-contact-category="social" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Social Links</span>
-        </a>
+        </button>
 
-        <a class="guide-nav-item" href="#emergency-notice">
+        <button class="guide-nav-item" type="button" data-contact-category="emergency" aria-pressed="false">
           <span class="guide-nav-icon"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Vet Notice</span>
-        </a>
+        </button>
 
         <a class="guide-nav-item" href="faq.html">
           <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
@@ -152,7 +180,7 @@
 
         <div class="heading-content">
           <span class="heading-label">
-            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
             Reach Out Anytime
           </span>
           <h2>
@@ -168,10 +196,12 @@
       </div>
 
       <!-- Contact Form & Channels Grid -->
-      <div class="contact-grid">
+      <div class="contact-grid" id="contact-grid">
 
         <!-- LEFT COLUMN: CONTACT FORM CARD -->
-        <article class="contact-form-card" id="contact-form-panel">
+        <article class="contact-form-card contact-filter-card" id="contact-form-panel"
+          data-contact-filter="form"
+          data-search="message form send inquiry name email subject feedback question volunteer support">
           <div class="contact-card-header">
             <span class="card-tag">SEND US A MESSAGE</span>
             <h3>How can we help today?</h3>
@@ -271,10 +301,12 @@
         </article>
 
         <!-- RIGHT COLUMN: CONTACT DETAILS & CHANNELS -->
-        <div class="contact-info-column">
+        <div class="contact-info-column" id="contact-info-column">
 
           <!-- Direct Contact Channels -->
-          <article class="contact-info-card" id="contact-channels">
+          <article class="contact-info-card contact-filter-card" id="contact-channels"
+            data-contact-filter="channels"
+            data-search="email support petsathi phone helpline whatsapp number call location maharashtra operating hours schedule">
             <h3>Contact Information</h3>
             <p>Prefer direct communication? Reach our team through any of the channels below:</p>
 
@@ -330,7 +362,9 @@
           </article>
 
           <!-- Social Media Channels -->
-          <article class="contact-social-card" id="social-connect">
+          <article class="contact-social-card contact-filter-card" id="social-connect"
+            data-contact-filter="social"
+            data-search="follow connect social media github twitter x instagram linkedin community">
             <h3>Follow &amp; Connect</h3>
             <p>Join the PetSathi online community for pet care tips, companion stories, and open-source updates:</p>
 
@@ -362,7 +396,9 @@
           </article>
 
           <!-- Emergency Veterinary Notice -->
-          <aside class="emergency-card" id="emergency-notice" role="note">
+          <aside class="emergency-card contact-filter-card" id="emergency-notice" role="note"
+            data-contact-filter="emergency"
+            data-search="medical emergency veterinary vet hospital toxic urgent health crisis notice">
             <div class="emergency-icon" aria-hidden="true">
               <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
@@ -378,6 +414,23 @@
 
         </div>
 
+      </div>
+
+      <!-- Empty Filter State -->
+      <div class="no-results" id="contact-no-results" hidden>
+        <div class="no-results-illustration" aria-hidden="true">
+          <span><i class="fa-solid fa-paw"></i></span>
+          <span><i class="fa-solid fa-magnifying-glass"></i></span>
+        </div>
+        <span class="no-results-eyebrow">NOTHING FOUND THIS TIME</span>
+        <h2>No matching contact options</h2>
+        <p>
+          Try searching "email", "helpline", "form", "social", or "emergency", or reset filters to view all contact
+          channels.
+        </p>
+        <button type="button" class="button" id="reset-contact-search">
+          Clear Filters &amp; Show All <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
       </div>
     </section>
 

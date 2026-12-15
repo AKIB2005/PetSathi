@@ -22,6 +22,18 @@ body.contact-page {
   overflow-x: hidden;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Font Awesome 6 Free + Brands Guards */
 body.contact-page .fa-solid,
 body.contact-page .fa-solid::before {
@@ -48,28 +60,44 @@ body.contact-page .fa-brands::before {
    1. HERO SECTION (Fonts, Typography & Hero Visual come from global.css + home.css)
    ============================================================================ */
 .dog-badge-strip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  background: #eaf2e9;
-  color: var(--green, #286849);
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 18px !important;
+  background: #eaf5ed !important;
+  border: 1px solid #cce5d4 !important;
+  color: #1e6843 !important;
+  border-radius: 9999px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.1px !important;
+  text-transform: uppercase !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 2px 8px rgba(35, 100, 55, 0.05) !important;
+  line-height: 1.4 !important;
+}
+
+.dog-badge-strip i {
+  font-size: 0.88rem;
+  color: #1e6843;
 }
 
 #contact-hero .hero-copy > p {
-  color: var(--muted, #718078);
+  color: #506256;
   margin: 0;
 }
 
-#contact-hero .floating-card > i,
 #contact-hero .floating-card b {
-  color: var(--green, #286849);
+  font-size: 0.86rem;
+  color: #1e3325 !important;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+#contact-hero .floating-card small {
+  font-size: 0.74rem;
+  color: #64736a !important;
+  font-weight: 500;
 }
 
 /* ============================================================================
@@ -187,6 +215,127 @@ body.contact-page .fa-brands::before {
   font-weight: 700;
 }
 
+.guides-nav-search-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto 28px;
+}
+
+.guides-nav-search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guides-nav-search-bar {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  background: #fafcf7;
+  border: 1.5px solid #cce4d2;
+  border-radius: 9999px;
+  padding: 6px 18px;
+  box-shadow: 0 2px 10px rgba(35, 80, 50, 0.04);
+  transition: all 0.25s ease;
+  box-sizing: border-box;
+}
+
+.guides-nav-search-bar:focus-within {
+  background: #ffffff;
+  border-color: #237847;
+  box-shadow: 0 4px 18px rgba(35, 120, 71, 0.16);
+}
+
+.guides-nav-search-icon {
+  color: #237847;
+  font-size: 1rem;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.guides-nav-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  font-size: 0.95rem;
+  color: #1a251e;
+  padding: 8px 0;
+}
+
+.guides-nav-search-input::placeholder {
+  color: #7a8c80;
+}
+
+.guides-nav-clear-btn {
+  background: none;
+  border: none;
+  color: #8fa094;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  display: none;
+  transition: color 0.2s ease;
+}
+
+.guides-nav-clear-btn.visible {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guides-nav-clear-btn:hover {
+  color: #237847;
+}
+
+.guides-nav-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 20px;
+  background: #edf7f0;
+  border: 1.5px solid #cce4d2;
+  border-radius: 9999px;
+  color: #1e6f43;
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.guides-nav-reset-btn:hover,
+.guides-nav-reset-btn.has-filters {
+  background: #237847;
+  border-color: #237847;
+  color: #ffffff;
+}
+
+.guides-nav-reset-btn:hover {
+  transform: translateY(-2px);
+}
+
+.search-feedback-text {
+  text-align: center;
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  font-size: 0.88rem;
+  color: #246b43;
+  font-weight: 600;
+  margin-top: 10px;
+  display: none;
+}
+
 .guides-nav-grid {
   position: relative;
   z-index: 1;
@@ -221,26 +370,27 @@ body.contact-page .fa-brands::before {
 }
 
 .guide-nav-item:hover {
-  background: #ffffff;
+  background: #e4f4e8;
   border-color: #237847;
   color: #1e6f43;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(35, 120, 71, 0.14);
+  box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
 }
 
+.guide-nav-item.active,
 .guide-nav-item.is-active {
-  background: #237847;
-  border-color: #237847;
+  background: #1e6f43;
+  border-color: #1e6f43;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(35, 120, 71, 0.24);
+  box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
 }
 
 .guide-nav-icon {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #ffffff;
-  color: #237847;
+  background: #d1ecda;
+  color: #1e6f43;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -250,15 +400,15 @@ body.contact-page .fa-brands::before {
   transition: all 0.25s ease;
 }
 
+.guide-nav-item.active .guide-nav-icon,
 .guide-nav-item.is-active .guide-nav-icon {
   background: #ffffff;
-  color: #237847;
+  color: #1e6f43;
 }
 
-.guide-nav-item:hover:not(.is-active) .guide-nav-icon {
-  background: #eaf5ed;
-  color: #195d36;
-  transform: scale(1.05);
+.guide-nav-item:hover:not(.is-active):not(.active) .guide-nav-icon {
+  background: #1e6f43;
+  color: #ffffff;
 }
 
 .guide-nav-label {
@@ -280,13 +430,13 @@ body.contact-page .fa-brands::before {
 
 .dog-topics-heading {
   position: relative;
-  max-width: 1200px;
-  margin: 0 auto 38px;
-  padding: 44px 32px 36px;
-  background: #ffffff !important;
-  border: 1px solid #e2ecd9;
-  border-radius: 28px;
-  box-shadow: 0 8px 30px rgba(35, 80, 50, 0.03);
+  max-width: 1400px;
+  margin: 25px auto 35px;
+  padding: 44px 35px 38px;
+  background: #fafcf7 !important;
+  border: 1px solid #dcebc9;
+  border-radius: 35px;
+  box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
   overflow: hidden;
   text-align: center;
 }
@@ -295,24 +445,22 @@ body.contact-page .fa-brands::before {
   position: absolute;
   pointer-events: none;
   z-index: 0;
-  width: 220px;
-  height: auto;
 }
 
-.wave-tl { top: 0; left: 0; }
-.wave-br { bottom: 0; right: 0; }
+.wave-tl { top: 0; left: 0; width: 220px; height: 130px; }
+.wave-br { bottom: 0; right: 0; width: 220px; height: 130px; }
 
 .paw {
   position: absolute;
-  color: #d8ead1;
+  color: rgba(115, 173, 91, 0.28);
   pointer-events: none;
   z-index: 1;
 }
 
-.paw-left-1 { top: 45px; left: 95px; font-size: 44px; transform: rotate(-18deg); }
-.paw-left-2 { top: 125px; left: 68px; font-size: 26px; transform: rotate(15deg); }
-.paw-right-1 { bottom: 45px; right: 95px; font-size: 44px; transform: rotate(18deg); }
-.paw-right-2 { bottom: 125px; right: 68px; font-size: 26px; transform: rotate(-15deg); }
+.paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+.paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+.paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+.paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
 
 .heading-content {
   position: relative;
@@ -395,6 +543,96 @@ body.contact-page .fa-brands::before {
   grid-template-columns: minmax(0, 1.2fr) minmax(350px, 0.8fr);
   gap: 28px;
   align-items: start;
+}
+
+.contact-grid.is-single-col {
+  grid-template-columns: minmax(0, 820px);
+  justify-content: center;
+}
+
+.contact-grid[hidden],
+.contact-filter-card[hidden],
+.contact-info-column[hidden],
+.no-results[hidden] {
+  display: none !important;
+}
+
+/* Empty State matching search-results.html */
+.no-results {
+  padding: 64px 24px;
+  text-align: center;
+  border: 1px dashed #cce0d1;
+  border-radius: 28px;
+  background: #fafcf7 !important;
+}
+
+.no-results-illustration {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #eaf5ed;
+  color: #246b43;
+}
+
+.no-results-illustration span:first-child { font-size: 2.3rem; }
+
+.no-results-illustration span:last-child {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 3px solid #fafcf7;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #246b43;
+  font-size: 1rem;
+}
+
+.no-results-eyebrow {
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  color: #246b43;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.no-results h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 1.9rem;
+  margin: 10px 0;
+  color: #1a2e22;
+}
+
+.no-results p {
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  max-width: 490px;
+  margin: 0 auto 24px;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #55665b;
+}
+
+.no-results .button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 9999px;
+  background: #286849;
+  color: #ffffff;
+  border: none;
+  font-family: "DM Sans", "Manrope", sans-serif !important;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .contact-form-card,
@@ -1060,6 +1298,21 @@ body.contact-page main #contact-cta.cta {
 
   .quick-nav-line {
     width: 34px;
+  }
+
+  .guides-nav-search-wrap {
+    margin-bottom: 20px;
+  }
+
+  .guides-nav-search-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .guides-nav-reset-btn {
+    width: 100%;
+    min-height: 46px;
   }
 
   .guides-nav-grid {
