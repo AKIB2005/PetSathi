@@ -82,7 +82,7 @@ main > section.reviews-hero-section {
 
 main > section.quick-nav-band {
   background: #ffffff !important;
-  padding: 8px 0 42px;
+  padding: 0 0 8px;
 }
 
 main > section.rating-section {
@@ -407,19 +407,20 @@ main > section.cta-band {
 }
 
 /* ==========================================================================
-   2. QUICK NAVIGATION STRIP (Matches index.html & about.html)
+   2. QUICK NAVIGATION STRIP (Exact Match to index.html & about.html)
    ========================================================================== */
 .guides-nav-strip {
   position: relative;
   background: #ffffff;
-  margin: 0 auto;
+  margin: 28px auto 38px;
   max-width: 1200px;
-  width: calc(100% - 48px);
+  width: calc(100% - 40px);
   border: 1px solid #dceade;
   border-radius: 32px;
-  padding: 38px 34px 34px;
+  padding: 42px 36px 38px;
   box-shadow: 0 4px 24px rgba(35, 80, 50, 0.04);
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .quick-nav-decor {
@@ -471,7 +472,7 @@ main > section.cta-band {
   align-items: center;
   justify-content: center;
   gap: 16px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .quick-nav-line {
@@ -488,97 +489,128 @@ main > section.cta-band {
   background: #f4faf5;
   border: 1px solid #b7deb8;
   border-radius: 9999px;
-  color: var(--review-green-deep);
+  color: #1e6f43;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
+  box-shadow: 0 1px 4px rgba(35, 100, 55, 0.04);
 }
 
 .quick-nav-badge i {
-  font-size: 0.92rem;
-  color: var(--review-green-deep);
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #1e6f43;
+  flex-shrink: 0;
 }
 
 .quick-nav-title {
-  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
   font-weight: 700;
-  color: var(--review-dark);
+  color: #1a2e22;
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   line-height: 1.25;
+  text-align: center;
 }
 
 .quick-nav-title span {
   color: #237847;
+  font-weight: 700;
 }
 
 .guides-nav-grid {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: 14px;
   margin: 0;
+  width: 100%;
 }
 
 .guide-nav-item {
-  display: flex;
+  flex: 0 1 auto;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 18px 8px 8px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 6px 22px 6px 6px;
+  height: 52px;
   background: #edf7f0;
   border: 1.5px solid #cce4d2;
   border-radius: 9999px;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
   min-width: 0;
+  box-sizing: border-box;
 }
 
 .guide-nav-item:hover {
   background: #e4f4e8;
   border-color: #237847;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(35, 100, 55, 0.12);
+  box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
 }
 
 .guide-nav-item.active {
   background: #1e6f43;
   border-color: #1e6f43;
-  box-shadow: 0 8px 20px rgba(25, 110, 60, 0.25);
+  box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
+}
+
+.guide-nav-item.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
+}
+
+.guide-nav-item:focus-visible {
+  outline: 3px solid #b7deb8;
+  outline-offset: 2px;
 }
 
 .guide-nav-icon {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: #d1ecda;
-  color: var(--review-green-deep);
-  display: grid;
-  place-items: center;
+  color: #1e6f43;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  font-size: 1.05rem;
-  transition: background 0.2s ease, color 0.2s ease;
+  font-size: 1.02rem;
+  line-height: 1;
+  transition: all 0.22s ease;
+}
+
+.guide-nav-icon i {
+  display: inline-block;
+  line-height: 1;
 }
 
 .guide-nav-item:hover:not(.active) .guide-nav-icon {
-  background: var(--review-green-deep);
+  background: #1e6f43;
   color: #ffffff;
 }
 
 .guide-nav-item.active .guide-nav-icon {
   background: #ffffff;
-  color: var(--review-green-deep);
+  color: #1e6f43;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .guide-nav-label {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #1c2b20;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
 }
 
 .guide-nav-item.active .guide-nav-label {
@@ -1474,7 +1506,14 @@ main > .cta-band > .cta.section-wrap {
    ========================================================================== */
 @media (max-width: 1024px) {
   .guides-nav-grid {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .guide-nav-item {
+    width: 100%;
+    padding: 6px 16px 6px 6px;
   }
 
   .rating-panel {
@@ -1570,8 +1609,19 @@ main > .cta-band > .cta.section-wrap {
 
   .guides-nav-strip {
     width: calc(100% - 34px);
-    padding: 28px 18px 24px;
+    padding: 30px 18px 24px;
     border-radius: 24px;
+  }
+
+  .quick-nav-badge {
+    padding: 5px 12px;
+    font-size: 0.68rem;
+    letter-spacing: 0.9px;
+    white-space: nowrap;
+  }
+
+  .quick-nav-line {
+    width: 34px;
   }
 
   .dog-topics-heading {
@@ -1632,6 +1682,16 @@ main > .cta-band > .cta.section-wrap {
 
   .guides-nav-grid {
     grid-template-columns: 1fr;
+  }
+
+  .guide-nav-item {
+    height: 50px;
+    padding: 5px 14px 5px 5px;
+  }
+
+  .guide-nav-icon {
+    width: 38px;
+    height: 38px;
   }
 
   .rating-panel {
