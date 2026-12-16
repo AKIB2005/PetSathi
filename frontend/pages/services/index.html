@@ -895,7 +895,7 @@
     }
 
     .cta .eyebrow {
-      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-family: "Times New Roman", Times, serif !important;
       font-size: 0.76rem !important;
       font-weight: 700 !important;
       letter-spacing: 1.6px !important;
@@ -905,7 +905,7 @@
     }
 
     .cta h2 {
-      font-family: Georgia, "Times New Roman", serif !important;
+      font-family: "Times New Roman", Times, serif !important;
       font-size: clamp(1.8rem, 3vw, 2.5rem) !important;
       font-weight: 700 !important;
       color: var(--ink) !important;
@@ -919,7 +919,7 @@
     }
 
     .cta p {
-      font-family: "DM Sans", "Manrope", sans-serif !important;
+      font-family: "Times New Roman", Times, serif !important;
       font-size: 0.98rem !important;
       line-height: 1.7 !important;
       color: #4a5c51 !important;
@@ -1216,7 +1216,6 @@
       </div>
 
       <div class="services-hero-visual">
-        <div class="services-hero-blob"></div>
         <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=85"
           alt="Two happy companion dogs playing together joyfully outdoors in the sunlight" class="services-hero-photo"
           id="hero-services-image" loading="eager" />
@@ -1232,6 +1231,57 @@
           </span>
           <span><b>8 Dedicated Services</b><small>Complete wellness &amp; walking</small></span>
         </div>
+      </div>
+    </section>
+
+    <section class="quick-nav-band" aria-label="Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <span class="decor-paw decor-paw-1"><i class="fa-solid fa-paw"></i></span>
+          <span class="decor-paw decor-paw-2"><i class="fa-solid fa-paw"></i></span>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <span class="decor-paw decor-paw-3"><i class="fa-solid fa-paw"></i></span>
+          <span class="decor-paw decor-paw-4"><i class="fa-solid fa-paw"></i></span>
+        </div>
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">Jump to <span>Service Sections</span></h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search services, dog walking, grooming, wellness, pets..."
+                aria-label="Search Pet Care Services">
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Service sections">
+          <a href="#explore-services" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span><span class="guide-nav-label">Our Services</span></a>
+          <a href="#pet-type-services" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span><span class="guide-nav-label">Care by Pet</span></a>
+          <a href="#why-choose" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span><span class="guide-nav-label">Why PetSathi</span></a>
+          <a href="#how-it-works" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span><span class="guide-nav-label">How It Works</span></a>
+          <a href="#services-faq" class="guide-nav-item"><span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span><span class="guide-nav-label">FAQs</span></a>
+        </nav>
       </div>
     </section>
 
@@ -1836,6 +1886,75 @@
           }
         });
       });
+
+      // Quick Navigation Search & Reset
+      const searchBox = document.getElementById("guide-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const feedbackEl = document.getElementById("search-feedback");
+      const sections = [
+        { el: document.getElementById("explore-services"), itemSelector: ".service-card" },
+        { el: document.getElementById("pet-type-services"), itemSelector: ".pet-type-card" },
+        { el: document.getElementById("why-choose"), itemSelector: ".benefit-card" },
+        { el: document.getElementById("how-it-works"), itemSelector: ".step-card" },
+        { el: document.getElementById("services-faq"), itemSelector: ".faq-item" }
+      ];
+
+      function filterServices(queryRaw) {
+        const query = (queryRaw || "").trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle("visible", query.length > 0);
+        if (resetBtn) resetBtn.classList.toggle("has-filters", query.length > 0);
+
+        let totalMatches = 0;
+        sections.forEach(function (sec) {
+          if (!sec.el) return;
+          const items = sec.el.querySelectorAll(sec.itemSelector);
+          let sectionMatches = 0;
+          items.forEach(function (item) {
+            const text = item.textContent.toLowerCase();
+            const show = !query || text.indexOf(query) !== -1;
+            item.style.display = show ? "" : "none";
+            if (show) sectionMatches++;
+          });
+          sec.el.style.display = !query || sectionMatches > 0 ? "" : "none";
+          totalMatches += sectionMatches;
+        });
+
+        if (feedbackEl) {
+          if (!query) {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent =
+              totalMatches > 0
+                ? 'Showing ' + totalMatches + ' matching result' + (totalMatches === 1 ? '' : 's') + ' for "' + queryRaw.trim() + '"'
+                : 'No matching services or FAQs found for "' + queryRaw.trim() + '". Click Reset to view all sections.';
+          }
+        }
+      }
+
+      if (searchBox) {
+        searchBox.addEventListener("input", function () {
+          filterServices(searchBox.value);
+        });
+      }
+
+      function resetServicesFilter() {
+        if (searchBox) searchBox.value = "";
+        filterServices("");
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          resetServicesFilter();
+          if (searchBox) searchBox.focus();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetServicesFilter);
+      }
     });
   </script>
 </body>

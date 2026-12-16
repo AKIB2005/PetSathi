@@ -26,13 +26,12 @@
         <p>Explore the planned walker directory. Walker profiles shown in future versions will include supported pet
           types, experience, service areas, pricing, and availability.</p>
         <div class="walker-actions">
-          <a class="button" href="#walker-directory">Explore caregivers <span aria-hidden="true">&#8599;</span></a>
+          <a class="button" href="#walker-directory">Explore caregivers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="button button-outline" href="../../../index.html">Back to Home</a>
         </div>
       </div>
       <div class="walker-visual">
-        <div class="walker-blob" aria-hidden="true"></div>
-        <img
+          <img
           src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
           alt="Golden retriever outdoors" width="500" height="370" class="walker-photo">
         <div class="walker-floating-card walker-card-top"><i class="fa-solid fa-paw" aria-hidden="true"></i>
@@ -43,6 +42,59 @@
         </div>
       </div>
     </section>
+
+    <section class="quick-nav-band" aria-label="Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <span class="decor-paw decor-paw-1"><i class="fa-solid fa-paw"></i></span>
+          <span class="decor-paw decor-paw-2"><i class="fa-solid fa-paw"></i></span>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <span class="decor-paw decor-paw-3"><i class="fa-solid fa-paw"></i></span>
+          <span class="decor-paw decor-paw-4"><i class="fa-solid fa-paw"></i></span>
+        </div>
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">Browse <span>Caregivers &amp; Bookings</span></h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search caregivers, dogs, cats, birds, rabbits, or bookings..."
+                aria-label="Search caregiver categories and bookings">
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Caregiver directory sections">
+          <a href="#walker-directory" class="guide-nav-item active" data-pet="all"><span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="guide-nav-label">All Caregivers</span></a>
+          <a href="#walker-directory" class="guide-nav-item" data-pet="dogs"><span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span><span class="guide-nav-label">Dog Walkers</span></a>
+          <a href="#walker-directory" class="guide-nav-item" data-pet="cats"><span class="guide-nav-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span><span class="guide-nav-label">Cat Caregivers</span></a>
+          <a href="#walker-directory" class="guide-nav-item" data-pet="birds"><span class="guide-nav-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span><span class="guide-nav-label">Bird Caregivers</span></a>
+          <a href="#walker-directory" class="guide-nav-item" data-pet="rabbits"><span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span><span class="guide-nav-label">Rabbit Caregivers</span></a>
+          <a href="#bookings" class="guide-nav-item" data-section="bookings"><span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span><span class="guide-nav-label">My Bookings</span></a>
+        </nav>
+      </div>
+    </section>
+
     <section class="section-wrap walker-directory" id="walker-directory" aria-labelledby="caregiver-title">
       <div class="walker-section-heading">
         <svg class="walker-wave walker-wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -69,22 +121,6 @@
           <p>Explore walking and care support by pet type.</p>
         </div>
       </div>
-      <form class="walker-filters" role="search" aria-label="Search caregiver categories">
-        <div class="walker-search"><label for="walker-search">Search categories</label>
-          <div><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="walker-search" type="search"
-              placeholder="Try dogs or caregivers" autocomplete="off"></div>
-        </div>
-        <div><label for="walker-pet">Pet type</label><select id="walker-pet">
-            <option value="all">All pets</option>
-            <option value="dogs">Dogs</option>
-            <option value="cats">Cats</option>
-            <option value="birds">Birds</option>
-            <option value="rabbits">Rabbits</option>
-          </select></div>
-        <button type="reset" class="button button-outline"><i class="fa-solid fa-filter" aria-hidden="true"></i> Reset
-          filters</button>
-      </form>
-      <p id="walker-result-count" role="status" aria-live="polite">4 caregiver categories</p>
       <div class="walker-grid">
         <article class="walker-card" data-pet="dogs"><span class="walker-icon"><i class="fa-solid fa-dog"
               aria-hidden="true"></i></span>
@@ -158,8 +194,7 @@
               <dd>Kothrud, Pune</dd>
             </div>
           </dl>
-          <a class="button button-small booking-action" href="handover.html?booking=PS-1042">Open walk checklist
-            &#8599;</a>
+          <a class="button button-small booking-action" href="handover.html?booking=PS-1042">Open walk checklist <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </article>
         <article class="booking-card">
           <div class="booking-card-top">
@@ -182,8 +217,7 @@
               <dd>Baner, Pune</dd>
             </div>
           </dl>
-          <a class="button button-small booking-action" href="handover.html?booking=PS-1043">Open walk checklist
-            &#8599;</a>
+          <a class="button button-small booking-action" href="handover.html?booking=PS-1043">Open walk checklist <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </article>
         <article class="booking-card">
           <div class="booking-card-top">
@@ -206,8 +240,7 @@
               <dd>Viman Nagar, Pune</dd>
             </div>
           </dl>
-          <a class="button button-small booking-action" href="handover.html?booking=PS-1044">Review walk checklist
-            &#8599;</a>
+          <a class="button button-small booking-action" href="handover.html?booking=PS-1044">Review walk checklist <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </article>
       </div>
     </section>
@@ -218,7 +251,7 @@
         <p>PetSathi is growing one feature at a time. Some services are planned for future development.</p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="#walker-directory">Explore caregivers <span aria-hidden="true"></span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="button button-light" href="#walker-directory">Explore caregivers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a class="button button-outline" href="../../../index.html">Back to Home</a>
       </div>
     </section>

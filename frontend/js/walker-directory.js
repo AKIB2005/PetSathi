@@ -1,27 +1,94 @@
 (() => {
-  const form = document.querySelector('.walker-filters');
-  if (!form) return;
-  const search = document.getElementById('walker-search');
-  const pet = document.getElementById('walker-pet');
-  const cards = [...document.querySelectorAll('.walker-card')];
-  function filter() {
-    const query = search.value.trim().toLocaleLowerCase();
-    let count = 0;
-    for (const card of cards) {
-      const matches = (pet.value === 'all' || card.dataset.pet === pet.value)
-        && card.textContent.toLocaleLowerCase().includes(query);
-      card.hidden = !matches;
-      if (matches) count++;
+  const searchBox = document.getElementById('guide-search-box');
+  const clearBtn = document.getElementById('clear-search-btn');
+  const resetBtn = document.getElementById('reset-filters-btn');
+  const feedbackEl = document.getElementById('search-feedback');
+  const navItems = [...document.querySelectorAll('.guides-nav-strip .guide-nav-item')];
+  const petCards = [...document.querySelectorAll('.walker-card')];
+  const bookingCards = [...document.querySelectorAll('.booking-card')];
+  const emptyEl = document.getElementById('walker-empty');
+
+  let activePet = 'all';
+
+  function updateCards() {
+    const raw = searchBox ? searchBox.value : '';
+    const query = raw.trim().toLocaleLowerCase();
+
+    if (clearBtn) clearBtn.classList.toggle('visible', query.length > 0);
+    if (resetBtn) resetBtn.classList.toggle('has-filters', query.length > 0 || activePet !== 'all');
+
+    let caregiverMatches = 0;
+    for (const card of petCards) {
+      const petMatch = activePet === 'all' || card.dataset.pet === activePet;
+      const textMatch = !query || card.textContent.toLocaleLowerCase().includes(query);
+      const visible = petMatch && textMatch;
+      card.hidden = !visible;
+      if (visible) caregiverMatches++;
     }
-    document.getElementById('walker-result-count').textContent = `${count} caregiver ${count === 1 ? 'category' : 'categories'}`;
-    document.getElementById('walker-empty').hidden = count !== 0;
+
+    let bookingMatches = 0;
+    for (const card of bookingCards) {
+      const textMatch = !query || card.textContent.toLocaleLowerCase().includes(query);
+      card.hidden = !textMatch;
+      if (textMatch) bookingMatches++;
+    }
+
+    if (emptyEl) emptyEl.hidden = caregiverMatches !== 0;
+
+    if (feedbackEl) {
+      if (!query && activePet === 'all') {
+        feedbackEl.style.display = 'none';
+        feedbackEl.textContent = '';
+      } else if (query) {
+        const total = caregiverMatches + bookingMatches;
+        feedbackEl.style.display = 'block';
+        feedbackEl.textContent = total > 0
+          ? `Showing ${total} matching result${total === 1 ? '' : 's'} for "${raw.trim()}"`
+          : `No matching caregivers or bookings found for "${raw.trim()}". Click Reset to view all.`;
+      } else {
+        feedbackEl.style.display = 'block';
+        feedbackEl.textContent = `Showing ${caregiverMatches} caregiver ${caregiverMatches === 1 ? 'category' : 'categories'}`;
+      }
+    }
   }
-  search.addEventListener('input', filter);
-  pet.addEventListener('change', filter);
-  form.addEventListener('submit', (event) => event.preventDefault());
-  form.addEventListener('reset', () => {
-    // Apply defaults explicitly before filtering; native reset runs after its event listeners.
-    search.value = ''; pet.value = 'all'; filter();
+
+  navItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      navItems.forEach((el) => el.classList.remove('active'));
+      item.classList.add('active');
+      if (item.dataset.pet) {
+        activePet = item.dataset.pet;
+      } else {
+        activePet = 'all';
+      }
+      updateCards();
+    });
   });
-  filter();
+
+  if (searchBox) {
+    searchBox.addEventListener('input', updateCards);
+  }
+
+  function resetAll() {
+    if (searchBox) searchBox.value = '';
+    activePet = 'all';
+    navItems.forEach((el) => el.classList.toggle('active', el.dataset.pet === 'all'));
+    updateCards();
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (searchBox) {
+        searchBox.value = '';
+        searchBox.focus();
+      }
+      updateCards();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', resetAll);
+  }
+
+  updateCards();
 })();
