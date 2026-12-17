@@ -355,27 +355,98 @@
       transform: translateX(3px);
     }
 
-    /* Quick Nav & Filter Strip (Single Row Fit on Desktop) */
+    /* Quick Nav & Filter Strip (Exact Reference to index.html) */
     .guides-nav-strip {
-      padding: 40px 26px 34px;
+      padding: 42px 36px 38px;
     }
 
     .guides-nav-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
       flex-wrap: nowrap;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      width: 100%;
     }
 
     .guide-nav-item {
-      height: 46px;
-      padding: 5px 14px 5px 5px;
-      gap: 7px;
-      font-size: 0.84rem;
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: 6px 14px 6px 6px;
+      height: 52px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
+      min-width: 0;
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif !important;
+    }
+
+    .guide-nav-item:hover {
+      background: #e4f4e8;
+      border-color: #237847;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
+    }
+
+    .guide-nav-item.active {
+      background: #1e6f43;
+      border-color: #1e6f43;
+      box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
+    }
+
+    .guide-nav-item.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
     }
 
     .guide-nav-icon {
-      width: 34px;
-      height: 34px;
-      font-size: 0.88rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #d1ecda;
+      color: #1e6f43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.02rem;
+      line-height: 1;
+      transition: all 0.22s ease;
+    }
+
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
+      background: #1e6f43;
+      color: #ffffff;
+    }
+
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #1e6f43;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .guide-nav-label {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1c2b20;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
     }
 
     .puzzle-empty-state {
@@ -393,7 +464,14 @@
        ======================================================== */
     @media (max-width: 1120px) {
       .guides-nav-grid {
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        flex: none;
       }
     }
 
@@ -423,35 +501,38 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .puzzle-grid {
-        grid-template-columns: 1fr;
-      }
-
+    @media (max-width: 768px) {
       .guides-nav-strip {
-        padding: 28px 14px 24px;
+        padding: 30px 18px 24px;
+        border-radius: 24px;
       }
 
       .guides-nav-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
       }
 
       .guide-nav-item {
-        flex: 0 1 auto;
-        width: auto;
-        padding: 4px 14px 4px 4px;
-        gap: 6px;
-        font-size: 0.8rem;
-        height: 42px;
+        width: 100%;
+        height: 48px;
+        padding: 4px 12px 4px 4px;
       }
 
       .guide-nav-icon {
-        width: 30px;
-        height: 30px;
-        font-size: 0.82rem;
+        width: 36px;
+        height: 36px;
+        font-size: 0.94rem;
+      }
+
+      .guide-nav-label {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .puzzle-grid {
+        grid-template-columns: 1fr;
       }
 
       .dog-topics-heading {
