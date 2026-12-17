@@ -99,6 +99,18 @@
             href="frontend/pages/services/booking.html">My Booking</a>
         </div>
       </div>
+      <div class="nav-item">
+        <a href="frontend/pages/games/game1/quick-play.html">Games
+          <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
+        <div class="dropdown dropdown-games">
+          <a href="frontend/pages/games/game1/quick-play.html">Quick Play</a><a
+            href="frontend/pages/games/game2/puzzle-brain-games.html">Puzzle &amp; Brain Games</a><a
+            href="frontend/pages/games/game3/food-feeding-games.html">Food &amp; Feeding Games</a><a
+            href="frontend/pages/games/game4/pet-care-games.html">Pet Care Games</a><a
+            href="frontend/pages/games/game5/adventure-training.html">Adventure &amp; Training</a><a
+            href="frontend/pages/games/game6/pet-knowledge-quiz.html">Pet Knowledge Quiz</a>
+        </div>
+      </div>
       <a href="frontend/pages/about.html">About Us</a><a href="frontend/pages/auth/login.html">Log in</a><a
         class="button button-small" href="frontend/pages/auth/register.html">Get Started</a>
     </nav>
