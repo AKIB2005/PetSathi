@@ -98,7 +98,7 @@
         </div>
       </div>
       <div class="nav-item">
-        <a href="frontend/pages/games/game1/quick-play.html">Games <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
+        <a href="frontend/pages/games/index.html">Games <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-games">
           <a href="frontend/pages/games/game1/quick-play.html"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> <span>Quick Play</span></a>
           <a href="frontend/pages/games/game2/puzzle-brain-games.html"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> <span>Puzzle &amp; Brain Games</span></a>
