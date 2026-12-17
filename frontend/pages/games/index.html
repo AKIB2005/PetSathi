@@ -283,13 +283,89 @@
     .game-card-body p {
       font-size: 0.94rem;
       line-height: 1.65;
-      margin: 0;
+      margin: 0 0 18px;
+      flex-grow: 1;
       color: var(--muted);
+    }
+
+    .game-card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 14px;
+      border-top: 1px solid #edf4ec;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #286849;
+      margin-top: auto;
+    }
+
+    .card-arrow-pill {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #eaf5ed;
+      color: #286849;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: all 0.25s ease;
+    }
+
+    .game-category-card:hover .game-card-link {
+      color: #1a4530;
+    }
+
+    .game-category-card:hover .card-arrow-pill {
+      background: #286849;
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
+    /* Quick Nav Single Row Fit on Desktop */
+    .guides-nav-strip {
+      padding: 40px 26px 34px;
+    }
+
+    .guides-nav-grid {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    .guide-nav-item {
+      height: 46px;
+      padding: 5px 12px 5px 5px;
+      gap: 7px;
+      font-size: 0.83rem;
+    }
+
+    .guide-nav-icon {
+      width: 34px;
+      height: 34px;
+      font-size: 0.88rem;
+    }
+
+    .games-empty-state {
+      text-align: center;
+      padding: 36px 24px;
+      background: #fafcf7;
+      border: 1px solid #dcebc9;
+      border-radius: 20px;
+      color: var(--muted);
+      margin-top: 16px;
     }
 
     /* ========================================================
        4. RESPONSIVE DESIGN
        ======================================================== */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        flex-wrap: wrap;
+      }
+    }
+
     @media (max-width: 960px) {
       .games-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -304,6 +380,34 @@
     @media (max-width: 640px) {
       .games-grid {
         grid-template-columns: 1fr;
+      }
+
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        padding: 4px 10px 4px 4px;
+        gap: 6px;
+        font-size: 0.78rem;
+        height: 44px;
+      }
+
+      .guide-nav-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: auto;
+        min-width: 190px;
+        padding: 4px 16px 4px 6px;
+      }
+
+      .guide-nav-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
       }
 
       .dog-topics-heading {
@@ -336,7 +440,7 @@
         </div>
         <h1>Welcome to PetSathi <em>Games Zone!</em></h1>
         <p>
-          Play, learn and have fun with your furry friends.
+          Play, learn and have fun with your furry friends. Explore six interactive game categories featuring quick mini-games, brain-teasing puzzles, healthy feeding challenges, daily care routines, training adventures, and pet trivia.
         </p>
         <div class="hero-actions">
           <a class="button" href="#games-categories" id="hero-cta-games">
@@ -362,6 +466,82 @@
         <div class="floating-card card-bottom">
           <i class="fa-solid fa-heart" aria-hidden="true"></i>
           <span><b>Furry Friends</b><small>Care, trivia &amp; brain fun</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation & Filter Section -->
+    <section class="quick-nav-band" id="games-quick-nav" aria-label="Quick Navigation and Filter">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">Explore Dedicated <span>Games Zone Categories</span></h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search game categories, puzzles, feeding, care, quiz..."
+                aria-label="Search Game Zone Categories">
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="guides-nav-grid" role="tablist" aria-label="Game Categories Filter">
+          <button type="button" class="guide-nav-item active" data-category="all" role="tab" aria-selected="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">All Games</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-category="quick-play" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Quick Play</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-category="puzzle-brain" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Puzzle &amp; Brain</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-category="food-feeding" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bone" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Food &amp; Feeding</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-category="pet-care" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet Care</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-category="adventure-training" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Adventure &amp; Training</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-category="knowledge-quiz" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Pet Knowledge Quiz</span>
+          </button>
         </div>
       </div>
     </section>
@@ -399,7 +579,7 @@
 
         <div class="games-grid">
           <!-- 1. Quick Play -->
-          <article class="game-category-card" id="category-quick-play">
+          <a class="game-category-card" id="category-quick-play" href="game1/quick-play.html" data-category="quick-play">
             <div class="game-card-media">
               <span class="game-card-badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Mini-Games</span>
               <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=85"
@@ -408,11 +588,15 @@
             <div class="game-card-body">
               <h3>Quick Play</h3>
               <p>Enjoy fun and exciting mini-games with your favourite pets.</p>
+              <div class="game-card-link">
+                <span>Explore Quick Play</span>
+                <span class="card-arrow-pill"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </article>
+          </a>
 
           <!-- 2. Puzzle & Brain Games -->
-          <article class="game-category-card" id="category-puzzle-brain">
+          <a class="game-category-card" id="category-puzzle-brain" href="game2/puzzle-brain-games.html" data-category="puzzle-brain">
             <div class="game-card-media">
               <span class="game-card-badge"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Memory &amp; Logic</span>
               <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=900&q=85"
@@ -421,11 +605,15 @@
             <div class="game-card-body">
               <h3>Puzzle &amp; Brain Games</h3>
               <p>Challenge your mind with pet puzzles, memory games and fun activities.</p>
+              <div class="game-card-link">
+                <span>Explore Puzzle &amp; Brain Games</span>
+                <span class="card-arrow-pill"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </article>
+          </a>
 
           <!-- 3. Food & Feeding Games -->
-          <article class="game-category-card" id="category-food-feeding">
+          <a class="game-category-card" id="category-food-feeding" href="game3/food-feeding-games.html" data-category="food-feeding">
             <div class="game-card-media">
               <span class="game-card-badge"><i class="fa-solid fa-bone" aria-hidden="true"></i> Healthy Treats</span>
               <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=900&q=85"
@@ -434,11 +622,15 @@
             <div class="game-card-body">
               <h3>Food &amp; Feeding Games</h3>
               <p>Explore pet food and learn about healthy feeding through games.</p>
+              <div class="game-card-link">
+                <span>Explore Food &amp; Feeding Games</span>
+                <span class="card-arrow-pill"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </article>
+          </a>
 
           <!-- 4. Pet Care Games -->
-          <article class="game-category-card" id="category-pet-care">
+          <a class="game-category-card" id="category-pet-care" href="game4/pet-care-games.html" data-category="pet-care">
             <div class="game-card-media">
               <span class="game-card-badge"><i class="fa-solid fa-heart" aria-hidden="true"></i> Daily Care</span>
               <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=900&q=85"
@@ -447,11 +639,15 @@
             <div class="game-card-body">
               <h3>Pet Care Games</h3>
               <p>Learn basic pet care activities like bathing, grooming and daily care.</p>
+              <div class="game-card-link">
+                <span>Explore Pet Care Games</span>
+                <span class="card-arrow-pill"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </article>
+          </a>
 
           <!-- 5. Adventure & Training -->
-          <article class="game-category-card" id="category-adventure-training">
+          <a class="game-category-card" id="category-adventure-training" href="game5/adventure-training.html" data-category="adventure-training">
             <div class="game-card-media">
               <span class="game-card-badge"><i class="fa-solid fa-compass" aria-hidden="true"></i> Active Challenges</span>
               <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=85"
@@ -460,11 +656,15 @@
             <div class="game-card-body">
               <h3>Adventure &amp; Training</h3>
               <p>Enjoy pet adventures, training challenges and exciting activities.</p>
+              <div class="game-card-link">
+                <span>Explore Adventure &amp; Training</span>
+                <span class="card-arrow-pill"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </article>
+          </a>
 
           <!-- 6. Pet Knowledge Quiz -->
-          <article class="game-category-card" id="category-knowledge-quiz">
+          <a class="game-category-card" id="category-knowledge-quiz" href="game6/pet-knowledge-quiz.html" data-category="knowledge-quiz">
             <div class="game-card-media">
               <span class="game-card-badge"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Trivia &amp; Facts</span>
               <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85"
@@ -473,8 +673,15 @@
             <div class="game-card-body">
               <h3>Pet Knowledge Quiz</h3>
               <p>Test your knowledge about pet breeds, health, safety and behaviour.</p>
+              <div class="game-card-link">
+                <span>Explore Pet Knowledge Quiz</span>
+                <span class="card-arrow-pill"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
             </div>
-          </article>
+          </a>
+        </div>
+        <div class="games-empty-state" id="games-empty" hidden>
+          No matching game categories found. Click <strong>Reset Filters</strong> to explore all six categories.
         </div>
       </div>
     </section>
@@ -497,6 +704,97 @@
   <div id="footer"></div>
 
   <script src="../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchBox = document.getElementById("guide-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const feedbackEl = document.getElementById("search-feedback");
+      const filterPills = Array.from(document.querySelectorAll("#games-quick-nav .guide-nav-item"));
+      const gameCards = Array.from(document.querySelectorAll(".game-category-card"));
+      const emptyEl = document.getElementById("games-empty");
+
+      let activeCategory = "all";
+
+      function applyFilter() {
+        const raw = searchBox ? searchBox.value : "";
+        const query = raw.trim().toLowerCase();
+
+        if (clearBtn) clearBtn.classList.toggle("visible", query.length > 0);
+        if (resetBtn) resetBtn.classList.toggle("has-filters", query.length > 0 || activeCategory !== "all");
+
+        let matchCount = 0;
+        gameCards.forEach(function (card) {
+          const catMatch = activeCategory === "all" || card.dataset.category === activeCategory;
+          const textMatch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          const show = catMatch && textMatch;
+          card.style.display = show ? "" : "none";
+          if (show) matchCount++;
+        });
+
+        if (emptyEl) emptyEl.hidden = matchCount > 0;
+
+        if (feedbackEl) {
+          if (!query && activeCategory === "all") {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else if (query) {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = matchCount > 0
+              ? 'Showing ' + matchCount + ' matching game categor' + (matchCount === 1 ? 'y' : 'ies') + ' for "' + raw.trim() + '"'
+              : 'No game categories match "' + raw.trim() + '". Click Reset Filters to see all six categories.';
+          } else {
+            const activePill = filterPills.find(function (p) { return p.dataset.category === activeCategory; });
+            const label = activePill ? activePill.textContent.trim() : activeCategory;
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = "Showing category: " + label;
+          }
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          filterPills.forEach(function (p) {
+            p.classList.remove("active");
+            p.setAttribute("aria-selected", "false");
+          });
+          pill.classList.add("active");
+          pill.setAttribute("aria-selected", "true");
+          activeCategory = pill.dataset.category || "all";
+          applyFilter();
+        });
+      });
+
+      if (searchBox) {
+        searchBox.addEventListener("input", applyFilter);
+      }
+
+      function resetAll() {
+        if (searchBox) searchBox.value = "";
+        activeCategory = "all";
+        filterPills.forEach(function (p) {
+          const isAll = p.dataset.category === "all";
+          p.classList.toggle("active", isAll);
+          p.setAttribute("aria-selected", String(isAll));
+        });
+        applyFilter();
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          applyFilter();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAll);
+      }
+    });
+  </script>
 </body>
 
 </html>
