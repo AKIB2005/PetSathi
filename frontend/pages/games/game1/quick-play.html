@@ -355,9 +355,48 @@
       transform: translateX(3px);
     }
 
+    /* Quick Nav & Filter Strip (Single Row Fit on Desktop) */
+    .guides-nav-strip {
+      padding: 40px 26px 34px;
+    }
+
+    .guides-nav-grid {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    .guide-nav-item {
+      height: 46px;
+      padding: 5px 14px 5px 5px;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .guide-nav-icon {
+      width: 34px;
+      height: 34px;
+      font-size: 0.88rem;
+    }
+
+    .quickplay-empty-state {
+      text-align: center;
+      padding: 36px 24px;
+      background: #fafcf7;
+      border: 1px solid #dcebc9;
+      border-radius: 20px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
     /* ========================================================
        4. RESPONSIVE DESIGN
        ======================================================== */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        flex-wrap: wrap;
+      }
+    }
+
     @media (max-width: 960px) {
       .quickplay-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -387,6 +426,32 @@
     @media (max-width: 640px) {
       .quickplay-grid {
         grid-template-columns: 1fr;
+      }
+
+      .guides-nav-strip {
+        padding: 28px 14px 24px;
+      }
+
+      .guides-nav-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        flex: 0 1 auto;
+        width: auto;
+        padding: 4px 14px 4px 4px;
+        gap: 6px;
+        font-size: 0.8rem;
+        height: 42px;
+      }
+
+      .guide-nav-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
       }
 
       .dog-topics-heading {
@@ -446,6 +511,79 @@
         <div class="floating-card card-bottom">
           <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
           <span><b>Quick Play</b><small>Guess, spot &amp; memory match</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation & Filter Section -->
+    <section class="quick-nav-band" id="quick-play-nav" aria-label="Quick Navigation and Filter">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">Explore Dedicated <span>Quick Play Mini-Games</span></h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search mini-games, breeds, difference, memory, hints..."
+                aria-label="Search Quick Play Mini-Games">
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+              aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="guides-nav-grid" role="tablist" aria-label="Quick Play Mini-Game Filters">
+          <button type="button" class="guide-nav-item active" data-filter="all" role="tab" aria-selected="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">All Mini-Games</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="guess-the-pet" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Guess the Pet</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="breed-flash-challenge" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Breed Challenge</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="spot-the-difference" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Spot Difference</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="pet-memory-match" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-clone" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Memory Match</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="who-am-i-pet-edition" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Who Am I?</span>
+          </button>
         </div>
       </div>
     </section>
@@ -590,6 +728,9 @@
             </div>
           </article>
         </div>
+        <div class="quickplay-empty-state" id="quickplay-empty" hidden>
+          No matching mini-games found. Click <strong>Reset Filters</strong> to see all five Quick Play mini-games.
+        </div>
       </div>
     </section>
 
@@ -614,6 +755,97 @@
   <div id="footer"></div>
 
   <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchBox = document.getElementById("guide-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const feedbackEl = document.getElementById("search-feedback");
+      const filterPills = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const gameCards = Array.from(document.querySelectorAll(".quickplay-grid .quick-game-card"));
+      const emptyEl = document.getElementById("quickplay-empty");
+
+      let activeFilter = "all";
+
+      function applyFilter() {
+        const raw = searchBox ? searchBox.value : "";
+        const query = raw.trim().toLowerCase();
+
+        if (clearBtn) clearBtn.classList.toggle("visible", query.length > 0);
+        if (resetBtn) resetBtn.classList.toggle("has-filters", query.length > 0 || activeFilter !== "all");
+
+        let matchCount = 0;
+        gameCards.forEach(function (card) {
+          const catMatch = activeFilter === "all" || card.dataset.gameId === activeFilter;
+          const textMatch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          const show = catMatch && textMatch;
+          card.style.display = show ? "" : "none";
+          if (show) matchCount++;
+        });
+
+        if (emptyEl) emptyEl.hidden = matchCount > 0;
+
+        if (feedbackEl) {
+          if (!query && activeFilter === "all") {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else if (query) {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = matchCount > 0
+              ? 'Showing ' + matchCount + ' matching mini-game' + (matchCount === 1 ? '' : 's') + ' for "' + raw.trim() + '"'
+              : 'No mini-games match "' + raw.trim() + '". Click Reset Filters to see all five mini-games.';
+          } else {
+            const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
+            const label = activePill ? activePill.textContent.trim() : activeFilter;
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = "Showing mini-game: " + label;
+          }
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          filterPills.forEach(function (p) {
+            p.classList.remove("active");
+            p.setAttribute("aria-selected", "false");
+          });
+          pill.classList.add("active");
+          pill.setAttribute("aria-selected", "true");
+          activeFilter = pill.dataset.filter || "all";
+          applyFilter();
+        });
+      });
+
+      if (searchBox) {
+        searchBox.addEventListener("input", applyFilter);
+      }
+
+      function resetAll() {
+        if (searchBox) searchBox.value = "";
+        activeFilter = "all";
+        filterPills.forEach(function (p) {
+          const isAll = p.dataset.filter === "all";
+          p.classList.toggle("active", isAll);
+          p.setAttribute("aria-selected", String(isAll));
+        });
+        applyFilter();
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          applyFilter();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAll);
+      }
+    });
+  </script>
 </body>
 
 </html>
