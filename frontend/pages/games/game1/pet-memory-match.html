@@ -1,0 +1,1505 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Memory Match! | PetSathi</title>
+    <meta
+      name="description"
+      content="Flip the 12 paw-print memory cards to find all 6 matching pet pairs with smooth animations, move tracking, score, and a winning screen."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #d4f49f;
+        --sky-mid: #b2e873;
+        --sky-low: #8cd84f;
+        --meadow: #68c136;
+        --bush-fill: #327e22;
+        --forest: #1f5b24;
+        --green: #388d31;
+        --green-card: #2f922a;
+        --green-bright: #5bc043;
+        --green-deep: #24681f;
+        --green-soft: #e6f6da;
+        --cream: #fffbe9;
+        --cream-paw: #fcf2cb;
+        --cream-shadow: #d7cba2;
+        --wood-top: #ecc17b;
+        --wood-mid: #d7a052;
+        --wood-dark: #9c6626;
+        --white: #ffffff;
+        --yellow: #ffd43b;
+        --red: #d93829;
+        --ink: #1e4f20;
+        --ink-muted: #466d42;
+        --focus-ring: #16441f;
+        --card-shadow: 0 16px 30px rgba(32, 86, 22, 0.2);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 75% 55% at 50% 24%, rgba(235, 252, 189, 0.85) 0%, transparent 70%),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 38%,
+            var(--sky-low) 72%,
+            var(--meadow) 100%
+          );
+        position: relative;
+        overflow-x: clip;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny meadow backdrop matching Issue #459 visual reference */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        width: 185vmax;
+        height: 185vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.22) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 22deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+      }
+
+      .hill {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 44vh;
+        background: radial-gradient(
+          ellipse at 50% 12%,
+          rgba(162, 232, 82, 0.72),
+          rgba(116, 204, 58, 0.9)
+        );
+      }
+
+      .hill-front {
+        bottom: -31vh;
+        height: 42vh;
+        background: linear-gradient(180deg, #8fd93e 0%, #60b833 100%);
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        color: rgba(48, 128, 32, 0.24);
+      }
+
+      .paw-1 { top: 15%; left: 7%; width: 46px; height: 46px; transform: rotate(-16deg); }
+      .paw-2 { top: 18%; left: 16%; width: 28px; height: 28px; transform: rotate(14deg); }
+      .paw-3 { top: 15%; right: 16%; width: 46px; height: 46px; transform: rotate(16deg); }
+      .paw-4 { top: 20%; right: 5%; width: 32px; height: 32px; transform: rotate(-12deg); }
+      .paw-5 { bottom: 16%; left: 18%; width: 38px; height: 38px; transform: rotate(-14deg); }
+      .paw-6 { bottom: 16%; right: 30%; width: 34px; height: 34px; transform: rotate(14deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 115px;
+        color: var(--bush-fill);
+        opacity: 0.72;
+      }
+
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1200px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 12px clamp(12px, 2.5vw, 24px) 14px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 20px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #4fa83c 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.96rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 18px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .back-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 20px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.15);
+      }
+
+      .score-star {
+        width: 26px;
+        height: 26px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.28));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.5ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main layout */
+      .game-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: -30px auto 0;
+        max-width: 860px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 8px; transform: rotate(22deg); }
+      .spark-2 { top: 22px; width: 42px; height: 8px; transform: rotate(-4deg); }
+      .spark-3 { top: 38px; width: 28px; height: 8px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+        font-weight: 800;
+        line-height: 1.02;
+        color: #2c7e27;
+        -webkit-text-stroke: 11px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        transform: rotate(-0.6deg);
+        filter: drop-shadow(0 6px 0 rgba(36, 98, 28, 0.22))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 6px auto 0;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(226, 214, 178, 0.85);
+        background: linear-gradient(180deg, #fffef6 0%, #fcf4d6 100%);
+        color: var(--forest);
+        font-size: clamp(0.9rem, 1.25vw, 1.06rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 rgba(196, 185, 146, 0.45),
+          0 10px 18px rgba(32, 81, 24, 0.12);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Moves + Matched Pill Row */
+      .stats-pills {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin: 12px auto 14px;
+      }
+
+      .stat-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 6px 20px;
+        border-radius: 999px;
+        border: 2.5px solid #9ad37d;
+        background: linear-gradient(180deg, #fffef8 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        box-shadow:
+          0 4px 0 rgba(53, 128, 38, 0.16),
+          0 8px 16px rgba(32, 81, 24, 0.12);
+      }
+
+      .stat-pill svg {
+        width: 22px;
+        height: 22px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Main Board + Mascot Sign Layout */
+      .board-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 232px;
+        align-items: center;
+        gap: clamp(16px, 2.8vw, 32px);
+      }
+
+      /* 4 x 3 Memory Card Grid */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(10px, 1.5vw, 16px);
+        perspective: 1100px;
+      }
+
+      .memory-card {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.28 / 1;
+        min-height: 104px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        border-radius: 20px;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .memory-card:disabled {
+        cursor: default;
+      }
+
+      .card-inner {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.42s cubic-bezier(0.32, 0.72, 0.24, 1.15);
+      }
+
+      .memory-card.is-flipped .card-inner,
+      .memory-card.is-matched .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        overflow: hidden;
+        border: 4px solid var(--white);
+        box-shadow:
+          0 5px 0 rgba(36, 98, 28, 0.22),
+          0 10px 18px rgba(28, 80, 20, 0.18);
+      }
+
+      /* Face-down paw-print card back */
+      .card-back {
+        background-color: var(--green-card);
+        background-image:
+          radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.08) 0 12px, transparent 13px),
+          radial-gradient(circle at 78% 76%, rgba(255, 255, 255, 0.08) 0 12px, transparent 13px),
+          radial-gradient(circle at 80% 22%, rgba(0, 0, 0, 0.06) 0 11px, transparent 12px),
+          radial-gradient(circle at 20% 78%, rgba(0, 0, 0, 0.06) 0 11px, transparent 12px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cream-paw);
+        transition: filter 0.14s ease, transform 0.14s ease;
+      }
+
+      .memory-card:hover:not(.is-flipped):not(.is-matched) .card-back {
+        filter: brightness(1.07);
+      }
+
+      .card-back-paw {
+        width: 48%;
+        height: 48%;
+        max-width: 66px;
+        max-height: 66px;
+        filter: drop-shadow(0 3px 0 rgba(25, 86, 20, 0.28));
+      }
+
+      /* Face-up pet photo card front */
+      .card-front {
+        transform: rotateY(180deg);
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card-photo {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center 32%;
+        display: block;
+      }
+
+      .card-emoji-fallback {
+        display: none;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.6rem;
+        line-height: 1;
+        background: var(--green-soft);
+      }
+
+      .card-front.is-fallback .card-photo {
+        display: none;
+      }
+
+      .card-front.is-fallback .card-emoji-fallback {
+        display: flex;
+      }
+
+      .card-label {
+        padding: 3px 6px;
+        background: rgba(255, 253, 244, 0.96);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: clamp(0.76rem, 1vw, 0.9rem);
+        font-weight: 800;
+        line-height: 1.1;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .memory-card.is-matched .card-front {
+        border-color: #69d84f;
+        box-shadow:
+          0 0 0 3px rgba(105, 216, 79, 0.45),
+          0 10px 18px rgba(32, 81, 24, 0.2);
+      }
+
+      .memory-card.is-mismatch .card-inner {
+        animation: card-shake 0.36s ease;
+      }
+
+      .match-check {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #2ab432;
+        border: 2px solid var(--white);
+        color: var(--white);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(32, 81, 24, 0.25);
+      }
+
+      .memory-card.is-matched .match-check {
+        display: inline-flex;
+      }
+
+      @keyframes card-shake {
+        0%, 100% { transform: rotateY(180deg) translateX(0); }
+        25% { transform: rotateY(180deg) translateX(-6px); }
+        75% { transform: rotateY(180deg) translateX(6px); }
+      }
+
+      /* Right Mascot Puppy + Wooden Signboard matching reference */
+      .mascot-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .mascot-avatar-wrap {
+        position: relative;
+        width: 146px;
+        height: 146px;
+        margin-bottom: -22px;
+        z-index: 2;
+      }
+
+      .mascot-avatar {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center 26%;
+        border: 5px solid var(--white);
+        box-shadow: 0 10px 22px rgba(32, 81, 24, 0.22);
+      }
+
+      .wood-sign {
+        position: relative;
+        width: 100%;
+        padding: 30px 18px 18px;
+        border-radius: 18px;
+        border: 4px solid var(--wood-dark);
+        background:
+          repeating-linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.08) 0 18px,
+            rgba(120, 72, 16, 0.08) 18px 20px
+          ),
+          linear-gradient(180deg, var(--wood-top) 0%, var(--wood-mid) 100%);
+        color: #4f2c07;
+        font-family: var(--font-display);
+        font-size: 1.28rem;
+        font-weight: 800;
+        line-height: 1.2;
+        box-shadow:
+          0 7px 0 var(--wood-dark),
+          0 16px 26px rgba(32, 81, 24, 0.22);
+      }
+
+      .sign-paw {
+        width: 30px;
+        height: 30px;
+        margin: 8px auto 0;
+        color: #6b3d0d;
+      }
+
+      /* Bottom Controls */
+      .bottom-bar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .restart-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 9px 30px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #4fa83c 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease;
+      }
+
+      .restart-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .restart-btn:active,
+      .play-again-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .status-note {
+        min-height: 22px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        color: var(--forest);
+        text-align: center;
+      }
+
+      /* Winning Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 660px;
+        margin: 18px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 480px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 10px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 960px) {
+        .title-block {
+          margin-top: 6px;
+        }
+        .board-layout {
+          grid-template-columns: 1fr;
+          max-width: 720px;
+          margin: 0 auto;
+          width: 100%;
+        }
+        .mascot-panel {
+          display: none;
+        }
+        .sparks {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .cards-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .memory-card {
+          aspect-ratio: 1 / 1;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.85rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .back-btn,
+        .restart-btn,
+        .play-again-btn,
+        .result-back-btn,
+        .memory-card {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .card-inner,
+        .back-btn,
+        .restart-btn,
+        .play-again-btn,
+        .result-back-btn {
+          transition: none;
+        }
+        .score-star.star-pop,
+        .memory-card.is-mismatch .card-inner {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Pet Memory Match</a>
+
+    <!-- Sunny meadow backdrop matching Issue #459 visual reference -->
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="quick-play.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Quick Play</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg
+            id="scoreStar"
+            class="score-star"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd43b"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="game-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Pet Memory Match!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Flip the cards and find all matching pet pairs.</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <section id="gameStage" aria-label="Pet Memory Match board">
+          <div class="stats-pills">
+            <div class="stat-pill" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8" />
+                <line x1="4" y1="20" x2="21" y2="3" />
+                <polyline points="21 16 21 21 16 21" />
+                <line x1="15" y1="15" x2="21" y2="21" />
+                <line x1="4" y1="4" x2="9" y2="9" />
+              </svg>
+              <span id="movesCounter">Moves: 0</span>
+            </div>
+
+            <div class="stat-pill" aria-live="polite">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19.5 11h-1.6V7.5a1.5 1.5 0 00-1.5-1.5H13V4.4a2.2 2.2 0 10-4.4 0V6H5.2a1.5 1.5 0 00-1.5 1.5v3.1h1.6a2.2 2.2 0 110 4.4H3.7v3.3a1.5 1.5 0 001.5 1.5h3.3v-1.6a2.2 2.2 0 114.4 0v1.6h3.5a1.5 1.5 0 001.5-1.5v-3.5h1.6a2.2 2.2 0 100-4.4z" />
+              </svg>
+              <span id="matchedCounter">Matched: 0 / 6</span>
+            </div>
+          </div>
+
+          <div class="board-layout">
+            <div
+              id="cardsGrid"
+              class="cards-grid"
+              role="group"
+              aria-label="12 memory cards representing 6 pet pairs"
+            ></div>
+
+            <aside class="mascot-panel" aria-hidden="true">
+              <div class="mascot-avatar-wrap">
+                <img
+                  class="mascot-avatar"
+                  src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=400&amp;q=80"
+                  alt=""
+                  width="146"
+                  height="146"
+                  decoding="async"
+                />
+              </div>
+              <div class="wood-sign">
+                <div>Find all matching pairs!</div>
+                <svg class="sign-paw" viewBox="0 0 64 64" fill="currentColor">
+                  <ellipse cx="32" cy="42" rx="14" ry="12" />
+                  <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                  <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                  <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                  <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+                </svg>
+              </div>
+            </aside>
+          </div>
+
+          <div class="bottom-bar">
+            <button id="restartBtn" class="restart-btn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Restart Game</span>
+            </button>
+            <div id="statusNote" class="status-note" role="status" aria-live="polite">
+              Flip any two cards to start matching!
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span class="result-badge">Memory Match Champion</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">You Matched All 6 Pairs!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalMoves" class="stat-value">0</span>
+              <span class="stat-label">Moves Taken</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalPairs" class="stat-value">6 / 6</span>
+              <span class="stat-label">Pairs Matched</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">120</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="quick-play.html">
+              Back to Quick Play
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi quick play game · Match every cute pet pair in as few moves as you can!
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const POINTS_PER_MATCH = 20;
+        const MISMATCH_DELAY_MS = 850;
+
+        const PET_PAIRS = [
+          {
+            id: "puppy",
+            name: "Puppy",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: "cat",
+            name: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-purring.jpg"
+          },
+          {
+            id: "rabbit",
+            name: "Rabbit",
+            emoji: "🐰",
+            image:
+              "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: "parrot",
+            name: "Parrot",
+            emoji: "🦜",
+            image:
+              "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: "goldfish",
+            name: "Goldfish",
+            emoji: "🐠",
+            image:
+              "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            id: "hamster",
+            name: "Hamster",
+            emoji: "🐹",
+            image:
+              "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?auto=format&fit=crop&w=600&q=80"
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          movesCounter: document.getElementById("movesCounter"),
+          matchedCounter: document.getElementById("matchedCounter"),
+          cardsGrid: document.getElementById("cardsGrid"),
+          restartBtn: document.getElementById("restartBtn"),
+          statusNote: document.getElementById("statusNote"),
+          gameStage: document.getElementById("gameStage"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalMoves: document.getElementById("finalMoves"),
+          finalPairs: document.getElementById("finalPairs"),
+          finalScore: document.getElementById("finalScore"),
+          playAgainBtn: document.getElementById("playAgainBtn")
+        };
+
+        const state = {
+          deck: [],
+          flippedIndices: [],
+          matchedIds: new Set(),
+          moves: 0,
+          score: 0,
+          isLocked: false
+        };
+
+        let mismatchTimerId = null;
+        let winTimerId = null;
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function clearTimers() {
+          if (mismatchTimerId !== null) {
+            clearTimeout(mismatchTimerId);
+            mismatchTimerId = null;
+          }
+          if (winTimerId !== null) {
+            clearTimeout(winTimerId);
+            winTimerId = null;
+          }
+        }
+
+        function shuffleDeck(items) {
+          const arr = items.slice();
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+          }
+          return arr;
+        }
+
+        function createPawSvg() {
+          const svg = document.createElementNS(SVG_NS, "svg");
+          svg.setAttribute("viewBox", "0 0 64 64");
+          svg.setAttribute("fill", "currentColor");
+          svg.setAttribute("class", "card-back-paw");
+          svg.setAttribute("aria-hidden", "true");
+
+          const shapes = [
+            { cx: 32, cy: 42, rx: 14, ry: 12 },
+            { cx: 16, cy: 26, rx: 5.5, ry: 7.5, transform: "rotate(-16 16 26)" },
+            { cx: 26, cy: 18, rx: 5.5, ry: 7.5, transform: "rotate(-5 26 18)" },
+            { cx: 38, cy: 18, rx: 5.5, ry: 7.5, transform: "rotate(5 38 18)" },
+            { cx: 48, cy: 26, rx: 5.5, ry: 7.5, transform: "rotate(16 48 26)" }
+          ];
+          shapes.forEach(function (attrs) {
+            const el = document.createElementNS(SVG_NS, "ellipse");
+            Object.keys(attrs).forEach(function (k) {
+              el.setAttribute(k, String(attrs[k]));
+            });
+            svg.appendChild(el);
+          });
+          return svg;
+        }
+
+        function createCheckSvg() {
+          const svg = document.createElementNS(SVG_NS, "svg");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("width", "14");
+          svg.setAttribute("height", "14");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("aria-hidden", "true");
+          const path = document.createElementNS(SVG_NS, "path");
+          path.setAttribute("d", "M5 12.5l4.2 4.2L19 7");
+          path.setAttribute("stroke", "currentColor");
+          path.setAttribute("stroke-width", "3.2");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          svg.appendChild(path);
+          return svg;
+        }
+
+        function updateCounters() {
+          els.movesCounter.textContent = "Moves: " + state.moves;
+          els.matchedCounter.textContent =
+            "Matched: " + state.matchedIds.size + " / " + PET_PAIRS.length;
+          els.scoreValue.textContent = String(state.score);
+        }
+
+        function getCardButton(index) {
+          return els.cardsGrid.children[index] || null;
+        }
+
+        function showWinScreen() {
+          clearTimers();
+          els.finalMoves.textContent = String(state.moves);
+          els.finalPairs.textContent = PET_PAIRS.length + " / " + PET_PAIRS.length;
+          els.finalScore.textContent = String(state.score);
+          els.resultMessage.textContent =
+            "Awesome memory! You found all 6 matching pet pairs in " +
+            state.moves +
+            " moves.";
+          els.gameStage.hidden = true;
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function handleCardClick(index) {
+          /* Guard: lock while unmatched cards flip back, or if already flipped / matched */
+          if (state.isLocked) return;
+          if (state.flippedIndices.indexOf(index) !== -1) return;
+
+          const cardData = state.deck[index];
+          if (!cardData || state.matchedIds.has(cardData.id)) return;
+
+          const btn = getCardButton(index);
+          if (!btn) return;
+
+          btn.classList.add("is-flipped");
+          btn.setAttribute("aria-pressed", "true");
+          btn.setAttribute("aria-label", cardData.name + " card (revealed)");
+          state.flippedIndices.push(index);
+
+          if (state.flippedIndices.length < 2) {
+            els.statusNote.textContent = "Pick a second card to find the match!";
+            return;
+          }
+
+          /* Two cards are now open — record a move */
+          state.moves += 1;
+          const firstIndex = state.flippedIndices[0];
+          const secondIndex = state.flippedIndices[1];
+          const firstCard = state.deck[firstIndex];
+          const secondCard = state.deck[secondIndex];
+          const firstBtn = getCardButton(firstIndex);
+          const secondBtn = getCardButton(secondIndex);
+
+          if (firstCard.id === secondCard.id) {
+            state.matchedIds.add(firstCard.id);
+            state.score += POINTS_PER_MATCH;
+            state.flippedIndices = [];
+
+            if (firstBtn) {
+              firstBtn.classList.add("is-matched");
+              firstBtn.disabled = true;
+              firstBtn.setAttribute("aria-label", firstCard.name + " matched");
+            }
+            if (secondBtn) {
+              secondBtn.classList.add("is-matched");
+              secondBtn.disabled = true;
+              secondBtn.setAttribute("aria-label", secondCard.name + " matched");
+            }
+
+            if (!prefersReducedMotion()) {
+              els.scoreStar.classList.remove("star-pop");
+              void els.scoreStar.offsetWidth;
+              els.scoreStar.classList.add("star-pop");
+            }
+
+            updateCounters();
+            els.statusNote.textContent =
+              "Matched " + firstCard.name + "! +" + POINTS_PER_MATCH + " pts";
+
+            if (state.matchedIds.size === PET_PAIRS.length) {
+              winTimerId = setTimeout(showWinScreen, 520);
+            }
+          } else {
+            state.isLocked = true;
+            updateCounters();
+            els.statusNote.textContent = "Not a match — try again!";
+
+            if (firstBtn) firstBtn.classList.add("is-mismatch");
+            if (secondBtn) secondBtn.classList.add("is-mismatch");
+
+            mismatchTimerId = setTimeout(function () {
+              mismatchTimerId = null;
+              if (firstBtn) {
+                firstBtn.classList.remove("is-flipped", "is-mismatch");
+                firstBtn.setAttribute("aria-pressed", "false");
+                firstBtn.setAttribute("aria-label", "Face-down memory card " + (firstIndex + 1));
+              }
+              if (secondBtn) {
+                secondBtn.classList.remove("is-flipped", "is-mismatch");
+                secondBtn.setAttribute("aria-pressed", "false");
+                secondBtn.setAttribute("aria-label", "Face-down memory card " + (secondIndex + 1));
+              }
+              state.flippedIndices = [];
+              state.isLocked = false;
+            }, MISMATCH_DELAY_MS);
+          }
+        }
+
+        function createCardElement(cardData, index) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "memory-card";
+          btn.dataset.index = String(index);
+          btn.dataset.petId = cardData.id;
+          btn.setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-label", "Face-down memory card " + (index + 1));
+
+          const inner = document.createElement("span");
+          inner.className = "card-inner";
+
+          const back = document.createElement("span");
+          back.className = "card-face card-back";
+          back.appendChild(createPawSvg());
+
+          const front = document.createElement("span");
+          front.className = "card-face card-front";
+
+          const img = document.createElement("img");
+          img.className = "card-photo";
+          img.src = cardData.image;
+          img.alt = "";
+          img.width = 240;
+          img.height = 180;
+          img.decoding = "async";
+          img.addEventListener("error", function () {
+            front.classList.add("is-fallback");
+          });
+
+          const emoji = document.createElement("span");
+          emoji.className = "card-emoji-fallback";
+          emoji.setAttribute("aria-hidden", "true");
+          emoji.textContent = cardData.emoji;
+
+          const label = document.createElement("span");
+          label.className = "card-label";
+          label.textContent = cardData.name;
+
+          const check = document.createElement("span");
+          check.className = "match-check";
+          check.appendChild(createCheckSvg());
+
+          front.appendChild(img);
+          front.appendChild(emoji);
+          front.appendChild(label);
+          front.appendChild(check);
+
+          inner.appendChild(back);
+          inner.appendChild(front);
+          btn.appendChild(inner);
+
+          btn.addEventListener("click", function () {
+            handleCardClick(index);
+          });
+
+          return btn;
+        }
+
+        function startGame() {
+          clearTimers();
+          state.deck = shuffleDeck(PET_PAIRS.concat(PET_PAIRS));
+          state.flippedIndices = [];
+          state.matchedIds = new Set();
+          state.moves = 0;
+          state.score = 0;
+          state.isLocked = false;
+
+          els.cardsGrid.replaceChildren();
+          state.deck.forEach(function (cardData, idx) {
+            els.cardsGrid.appendChild(createCardElement(cardData, idx));
+          });
+
+          updateCounters();
+          els.statusNote.textContent = "Flip any two cards to start matching!";
+          els.resultScreen.hidden = true;
+          els.gameStage.hidden = false;
+        }
+
+        els.restartBtn.addEventListener("click", startGame);
+        els.playAgainBtn.addEventListener("click", startGame);
+
+        startGame();
+      })();
+    </script>
+  </body>
+</html>
