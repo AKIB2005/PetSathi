@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feed the Puppy | PetSathi</title>
+    <meta
+      name="description"
+      content="Feed a hungry puppy across 10 interactive rounds by dragging or selecting puppy-safe foods into its bowl, earning points with gentle and positive feedback."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #f2fbd7;
+        --sky-mid: #cbe987;
+        --sky-low: #8fd253;
+        --meadow: #71bf44;
+        --bush-fill: rgba(58, 127, 43, 0.34);
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-bright: #5fb848;
+        --green-deep: #2f7529;
+        --green-soft: #e6f6da;
+        --cream: #fff9e9;
+        --cream-warm: #fff3d2;
+        --cream-shadow: #d9cba5;
+        --white: #ffffff;
+        --yellow: #ffd447;
+        --amber-soft: #fff4d6;
+        --amber-border: #e5b74a;
+        --amber-ink: #805200;
+        --ink: #214e24;
+        --ink-muted: #4b7047;
+        --focus-ring: #16441f;
+        --card-shadow: 0 18px 34px rgba(34, 83, 25, 0.17);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 36%,
+          var(--sky-low) 72%,
+          var(--meadow) 100%
+        );
+        position: relative;
+      }
+
+      body.is-dragging-food,
+      body.is-dragging-food * {
+        cursor: grabbing !important;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Full-screen illustrated sunny meadow backdrop matching Issue #457 */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -42%;
+        left: 50%;
+        width: 190vmax;
+        height: 190vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.24) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 20deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        filter: blur(2px);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cloud-left {
+        top: 7%;
+        left: -2%;
+        width: 240px;
+        height: 54px;
+      }
+      .cloud-left::before {
+        width: 96px;
+        height: 76px;
+        top: -32px;
+        left: 34px;
+      }
+      .cloud-left::after {
+        width: 72px;
+        height: 58px;
+        top: -20px;
+        left: 118px;
+      }
+
+      .cloud-right {
+        top: 8%;
+        right: -2%;
+        width: 260px;
+        height: 58px;
+      }
+      .cloud-right::before {
+        width: 102px;
+        height: 82px;
+        top: -34px;
+        left: 44px;
+      }
+      .cloud-right::after {
+        width: 78px;
+        height: 62px;
+        top: -22px;
+        right: 36px;
+      }
+
+      .hill {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 46vh;
+        background: radial-gradient(
+          ellipse at 50% 10%,
+          rgba(128, 206, 79, 0.65),
+          rgba(83, 166, 52, 0.84)
+        );
+      }
+
+      .hill-front {
+        bottom: -30vh;
+        height: 42vh;
+        background: linear-gradient(180deg, rgba(83, 170, 52, 0.56), rgba(61, 142, 41, 0.92));
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: rgba(41, 110, 32, 0.24);
+      }
+
+      .paw-1 { top: 27%; left: 7%; transform: rotate(-18deg); }
+      .paw-2 { top: 34%; left: 19%; width: 24px; height: 24px; transform: rotate(14deg); }
+      .paw-3 { top: 45%; left: 3%; width: 28px; height: 28px; transform: rotate(-8deg); }
+      .paw-4 { top: 61%; left: 4%; width: 32px; height: 32px; transform: rotate(22deg); }
+      .paw-5 { top: 24%; right: 7%; transform: rotate(18deg); }
+      .paw-6 { top: 33%; right: 20%; width: 24px; height: 24px; transform: rotate(-16deg); }
+      .paw-7 { top: 53%; right: 4%; width: 30px; height: 30px; transform: rotate(15deg); }
+      .paw-8 { bottom: 16%; right: 13%; width: 28px; height: 28px; transform: rotate(-20deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 112px;
+        color: var(--bush-fill);
+      }
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Main page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 18px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 20px rgba(32, 81, 24, 0.14);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.25));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.3ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Title & Subtitle Banner */
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 0;
+        max-width: 820px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 42px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 28px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 4.4vw, 3.5rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #338530;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.28))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      @media (min-width: 760px) {
+        .title-block h1 {
+          white-space: nowrap;
+        }
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Centered Round Counter Pill */
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 12px;
+      }
+
+      .round-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      /* Two-Column Interactive Feeding Stage */
+      .stage {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(270px, 42%) minmax(0, 1fr);
+        gap: clamp(16px, 2.4vw, 28px);
+        align-items: stretch;
+      }
+
+      .puppy-panel {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        display: flex;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: 12px;
+        left: -40px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-16deg);
+      }
+
+      .photo-sparks .spark {
+        right: 4px;
+      }
+
+      .puppy-stage-inner {
+        position: relative;
+        width: 100%;
+        min-height: 296px;
+        padding: 12px;
+        border-radius: 22px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 24%, rgba(255, 255, 224, 0.55), transparent 56%),
+          linear-gradient(180deg, #dcf5bc 0%, #aae06c 54%, #6ab93f 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: box-shadow 0.15s ease;
+      }
+
+      .puppy-stage-inner.is-drop-active {
+        box-shadow: inset 0 0 0 4px var(--yellow);
+      }
+
+      .puppy-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.95);
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(24, 65, 21, 0.2);
+      }
+
+      .puppy-svg-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .puppy-svg {
+        width: 100%;
+        max-width: 315px;
+        height: auto;
+        display: block;
+      }
+
+      .bowl-fill,
+      .eyes-happy,
+      .joy-sparkles {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .eyes-hungry {
+        opacity: 1;
+        transition: opacity 0.2s ease;
+      }
+
+      .puppy-stage-inner.is-fed .bowl-fill {
+        opacity: 1;
+      }
+
+      .puppy-stage-inner.is-joyful .eyes-happy,
+      .puppy-stage-inner.is-joyful .joy-sparkles {
+        opacity: 1;
+      }
+
+      .puppy-stage-inner.is-joyful .eyes-hungry {
+        opacity: 0;
+      }
+
+      .puppy-stage-inner.is-joyful .tail-part {
+        transform-box: fill-box;
+        transform-origin: 18% 82%;
+        animation: tail-wag 0.42s ease-in-out 4 alternate;
+      }
+
+      @keyframes tail-wag {
+        0% { transform: rotate(-10deg); }
+        100% { transform: rotate(22deg); }
+      }
+
+      .drop-hint-pill {
+        align-self: center;
+        padding: 4px 14px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 250, 238, 0.92);
+        color: var(--forest);
+        font-size: 0.75rem;
+        font-weight: 900;
+        box-shadow: 0 4px 10px rgba(24, 65, 21, 0.14);
+      }
+
+      /* Right Frosted Cream Food Selection Panel */
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(14px, 1.9vw, 22px);
+        border-radius: 30px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.92);
+        box-shadow: 0 14px 28px rgba(34, 83, 25, 0.14);
+      }
+
+      .question-meta {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: #f3faea;
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .question-text {
+        margin: 0 0 12px;
+        font-family: var(--font-body);
+        font-size: clamp(0.92rem, 1.28vw, 1.15rem);
+        font-weight: 900;
+        line-height: 1.25;
+        color: var(--forest);
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 921px) {
+        .question-text {
+          white-space: nowrap;
+        }
+      }
+
+      /* 2x2 Cream-Green 3D Food Cards */
+      .foods-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .food-btn {
+        position: relative;
+        width: 100%;
+        min-height: 66px;
+        padding: 7px 11px;
+        border-radius: 17px;
+        border: 3px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-body);
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        -webkit-user-select: none;
+        user-select: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 14px rgba(32, 81, 24, 0.14);
+        transition:
+          transform 0.14s ease,
+          border-color 0.14s ease,
+          background 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .food-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: #ffffff;
+        box-shadow:
+          0 6px 0 var(--green-deep),
+          0 12px 18px rgba(32, 81, 24, 0.18);
+      }
+
+      .food-btn.is-selected {
+        border-color: var(--green-deep);
+        background: var(--white);
+        box-shadow:
+          0 0 0 3px var(--yellow),
+          0 5px 0 var(--green-deep),
+          0 12px 20px rgba(32, 81, 24, 0.22);
+      }
+
+      .food-btn.is-dragging {
+        opacity: 0.65;
+      }
+
+      .food-btn.is-pointer-dragging {
+        position: relative;
+        z-index: 40;
+        pointer-events: none;
+        box-shadow:
+          0 0 0 3px var(--yellow),
+          0 16px 26px rgba(32, 81, 24, 0.28);
+      }
+
+      .food-btn:disabled {
+        cursor: default;
+      }
+
+      .food-thumb-wrap {
+        width: 54px;
+        height: 50px;
+        border-radius: 12px;
+        border: 2px solid #d5e6c4;
+        overflow: hidden;
+        background: #eaf5df;
+        flex-shrink: 0;
+      }
+
+      .food-thumb {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        pointer-events: none;
+      }
+
+      .food-name {
+        flex: 1;
+        min-width: 0;
+        font-size: clamp(0.84rem, 1vw, 0.94rem);
+        font-weight: 900;
+        line-height: 1.18;
+      }
+
+      .food-drag-pill {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: grab;
+        touch-action: none;
+      }
+
+      .food-btn.is-correct {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 12px 22px rgba(47, 117, 41, 0.24);
+      }
+
+      .food-btn.is-correct .food-drag-pill {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--green-deep);
+      }
+
+      .food-btn.is-gentle {
+        background: linear-gradient(180deg, #fffdf4 0%, #ffe99d 100%);
+        border-color: var(--white);
+        color: #5c3b00;
+        box-shadow:
+          0 4px 0 #d69200,
+          0 10px 18px rgba(173, 118, 0, 0.16);
+      }
+
+      .food-btn.is-gentle .food-drag-pill {
+        background: var(--white);
+        border-color: var(--white);
+        color: #9c6200;
+      }
+
+      .food-btn.is-muted {
+        opacity: 0.7;
+      }
+
+      .feedback-region {
+        margin-top: 10px;
+      }
+
+      .feedback-box {
+        padding: 9px 13px;
+        border-radius: 15px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.85rem;
+        line-height: 1.38;
+        text-wrap: pretty;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.1);
+      }
+
+      .feedback-box[hidden] {
+        display: none;
+      }
+
+      .feedback-box.is-correct {
+        background: #eaf8e2;
+        border-color: #7cc966;
+      }
+
+      .feedback-box.is-gentle {
+        background: var(--amber-soft);
+        border-color: var(--amber-border);
+      }
+
+      .feedback-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 900;
+        font-size: 0.92rem;
+        margin-right: 6px;
+      }
+
+      .feedback-box.is-correct .feedback-title {
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-gentle .feedback-title {
+        color: var(--amber-ink);
+      }
+
+      .action-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .selected-readout {
+        font-size: 0.8rem;
+        font-weight: 900;
+        color: var(--forest);
+      }
+
+      .feed-btn,
+      .next-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease,
+          opacity 0.14s ease;
+      }
+
+      .feed-btn:hover:not(:disabled),
+      .next-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .feed-btn:active:not(:disabled),
+      .next-btn:active,
+      .play-again-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .feed-btn:disabled {
+        opacity: 0.58;
+        cursor: default;
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 1020px;
+        margin: 15px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        animation: paw-wiggle 0.4s ease;
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 22px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #dfcfb0 0%, #eadbb7 100%);
+        box-shadow:
+          inset 0 2px 5px rgba(59, 97, 36, 0.16),
+          0 5px 12px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .feed-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+      }
+
+      .feed-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .feed-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+      }
+
+      .feed-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .sparks,
+        .photo-sparks {
+          display: none;
+        }
+        .stage {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+        .puppy-stage-inner {
+          min-height: 256px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.88rem;
+        }
+        .foods-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-paw {
+          width: 44px;
+          height: 44px;
+        }
+        .progress-wrap {
+          gap: 12px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .food-btn,
+        .back-btn,
+        .feed-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .score-star.star-pop,
+        .progress-paw.paw-wiggle,
+        .puppy-stage-inner.is-joyful .tail-part {
+          animation: none;
+        }
+        .back-btn,
+        .food-btn,
+        .feed-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn,
+        .feed-progress::-webkit-progress-value {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Feed the Puppy game</a>
+
+    <!-- Sunny meadow backdrop matching Issue #457 -->
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud cloud-left"></div>
+      <div class="cloud cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-7" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-8" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="food-feeding-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Food &amp; Feeding Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg
+            id="scoreStar"
+            class="score-star"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd447"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Feed the Puppy!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Drag food into Sunny's bowl or select it &amp; click Feed!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="roundCounter" class="round-counter">Round 1 of 10</div>
+        </div>
+
+        <section id="feedStage" class="stage" aria-labelledby="roundPrompt">
+          <!-- Left Hungry Puppy + Dropzone Food Bowl -->
+          <div class="puppy-panel">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+
+            <div id="puppyDropzone" class="puppy-stage-inner">
+              <span id="puppyMoodTag" class="puppy-tag">🐶 Sunny · Hungry Puppy</span>
+
+              <div class="puppy-svg-wrap">
+                <svg
+                  class="puppy-svg"
+                  viewBox="0 0 320 228"
+                  role="img"
+                  aria-label="Cute hungry golden puppy sitting beside a food bowl"
+                >
+                  <ellipse cx="160" cy="196" rx="146" ry="38" fill="#63b53c" opacity="0.5" />
+                  <ellipse cx="160" cy="204" rx="108" ry="16" fill="#539e31" opacity="0.6" />
+
+                  <!-- Joyful sparkles after eating -->
+                  <g class="joy-sparkles" fill="#ffd447">
+                    <path d="M62 48l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+                    <path d="M258 42l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" />
+                    <circle cx="90" cy="100" r="5" />
+                    <circle cx="232" cy="98" r="5" />
+                  </g>
+
+                  <!-- Tail -->
+                  <path
+                    class="tail-part"
+                    d="M204 146c18-10 26-28 18-38-5-6-13-2-14 6-1 10-6 18-14 22z"
+                    fill="#c88136"
+                  />
+
+                  <!-- Puppy torso -->
+                  <path d="M114 148c0-30 20-52 46-52s46 22 46 52v22h-92z" fill="#e6a651" />
+                  <ellipse cx="160" cy="152" rx="22" ry="18" fill="#fce5bf" />
+                  <!-- Collar & golden tag -->
+                  <path d="M126 118c20 9 48 9 68 0v10c-20 9-48 9-68 0z" fill="#3f8f3a" />
+                  <circle cx="160" cy="133" r="6" fill="#ffd447" stroke="#c88a04" stroke-width="1.5" />
+
+                  <!-- Floppy ears -->
+                  <ellipse cx="105" cy="78" rx="16" ry="30" transform="rotate(14 105 78)" fill="#b9722d" />
+                  <ellipse cx="215" cy="78" rx="16" ry="30" transform="rotate(-14 215 78)" fill="#b9722d" />
+
+                  <!-- Head -->
+                  <circle cx="160" cy="78" r="46" fill="#f0b663" />
+                  <ellipse cx="160" cy="92" rx="22" ry="16" fill="#fce7c4" />
+                  <ellipse cx="160" cy="84" rx="9" ry="6" fill="#3a281d" />
+
+                  <!-- Eyes -->
+                  <g class="eyes-hungry" fill="#2b1e16">
+                    <circle cx="141" cy="69" r="5.8" />
+                    <circle cx="179" cy="69" r="5.8" />
+                    <circle cx="139" cy="67" r="2" fill="#ffffff" />
+                    <circle cx="177" cy="67" r="2" fill="#ffffff" />
+                    <path d="M152 96c5 4 11 4 16 0" stroke="#533827" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <g class="eyes-happy">
+                    <path d="M134 70c4-7 10-7 14 0" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                    <path d="M172 70c4-7 10-7 14 0" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round" />
+                    <path d="M148 94c7 8 17 8 24 0" stroke="#533827" stroke-width="3" fill="none" stroke-linecap="round" />
+                    <path d="M154 98c0 9 12 9 12 0z" fill="#e9797e" />
+                  </g>
+
+                  <!-- Cute front paws -->
+                  <ellipse cx="130" cy="170" rx="14" ry="9" fill="#f4c47a" />
+                  <ellipse cx="190" cy="170" rx="14" ry="9" fill="#f4c47a" />
+
+                  <!-- Foreground Puppy Bowl -->
+                  <ellipse cx="160" cy="166" rx="64" ry="16" fill="#d9edd0" stroke="#2f7529" stroke-width="3" />
+                  <ellipse cx="160" cy="168" rx="54" ry="11.5" fill="#fffaf0" />
+
+                  <g class="bowl-fill">
+                    <ellipse cx="160" cy="167" rx="44" ry="9" fill="#9a5c22" />
+                    <circle cx="138" cy="164" r="5" fill="#c98440" />
+                    <circle cx="152" cy="162" r="5.5" fill="#76cf58" />
+                    <circle cx="167" cy="163" r="5" fill="#f28c28" />
+                    <circle cx="180" cy="165" r="4.8" fill="#ffd447" />
+                  </g>
+
+                  <path
+                    d="M96 166c0 22 20 40 64 40s64-18 64-40c-13 9-37 14-64 14s-51-5-64-14z"
+                    fill="#42963b"
+                    stroke="#2f7529"
+                    stroke-width="3"
+                  />
+                  <path
+                    d="M118 191c14 5 28 7 42 7 12 0 22-1 33-4"
+                    stroke="#89d66e"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                    fill="none"
+                    opacity="0.72"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Unified Frosted Cream Food Choices Panel -->
+          <div class="quiz-content">
+            <div class="question-meta">
+              <span id="roundTagBadge" class="category-badge">🐶 Puppy Breakfast</span>
+            </div>
+
+            <h2 id="roundPrompt" class="question-text" tabindex="-1"></h2>
+
+            <div
+              id="foodsGrid"
+              class="foods-grid"
+              role="group"
+              aria-labelledby="roundPrompt"
+            ></div>
+
+            <div class="feedback-region" aria-live="polite">
+              <div id="feedbackBox" class="feedback-box" hidden></div>
+            </div>
+
+            <div class="action-row">
+              <span id="selectedReadout" class="selected-readout">Pick or drag a safe food</span>
+              <div>
+                <button id="feedBtn" class="feed-btn" type="button" disabled>
+                  Feed Sunny
+                </button>
+                <button id="nextBtn" class="next-btn" type="button" hidden>
+                  <span id="nextLabel">Next Round</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M9 5l7 7-7 7"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">Happy Puppy Keeper</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">Sunny Is Full &amp; Happy!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">0 / 100</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="matchedStat" class="stat-value">0 / 10</span>
+              <span class="stat-label">Matched Rounds</span>
+            </div>
+            <div class="stat-card">
+              <span id="accuracyStat" class="stat-value">0%</span>
+              <span class="stat-label">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="food-feeding-games.html">
+              Back to Food &amp; Feeding Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="feedProgress"
+                class="feed-progress"
+                aria-label="Puppy feeding progress"
+                max="100"
+                value="10"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">10%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi learning game · Every food choice shown here is safe and gentle for puppies.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_CORRECT = 10;
+
+        const FOODS = {
+          kibble: {
+            name: "Puppy Growth Kibble",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Dog_food_in_a_bowl.jpg/500px-Dog_food_in_a_bowl.jpg",
+            alt: "Nutritious puppy dry kibble in a clean food bowl"
+          },
+          water: {
+            name: "Fresh Clean Water",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Wasserhahn.jpg/500px-Wasserhahn.jpg",
+            alt: "Fresh clean drinking water pouring from a tap"
+          },
+          pumpkin: {
+            name: "Plain Cooked Pumpkin",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/500px-FrenchMarketPumpkinsB.jpg",
+            alt: "Fresh orange cooking pumpkins"
+          },
+          biscuit: {
+            name: "Baked Dog Biscuit",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/A_Dog_biscuit.jpg/500px-A_Dog_biscuit.jpg",
+            alt: "Crunchy bone-shaped dog biscuit treat"
+          },
+          watermelon: {
+            name: "Seedless Watermelon",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+            alt: "Fresh green-striped farm watermelon"
+          },
+          carrots: {
+            name: "Fresh Carrot Sticks",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg",
+            alt: "Washed crunchy orange carrots with green tops"
+          },
+          blueberries: {
+            name: "Fresh Blueberries",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Blueberries.jpg/500px-Blueberries.jpg",
+            alt: "Fresh washed blueberries on green leaves"
+          },
+          yogurt: {
+            name: "Plain Unsweetened Yogurt",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Joghurt.jpg/500px-Joghurt.jpg",
+            alt: "Spoonfuls of plain unsweetened white yogurt"
+          },
+          cucumber: {
+            name: "Cucumber Rounds",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/500px-ARS_cucumber.jpg",
+            alt: "Fresh green garden cucumbers"
+          },
+          sweetPotato: {
+            name: "Plain Sweet Potato",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/500px-Ipomoea_batatas_006.JPG",
+            alt: "Wholesome orange sweet potatoes"
+          },
+          oats: {
+            name: "Plain Rolled Oats",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Rolled_oats.jpg/500px-Rolled_oats.jpg",
+            alt: "Wooden spoon of natural plain rolled oats"
+          },
+          greenBeans: {
+            name: "Fresh Green Beans",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Heaps_of_beans.jpg/500px-Heaps_of_beans.jpg",
+            alt: "Fresh crunchy green string beans"
+          },
+          banana: {
+            name: "Plain Banana Bites",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bananavarieties.jpg/500px-Bananavarieties.jpg",
+            alt: "Ripe yellow sweet bananas"
+          },
+          broccoli: {
+            name: "Steamed Broccoli",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/500px-Broccoli_and_cross_section_edit.jpg",
+            alt: "Fresh green broccoli florets"
+          }
+        };
+
+        const FEEDING_ROUNDS = [
+          {
+            tag: "🐶 Sunny Breakfast",
+            prompt: "Which meal gives Sunny a full puppy breakfast?",
+            options: ["carrots", "kibble", "blueberries", "cucumber"],
+            correctKey: "kibble",
+            positiveMsg:
+              "Yum! Balanced puppy growth kibble gives protein, vitamins, and healthy energy for breakfast.",
+            gentleMsg:
+              "That snack is gentle and safe too, though complete puppy kibble best fills Sunny's breakfast meal."
+          },
+          {
+            tag: "💧 Playtime Refresher",
+            prompt: "Sunny just played tag—what restores hydration?",
+            options: ["water", "biscuit", "oats", "greenBeans"],
+            correctKey: "water",
+            positiveMsg:
+              "Slurp! Clean fresh water keeps active puppies cool, comfortable, and well hydrated.",
+            gentleMsg:
+              "Yummy safe nibble! After active play, a clean bowl of fresh water restores thirst first."
+          },
+          {
+            tag: "🎃 Smooth Tummy Aid",
+            prompt: "Pick a soft orange food that soothes digestion!",
+            options: ["kibble", "biscuit", "pumpkin", "banana"],
+            correctKey: "pumpkin",
+            positiveMsg:
+              "So gentle! A small spoon of plain unsweetened cooked pumpkin supports smooth digestion.",
+            gentleMsg:
+              "Safe for Sunny to eat, though plain cooked pumpkin is the favorite soft fiber choice right now."
+          },
+          {
+            tag: "⭐ Sit & Stay Reward",
+            prompt: "Sunny sat nicely! Pick a crunchy training treat:",
+            options: ["biscuit", "water", "sweetPotato", "broccoli"],
+            correctKey: "biscuit",
+            positiveMsg:
+              "Good boy! Crunchy baked puppy biscuits make motivating, tidy rewards for practicing cues.",
+            gentleMsg:
+              "Safe and wholesome choice! For sit-and-stay practice, a small crunchy dog biscuit works best."
+          },
+          {
+            tag: "🍉 Cool Afternoon Bite",
+            prompt: "Which juicy seedless fruit cools Sunny down?",
+            options: ["oats", "sweetPotato", "watermelon", "kibble"],
+            correctKey: "watermelon",
+            positiveMsg:
+              "Splash! Rind-free seedless watermelon cubes give refreshing hydration on sunny afternoons.",
+            gentleMsg:
+              "Safe for dogs to share, though seedless watermelon is the coolest juicy fruit refresher here."
+          },
+          {
+            tag: "🥕 Crunchy Nibble",
+            prompt: "Pick an orange crunchy veggie rich in Vitamin A!",
+            options: ["yogurt", "carrots", "blueberries", "water"],
+            correctKey: "carrots",
+            positiveMsg:
+              "Crunch! Washed carrot slices make fun chewing bites packed with natural Vitamin A.",
+            gentleMsg:
+              "Safe treat for Sunny, while crisp orange carrots offer the crunchy tooth-friendly Vitamin A bite!"
+          },
+          {
+            tag: "🫐 Berry Topper",
+            prompt: "Which tiny blue berry adds antioxidant crunch?",
+            options: ["blueberries", "cucumber", "greenBeans", "biscuit"],
+            correctKey: "blueberries",
+            positiveMsg:
+              "Pop, pop! Small washed blueberries are low-calorie puppy treats loaded with antioxidants.",
+            gentleMsg:
+              "Every option is safe for Sunny, and tiny blueberries specifically deliver that sweet berry boost!"
+          },
+          {
+            tag: "🥣 Cool Probiotic Lick",
+            prompt: "Pick a cool yogurt scoop for gentle bellies!",
+            options: ["broccoli", "banana", "greenBeans", "yogurt"],
+            correctKey: "yogurt",
+            positiveMsg:
+              "Creamy and safe! A tiny spoon of plain unsweetened yogurt (zero xylitol) offers gentle probiotics.",
+            gentleMsg:
+              "Nice puppy-safe snack! Right now, a little plain unsweetened yogurt adds the cool probiotic scoop."
+          },
+          {
+            tag: "🥒 Green Hydration",
+            prompt: "Which crisp green veggie offers watery crunch?",
+            options: ["sweetPotato", "oats", "cucumber", "banana"],
+            correctKey: "cucumber",
+            positiveMsg:
+              "Crisp and light! Washed cucumber rounds make a hydrating low-calorie green crunch.",
+            gentleMsg:
+              "Another safe choice—though thin cucumber slices are the crispiest low-calorie green veggie!"
+          },
+          {
+            tag: "🍠 Evening Superfood",
+            prompt: "Pick a warm orange veggie rich in natural fiber!",
+            options: ["banana", "sweetPotato", "biscuit", "water"],
+            correctKey: "sweetPotato",
+            positiveMsg:
+              "Cozy and tasty! Plain cooked sweet potato provides gentle vitamins and healthy energy for pups.",
+            gentleMsg:
+              "Safe and sweet for puppies, though plain cooked sweet potato gives the hearty orange veggie boost!"
+          }
+        ];
+
+        const LETTERS = ["A", "B", "C", "D"];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          roundCounter: document.getElementById("roundCounter"),
+          feedStage: document.getElementById("feedStage"),
+          puppyDropzone: document.getElementById("puppyDropzone"),
+          puppyMoodTag: document.getElementById("puppyMoodTag"),
+          roundTagBadge: document.getElementById("roundTagBadge"),
+          roundPrompt: document.getElementById("roundPrompt"),
+          foodsGrid: document.getElementById("foodsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          selectedReadout: document.getElementById("selectedReadout"),
+          feedBtn: document.getElementById("feedBtn"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalScore: document.getElementById("finalScore"),
+          matchedStat: document.getElementById("matchedStat"),
+          accuracyStat: document.getElementById("accuracyStat"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          feedProgress: document.getElementById("feedProgress"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          roundIndex: 0,
+          score: 0,
+          matchedCount: 0,
+          selectedKey: null,
+          draggedKey: null,
+          roundDone: false
+        };
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function currentRound() {
+          return FEEDING_ROUNDS[state.roundIndex];
+        }
+
+        function updateProgressUI(shouldAnimate) {
+          const total = FEEDING_ROUNDS.length;
+          const pct = Math.min(100, Math.round(((state.roundIndex + 1) / total) * 100));
+          els.roundCounter.textContent =
+            "Round " + (state.roundIndex + 1) + " of " + total;
+          els.feedProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+
+          if (shouldAnimate && !prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function updateSelectionUI() {
+          els.foodsGrid.querySelectorAll(".food-btn").forEach(function (btn) {
+            const isSel = btn.dataset.foodKey === state.selectedKey && !state.roundDone;
+            btn.classList.toggle("is-selected", isSel);
+            btn.setAttribute("aria-pressed", String(isSel));
+          });
+
+          if (state.roundDone) {
+            els.feedBtn.disabled = true;
+            return;
+          }
+
+          if (state.selectedKey && FOODS[state.selectedKey]) {
+            els.selectedReadout.textContent =
+              "Selected: " + FOODS[state.selectedKey].name;
+            els.feedBtn.disabled = false;
+          } else {
+            els.selectedReadout.textContent = "Pick or drag a safe food";
+            els.feedBtn.disabled = true;
+          }
+        }
+
+        function createFoodCard(foodKey, idx) {
+          const food = FOODS[foodKey];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "food-btn";
+          btn.draggable = true;
+          btn.dataset.foodKey = foodKey;
+          btn.setAttribute("aria-pressed", "false");
+
+          const badge = document.createElement("span");
+          badge.className = "food-drag-pill";
+          badge.setAttribute("aria-hidden", "true");
+          badge.textContent = LETTERS[idx];
+
+          const thumbWrap = document.createElement("span");
+          thumbWrap.className = "food-thumb-wrap";
+          const img = document.createElement("img");
+          img.className = "food-thumb";
+          img.src = food.image;
+          img.alt = food.alt;
+          img.loading = "eager";
+          img.decoding = "async";
+          thumbWrap.appendChild(img);
+
+          const name = document.createElement("span");
+          name.className = "food-name";
+          name.textContent = food.name;
+
+          btn.appendChild(badge);
+          btn.appendChild(thumbWrap);
+          btn.appendChild(name);
+
+          const dragPill = badge;
+
+          btn.addEventListener("click", function () {
+            if (state.roundDone) return;
+            state.selectedKey = state.selectedKey === foodKey ? null : foodKey;
+            updateSelectionUI();
+          });
+
+          /* Desktop HTML5 Drag */
+          btn.addEventListener("dragstart", function (event) {
+            if (state.roundDone) {
+              event.preventDefault();
+              return;
+            }
+            state.draggedKey = foodKey;
+            state.selectedKey = foodKey;
+            btn.classList.add("is-dragging");
+            document.body.classList.add("is-dragging-food");
+            updateSelectionUI();
+            if (event.dataTransfer) {
+              event.dataTransfer.effectAllowed = "move";
+              event.dataTransfer.setData("text/plain", foodKey);
+            }
+          });
+
+          btn.addEventListener("dragend", function () {
+            btn.classList.remove("is-dragging");
+            document.body.classList.remove("is-dragging-food");
+            els.puppyDropzone.classList.remove("is-drop-active");
+            state.draggedKey = null;
+          });
+
+          /* Touch / Pen Pointer-Capture Drag on Handle Pill */
+          dragPill.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" || event.button > 0 || state.roundDone) return;
+            event.preventDefault();
+            const activePointerId = event.pointerId;
+            const startX = event.clientX;
+            const startY = event.clientY;
+            let cancelled = false;
+
+            state.draggedKey = foodKey;
+            state.selectedKey = foodKey;
+            btn.classList.add("is-pointer-dragging");
+            document.body.classList.add("is-dragging-food");
+            updateSelectionUI();
+            if (dragPill.setPointerCapture) {
+              try { dragPill.setPointerCapture(activePointerId); } catch (_) {}
+            }
+
+            function overDropzone(x, y) {
+              const hit = document.elementFromPoint(x, y);
+              const inside = Boolean(hit && hit.closest && hit.closest("#puppyDropzone"));
+              els.puppyDropzone.classList.toggle("is-drop-active", inside);
+              return inside;
+            }
+
+            function cleanup(didDrop) {
+              btn.style.translate = "";
+              btn.classList.remove("is-pointer-dragging");
+              document.body.classList.remove("is-dragging-food");
+              els.puppyDropzone.classList.remove("is-drop-active");
+              document.removeEventListener("pointermove", onMove);
+              document.removeEventListener("pointerup", onUp);
+              document.removeEventListener("pointercancel", onCancel);
+              document.removeEventListener("keydown", onEsc);
+              state.draggedKey = null;
+              if (!cancelled && didDrop) {
+                feedPuppy(foodKey);
+              }
+            }
+
+            function onMove(ev) {
+              if (ev.pointerId !== activePointerId) return;
+              btn.style.translate =
+                (ev.clientX - startX) + "px " + (ev.clientY - startY) + "px";
+              overDropzone(ev.clientX, ev.clientY);
+            }
+
+            function onUp(ev) {
+              if (ev.pointerId !== activePointerId) return;
+              cleanup(overDropzone(ev.clientX, ev.clientY));
+            }
+
+            function onCancel(ev) {
+              if (ev.pointerId !== activePointerId) return;
+              cancelled = true;
+              cleanup(false);
+            }
+
+            function onEsc(ev) {
+              if (ev.key === "Escape") {
+                cancelled = true;
+                cleanup(false);
+              }
+            }
+
+            document.addEventListener("pointermove", onMove);
+            document.addEventListener("pointerup", onUp);
+            document.addEventListener("pointercancel", onCancel);
+            document.addEventListener("keydown", onEsc);
+          });
+
+          return btn;
+        }
+
+        function showFeedback(isMatch, titleText, bodyText) {
+          els.feedbackBox.replaceChildren();
+          els.feedbackBox.className =
+            "feedback-box " + (isMatch ? "is-correct" : "is-gentle");
+
+          const title = document.createElement("span");
+          title.className = "feedback-title";
+          title.textContent = titleText;
+
+          const body = document.createElement("span");
+          body.textContent = bodyText;
+
+          els.feedbackBox.appendChild(title);
+          els.feedbackBox.appendChild(body);
+          els.feedbackBox.hidden = false;
+        }
+
+        function feedPuppy(chosenKey) {
+          /* Guard: prevent multiple feedings in the same round */
+          if (state.roundDone || !chosenKey || !FOODS[chosenKey]) return;
+          state.roundDone = true;
+
+          const r = currentRound();
+          const isMatch = chosenKey === r.correctKey;
+
+          els.puppyDropzone.classList.add("is-fed");
+          if (isMatch) {
+            state.score += POINTS_PER_CORRECT;
+            state.matchedCount += 1;
+            els.scoreValue.textContent = String(state.score);
+            els.puppyDropzone.classList.add("is-joyful");
+            els.puppyMoodTag.textContent = "🐶 Sunny · Happy & Fed!";
+            if (!prefersReducedMotion()) {
+              els.scoreStar.classList.remove("star-pop");
+              void els.scoreStar.offsetWidth;
+              els.scoreStar.classList.add("star-pop");
+            }
+          } else {
+            els.puppyMoodTag.textContent = "🐶 Sunny · Try Another Soon!";
+          }
+
+          els.foodsGrid.querySelectorAll(".food-btn").forEach(function (btn) {
+            const key = btn.dataset.foodKey;
+            btn.disabled = true;
+            btn.draggable = false;
+            btn.classList.remove("is-selected");
+            if (key === r.correctKey) {
+              btn.classList.add("is-correct");
+            } else if (key === chosenKey) {
+              btn.classList.add("is-gentle");
+            } else {
+              btn.classList.add("is-muted");
+            }
+          });
+
+          showFeedback(
+            isMatch,
+            isMatch
+              ? "Happy puppy! +" + POINTS_PER_CORRECT + " pts"
+              : "Gentle tip · Best fit: " + FOODS[r.correctKey].name + ".",
+            isMatch ? r.positiveMsg : r.gentleMsg
+          );
+
+          els.selectedReadout.textContent = "Round fed! Ready for the next round";
+          els.feedBtn.hidden = true;
+          const isLast = state.roundIndex === FEEDING_ROUNDS.length - 1;
+          els.nextLabel.textContent = isLast ? "See Final Score" : "Next Round";
+          els.nextBtn.hidden = false;
+        }
+
+        function renderRound(shouldMoveFocus) {
+          const r = currentRound();
+          state.selectedKey = null;
+          state.draggedKey = null;
+          state.roundDone = false;
+
+          els.puppyDropzone.classList.remove("is-fed", "is-joyful", "is-drop-active");
+          els.puppyMoodTag.textContent = "🐶 Sunny · Hungry Puppy";
+
+          els.roundTagBadge.textContent = r.tag;
+          els.roundPrompt.textContent = r.prompt;
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+          els.feedBtn.hidden = false;
+          els.nextBtn.hidden = true;
+
+          els.foodsGrid.replaceChildren();
+          r.options.forEach(function (key, idx) {
+            els.foodsGrid.appendChild(createFoodCard(key, idx));
+          });
+
+          updateSelectionUI();
+          updateProgressUI(state.roundIndex > 0);
+
+          if (shouldMoveFocus) {
+            els.roundPrompt.focus();
+          }
+        }
+
+        function showResults() {
+          const total = FEEDING_ROUNDS.length;
+          const maxScore = total * POINTS_PER_CORRECT;
+          const accuracy = Math.round((state.matchedCount / total) * 100);
+
+          els.feedStage.hidden = true;
+          els.progressWrap.hidden = true;
+          els.roundCounter.textContent = "Feeding Complete!";
+
+          els.resultBadge.textContent =
+            accuracy >= 80 ? "Star Puppy Caretaker" : "Caring Puppy Friend";
+          els.resultMessage.textContent =
+            accuracy >= 80
+              ? "Sunny's tummy is warm and happy! You picked just the right puppy-safe meal, water, veggie, and treat for each round."
+              : "Every food Sunny sampled was puppy-safe, and now you know when a full meal, fresh water, or soft topper fits best!";
+          els.finalScore.textContent = state.score + " / " + maxScore;
+          els.matchedStat.textContent = state.matchedCount + " / " + total;
+          els.accuracyStat.textContent = accuracy + "%";
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function nextRound() {
+          if (!state.roundDone) return;
+          if (state.roundIndex < FEEDING_ROUNDS.length - 1) {
+            state.roundIndex += 1;
+            renderRound(true);
+          } else {
+            showResults();
+          }
+        }
+
+        function resetGame() {
+          state.roundIndex = 0;
+          state.score = 0;
+          state.matchedCount = 0;
+          state.selectedKey = null;
+          state.roundDone = false;
+
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.feedStage.hidden = false;
+          els.progressWrap.hidden = false;
+          renderRound(true);
+        }
+
+        /* Drop target on the Puppy + Food Bowl card */
+        els.puppyDropzone.addEventListener("dragover", function (event) {
+          if (state.roundDone) return;
+          event.preventDefault();
+          if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+          els.puppyDropzone.classList.add("is-drop-active");
+        });
+
+        els.puppyDropzone.addEventListener("dragleave", function () {
+          els.puppyDropzone.classList.remove("is-drop-active");
+        });
+
+        els.puppyDropzone.addEventListener("drop", function (event) {
+          event.preventDefault();
+          els.puppyDropzone.classList.remove("is-drop-active");
+          document.body.classList.remove("is-dragging-food");
+          const droppedKey =
+            (event.dataTransfer && event.dataTransfer.getData("text/plain")) ||
+            state.draggedKey ||
+            state.selectedKey;
+          if (droppedKey) {
+            feedPuppy(droppedKey);
+          }
+        });
+
+        els.feedBtn.addEventListener("click", function () {
+          if (state.selectedKey) {
+            feedPuppy(state.selectedKey);
+          }
+        });
+
+        els.nextBtn.addEventListener("click", nextRound);
+        els.playAgainBtn.addEventListener("click", resetGame);
+
+        document.addEventListener("keydown", function (event) {
+          if (els.feedStage.hidden) return;
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          const idx = ["1", "2", "3", "4"].indexOf(event.key);
+          if (idx !== -1 && !state.roundDone) {
+            const r = currentRound();
+            if (r.options[idx]) {
+              state.selectedKey = r.options[idx];
+              updateSelectionUI();
+            }
+          } else if (event.key === "Enter" && !state.roundDone && state.selectedKey) {
+            const activeTag = document.activeElement && document.activeElement.tagName;
+            if (activeTag !== "BUTTON" && activeTag !== "A") {
+              event.preventDefault();
+              feedPuppy(state.selectedKey);
+            }
+          } else if (event.key === "Enter" && state.roundDone && !els.nextBtn.hidden) {
+            const activeTag = document.activeElement && document.activeElement.tagName;
+            if (activeTag !== "BUTTON" && activeTag !== "A") {
+              event.preventDefault();
+              nextRound();
+            }
+          }
+        });
+
+        renderRound(false);
+      })();
+    </script>
+  </body>
+</html>
