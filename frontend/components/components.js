@@ -100,7 +100,7 @@
         </div>
       </div>
       <div class="nav-item">
-        <a href="frontend/pages/games/game1/quick-play.html">Games
+        <a href="frontend/pages/games/index.html">Games
           <span class="nav-arrow" aria-hidden="true">&#x25BE;</span></a>
         <div class="dropdown dropdown-games">
           <a href="frontend/pages/games/game1/quick-play.html">Quick Play</a><a
