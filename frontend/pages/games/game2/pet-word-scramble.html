@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play Pet Word Scramble on PetSathi: unscramble 15 pet, breed, food and pet care words, use hints and see how high you can score."
+    />
+    <title>Pet Word Scramble | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1d5a2a;
+        --green: #276f2b;
+        --green-bright: #3a9a35;
+        --leaf: #7cc94f;
+        --mint: #dff3c8;
+        --cream: #fff8e4;
+        --cream-edge: #ecdfb4;
+        --yellow: #ffd54a;
+        --ink: #24432b;
+        --muted: #55704e;
+        --good: #1d6b2c;
+        --bad: #a8301c;
+        --shadow: 0 10px 28px rgba(29, 90, 42, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7a2f'%3E%3Cellipse cx='50' cy='66' rx='24' ry='20'/%3E%3Cellipse cx='22' cy='42' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='78' cy='42' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% 108%, #8fd35f 0%, rgba(143, 211, 95, 0) 62%),
+          linear-gradient(180deg, #e6f6d0 0%, #cdeeb0 55%, #b5e38f 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Soft paw-print decoration behind the game */
+      .decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .decor span {
+        position: absolute;
+        width: clamp(34px, 5vw, 58px);
+        aspect-ratio: 1;
+        background: var(--paw) center / contain no-repeat;
+        opacity: 0.16;
+      }
+
+      .decor span:nth-child(1) { top: 16%; left: 6%; transform: rotate(-18deg); }
+      .decor span:nth-child(2) { top: 34%; right: 5%; transform: rotate(16deg); }
+      .decor span:nth-child(3) { top: 62%; left: 4%; transform: rotate(12deg); }
+      .decor span:nth-child(4) { top: 78%; right: 9%; transform: rotate(-12deg); }
+      .decor span:nth-child(5) { top: 8%; right: 22%; transform: rotate(8deg); }
+
+      .game {
+        position: relative;
+        z-index: 1;
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: clamp(14px, 3vw, 28px) clamp(14px, 3vw, 24px) 40px;
+      }
+
+      /* Top bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px 9px 10px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+        text-decoration: none;
+        box-shadow: 0 4px 0 var(--forest);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 var(--forest);
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--green);
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--forest);
+        box-shadow: var(--shadow);
+      }
+
+      .score-pill svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--yellow);
+        stroke: #e1a700;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+
+      .score-pill.bump {
+        animation: bump 0.45s ease;
+      }
+
+      /* Title */
+      .title-wrap {
+        text-align: center;
+        margin: clamp(14px, 3vw, 26px) 0 clamp(14px, 3vw, 22px);
+      }
+
+      h1 {
+        position: relative;
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3.1rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-shadow: 0 3px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      h1::before,
+      h1::after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        width: 34px;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--yellow);
+      }
+
+      h1::before { left: -48px; transform: rotate(-28deg); }
+      h1::after { right: -48px; transform: rotate(28deg); }
+
+      .subtitle {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 8px auto 0;
+        padding: 7px 24px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-weight: 800;
+        font-size: clamp(0.88rem, 2.4vw, 1rem);
+        color: var(--ink);
+      }
+
+      /* Meta row */
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .pill {
+        padding: 7px 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      .pill-light {
+        background: var(--cream);
+        color: var(--forest);
+        border: 2px solid var(--cream-edge);
+        padding: 5px 20px;
+      }
+
+      /* Board */
+      .board {
+        width: min(640px, 100%);
+        margin: 0 auto;
+        padding: clamp(18px, 4vw, 30px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .prompt {
+        margin: 0 0 14px;
+        font-weight: 800;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .tiles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(6px, 1.6vw, 10px);
+        margin-bottom: 18px;
+      }
+
+      .tile {
+        display: grid;
+        place-items: center;
+        width: clamp(38px, 10.5vw, 56px);
+        height: clamp(46px, 12.5vw, 66px);
+        border-radius: 14px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        box-shadow: 0 4px 0 var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 5.5vw, 2rem);
+        color: var(--forest);
+        animation: pop 0.35s ease both;
+        user-select: none;
+      }
+
+      .clue {
+        margin: 0 0 16px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #fff3b8;
+        border: 2px solid #f0d56a;
+        font-weight: 700;
+        color: #5a4710;
+      }
+
+      .clue[hidden],
+      .btn[hidden],
+      [hidden] {
+        display: none !important;
+      }
+
+      .answer-row {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      #answer {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 3px solid var(--leaf);
+        background: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: 0.12em;
+        text-align: center;
+        text-transform: uppercase;
+        color: var(--forest);
+      }
+
+      #answer::placeholder {
+        letter-spacing: 0.02em;
+        text-transform: none;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #7b9274;
+      }
+
+      #answer:focus-visible {
+        outline: 4px solid rgba(58, 154, 53, 0.35);
+        border-color: var(--green-bright);
+      }
+
+      #answer:disabled {
+        background: #f1f1e6;
+        color: var(--muted);
+      }
+
+      #answer.shake {
+        animation: shake 0.4s ease;
+        border-color: var(--bad);
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        min-width: 130px;
+        padding: 12px 26px;
+        border: 0;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      }
+
+      .btn:focus-visible,
+      .back-btn:focus-visible {
+        outline: 4px solid rgba(29, 90, 42, 0.45);
+        outline-offset: 3px;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .btn-hint {
+        background: var(--yellow);
+        color: #4d3b00;
+        box-shadow: 0 5px 0 #d1a21a;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+
+      .btn:disabled {
+        cursor: not-allowed;
+        filter: grayscale(0.6);
+        opacity: 0.6;
+      }
+
+      .feedback {
+        min-height: 1.6em;
+        margin: 16px 0 0;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .feedback.good { color: var(--good); }
+      .feedback.bad { color: var(--bad); }
+
+      #next-btn {
+        margin-top: 12px;
+      }
+
+      /* Progress bar */
+      .progress {
+        position: relative;
+        width: min(760px, 100%);
+        height: 26px;
+        margin: 26px auto 0;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 3px solid var(--cream-edge);
+        box-shadow: var(--shadow);
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        min-width: 26px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--leaf), var(--green-bright));
+        transition: width 0.4s ease;
+      }
+
+      .progress-paw {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        margin-top: -20px;
+        border-radius: 50%;
+        background: #fff var(--paw) center / 62% no-repeat;
+        border: 3px solid var(--leaf);
+        box-shadow: 0 3px 8px rgba(29, 90, 42, 0.25);
+        transition: left 0.4s ease;
+      }
+
+      /* Result screen */
+      .result {
+        width: min(560px, 100%);
+        margin: 0 auto;
+        padding: clamp(22px, 5vw, 36px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .result h2 {
+        margin: 0 0 6px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
+        color: var(--forest);
+      }
+
+      .result h2:focus {
+        outline: none;
+      }
+
+      .result-message {
+        margin: 0 0 18px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .result-score {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding: 10px 28px;
+        border-radius: 22px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      .result-score strong {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .result-detail {
+        margin: 0 0 22px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .result .actions {
+        gap: 14px;
+      }
+
+      .link-btn {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        background: var(--cream);
+        color: var(--forest);
+        border: 3px solid var(--leaf);
+        box-shadow: 0 5px 0 var(--cream-edge);
+      }
+
+      noscript p {
+        margin: 24px auto;
+        max-width: 480px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cream);
+        font-weight: 800;
+        text-align: center;
+      }
+
+      @keyframes pop {
+        from { transform: scale(0.6); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-8px); }
+        40% { transform: translateX(8px); }
+        60% { transform: translateX(-5px); }
+        80% { transform: translateX(5px); }
+      }
+
+      @keyframes bump {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+      }
+
+      @media (max-width: 560px) {
+        h1::before,
+        h1::after {
+          display: none;
+        }
+
+        .back-btn {
+          font-size: 0.85rem;
+          padding-right: 14px;
+        }
+
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+
+        .btn {
+          flex: 1 1 130px;
+        }
+
+        .result .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .result .actions .btn {
+          flex: 0 0 auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="decor" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main class="game">
+      <div class="topbar">
+        <a class="back-btn" href="puzzle-brain-games.html">
+          <span class="back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back to Puzzle &amp; Brain Games</span>
+        </a>
+        <div class="score-pill" id="score-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" />
+          </svg>
+          <span>Score: <span id="score">0</span></span>
+        </div>
+      </div>
+
+      <div class="title-wrap">
+        <h1>Pet Word Scramble!</h1>
+        <p class="subtitle">Unscramble the letters to find the pet word!</p>
+      </div>
+
+      <noscript>
+        <p>This game needs JavaScript. Please turn it on to play.</p>
+      </noscript>
+
+      <section id="game-screen" aria-label="Word scramble game">
+        <div class="meta">
+          <span class="pill" id="question-count">Question 1 of 15</span>
+          <span class="pill pill-light" id="category">Category: Pets</span>
+        </div>
+
+        <div class="board">
+          <p class="prompt" id="prompt">Rearrange these letters to make a word:</p>
+          <div class="tiles" id="tiles" role="img" aria-label="Scrambled letters"></div>
+
+          <p class="clue" id="clue" hidden></p>
+
+          <form id="answer-form" class="answer-row" novalidate>
+            <label class="sr-only" for="answer">Type your answer</label>
+            <input
+              id="answer"
+              type="text"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              maxlength="20"
+              placeholder="Type the word here"
+            />
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Submit</button>
+              <button type="button" class="btn btn-hint" id="hint-btn">Hint</button>
+            </div>
+          </form>
+
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary" id="next-btn" hidden>Next Word</button>
+        </div>
+
+        <div
+          class="progress"
+          id="progress"
+          role="progressbar"
+          aria-label="Game progress"
+          aria-valuemin="0"
+          aria-valuemax="15"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-paw" id="progress-paw" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="result" id="result-screen" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">Game complete!</h2>
+        <p class="result-message" id="result-message"></p>
+        <div class="result-score">
+          <strong id="final-score">0</strong>
+          <span>out of <span id="max-score">150</span> points</span>
+        </div>
+        <p class="result-detail" id="result-detail"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="play-again-btn">Play Again</button>
+          <a class="btn link-btn" href="puzzle-brain-games.html">Back to Puzzle &amp; Brain Games</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var WORDS = [
+          { word: "PARROT", category: "Pets", hint: "A colourful bird that can learn to copy human words." },
+          { word: "HAMSTER", category: "Pets", hint: "A tiny pet that stuffs its cheeks and loves to run on a wheel." },
+          { word: "RABBIT", category: "Pets", hint: "A fluffy pet with long ears that hops around." },
+          { word: "KITTEN", category: "Pets", hint: "A baby cat that loves to pounce and play." },
+          { word: "GOLDFISH", category: "Pets", hint: "An orange pet that swims around in a bowl or tank." },
+          { word: "TORTOISE", category: "Pets", hint: "A slow pet that carries its home on its back." },
+          { word: "BEAGLE", category: "Breeds", hint: "A friendly small hound dog with floppy ears and a great nose." },
+          { word: "POODLE", category: "Breeds", hint: "A clever dog with a curly coat that is often trimmed into fancy shapes." },
+          { word: "LABRADOR", category: "Breeds", hint: "A popular, friendly retriever that is often used as a guide dog." },
+          { word: "HUSKY", category: "Breeds", hint: "A strong dog with a thick coat that is famous for pulling sleds." },
+          { word: "SIAMESE", category: "Breeds", hint: "A cat breed with blue eyes and a cream coat with dark points." },
+          { word: "KIBBLE", category: "Food", hint: "Small, dry crunchy pieces of dog or cat food." },
+          { word: "TREATS", category: "Food", hint: "Small snacks you give a pet as a reward." },
+          { word: "CARROT", category: "Food", hint: "An orange vegetable that rabbits love to crunch." },
+          { word: "SEEDS", category: "Food", hint: "Tiny grains that birds and hamsters like to eat." },
+          { word: "LEASH", category: "Pet Care", hint: "You clip it to a dog's collar to keep them close on a walk." },
+          { word: "COLLAR", category: "Pet Care", hint: "A band worn around the neck that holds your pet's name tag." },
+          { word: "GROOMING", category: "Pet Care", hint: "Brushing and bathing your pet to keep their coat clean." },
+          { word: "VACCINE", category: "Pet Care", hint: "A shot from the vet that protects your pet from illness." },
+          { word: "KENNEL", category: "Pet Care", hint: "A safe little house or crate where a dog can rest." }
+        ];
+
+        var ROUND_LENGTH = 15;
+        var POINTS_FULL = 10;
+        var POINTS_WITH_HINT = 5;
+        var MAX_ATTEMPTS = 3;
+
+        var els = {
+          gameScreen: document.getElementById("game-screen"),
+          resultScreen: document.getElementById("result-screen"),
+          score: document.getElementById("score"),
+          scorePill: document.getElementById("score-pill"),
+          questionCount: document.getElementById("question-count"),
+          category: document.getElementById("category"),
+          tiles: document.getElementById("tiles"),
+          clue: document.getElementById("clue"),
+          form: document.getElementById("answer-form"),
+          answer: document.getElementById("answer"),
+          submitBtn: document.getElementById("submit-btn"),
+          hintBtn: document.getElementById("hint-btn"),
+          feedback: document.getElementById("feedback"),
+          nextBtn: document.getElementById("next-btn"),
+          progress: document.getElementById("progress"),
+          progressFill: document.getElementById("progress-fill"),
+          progressPaw: document.getElementById("progress-paw"),
+          resultTitle: document.getElementById("result-title"),
+          resultMessage: document.getElementById("result-message"),
+          finalScore: document.getElementById("final-score"),
+          maxScore: document.getElementById("max-score"),
+          resultDetail: document.getElementById("result-detail"),
+          playAgain: document.getElementById("play-again-btn")
+        };
+
+        var state = {
+          round: [],
+          index: 0,
+          score: 0,
+          solved: 0,
+          attempts: 0,
+          hintUsed: false,
+          answered: false
+        };
+
+        function shuffle(list) {
+          var copy = list.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        // Shuffle the letters of a word, making sure the result is never the word itself.
+        function scramble(word) {
+          var letters = word.split("");
+          var result = word;
+          var guard = 0;
+          while (result === word && guard < 50) {
+            letters = shuffle(letters);
+            result = letters.join("");
+            guard++;
+          }
+          return result;
+        }
+
+        function normalise(text) {
+          return text.trim().toUpperCase();
+        }
+
+        function currentEntry() {
+          return state.round[state.index];
+        }
+
+        function setFeedback(message, type) {
+          els.feedback.textContent = message;
+          els.feedback.className = "feedback" + (type ? " " + type : "");
+        }
+
+        function updateScore() {
+          els.score.textContent = String(state.score);
+          els.scorePill.classList.remove("bump");
+          // Force a reflow so the animation can replay.
+          void els.scorePill.offsetWidth;
+          els.scorePill.classList.add("bump");
+        }
+
+        function updateProgress(doneCount) {
+          var percent = (doneCount / ROUND_LENGTH) * 100;
+          els.progress.setAttribute("aria-valuenow", String(doneCount));
+          els.progressFill.style.width = percent + "%";
+          // Keep the paw marker inside the bar.
+          els.progressPaw.style.left = "calc(" + percent + "% - " + (percent / 100) * 40 + "px)";
+        }
+
+        function renderTiles(letters) {
+          els.tiles.textContent = "";
+          els.tiles.setAttribute("aria-label", "Scrambled letters: " + letters.split("").join(", "));
+          letters.split("").forEach(function (letter, i) {
+            var tile = document.createElement("span");
+            tile.className = "tile";
+            tile.textContent = letter;
+            tile.setAttribute("aria-hidden", "true");
+            tile.style.animationDelay = i * 40 + "ms";
+            els.tiles.appendChild(tile);
+          });
+        }
+
+        function showQuestion() {
+          var entry = currentEntry();
+          state.attempts = 0;
+          state.hintUsed = false;
+          state.answered = false;
+
+          els.questionCount.textContent = "Question " + (state.index + 1) + " of " + ROUND_LENGTH;
+          els.category.textContent = "Category: " + entry.category;
+          renderTiles(scramble(entry.word));
+
+          els.clue.hidden = true;
+          els.clue.textContent = "";
+          els.answer.value = "";
+          els.answer.disabled = false;
+          els.answer.classList.remove("shake");
+          els.submitBtn.disabled = false;
+          els.hintBtn.disabled = false;
+          els.nextBtn.hidden = true;
+          setFeedback("", "");
+          updateProgress(state.index);
+          els.answer.focus();
+        }
+
+        function finishQuestion() {
+          state.answered = true;
+          els.answer.disabled = true;
+          els.submitBtn.disabled = true;
+          els.hintBtn.disabled = true;
+          updateProgress(state.index + 1);
+          els.nextBtn.textContent = state.index === ROUND_LENGTH - 1 ? "See Results" : "Next Word";
+          els.nextBtn.hidden = false;
+          els.nextBtn.focus();
+        }
+
+        function checkAnswer(event) {
+          event.preventDefault();
+          if (state.answered) {
+            return;
+          }
+
+          var guess = normalise(els.answer.value);
+          if (guess === "") {
+            setFeedback("Please type an answer first.", "bad");
+            els.answer.focus();
+            return;
+          }
+
+          var entry = currentEntry();
+          if (guess === entry.word) {
+            var points = state.hintUsed ? POINTS_WITH_HINT : POINTS_FULL;
+            state.score += points;
+            state.solved += 1;
+            updateScore();
+            setFeedback("Correct! +" + points + " points", "good");
+            finishQuestion();
+            return;
+          }
+
+          state.attempts += 1;
+          var left = MAX_ATTEMPTS - state.attempts;
+          if (left <= 0) {
+            setFeedback("Out of tries! The word was " + entry.word + ".", "bad");
+            finishQuestion();
+            return;
+          }
+
+          setFeedback("Not quite. Try again! (" + left + (left === 1 ? " try" : " tries") + " left)", "bad");
+          els.answer.classList.remove("shake");
+          void els.answer.offsetWidth;
+          els.answer.classList.add("shake");
+          els.answer.select();
+        }
+
+        function showHint() {
+          if (state.answered || state.hintUsed) {
+            return;
+          }
+          state.hintUsed = true;
+          els.clue.textContent = "Clue: " + currentEntry().hint;
+          els.clue.hidden = false;
+          els.hintBtn.disabled = true;
+          setFeedback("Hint used. A correct answer now scores " + POINTS_WITH_HINT + " points.", "");
+          els.answer.focus();
+        }
+
+        function resultMessageFor(solved) {
+          if (solved >= 13) {
+            return "Amazing! You are a pet word master!";
+          }
+          if (solved >= 8) {
+            return "Well done! You know your pet words.";
+          }
+          return "Good try! Play again to learn more pet words.";
+        }
+
+        function showResult() {
+          els.gameScreen.hidden = true;
+          els.resultScreen.hidden = false;
+          els.finalScore.textContent = String(state.score);
+          els.maxScore.textContent = String(ROUND_LENGTH * POINTS_FULL);
+          els.resultMessage.textContent = resultMessageFor(state.solved);
+          els.resultDetail.textContent = "Words solved: " + state.solved + " of " + ROUND_LENGTH;
+          els.resultTitle.focus();
+        }
+
+        function nextQuestion() {
+          if (state.index >= ROUND_LENGTH - 1) {
+            showResult();
+            return;
+          }
+          state.index += 1;
+          showQuestion();
+        }
+
+        function startGame() {
+          state.round = shuffle(WORDS).slice(0, ROUND_LENGTH);
+          state.index = 0;
+          state.score = 0;
+          state.solved = 0;
+          els.score.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.gameScreen.hidden = false;
+          showQuestion();
+        }
+
+        els.form.addEventListener("submit", checkAnswer);
+        els.hintBtn.addEventListener("click", showHint);
+        els.nextBtn.addEventListener("click", nextQuestion);
+        els.playAgain.addEventListener("click", startGame);
+
+        startGame();
+      })();
+    </script>
+  </body>
+</html>
