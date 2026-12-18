@@ -61,14 +61,8 @@ main#main-content .cookie-hero {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(
-      circle at 82% 22%,
-      rgba(198, 217, 189, 0.5),
-      transparent 24rem
-    ),
-    linear-gradient(135deg, #f8fbf5 0%, #eff5eb 55%, #fcfaf5 100%) !important;
-  background-color: transparent !important;
+  background: var(--cream) !important;
+  background-color: var(--cream) !important;
 }
 
 main#main-content .cookie-hero-inner,
@@ -80,13 +74,13 @@ main#main-content .cookie-hero-lede {
 
 .cookie-hero-inner {
   width: min(1160px, calc(100% - 48px));
-  min-height: clamp(400px, calc(100vh - var(--cookie-header-height) - 180px), 560px);
+  min-height: clamp(480px, calc(100vh - var(--cookie-header-height)), 540px);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 56px);
-  padding: clamp(36px, 5vw, 56px) 0;
+  gap: clamp(32px, 5vw, 64px);
+  padding: clamp(36px, 4vw, 48px) 0;
 }
 
 .cookie-hero-copy {
@@ -107,12 +101,12 @@ main#main-content .cookie-hero-lede {
 .cookie-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 16px;
-  padding: 7px 14px;
-  border: 1px solid #cce5d4;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 7px 16px;
+  border: 0;
   border-radius: 999px;
-  background: #ffffff;
+  background: #eaf2e9;
   line-height: 1.3;
 }
 
@@ -132,12 +126,13 @@ main#main-content .cookie-hero-lede {
 }
 
 .cookie-hero h1 {
-  margin: 0;
-  color: var(--dark);
+  margin: 0 0 22px;
+  max-width: 600px;
+  color: var(--ink);
   font-family: "Times New Roman", Times, serif;
-  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.9rem, 5vw, 4.35rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .cookie-hero h1 em {
@@ -146,30 +141,30 @@ main#main-content .cookie-hero-lede {
 }
 
 .cookie-hero-lede {
-  max-width: 540px;
-  margin: 18px 0 24px;
+  max-width: 550px;
+  margin: 0 0 28px;
   color: #4d6055;
   font-family: "Times New Roman", Times, serif;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.75;
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.85;
 }
 
 main#main-content .cookie-hero-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 22px;
-  border: 1px solid var(--green);
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1.5px solid var(--green);
   border-radius: 999px;
   background: var(--green) !important;
   background-color: var(--green) !important;
   color: #ffffff;
   font-family: "Times New Roman", Times, serif;
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 700;
-  box-shadow: 0 8px 20px rgba(40, 104, 73, 0.18);
+  box-shadow: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -189,7 +184,7 @@ main#main-content .cookie-hero-link:focus-visible {
 }
 
 .cookie-hero-art {
-  width: min(100%, 390px);
+  width: min(100%, 500px);
   justify-self: center;
   text-align: center;
   min-width: 0;
@@ -198,75 +193,83 @@ main#main-content .cookie-hero-link:focus-visible {
 .cookie-photo-collage {
   position: relative;
   width: 100%;
-  height: 300px;
+  height: 420px;
 }
 
 .cookie-photo {
   position: absolute;
   display: block;
   object-fit: cover;
-  border: 6px solid #fff;
-  box-shadow: 0 16px 36px rgba(35, 57, 43, 0.14);
 }
 
 .cookie-photo-dog {
-  top: 4px;
-  left: 7%;
-  width: 68%;
-  height: 89%;
+  top: 0;
+  left: 50%;
+  width: 78%;
+  height: 390px;
   border-radius: 48% 48% 24px 24px;
+  box-shadow: var(--shadow);
   object-position: center 25%;
+  transform: translateX(-50%);
 }
 
 .cookie-photo-cat {
-  top: 24px;
+  z-index: 2;
+  top: 22px;
   right: 0;
-  width: 37%;
-  height: 42%;
+  width: 122px;
+  height: 122px;
+  border: 5px solid #fff;
   border-radius: 50%;
+  box-shadow: var(--shadow);
   object-position: center 25%;
 }
 
 .cookie-photo-bird {
-  right: 2%;
-  bottom: 1px;
-  width: 43%;
-  height: 47%;
-  border-radius: 20px 20px 48% 20px;
+  z-index: 2;
+  bottom: 8px;
+  left: 0;
+  width: 132px;
+  height: 132px;
+  border: 5px solid #fff;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
   object-position: center 30%;
 }
 
 .cookie-photo-badge {
   position: absolute;
-  z-index: 1;
-  right: 8%;
-  top: 48%;
+  z-index: 3;
+  right: 4px;
+  bottom: 28px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  border-radius: 999px;
-  background: var(--green);
-  color: #fff;
+  gap: 10px;
+  padding: 13px 18px;
+  border: 1px solid rgba(232, 235, 228, 0.9);
+  border-radius: 15px;
+  background: #ffffff;
+  color: #1e3325;
   font-family: "Times New Roman", Times, serif;
-  font-size: 0.76rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(29, 80, 57, 0.22);
+  line-height: 1.25;
+  box-shadow: var(--shadow);
 }
 
 .cookie-photo-badge svg {
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
+  color: var(--green);
 }
 
 .cookie-art-caption {
   display: block;
-  margin-top: 10px;
-  color: #5c6f63;
+  margin-top: 14px;
+  color: var(--muted);
   font-family: "Times New Roman", Times, serif;
   font-size: 0.86rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* ---------- Content layout ---------- */
@@ -504,9 +507,17 @@ main#main-content .cookie-contact {
 
   .cookie-hero-inner {
     min-height: 0;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr);
-    gap: 24px;
-    padding: 40px 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    padding: 44px 0;
+  }
+
+  .cookie-photo-collage {
+    height: 380px;
+  }
+
+  .cookie-photo-dog {
+    height: 350px;
   }
 
   .cookie-layout {
@@ -532,26 +543,51 @@ main#main-content .cookie-contact {
 
   .cookie-hero-inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 32px 0 36px;
+    gap: 32px;
+    padding: 36px 0 44px;
+  }
+
+  .cookie-hero-copy {
+    max-width: none;
+  }
+
+  .cookie-hero h1 {
+    font-size: clamp(2.9rem, 13vw, 3.7rem);
   }
 
   .cookie-hero-art {
-    width: min(86%, 320px);
+    width: min(100%, 360px);
   }
 
   .cookie-photo-collage {
-    height: 250px;
+    height: 330px;
   }
 
-  .cookie-photo {
-    border-width: 5px;
+  .cookie-photo-dog {
+    height: 305px;
+    border-radius: 46% 46% 22px 22px;
+  }
+
+  .cookie-photo-cat {
+    top: 16px;
+    width: 96px;
+    height: 96px;
+    border-width: 4px;
+  }
+
+  .cookie-photo-bird {
+    bottom: 4px;
+    width: 104px;
+    height: 104px;
+    border-width: 4px;
+    border-radius: 18px;
   }
 
   .cookie-photo-badge {
-    right: 3%;
-    padding: 9px 11px;
-    font-size: 0.7rem;
+    right: 0;
+    bottom: 20px;
+    padding: 10px 13px;
+    font-size: 0.78rem;
   }
 
   .cookie-layout {
