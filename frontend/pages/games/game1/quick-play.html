@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Explore Quick Play mini-games on PetSathi — Guess the Pet, Breed Flash Challenge, Spot the Difference, Pet Memory Match, and Who Am I? Pet Edition." />
+  <title>Quick Play Mini-Games | PetSathi Games Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../../css/global.css" />
+  <link rel="stylesheet" href="../../../css/home.css" />
+  <link rel="stylesheet" href="../../../css/inner.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    /* Font Awesome 6 Free Webfont Safeguard */
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src:
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    .fa-regular {
+      font-weight: 400 !important;
+    }
+
+    body {
+      background: #ffffff;
+    }
+
+    /* ========================================================
+       1. HERO SECTION (PetSathi Standard Typography & Visual)
+       ======================================================== */
+    .quickplay-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #eaf2e9;
+      color: var(--green);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .quickplay-hero .hero-copy h1 {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem) !important;
+      font-weight: 700 !important;
+      line-height: 1.14 !important;
+      color: #1a2e22 !important;
+      margin: 0 0 20px !important;
+      letter-spacing: -0.6px !important;
+    }
+
+    .quickplay-hero .hero-copy h1 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    .quickplay-hero .hero-copy>p {
+      max-width: 540px;
+      font-size: 1.12rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    .quickplay-hero .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .quickplay-hero .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .quickplay-hero .floating-card i {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .quickplay-hero .floating-card b {
+      color: var(--green);
+    }
+
+    /* ========================================================
+       2. TWO-PAW SECTION HEADING (PetSathi Standard)
+       ======================================================== */
+    .quickplay-section {
+      padding: 40px 0 70px;
+    }
+
+    .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      margin: 15px auto 40px;
+      padding: 44px 35px 38px;
+      background: #fafcf7 !important;
+      border: 1px solid #dcebc9;
+      border-radius: 35px;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.22);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .paw-left-1 {
+      top: 66px;
+      left: 108px;
+      font-size: 58px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 24px;
+      left: 82px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 60px;
+      right: 75px;
+      font-size: 56px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 35px;
+      right: 140px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      border: 1px solid #dcebc9;
+      background: #edf6df;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      box-shadow: 0 1px 4px rgba(36, 107, 67, 0.06);
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .dog-topics-heading p {
+      color: #64736a;
+      margin: 0 auto;
+      max-width: 700px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ========================================================
+       3. FIVE QUICK PLAY GAME CARDS (3 Columns, Left-Aligned)
+       ======================================================== */
+    .quickplay-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .quick-game-card {
+      min-width: 0;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .quick-game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: #cbd9ce;
+    }
+
+    .quick-game-media {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: #f0f3eb;
+      flex-shrink: 0;
+    }
+
+    .quick-game-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.35s ease;
+    }
+
+    .quick-game-card:hover .quick-game-media img {
+      transform: scale(1.05);
+    }
+
+    .quick-game-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .quick-game-badge i {
+      font-size: 0.82rem;
+      color: var(--green);
+    }
+
+    .quick-game-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .quick-game-body h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      color: #1a2e22;
+      letter-spacing: -0.2px;
+    }
+
+    .quick-game-body p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 22px;
+      flex-grow: 1;
+      color: var(--muted);
+    }
+
+    .quick-game-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #edf4ec;
+    }
+
+    .game-play-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 20px;
+      font-size: 0.92rem;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .quick-game-card:hover .game-play-btn {
+      background: var(--dark);
+    }
+
+    .game-play-btn i {
+      font-size: 0.82rem;
+      transition: transform 0.25s ease;
+    }
+
+    .game-play-btn:hover i {
+      transform: translateX(3px);
+    }
+
+    /* Quick Nav & Filter Strip (Single Row Fit on Desktop) */
+    .guides-nav-strip {
+      padding: 40px 26px 34px;
+    }
+
+    .guides-nav-grid {
+      flex-wrap: nowrap;
+      gap: 8px;
+    }
+
+    .guide-nav-item {
+      height: 46px;
+      padding: 5px 14px 5px 5px;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .guide-nav-icon {
+      width: 34px;
+      height: 34px;
+      font-size: 0.88rem;
+    }
+
+    .quickplay-empty-state {
+      text-align: center;
+      padding: 36px 24px;
+      background: #fafcf7;
+      border: 1px solid #dcebc9;
+      border-radius: 20px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* ========================================================
+       4. RESPONSIVE DESIGN
+       ======================================================== */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .quickplay-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .paw-left-1 {
+        left: 24px;
+        font-size: 40px;
+      }
+
+      .paw-left-2 {
+        left: 16px;
+        font-size: 28px;
+      }
+
+      .paw-right-1 {
+        right: 24px;
+        font-size: 40px;
+      }
+
+      .paw-right-2 {
+        right: 44px;
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .quickplay-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .guides-nav-strip {
+        padding: 28px 14px 24px;
+      }
+
+      .guides-nav-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .guide-nav-item {
+        flex: 0 1 auto;
+        width: auto;
+        padding: 4px 14px 4px 4px;
+        gap: 6px;
+        font-size: 0.8rem;
+        height: 42px;
+      }
+
+      .guide-nav-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+      }
+
+      .dog-topics-heading {
+        padding: 34px 18px 28px;
+        border-radius: 24px;
+      }
+
+      .paw {
+        display: none;
+      }
+
+      .quick-game-media {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Shared Site Header -->
+  <div id="header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero quickplay-hero section-wrap" id="quick-play-hero">
+      <div class="hero-copy">
+        <div class="quickplay-badge-strip">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          Quick Play &bull; Mini-Games
+        </div>
+        <h1>Fast &amp; Fun <em>Quick Play</em> Games</h1>
+        <p>
+          Jump right into five light-hearted pet mini-games designed for instant smiles. Spot visual clues, match cute
+          companions, identify popular breeds, and test your animal instincts in minutes.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#quick-play-games" id="hero-cta-browse">
+            Explore Mini-Games <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="../index.html" id="hero-cta-back-games">
+            Back to Games Zone
+          </a>
+        </div>
+        <div class="hero-note">
+          <i class="fa-solid fa-paw" style="color: #286849; margin-right: 6px;" aria-hidden="true"></i>
+          Five quick-play challenges crafted for pet lovers of every age.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1000&q=85"
+          alt="Playful happy dog smiling joyfully outdoors" class="hero-photo" loading="eager" />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <span><b>5 Mini-Games</b><small>Short, replayable rounds</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-gamepad" aria-hidden="true"></i>
+          <span><b>Quick Play</b><small>Guess, spot &amp; memory match</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation & Filter Section -->
+    <section class="quick-nav-band" id="quick-play-nav" aria-label="Quick Navigation and Filter">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">Explore Dedicated <span>Quick Play Mini-Games</span></h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search mini-games, breeds, difference, memory, hints..."
+                aria-label="Search Quick Play Mini-Games">
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+              aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="guides-nav-grid" role="tablist" aria-label="Quick Play Mini-Game Filters">
+          <button type="button" class="guide-nav-item active" data-filter="all" role="tab" aria-selected="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">All Mini-Games</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="guess-the-pet" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Guess the Pet</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="breed-flash-challenge" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Breed Challenge</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="spot-the-difference" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Spot Difference</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="pet-memory-match" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-clone" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Memory Match</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="who-am-i-pet-edition" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Who Am I?</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Five Quick Play Mini-Games Section -->
+    <section class="section quickplay-section" id="quick-play-games">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              Quick Play Collection
+            </span>
+            <h2>
+              Choose Your <span>Quick Play Mini-Game</span>
+            </h2>
+            <p>
+              Pick any of the five bite-sized challenges below for fast, playful guessing, matching, and discovery with
+              your favourite pets.
+            </p>
+          </div>
+        </div>
+
+        <div class="quickplay-grid">
+          <!-- 1. Guess the Pet -->
+          <article class="quick-game-card" id="guess-the-pet" data-game-id="guess-the-pet"
+            data-future-route="guess-the-pet.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-eye" aria-hidden="true"></i> Picture Clues</span>
+              <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=85"
+                alt="Attentive cat looking curiously toward the camera" loading="eager" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Guess the Pet</h3>
+              <p>Identify the pet using images or clues across fast, picture-based guessing rounds.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="#guess-the-pet" data-game-slug="guess-the-pet"
+                  data-future-href="guess-the-pet.html" aria-label="Play Guess the Pet">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Breed Flash Challenge -->
+          <article class="quick-game-card" id="breed-flash-challenge" data-game-id="breed-flash-challenge"
+            data-future-route="breed-flash-challenge.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Speed Round</span>
+              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=85"
+                alt="Friendly dog breed portrait outdoors" loading="eager" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Breed Flash Challenge</h3>
+              <p>Quickly identify different pet breeds in speedy photo flashcard rounds.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="#breed-flash-challenge" data-game-slug="breed-flash-challenge"
+                  data-future-href="breed-flash-challenge.html" aria-label="Play Breed Flash Challenge">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Spot the Difference -->
+          <article class="quick-game-card" id="spot-the-difference" data-game-id="spot-the-difference"
+            data-future-route="spot-the-difference.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Focus &amp;
+                Detail</span>
+              <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85"
+                alt="Two energetic dogs running side by side outdoors" loading="eager" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Spot the Difference</h3>
+              <p>Find differences between two pet pictures with sharp eyes and quick focus.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="#spot-the-difference" data-game-slug="spot-the-difference"
+                  data-future-href="spot-the-difference.html" aria-label="Play Spot the Difference">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Pet Memory Match -->
+          <article class="quick-game-card" id="pet-memory-match" data-game-id="pet-memory-match"
+            data-future-route="pet-memory-match.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-clone" aria-hidden="true"></i> Memory Pairs</span>
+              <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85"
+                alt="Dog and cat companions sitting together in warm sunlight" style="object-position: center 38%;"
+                loading="eager" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Pet Memory Match</h3>
+              <p>Match pairs of identical pet images across playful cards to boost visual recall.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="#pet-memory-match" data-game-slug="pet-memory-match"
+                  data-future-href="pet-memory-match.html" aria-label="Play Pet Memory Match">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Who Am I? – Pet Edition -->
+          <article class="quick-game-card" id="who-am-i-pet-edition" data-game-id="who-am-i-pet-edition"
+            data-future-route="who-am-i-pet-edition.html">
+            <div class="quick-game-media">
+              <span class="quick-game-badge"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Hint
+                Mystery</span>
+              <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=85"
+                alt="Curious fluffy rabbit resting peacefully on green grass" loading="eager" />
+            </div>
+            <div class="quick-game-body">
+              <h3>Who Am I? &ndash; Pet Edition</h3>
+              <p>Guess the animal using interesting hints about pet habits, traits, and favourite treats.</p>
+              <div class="quick-game-actions">
+                <a class="button game-play-btn" href="#who-am-i-pet-edition" data-game-slug="who-am-i-pet-edition"
+                  data-future-href="who-am-i-pet-edition.html" aria-label="Play Who Am I Pet Edition">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="quickplay-empty-state" id="quickplay-empty" hidden>
+          No matching mini-games found. Click <strong>Reset Filters</strong> to see all five Quick Play mini-games.
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="cta section-wrap" aria-labelledby="quickplay-cta-title">
+      <div>
+        <div class="eyebrow">EXPLORE MORE IN PETSATHI GAMES ZONE</div>
+        <h2 id="quickplay-cta-title">Ready for More <em>Pet Adventures?</em></h2>
+        <p>Return to the Games Zone to browse puzzles, feeding challenges, and trivia, or explore PetSathi's curated
+          care guides for every companion.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="../index.html" id="cta-back-games-zone">
+          Back to Games Zone <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="../../pets/index.html" id="cta-explore-pets">Explore Pet Guides</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <div id="footer"></div>
+
+  <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchBox = document.getElementById("guide-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const feedbackEl = document.getElementById("search-feedback");
+      const filterPills = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const gameCards = Array.from(document.querySelectorAll(".quickplay-grid .quick-game-card"));
+      const emptyEl = document.getElementById("quickplay-empty");
+
+      let activeFilter = "all";
+
+      function applyFilter() {
+        const raw = searchBox ? searchBox.value : "";
+        const query = raw.trim().toLowerCase();
+
+        if (clearBtn) clearBtn.classList.toggle("visible", query.length > 0);
+        if (resetBtn) resetBtn.classList.toggle("has-filters", query.length > 0 || activeFilter !== "all");
+
+        let matchCount = 0;
+        gameCards.forEach(function (card) {
+          const catMatch = activeFilter === "all" || card.dataset.gameId === activeFilter;
+          const textMatch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          const show = catMatch && textMatch;
+          card.style.display = show ? "" : "none";
+          if (show) matchCount++;
+        });
+
+        if (emptyEl) emptyEl.hidden = matchCount > 0;
+
+        if (feedbackEl) {
+          if (!query && activeFilter === "all") {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else if (query) {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = matchCount > 0
+              ? 'Showing ' + matchCount + ' matching mini-game' + (matchCount === 1 ? '' : 's') + ' for "' + raw.trim() + '"'
+              : 'No mini-games match "' + raw.trim() + '". Click Reset Filters to see all five mini-games.';
+          } else {
+            const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
+            const label = activePill ? activePill.textContent.trim() : activeFilter;
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = "Showing mini-game: " + label;
+          }
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          filterPills.forEach(function (p) {
+            p.classList.remove("active");
+            p.setAttribute("aria-selected", "false");
+          });
+          pill.classList.add("active");
+          pill.setAttribute("aria-selected", "true");
+          activeFilter = pill.dataset.filter || "all";
+          applyFilter();
+        });
+      });
+
+      if (searchBox) {
+        searchBox.addEventListener("input", applyFilter);
+      }
+
+      function resetAll() {
+        if (searchBox) searchBox.value = "";
+        activeFilter = "all";
+        filterPills.forEach(function (p) {
+          const isAll = p.dataset.filter === "all";
+          p.classList.toggle("active", isAll);
+          p.setAttribute("aria-selected", String(isAll));
+        });
+        applyFilter();
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          applyFilter();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAll);
+      }
+    });
+  </script>
+</body>
+
+</html>
