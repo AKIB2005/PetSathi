@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Sorting Challenge | PetSathi</title>
+    <meta
+      name="description"
+      content="Drag and sort 16 pet-friendly food cards with real photos into Fruits, Vegetables, Pet Food, and Treats bins while tracking your score and progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #f2fbd7;
+        --sky-mid: #cbe987;
+        --sky-low: #8fd253;
+        --meadow: #71bf44;
+        --bush-fill: rgba(58, 127, 43, 0.34);
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-deep: #2f7529;
+        --green-soft: #e6f6da;
+        --cream: #fff9e9;
+        --cream-shadow: #d9cba5;
+        --white: #ffffff;
+        --yellow: #ffd447;
+        --coral: #d84a36;
+        --coral-soft: #fdeceb;
+        --coral-deep: #a93628;
+        --ink: #214e24;
+        --ink-muted: #4b7047;
+        --focus-ring: #16441f;
+        --card-shadow: 0 18px 34px rgba(34, 83, 25, 0.17);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+        --spring-easing: linear(
+          0, 0.016 0.5%, 0.06 1%, 0.226 2%, 1.116 5.4%, 1.375 6.6%, 1.527 7.7%,
+          1.585 8.8%, 1.559 9.8%, 0.937 14.3%, 0.693 16.6%, 0.657 17.7%,
+          0.729 19.8%, 1.042 23.3%, 1.201 26.7%, 1.156 28.8%, 0.925 33.4%,
+          0.882 35.6%, 1.045 42.4%, 1.069 44.5%, 0.96 53.4%, 1.024 62.3%, 1
+        );
+      }
+
+      @supports not (animation-timing-function: linear(0, 1)) {
+        :root {
+          --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 36%,
+          var(--sky-low) 72%,
+          var(--meadow) 100%
+        );
+        position: relative;
+      }
+
+      body.is-dragging-food,
+      body.is-dragging-food * {
+        cursor: grabbing !important;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny Meadow Decorative Layer (Issue #457) */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -42%;
+        left: 50%;
+        width: 190vmax;
+        height: 190vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.24) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 20deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        filter: blur(2px);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cloud-left { top: 7%; left: -2%; width: 240px; height: 54px; }
+      .cloud-left::before { width: 96px; height: 76px; top: -32px; left: 34px; }
+      .cloud-left::after { width: 72px; height: 58px; top: -20px; left: 118px; }
+
+      .cloud-right { top: 8%; right: -2%; width: 260px; height: 58px; }
+      .cloud-right::before { width: 102px; height: 82px; top: -34px; left: 44px; }
+      .cloud-right::after { width: 78px; height: 62px; top: -22px; right: 36px; }
+
+      .hill {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 46vh;
+        background: radial-gradient(
+          ellipse at 50% 10%,
+          rgba(128, 206, 79, 0.65),
+          rgba(83, 166, 52, 0.84)
+        );
+      }
+
+      .hill-front {
+        bottom: -30vh;
+        height: 42vh;
+        background: linear-gradient(180deg, rgba(83, 170, 52, 0.56), rgba(61, 142, 41, 0.92));
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: rgba(41, 110, 32, 0.24);
+      }
+
+      .paw-1 { top: 27%; left: 7%; transform: rotate(-18deg); }
+      .paw-2 { top: 34%; left: 19%; width: 24px; height: 24px; transform: rotate(14deg); }
+      .paw-3 { top: 45%; left: 3%; width: 28px; height: 28px; transform: rotate(-8deg); }
+      .paw-4 { top: 61%; left: 4%; width: 32px; height: 32px; transform: rotate(22deg); }
+      .paw-5 { top: 24%; right: 7%; transform: rotate(18deg); }
+      .paw-6 { top: 33%; right: 20%; width: 24px; height: 24px; transform: rotate(-16deg); }
+      .paw-7 { top: 53%; right: 4%; width: 30px; height: 30px; transform: rotate(15deg); }
+      .paw-8 { bottom: 16%; right: 13%; width: 28px; height: 28px; transform: rotate(-20deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 112px;
+        color: var(--bush-fill);
+      }
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Main Page Shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+        transition: background-color 0.15s ease, filter 0.15s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .back-btn {
+          transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .back-btn:hover {
+          transform: translateY(-2px);
+        }
+        .back-btn:active {
+          transform: translateY(2px);
+        }
+      }
+
+      .back-btn:hover {
+        filter: brightness(1.04);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 18px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 20px rgba(32, 81, 24, 0.14);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.25));
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .score-star.star-pop {
+          animation: star-pop 0.45s var(--spring-easing);
+        }
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.28); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 2ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Title & Subtitle Banner */
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 0;
+        max-width: 820px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 42px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 28px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 4.3vw, 3.35rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #338530;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.28))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 6px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-size: clamp(0.88rem, 1.24vw, 1.02rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Centered Sorted Counter Pill */
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 12px;
+      }
+
+      .sorted-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      /* Two-Column Sorting Stage matching Reference Layout */
+      .stage {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(280px, 43%) minmax(0, 1fr);
+        gap: clamp(16px, 2.3vw, 26px);
+        align-items: stretch;
+      }
+
+      /* Left Food Cards Tray (White Rounded Card Frame) */
+      .tray-panel {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        display: flex;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: 12px;
+        left: -40px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-16deg);
+      }
+
+      .photo-sparks .spark {
+        right: 4px;
+      }
+
+      .tray-inner {
+        position: relative;
+        width: 100%;
+        padding: 12px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, #e7f9d7 0%, #c6ee97 58%, #9ad962 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: space-between;
+      }
+
+      .tray-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .tray-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.95);
+        color: var(--forest);
+        font-size: 0.74rem;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        box-shadow: 0 3px 8px rgba(24, 65, 21, 0.16);
+      }
+
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        flex: 1;
+      }
+
+      .food-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 6px;
+        border-radius: 17px;
+        border: 2.5px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        text-align: center;
+        cursor: grab;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 14px rgba(32, 81, 24, 0.14);
+        -webkit-user-select: none;
+        user-select: none;
+        transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease, opacity 0.15s ease;
+      }
+
+      .food-card:hover {
+        border-color: var(--green-deep);
+        background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+        box-shadow:
+          0 5px 0 var(--green-deep),
+          0 10px 18px rgba(32, 81, 24, 0.18);
+      }
+
+      .food-card.is-selected {
+        border-color: var(--green-deep);
+        background: var(--white);
+        box-shadow:
+          0 0 0 3px var(--yellow),
+          0 5px 0 var(--green-deep),
+          0 12px 20px rgba(32, 81, 24, 0.22);
+      }
+
+      .food-card.is-dragging {
+        opacity: 0.52;
+      }
+
+      .food-card.is-pointer-dragging {
+        position: relative;
+        z-index: 25;
+        pointer-events: none;
+        box-shadow: 0 18px 30px rgba(24, 65, 21, 0.28);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .food-card {
+          transition:
+            transform 0.15s var(--spring-easing),
+            border-color 0.14s ease,
+            box-shadow 0.14s ease,
+            opacity 0.15s ease;
+        }
+        .food-card:hover {
+          transform: translateY(-2px);
+        }
+        .food-card.is-pointer-dragging {
+          scale: 1.04;
+        }
+      }
+
+      .food-thumb-wrap {
+        width: 100%;
+        height: 92px;
+        border-radius: 11px;
+        overflow: hidden;
+        background: #dff0d1;
+        margin-bottom: 6px;
+        pointer-events: none;
+      }
+
+      .food-thumb {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        pointer-events: none;
+      }
+
+      .food-card-title {
+        font-size: 0.84rem;
+        font-weight: 900;
+        line-height: 1.18;
+        margin-bottom: 4px;
+      }
+
+      .food-drag-handle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        margin-top: auto;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 1.5px solid #cfe7b4;
+        color: var(--forest);
+        font-size: 0.68rem;
+        font-weight: 900;
+        touch-action: none;
+      }
+
+      /* Unified Frosted Cream Category Bins Panel */
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(14px, 1.9vw, 22px);
+        border-radius: 30px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.92);
+        box-shadow: 0 14px 28px rgba(34, 83, 25, 0.14);
+      }
+
+      .question-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: #f3faea;
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .active-item-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        border: 2px solid #e7c873;
+        background: #fff6db;
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+      }
+
+      .question-text {
+        margin: 0 0 12px;
+        font-family: var(--font-body);
+        font-size: clamp(0.9rem, 1.24vw, 1.12rem);
+        font-weight: 900;
+        line-height: 1.25;
+        color: var(--forest);
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 921px) {
+        .question-text {
+          white-space: nowrap;
+        }
+      }
+
+      /* 2x2 Category Drop Bins matching Cream Card Buttons */
+      .bins-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .bin-btn {
+        width: 100%;
+        min-height: 82px;
+        padding: 10px 12px;
+        border-radius: 17px;
+        border: 3px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--ink);
+        font-family: var(--font-body);
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 6px;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 16px rgba(32, 81, 24, 0.14);
+        transition:
+          background-color 0.14s ease,
+          border-color 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .bin-btn:hover {
+        background: #ffffff;
+      }
+
+      .bin-btn.is-drag-over {
+        border-color: #2c7a26;
+        background: #eaf8e2;
+        box-shadow:
+          0 0 0 4px var(--yellow),
+          0 6px 0 var(--green-deep);
+      }
+
+      .bin-btn.is-bin-correct {
+        border-color: var(--white);
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 12px 22px rgba(47, 117, 41, 0.24);
+      }
+
+      .bin-btn.is-bin-wrong {
+        border-color: var(--white);
+        background: linear-gradient(180deg, #eb6a58 0%, var(--coral) 100%);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--coral-deep),
+          0 10px 18px rgba(169, 54, 40, 0.22);
+      }
+
+      .bin-btn.is-bin-correct .bin-badge {
+        background: var(--white);
+        color: var(--green-deep);
+        border-color: rgba(255, 255, 255, 0.92);
+      }
+
+      .bin-btn.is-bin-wrong .bin-badge {
+        background: var(--white);
+        color: var(--coral-deep);
+        border-color: rgba(255, 255, 255, 0.92);
+      }
+
+      .bin-btn.is-bin-correct .bin-count,
+      .bin-btn.is-bin-wrong .bin-count {
+        background: rgba(255, 255, 255, 0.22);
+        border-color: rgba(255, 255, 255, 0.38);
+        color: var(--white);
+      }
+
+      .bin-btn.is-bin-correct .bin-items,
+      .bin-btn.is-bin-wrong .bin-items {
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .bin-btn {
+          transition:
+            transform 0.14s ease,
+            background-color 0.14s ease,
+            border-color 0.14s ease,
+            box-shadow 0.14s ease;
+        }
+        .bin-btn.is-drag-over,
+        .bin-btn:hover {
+          transform: translateY(-2px);
+        }
+      }
+
+      .bin-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .bin-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .bin-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        font-size: 0.98rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .bin-name {
+        font-size: clamp(0.9rem, 1.08vw, 1rem);
+        font-weight: 900;
+      }
+
+      .bin-count {
+        font-size: 0.74rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(63, 143, 58, 0.12);
+        color: var(--forest);
+      }
+
+      .bin-btn.is-bin-correct .bin-count {
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--green-deep);
+      }
+
+      .bin-items {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+        line-height: 1.25;
+        min-height: 1.25em;
+        overflow-wrap: break-word;
+      }
+
+      .bin-btn.is-bin-correct .bin-items {
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      .feedback-region {
+        margin-top: 11px;
+      }
+
+      .feedback-box {
+        padding: 9px 13px;
+        border-radius: 16px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.86rem;
+        line-height: 1.38;
+        text-wrap: pretty;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.1);
+      }
+
+      .feedback-box.is-correct {
+        background: #eaf8e2;
+        border-color: #7cc966;
+      }
+
+      .feedback-box.is-wrong {
+        background: var(--coral-soft);
+        border-color: #eb8d80;
+      }
+
+      .feedback-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 900;
+        font-size: 0.92rem;
+        margin-right: 6px;
+      }
+
+      .feedback-box.is-correct .feedback-title {
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-wrong .feedback-title {
+        color: var(--coral-deep);
+      }
+
+      /* Bottom Sorted Progress Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 1020px;
+        margin: 15px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .progress-paw.paw-wiggle {
+          animation: paw-wiggle 0.4s ease;
+        }
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .sort-progress {
+        width: 100%;
+        height: 22px;
+        margin-left: 20px;
+        padding: 0;
+        appearance: none;
+        border: 3px solid var(--white);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #dfcfb0 0%, #eadbb7 100%);
+        box-shadow:
+          inset 0 2px 5px rgba(59, 97, 36, 0.16),
+          0 5px 12px rgba(32, 81, 24, 0.14);
+        overflow: clip;
+      }
+
+      .sort-progress::-webkit-progress-bar {
+        background: transparent;
+        padding: 2px;
+      }
+
+      .sort-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.55),
+          0 0 8px rgba(102, 200, 74, 0.35);
+        transition: inline-size 0.38s ease;
+      }
+
+      .sort-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.55),
+          0 0 8px rgba(102, 200, 74, 0.35);
+        transition: inline-size 0.38s ease;
+      }
+
+      .progress-label {
+        min-width: 4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Completion Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 520px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .restart-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition: background-color 0.14s ease, filter 0.14s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .restart-btn {
+          transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .restart-btn:hover {
+          transform: translateY(-2px);
+        }
+        .restart-btn:active {
+          transform: translateY(2px);
+        }
+      }
+
+      .restart-btn:hover {
+        filter: brightness(1.05);
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition: background-color 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :is(a, button):focus-visible,
+      .food-card:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .sparks,
+        .photo-sparks {
+          display: none;
+        }
+        .stage {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.86rem;
+        }
+        .bins-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .food-thumb-wrap {
+          height: 76px;
+        }
+        .progress-paw {
+          width: 44px;
+          height: 44px;
+        }
+        .progress-wrap {
+          gap: 12px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .food-card,
+        .bin-btn,
+        .back-btn,
+        .restart-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Food Sorting Challenge</a>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud cloud-left"></div>
+      <div class="cloud cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-7" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-8" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="food-feeding-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Food &amp; Feeding Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Sorting score">
+          <svg id="scoreStar" class="score-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd447"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Food Sorting Challenge!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Drag or tap each food card into its matching category bin!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="sortedCounter" class="sorted-counter">Sorted: 0 of 16</div>
+        </div>
+
+        <section id="sortStage" class="stage" aria-labelledby="sortPrompt">
+          <!-- Left Draggable Food Cards Tray -->
+          <div class="tray-panel">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+
+            <div class="tray-inner">
+              <div class="tray-header">
+                <span class="tray-tag">🧺 Food Cards Tray</span>
+                <span id="remainingTag" class="tray-tag">16 Left</span>
+              </div>
+
+              <div
+                id="cardsGrid"
+                class="cards-grid"
+                aria-label="Food items ready to drag or select"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Right Unified Frosted Cream Category Sorting Bins -->
+          <div class="quiz-content">
+            <div class="question-meta">
+              <span class="category-badge">🥗 Sorting Bins</span>
+              <span id="selectedChip" class="active-item-chip">Pick or drag any card</span>
+            </div>
+
+            <h2 id="sortPrompt" class="question-text" tabindex="-1">
+              Drag each food item into the right bin!
+            </h2>
+
+            <div
+              id="binsGrid"
+              class="bins-grid"
+              role="group"
+              aria-label="Food sorting category bins"
+            ></div>
+
+            <div class="feedback-region" aria-live="polite">
+              <div id="feedbackBox" class="feedback-box" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Final Completion Screen -->
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span class="result-badge">🌟 Food Sorting Pro</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">
+            All 16 Foods Sorted Cleanly!
+          </h2>
+          <p class="result-message">
+            Great job! You classified every fruit, vegetable, staple pet food, and tasty treat
+            into the right bin.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">160</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalSorted" class="stat-value">16 / 16</span>
+              <span class="stat-label">Items Sorted</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalAccuracy" class="stat-value">100%</span>
+              <span class="stat-label">First-Try Accuracy</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="restartGameBtn" class="restart-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Restart Game</span>
+            </button>
+            <a class="result-back-btn" href="food-feeding-games.html">
+              Back to Food &amp; Feeding Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <progress
+              id="sortProgress"
+              class="sort-progress"
+              aria-label="Food sorting progress"
+              max="100"
+              value="0"
+            ></progress>
+          </div>
+          <span id="progressLabel" class="progress-label">0%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi learning game · Knowing fruits, veggies, balanced meals, and treats keeps pets healthy.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_SORT = 10;
+        const VISIBLE_DECK_SIZE = 4;
+
+        const CATEGORIES = [
+          { id: "fruits", name: "Fruits", icon: "🍎", targetCount: 4 },
+          { id: "vegetables", name: "Vegetables", icon: "🥕", targetCount: 4 },
+          { id: "pet-food", name: "Pet Food", icon: "🥣", targetCount: 4 },
+          { id: "treats", name: "Treats", icon: "🦴", targetCount: 4 }
+        ];
+
+        const FOOD_ITEMS = [
+          {
+            id: "apple",
+            name: "Apple Slices",
+            category: "fruits",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/500px-Pink_lady_and_cross_section.jpg",
+            fact: "Crisp seed-free apple slices are a sweet pet-safe fruit snack!"
+          },
+          {
+            id: "carrot",
+            name: "Carrots",
+            category: "vegetables",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg",
+            fact: "Crunchy orange carrots are great garden vegetables for chewing pups!"
+          },
+          {
+            id: "dog-kibble",
+            name: "Dog Kibble",
+            category: "pet-food",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Dog_food_in_a_bowl.jpg/500px-Dog_food_in_a_bowl.jpg",
+            fact: "Balanced dry kibble makes up a dog's complete daily staple pet food!"
+          },
+          {
+            id: "dog-biscuit",
+            name: "Dog Biscuit",
+            category: "treats",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/A_Dog_biscuit.jpg/500px-A_Dog_biscuit.jpg",
+            fact: "Bone-shaped biscuits are special baked treats given during training rewards."
+          },
+          {
+            id: "banana",
+            name: "Bananas",
+            category: "fruits",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bananavarieties.jpg/500px-Bananavarieties.jpg",
+            fact: "Sweet yellow bananas are soft fruits packed with gentle potassium!"
+          },
+          {
+            id: "pumpkin",
+            name: "Pumpkin",
+            category: "vegetables",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/500px-FrenchMarketPumpkinsB.jpg",
+            fact: "Plain cooked pumpkin is a gentle orange vegetable rich in healthy fiber!"
+          },
+          {
+            id: "cat-kibble",
+            name: "Cat Kibble",
+            category: "pet-food",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg/500px-Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg",
+            fact: "Formulated cat kibble provides essential taurine and nutrients for daily cat meals!"
+          },
+          {
+            id: "peanut-butter",
+            name: "Peanut Butter",
+            category: "treats",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg/500px-2020-03-24_20_57_22_An_open_jar_of_Skippy_Creamy_Peanut_Butter_in_the_Dulles_section_of_Sterling%2C_Loudoun_County%2C_Virginia.jpg",
+            fact: "Xylitol-free peanut butter is an extra-tasty licking treat in small spoonfuls!"
+          },
+          {
+            id: "blueberry",
+            name: "Blueberries",
+            category: "fruits",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Blueberries.jpg/500px-Blueberries.jpg",
+            fact: "Bite-sized fresh blueberries are juicy antioxidant fruits!"
+          },
+          {
+            id: "cucumber",
+            name: "Cucumber",
+            category: "vegetables",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/500px-ARS_cucumber.jpg",
+            fact: "Cool sliced cucumber is a hydrating low-calorie green vegetable!"
+          },
+          {
+            id: "bird-seed",
+            name: "Bird Seed Mix",
+            category: "pet-food",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bird_seed_mixture_in_feeder.jpg/500px-Bird_seed_mixture_in_feeder.jpg",
+            fact: "Clean millet and seed blends are everyday staple pet food for companion birds!"
+          },
+          {
+            id: "plain-yogurt",
+            name: "Plain Yogurt",
+            category: "treats",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Joghurt.jpg/500px-Joghurt.jpg",
+            fact: "A tiny spoon of unsweetened plain yogurt makes a cool occasional pet treat!"
+          },
+          {
+            id: "watermelon",
+            name: "Watermelon",
+            category: "fruits",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
+            fact: "Seedless pink watermelon chunks are super refreshing summer fruits!"
+          },
+          {
+            id: "broccoli",
+            name: "Broccoli",
+            category: "vegetables",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/500px-Broccoli_and_cross_section_edit.jpg",
+            fact: "Tiny steamed green broccoli florets are vitamin-packed vegetables!"
+          },
+          {
+            id: "fish-flakes",
+            name: "Fish Flakes",
+            category: "pet-food",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Aquarium_-_dried_food2.jpg/500px-Aquarium_-_dried_food2.jpg",
+            fact: "Nutrient fish flakes provide balanced daily meals for pet aquarium fish!"
+          },
+          {
+            id: "cheese-bite",
+            name: "Cheese Bite",
+            category: "treats",
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Somerset-Cheddar.jpg/500px-Somerset-Cheddar.jpg",
+            fact: "Small plain cheddar cubes make motivating high-value training treats!"
+          }
+        ];
+
+        const els = {
+          scoreStar: document.getElementById("scoreStar"),
+          scoreValue: document.getElementById("scoreValue"),
+          sortedCounter: document.getElementById("sortedCounter"),
+          remainingTag: document.getElementById("remainingTag"),
+          sortStage: document.getElementById("sortStage"),
+          cardsGrid: document.getElementById("cardsGrid"),
+          selectedChip: document.getElementById("selectedChip"),
+          sortPrompt: document.getElementById("sortPrompt"),
+          binsGrid: document.getElementById("binsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          finalScore: document.getElementById("finalScore"),
+          finalSorted: document.getElementById("finalSorted"),
+          finalAccuracy: document.getElementById("finalAccuracy"),
+          restartGameBtn: document.getElementById("restartGameBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          sortProgress: document.getElementById("sortProgress"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          deck: [],
+          sortedIds: new Set(),
+          missedIds: new Set(),
+          sortedByCat: {
+            fruits: [],
+            vegetables: [],
+            "pet-food": [],
+            treats: []
+          },
+          selectedItemId: null,
+          draggedItemId: null,
+          score: 0
+        };
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function getCategoryById(catId) {
+          return CATEGORIES.find(function (c) {
+            return c.id === catId;
+          });
+        }
+
+        function getItemById(itemId) {
+          return FOOD_ITEMS.find(function (item) {
+            return item.id === itemId;
+          });
+        }
+
+        function updateProgressUI(shouldAnimate) {
+          const total = FOOD_ITEMS.length;
+          const sorted = state.sortedIds.size;
+          const remaining = total - sorted;
+          const pct = Math.min(100, Math.round((sorted / total) * 100));
+
+          els.sortedCounter.textContent = "Sorted: " + sorted + " of " + total;
+          els.remainingTag.textContent = remaining + " Left";
+          els.sortProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+
+          if (shouldAnimate && !prefersReducedMotion()) {
+            els.scoreStar.classList.remove("star-pop");
+            void els.scoreStar.offsetWidth;
+            els.scoreStar.classList.add("star-pop");
+
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function updateSelectedChip() {
+          if (!state.selectedItemId) {
+            els.selectedChip.textContent = "Pick or drag any card";
+            return;
+          }
+          const item = getItemById(state.selectedItemId);
+          els.selectedChip.textContent = item
+            ? "Selected: " + item.name
+            : "Pick or drag any card";
+        }
+
+        function showFeedback(isCorrect, titleText, messageText) {
+          els.feedbackBox.replaceChildren();
+          els.feedbackBox.className =
+            "feedback-box " + (isCorrect ? "is-correct" : "is-wrong");
+
+          const title = document.createElement("span");
+          title.className = "feedback-title";
+          title.textContent = titleText;
+
+          const body = document.createElement("span");
+          body.textContent = messageText;
+
+          els.feedbackBox.appendChild(title);
+          els.feedbackBox.appendChild(body);
+          els.feedbackBox.hidden = false;
+        }
+
+        function selectCard(itemId) {
+          if (state.sortedIds.has(itemId)) return;
+          state.selectedItemId = state.selectedItemId === itemId ? null : itemId;
+          renderCards();
+          updateSelectedChip();
+        }
+
+        function createFoodCard(item) {
+          const card = document.createElement("div");
+          card.className = "food-card";
+          if (state.selectedItemId === item.id) card.classList.add("is-selected");
+          card.id = "foodCard-" + item.id;
+          card.draggable = true;
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-pressed", String(state.selectedItemId === item.id));
+          card.setAttribute("aria-label", item.name + ". Press Enter to select or drag into a category bin.");
+          card.dataset.itemId = item.id;
+
+          const thumbWrap = document.createElement("div");
+          thumbWrap.className = "food-thumb-wrap";
+
+          const img = document.createElement("img");
+          img.className = "food-thumb";
+          img.src = item.image;
+          img.alt = item.name;
+          img.loading = "eager";
+          img.decoding = "async";
+          thumbWrap.appendChild(img);
+
+          const title = document.createElement("span");
+          title.className = "food-card-title";
+          title.textContent = item.name;
+
+          const handle = document.createElement("span");
+          handle.className = "food-drag-handle";
+          handle.setAttribute("aria-hidden", "true");
+          handle.textContent = "↕ Drag or Tap";
+
+          card.appendChild(thumbWrap);
+          card.appendChild(title);
+          card.appendChild(handle);
+
+          card.addEventListener("dragstart", function (event) {
+            state.draggedItemId = item.id;
+            state.selectedItemId = item.id;
+            card.classList.add("is-dragging");
+            document.body.classList.add("is-dragging-food");
+            updateSelectedChip();
+            if (event.dataTransfer) {
+              event.dataTransfer.effectAllowed = "move";
+              event.dataTransfer.setData("text/plain", item.id);
+            }
+          });
+
+          card.addEventListener("dragend", function () {
+            card.classList.remove("is-dragging");
+            document.body.classList.remove("is-dragging-food");
+            state.draggedItemId = null;
+            els.binsGrid.querySelectorAll(".bin-btn").forEach(function (b) {
+              b.classList.remove("is-drag-over");
+            });
+          });
+
+          card.addEventListener("click", function () {
+            selectCard(item.id);
+          });
+
+          /* Touch / pen drag-and-drop fallback via handle pointer capture */
+          handle.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" || event.button > 0) return;
+            if (state.sortedIds.has(item.id)) return;
+            event.preventDefault();
+            const activePointerId = event.pointerId;
+            const startX = event.clientX;
+            const startY = event.clientY;
+            state.draggedItemId = item.id;
+            state.selectedItemId = item.id;
+            card.classList.add("is-pointer-dragging");
+            document.body.classList.add("is-dragging-food");
+            updateSelectedChip();
+            if (handle.setPointerCapture) {
+              try { handle.setPointerCapture(activePointerId); } catch (_) {}
+            }
+
+            function highlightBinAt(x, y) {
+              els.binsGrid.querySelectorAll(".bin-btn").forEach(function (b) {
+                b.classList.remove("is-drag-over");
+              });
+              const hit = document.elementFromPoint(x, y);
+              const bin = hit && hit.closest ? hit.closest(".bin-btn") : null;
+              if (bin) bin.classList.add("is-drag-over");
+              return bin;
+            }
+
+            function cleanup(dropBin) {
+              card.style.translate = "";
+              card.classList.remove("is-pointer-dragging");
+              document.body.classList.remove("is-dragging-food");
+              els.binsGrid.querySelectorAll(".bin-btn").forEach(function (b) {
+                b.classList.remove("is-drag-over");
+              });
+              state.draggedItemId = null;
+              document.removeEventListener("pointermove", onMove);
+              document.removeEventListener("pointerup", onUp);
+              document.removeEventListener("pointercancel", onCancel);
+              if (dropBin) {
+                attemptSort(item.id, dropBin.dataset.categoryId, dropBin);
+              }
+            }
+
+            function onMove(ev) {
+              if (ev.pointerId !== activePointerId) return;
+              card.style.translate = (ev.clientX - startX) + "px " + (ev.clientY - startY) + "px";
+              highlightBinAt(ev.clientX, ev.clientY);
+            }
+
+            function onUp(ev) {
+              if (ev.pointerId !== activePointerId) return;
+              const bin = highlightBinAt(ev.clientX, ev.clientY);
+              cleanup(bin);
+            }
+
+            function onCancel(ev) {
+              if (ev.pointerId !== activePointerId) return;
+              cleanup(null);
+            }
+
+            document.addEventListener("pointermove", onMove);
+            document.addEventListener("pointerup", onUp);
+            document.addEventListener("pointercancel", onCancel);
+          });
+
+          card.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              selectCard(item.id);
+            }
+          });
+
+          return card;
+        }
+
+        function renderCards() {
+          const unsorted = state.deck.filter(function (item) {
+            return !state.sortedIds.has(item.id);
+          });
+          const visible = unsorted.slice(0, VISIBLE_DECK_SIZE);
+
+          if (!visible.some(function (i) { return i.id === state.selectedItemId; })) {
+            state.selectedItemId = visible.length ? visible[0].id : null;
+          }
+
+          els.cardsGrid.replaceChildren();
+          visible.forEach(function (item) {
+            els.cardsGrid.appendChild(createFoodCard(item));
+          });
+          updateSelectedChip();
+        }
+
+        function createBinButton(category, idx) {
+          const bin = document.createElement("button");
+          bin.type = "button";
+          bin.className = "bin-btn";
+          bin.id = "binBtn-" + category.id;
+          bin.dataset.categoryId = category.id;
+          bin.dataset.index = String(idx);
+
+          const sortedList = state.sortedByCat[category.id] || [];
+          const count = sortedList.length;
+
+          const top = document.createElement("div");
+          top.className = "bin-top";
+
+          const titleWrap = document.createElement("span");
+          titleWrap.className = "bin-title-wrap";
+
+          const badge = document.createElement("span");
+          badge.className = "bin-badge";
+          badge.setAttribute("aria-hidden", "true");
+          badge.textContent = category.icon;
+
+          const name = document.createElement("span");
+          name.className = "bin-name";
+          name.textContent = category.name;
+
+          titleWrap.appendChild(badge);
+          titleWrap.appendChild(name);
+
+          const counter = document.createElement("span");
+          counter.className = "bin-count";
+          counter.textContent = count + " / " + category.targetCount;
+
+          top.appendChild(titleWrap);
+          top.appendChild(counter);
+
+          const itemsPreview = document.createElement("span");
+          itemsPreview.className = "bin-items";
+          itemsPreview.textContent = count
+            ? sortedList.join(" · ")
+            : "Drop " + category.name.toLowerCase() + " here";
+
+          if (count === category.targetCount) {
+            bin.classList.add("is-bin-correct");
+          }
+
+          bin.appendChild(top);
+          bin.appendChild(itemsPreview);
+
+          bin.addEventListener("dragover", function (event) {
+            event.preventDefault();
+            if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+            bin.classList.add("is-drag-over");
+          });
+
+          bin.addEventListener("dragleave", function () {
+            bin.classList.remove("is-drag-over");
+          });
+
+          bin.addEventListener("drop", function (event) {
+            event.preventDefault();
+            bin.classList.remove("is-drag-over");
+            document.body.classList.remove("is-dragging-food");
+            const droppedId =
+              (event.dataTransfer && event.dataTransfer.getData("text/plain")) ||
+              state.draggedItemId ||
+              state.selectedItemId;
+            if (droppedId) {
+              attemptSort(droppedId, category.id, bin);
+            }
+          });
+
+          bin.addEventListener("click", function () {
+            if (!state.selectedItemId) {
+              showFeedback(
+                false,
+                "Pick a food card first!",
+                "Tap any food card on the left tray, or drag one straight into this bin."
+              );
+              return;
+            }
+            attemptSort(state.selectedItemId, category.id, bin);
+          });
+
+          return bin;
+        }
+
+        function renderBins() {
+          els.binsGrid.replaceChildren();
+          CATEGORIES.forEach(function (cat, idx) {
+            els.binsGrid.appendChild(createBinButton(cat, idx));
+          });
+        }
+
+        function attemptSort(itemId, targetCatId, binEl) {
+          /* Guard: prevent the same item from ever being counted more than once */
+          if (!itemId || state.sortedIds.has(itemId)) return;
+
+          const item = getItemById(itemId);
+          const targetCat = getCategoryById(targetCatId);
+          if (!item || !targetCat) return;
+
+          els.binsGrid.querySelectorAll(".bin-btn").forEach(function (b) {
+            b.classList.remove("is-bin-wrong");
+          });
+
+          if (item.category === targetCatId) {
+            state.sortedIds.add(item.id);
+            state.sortedByCat[targetCatId].push(item.name);
+            state.score += POINTS_PER_SORT;
+            els.scoreValue.textContent = String(state.score);
+
+            if (state.selectedItemId === item.id) {
+              state.selectedItemId = null;
+            }
+
+            renderBins();
+            renderCards();
+            updateProgressUI(true);
+            showFeedback(
+              true,
+              "Sorted into " + targetCat.name + "! +" + POINTS_PER_SORT + " pts",
+              item.fact
+            );
+
+            if (state.sortedIds.size === FOOD_ITEMS.length) {
+              showCompletionScreen();
+            }
+          } else {
+            state.missedIds.add(item.id);
+            if (binEl) {
+              binEl.classList.add("is-bin-wrong");
+            }
+            showFeedback(
+              false,
+              "Oops! Not " + targetCat.name + ".",
+              item.name + " doesn't belong in " + targetCat.name + "—check the food type and try another bin!"
+            );
+          }
+        }
+
+        function showCompletionScreen() {
+          const total = FOOD_ITEMS.length;
+          const cleanFirstTry = total - state.missedIds.size;
+          const accuracy = Math.round((cleanFirstTry / total) * 100);
+
+          els.sortStage.hidden = true;
+          els.progressWrap.hidden = true;
+          els.sortedCounter.textContent = "All " + total + " Foods Sorted!";
+          els.finalScore.textContent = String(state.score);
+          els.finalSorted.textContent = state.sortedIds.size + " / " + total;
+          els.finalAccuracy.textContent = accuracy + "%";
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function resetGame(shouldMoveFocus) {
+          state.deck = FOOD_ITEMS.slice();
+          state.sortedIds.clear();
+          state.missedIds.clear();
+          CATEGORIES.forEach(function (cat) {
+            state.sortedByCat[cat.id] = [];
+          });
+          state.selectedItemId = state.deck[0] ? state.deck[0].id : null;
+          state.draggedItemId = null;
+          state.score = 0;
+
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.sortStage.hidden = false;
+          els.progressWrap.hidden = false;
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+
+          renderBins();
+          renderCards();
+          updateProgressUI(false);
+          if (shouldMoveFocus) {
+            els.sortPrompt.focus();
+          }
+        }
+
+        els.restartGameBtn.addEventListener("click", function () {
+          resetGame(true);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (els.sortStage.hidden) return;
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          if (event.key === "Escape" && (state.selectedItemId || state.draggedItemId)) {
+            state.selectedItemId = null;
+            state.draggedItemId = null;
+            document.body.classList.remove("is-dragging-food");
+            renderCards();
+            showFeedback(true, "Selection cleared.", "Pick or drag another food card into a bin.");
+            return;
+          }
+
+          const idx = ["1", "2", "3", "4"].indexOf(event.key);
+          if (idx !== -1 && state.selectedItemId && CATEGORIES[idx]) {
+            const binBtn = document.getElementById("binBtn-" + CATEGORIES[idx].id);
+            attemptSort(state.selectedItemId, CATEGORIES[idx].id, binBtn);
+          }
+        });
+
+        resetGame(false);
+      })();
+    </script>
+  </body>
+</html>
