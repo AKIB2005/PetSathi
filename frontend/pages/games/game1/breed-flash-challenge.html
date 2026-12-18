@@ -1,0 +1,1744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breed Flash Challenge! | PetSathi</title>
+    <meta
+      name="description"
+      content="Fast-paced pet breed identification quiz! Identify 10 dog and cat breeds before the 10-second countdown timer runs out."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #d4f49f;
+        --sky-mid: #b2e873;
+        --sky-low: #8cd84f;
+        --meadow: #68c136;
+        --bush-fill: #327e22;
+        --forest: #1f5b24;
+        --green: #388d31;
+        --green-bright: #5bc043;
+        --green-deep: #266b21;
+        --green-soft: #e6f6da;
+        --cream: #fffbe9;
+        --cream-warm: #fff5d4;
+        --cream-shadow: #d7cba2;
+        --white: #ffffff;
+        --yellow: #ffd43b;
+        --red: #d93829;
+        --red-soft: #fdeceb;
+        --red-deep: #a5271d;
+        --ink: #1e4f20;
+        --ink-muted: #466d42;
+        --focus-ring: #16441f;
+        --card-shadow: 0 16px 30px rgba(32, 86, 22, 0.2);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 75% 55% at 50% 24%, rgba(235, 252, 189, 0.85) 0%, transparent 70%),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 38%,
+            var(--sky-low) 72%,
+            var(--meadow) 100%
+          );
+        position: relative;
+        overflow-x: clip;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny meadow illustrated backdrop matching Issue #457 reference */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        width: 185vmax;
+        height: 185vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.22) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 22deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+      }
+
+      .hill {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 44vh;
+        background: radial-gradient(
+          ellipse at 50% 12%,
+          rgba(162, 232, 82, 0.72),
+          rgba(116, 204, 58, 0.9)
+        );
+      }
+
+      .hill-front {
+        bottom: -31vh;
+        height: 42vh;
+        background: linear-gradient(180deg, #8fd93e 0%, #60b833 100%);
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        color: rgba(48, 128, 32, 0.26);
+      }
+
+      .paw-1 { top: 15%; left: 6%; width: 46px; height: 46px; transform: rotate(-16deg); }
+      .paw-2 { top: 18%; left: 14%; width: 28px; height: 28px; transform: rotate(14deg); }
+      .paw-3 { top: 19%; right: 6%; width: 44px; height: 44px; transform: rotate(18deg); }
+      .paw-4 { bottom: 26%; left: 3%; width: 34px; height: 34px; transform: rotate(-20deg); }
+      .paw-5 { bottom: 19%; right: 38%; width: 38px; height: 38px; transform: rotate(-12deg); }
+      .paw-6 { bottom: 18%; right: 16%; width: 32px; height: 32px; transform: rotate(16deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 120px;
+        color: var(--bush-fill);
+        opacity: 0.76;
+      }
+
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1180px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 20px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #4fa83c 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.96rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 18px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .back-badge {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 20px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.15);
+      }
+
+      .score-star {
+        width: 26px;
+        height: 26px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.28));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.3ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main layout */
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: -30px auto 0;
+        max-width: 860px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 8px; transform: rotate(22deg); }
+      .spark-2 { top: 22px; width: 42px; height: 8px; transform: rotate(-4deg); }
+      .spark-3 { top: 38px; width: 28px; height: 8px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 4.5vw, 3.55rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #2c7e27;
+        -webkit-text-stroke: 11px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        transform: rotate(-0.8deg);
+        filter: drop-shadow(0 6px 0 rgba(36, 98, 28, 0.22))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 7px 28px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(226, 214, 178, 0.85);
+        background: linear-gradient(180deg, #fffef6 0%, #fcf4d6 100%);
+        color: var(--forest);
+        font-size: clamp(0.92rem, 1.3vw, 1.1rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 rgba(196, 185, 146, 0.45),
+          0 10px 18px rgba(32, 81, 24, 0.12);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Centered Question counter pill above stage */
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 12px auto 10px;
+      }
+
+      .question-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 32px;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        background: linear-gradient(180deg, #4da43b 0%, #2d7d24 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.18rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 #1f6019,
+          0 8px 14px rgba(32, 81, 24, 0.2);
+      }
+
+      /* Two-Column Stage matching Issue #457 visual reference */
+      .quiz-stage {
+        width: 100%;
+        display: grid;
+        grid-template-columns: minmax(290px, 1.05fr) minmax(330px, 1fr);
+        align-items: center;
+        gap: clamp(18px, 3vw, 34px);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+
+      .quiz-stage.is-transitioning {
+        opacity: 0.35;
+        transform: translateY(6px);
+      }
+
+      /* Left Column: Large white-framed breed photo with yellow sparks */
+      .photo-column {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: -8px;
+        left: -46px;
+        width: 52px;
+        height: 46px;
+        pointer-events: none;
+        transform: rotate(-18deg);
+        z-index: 2;
+      }
+
+      .photo-sparks .spark {
+        right: 6px;
+      }
+
+      .photo-panel {
+        position: relative;
+        width: 100%;
+        padding: 8px;
+        border-radius: 32px;
+        background: var(--white);
+        box-shadow:
+          0 8px 0 rgba(53, 128, 38, 0.16),
+          0 18px 34px rgba(28, 80, 20, 0.22);
+      }
+
+      .photo-inner {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: clamp(275px, 43vh, 380px);
+        border-radius: 25px;
+        overflow: hidden;
+        background: #dff0d1;
+      }
+
+      .photo-inner img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+        transition: opacity 0.2s ease;
+      }
+
+      .photo-inner.is-loading img {
+        opacity: 0.45;
+      }
+
+      .photo-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 16px;
+        background: linear-gradient(180deg, #eff9e3 0%, #d5efc0 100%);
+        color: var(--forest);
+        text-align: center;
+      }
+
+      .photo-inner.is-fallback img {
+        opacity: 0;
+      }
+
+      .photo-inner.is-fallback .photo-fallback {
+        display: flex;
+      }
+
+      .fallback-emoji {
+        font-size: 4rem;
+        line-height: 1;
+      }
+
+      /* Right Column: Prominent 10s Timer + 2x2 Breed Option Cards */
+      .options-column {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .timer-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .timer-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .timer-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 148px;
+        padding: 6px 24px 6px 12px;
+        border-radius: 999px;
+        border: 3px solid var(--red);
+        background: linear-gradient(180deg, #fffdf8 0%, #fff4db 100%);
+        color: var(--red);
+        font-family: var(--font-display);
+        font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        box-shadow:
+          0 4px 0 rgba(165, 39, 29, 0.2),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+        transition:
+          background 0.18s ease,
+          color 0.18s ease,
+          transform 0.18s ease;
+      }
+
+      .timer-pill svg {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+      }
+
+      .timer-pill.is-urgent {
+        background: linear-gradient(180deg, #ffe7e4 0%, #ffd4ce 100%);
+        color: var(--red-deep);
+        animation: timer-pulse 0.65s ease-in-out infinite;
+      }
+
+      .timer-pill.is-stopped {
+        animation: none;
+      }
+
+      @keyframes timer-pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.06); }
+      }
+
+      .timer-sparks {
+        position: absolute;
+        top: 50%;
+        right: -52px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: translateY(-50%) scaleX(-1) rotate(-10deg);
+      }
+
+      .timer-sparks .spark {
+        right: 4px;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .option {
+        position: relative;
+        width: 100%;
+        min-height: 92px;
+        padding: 16px 14px;
+        border-radius: 24px;
+        border: 3px solid #48a436;
+        background: linear-gradient(180deg, #fffef6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: clamp(1.12rem, 1.65vw, 1.42rem);
+        font-weight: 800;
+        line-height: 1.15;
+        text-align: center;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 5px 0 #378a29,
+          0 10px 18px rgba(32, 81, 24, 0.16);
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease,
+          border-color 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .option:hover:not(:disabled) {
+        transform: translateY(-3px);
+        background: #ffffff;
+        box-shadow:
+          0 7px 0 #378a29,
+          0 14px 22px rgba(32, 81, 24, 0.2);
+      }
+
+      .option:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 #378a29,
+          0 5px 10px rgba(32, 81, 24, 0.14);
+      }
+
+      .option:disabled {
+        cursor: default;
+      }
+
+      .option.is-correct {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 5px 0 var(--green-deep),
+          0 12px 22px rgba(47, 117, 41, 0.28);
+        animation: pop-correct 0.28s ease;
+      }
+
+      .option.is-wrong {
+        background: linear-gradient(180deg, #eb6a58 0%, var(--red) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 5px 0 var(--red-deep),
+          0 10px 18px rgba(169, 54, 40, 0.24);
+        animation: shake-wrong 0.32s ease;
+      }
+
+      .option.is-muted {
+        opacity: 0.65;
+      }
+
+      @keyframes pop-correct {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes shake-wrong {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+      }
+
+      /* Feedback toast directly under the 2x2 options */
+      .feedback-box {
+        min-height: 44px;
+        padding: 9px 16px;
+        border-radius: 16px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-align: center;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.12);
+      }
+
+      .feedback-box.is-correct {
+        background: #eaf8e2;
+        border-color: #7cc966;
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-wrong,
+      .feedback-box.is-timeout {
+        background: var(--red-soft);
+        border-color: #eb8d80;
+        color: var(--red-deep);
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 820px;
+        margin: 18px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 28px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        animation: paw-wiggle 0.4s ease;
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 28px;
+        margin-left: 22px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #e5dac0 0%, #ede3cb 100%);
+        box-shadow: 0 6px 14px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .flash-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg: linear-gradient(180deg, #7fe146 0%, #64cb33 100%);
+      }
+
+      .flash-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .flash-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+      }
+
+      .flash-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease;
+      }
+
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .title-block {
+          margin-top: 6px;
+        }
+        .quiz-stage {
+          grid-template-columns: 1fr;
+          max-width: 620px;
+          margin: 0 auto;
+        }
+        .timer-row {
+          justify-content: center;
+        }
+        .sparks,
+        .photo-sparks,
+        .timer-sparks {
+          display: none;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.88rem;
+        }
+        .options,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .option {
+          min-height: 62px;
+          padding: 12px 14px;
+        }
+        .progress-paw {
+          width: 46px;
+          height: 46px;
+        }
+        .progress-wrap {
+          gap: 10px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .option,
+        .back-btn,
+        .play-again-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .score-star.star-pop,
+        .progress-paw.paw-wiggle,
+        .option.is-correct,
+        .option.is-wrong,
+        .timer-pill.is-urgent {
+          animation: none;
+        }
+        .back-btn,
+        .option,
+        .play-again-btn,
+        .result-back-btn,
+        .quiz-stage,
+        .photo-inner img,
+        .flash-progress::-webkit-progress-value {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Breed Flash Challenge</a>
+
+    <!-- Sunny meadow backdrop matching Issue #457 reference -->
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="quick-play.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Quick Play</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg
+            id="scoreStar"
+            class="score-star"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd43b"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Breed Flash Challenge!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Identify the breed before time runs out!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="questionCounter" class="question-counter">Question 1 of 10</div>
+        </div>
+
+        <!-- Two-Column Stage matching Issue #457 visual reference -->
+        <section id="quizStage" class="quiz-stage" aria-label="Breed Flash Challenge question">
+          <div class="photo-column">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <div class="photo-panel">
+              <div id="photoFrame" class="photo-inner">
+                <img
+                  id="breedPhoto"
+                  src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                  alt="Pet breed photo to identify"
+                  width="640"
+                  height="480"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <div class="photo-fallback" aria-hidden="true">
+                  <span id="fallbackEmoji" class="fallback-emoji">🐾</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="options-column">
+            <div class="timer-row">
+              <div class="timer-wrap">
+                <div
+                  id="timerPill"
+                  class="timer-pill"
+                  role="timer"
+                  aria-live="off"
+                  aria-label="Time remaining"
+                >
+                  <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                    <circle cx="20" cy="20" r="16.5" fill="#fff" stroke="currentColor" stroke-width="4" />
+                    <path d="M20 11v10l6 4" stroke="#222" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span id="timerValue">10s</span>
+                </div>
+                <div class="timer-sparks" aria-hidden="true">
+                  <span class="spark spark-1"></span>
+                  <span class="spark spark-2"></span>
+                  <span class="spark spark-3"></span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="optionsGrid"
+              class="options"
+              role="group"
+              aria-label="Choose the correct breed"
+            ></div>
+
+            <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite" hidden></div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">Speedy Spotter</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">Challenge Complete!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="correctStat" class="stat-value">0 / 10</span>
+              <span class="stat-label">Correct Answers</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">0 / 100</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="timeoutStat" class="stat-value">0</span>
+              <span class="stat-label">Time-Ups</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="quick-play.html">
+              Back to Quick Play
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="flashProgress"
+                class="flash-progress"
+                aria-label="Breed Flash Challenge progress"
+                max="100"
+                value="10"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">10%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi quick play game · Test your speed across 10 dog and cat breeds!
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const QUESTION_TIME_SECONDS = 10;
+        const AUTO_ADVANCE_MS = 1400;
+        const POINTS_PER_CORRECT = 10;
+        const LETTERS = ["A", "B", "C", "D"];
+
+        const BREED_QUESTIONS = [
+          {
+            breed: "Golden Retriever",
+            emoji: "🐶",
+            options: ["Golden Retriever", "Labrador Retriever", "Beagle", "Poodle"],
+            correctIndex: 0,
+            image:
+              "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 30%"
+          },
+          {
+            breed: "Siamese Cat",
+            emoji: "🐱",
+            options: ["Persian Cat", "Siamese Cat", "Maine Coon", "Bengal Cat"],
+            correctIndex: 1,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Siamese_cat_Vaillante.JPG/960px-Siamese_cat_Vaillante.JPG",
+            objectPosition: "center 28%"
+          },
+          {
+            breed: "German Shepherd",
+            emoji: "🐶",
+            options: ["Siberian Husky", "Rottweiler", "German Shepherd", "Labrador Retriever"],
+            correctIndex: 2,
+            image:
+              "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 30%"
+          },
+          {
+            breed: "Beagle",
+            emoji: "🐶",
+            options: ["Poodle", "Beagle", "French Bulldog", "Corgi"],
+            correctIndex: 1,
+            image: "https://upload.wikimedia.org/wikipedia/commons/5/55/Beagle_600.jpg",
+            objectPosition: "center 35%"
+          },
+          {
+            breed: "Persian Cat",
+            emoji: "🐱",
+            options: ["Siamese Cat", "Ragdoll", "Russian Blue", "Persian Cat"],
+            correctIndex: 3,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Persialainen.jpg/960px-Persialainen.jpg",
+            objectPosition: "center 40%"
+          },
+          {
+            breed: "Siberian Husky",
+            emoji: "🐶",
+            options: ["Siberian Husky", "Golden Retriever", "Pug", "Beagle"],
+            correctIndex: 0,
+            image:
+              "https://images.unsplash.com/photo-1563889958749-625da26ed355?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 30%"
+          },
+          {
+            breed: "Poodle",
+            emoji: "🐶",
+            options: ["Labrador Retriever", "Corgi", "Poodle", "German Shepherd"],
+            correctIndex: 2,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Full_attention_%288067543690%29.jpg/960px-Full_attention_%288067543690%29.jpg",
+            objectPosition: "center 25%"
+          },
+          {
+            breed: "Maine Coon",
+            emoji: "🐱",
+            options: ["British Shorthair", "Maine Coon", "Siamese Cat", "Persian Cat"],
+            correctIndex: 1,
+            image:
+              "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 35%"
+          },
+          {
+            breed: "French Bulldog",
+            emoji: "🐶",
+            options: ["Beagle", "Golden Retriever", "Poodle", "French Bulldog"],
+            correctIndex: 3,
+            image:
+              "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 32%"
+          },
+          {
+            breed: "Labrador Retriever",
+            emoji: "🐶",
+            options: ["Labrador Retriever", "German Shepherd", "Siberian Husky", "French Bulldog"],
+            correctIndex: 0,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Labrador_on_Quantock_%282175262184%29.jpg/960px-Labrador_on_Quantock_%282175262184%29.jpg",
+            objectPosition: "center 32%"
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          questionCounter: document.getElementById("questionCounter"),
+          quizStage: document.getElementById("quizStage"),
+          photoFrame: document.getElementById("photoFrame"),
+          breedPhoto: document.getElementById("breedPhoto"),
+          fallbackEmoji: document.getElementById("fallbackEmoji"),
+          timerPill: document.getElementById("timerPill"),
+          timerValue: document.getElementById("timerValue"),
+          optionsGrid: document.getElementById("optionsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          correctStat: document.getElementById("correctStat"),
+          finalScore: document.getElementById("finalScore"),
+          timeoutStat: document.getElementById("timeoutStat"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          flashProgress: document.getElementById("flashProgress"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          currentIndex: 0,
+          score: 0,
+          correctCount: 0,
+          timeoutCount: 0,
+          timeLeft: QUESTION_TIME_SECONDS,
+          answered: false
+        };
+
+        let countdownTimerId = null;
+        let advanceTimerId = null;
+        let activePhotoToken = 0;
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function clearTimers() {
+          if (countdownTimerId !== null) {
+            clearInterval(countdownTimerId);
+            countdownTimerId = null;
+          }
+          if (advanceTimerId !== null) {
+            clearTimeout(advanceTimerId);
+            advanceTimerId = null;
+          }
+        }
+
+        function updateTimerDisplay() {
+          els.timerValue.textContent = state.timeLeft + "s";
+          if (state.timeLeft <= 3 && !state.answered) {
+            els.timerPill.classList.add("is-urgent");
+          } else {
+            els.timerPill.classList.remove("is-urgent");
+          }
+        }
+
+        function startTimer() {
+          if (countdownTimerId !== null) {
+            clearInterval(countdownTimerId);
+            countdownTimerId = null;
+          }
+          state.timeLeft = QUESTION_TIME_SECONDS;
+          els.timerPill.classList.remove("is-stopped");
+          updateTimerDisplay();
+
+          countdownTimerId = setInterval(function () {
+            if (state.answered) {
+              clearInterval(countdownTimerId);
+              countdownTimerId = null;
+              return;
+            }
+            state.timeLeft -= 1;
+            if (state.timeLeft <= 0) {
+              state.timeLeft = 0;
+              updateTimerDisplay();
+              handleTimeout();
+            } else {
+              updateTimerDisplay();
+            }
+          }, 1000);
+        }
+
+        function setProgress(stepIndex) {
+          const total = BREED_QUESTIONS.length;
+          const pct = Math.min(100, Math.round(((stepIndex + 1) / total) * 100));
+          els.flashProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+          if (!prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function setPhoto(item) {
+          const token = ++activePhotoToken;
+          els.photoFrame.classList.remove("is-fallback");
+          els.photoFrame.classList.add("is-loading");
+          els.fallbackEmoji.textContent = item.emoji;
+          els.breedPhoto.alt = "Pet breed photo for question " + (state.currentIndex + 1);
+          els.breedPhoto.style.objectPosition = item.objectPosition || "center 30%";
+
+          const loader = new Image();
+          loader.onload = function () {
+            if (token !== activePhotoToken) return;
+            els.breedPhoto.src = item.image;
+            els.photoFrame.classList.remove("is-loading", "is-fallback");
+          };
+          loader.onerror = function () {
+            if (token !== activePhotoToken) return;
+            els.photoFrame.classList.remove("is-loading");
+            els.photoFrame.classList.add("is-fallback");
+          };
+          loader.src = item.image;
+        }
+
+        function prefetchNextPhoto() {
+          const nextItem = BREED_QUESTIONS[state.currentIndex + 1];
+          if (!nextItem) return;
+          const preloader = new Image();
+          preloader.src = nextItem.image;
+        }
+
+        function lockOptions(correctIndex, selectedIndex) {
+          const buttons = els.optionsGrid.querySelectorAll(".option");
+          buttons.forEach(function (btn, idx) {
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            if (idx === correctIndex) {
+              btn.classList.add("is-correct");
+            } else if (idx === selectedIndex) {
+              btn.classList.add("is-wrong");
+            } else {
+              btn.classList.add("is-muted");
+            }
+          });
+        }
+
+        function showFeedback(kind, message) {
+          els.feedbackBox.className = "feedback-box is-" + kind;
+          els.feedbackBox.textContent = message;
+          els.feedbackBox.hidden = false;
+        }
+
+        function scheduleAdvance() {
+          if (advanceTimerId !== null) {
+            clearTimeout(advanceTimerId);
+          }
+          advanceTimerId = setTimeout(function () {
+            advanceTimerId = null;
+            if (state.currentIndex < BREED_QUESTIONS.length - 1) {
+              els.quizStage.classList.add("is-transitioning");
+              setTimeout(function () {
+                state.currentIndex += 1;
+                renderQuestion();
+                els.quizStage.classList.remove("is-transitioning");
+              }, 140);
+            } else {
+              showResults();
+            }
+          }, AUTO_ADVANCE_MS);
+        }
+
+        function handleAnswer(selectedIndex) {
+          /* Guard: prevent multiple answers for one question */
+          if (state.answered) return;
+          state.answered = true;
+          clearTimers();
+          els.timerPill.classList.remove("is-urgent");
+          els.timerPill.classList.add("is-stopped");
+
+          const q = BREED_QUESTIONS[state.currentIndex];
+          const isCorrect = selectedIndex === q.correctIndex;
+
+          if (isCorrect) {
+            state.score += POINTS_PER_CORRECT;
+            state.correctCount += 1;
+            els.scoreValue.textContent = String(state.score);
+            if (!prefersReducedMotion()) {
+              els.scoreStar.classList.remove("star-pop");
+              void els.scoreStar.offsetWidth;
+              els.scoreStar.classList.add("star-pop");
+            }
+            showFeedback("correct", "Correct! +" + POINTS_PER_CORRECT + " pts — It's a " + q.breed + "!");
+          } else {
+            showFeedback("wrong", "Oops! That's a " + q.breed + ".");
+          }
+
+          lockOptions(q.correctIndex, selectedIndex);
+          scheduleAdvance();
+        }
+
+        function handleTimeout() {
+          if (state.answered) return;
+          state.answered = true;
+          state.timeoutCount += 1;
+          clearTimers();
+          els.timerPill.classList.remove("is-urgent");
+          els.timerPill.classList.add("is-stopped");
+
+          const q = BREED_QUESTIONS[state.currentIndex];
+          lockOptions(q.correctIndex, -1);
+          showFeedback("timeout", "Time's up! That's a " + q.breed + ".");
+          scheduleAdvance();
+        }
+
+        function createOptionButton(text, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option";
+          btn.dataset.index = String(idx);
+          btn.textContent = text;
+          btn.addEventListener("click", function () {
+            handleAnswer(idx);
+          });
+          return btn;
+        }
+
+        function renderQuestion() {
+          const q = BREED_QUESTIONS[state.currentIndex];
+          const total = BREED_QUESTIONS.length;
+          state.answered = false;
+
+          els.questionCounter.textContent =
+            "Question " + (state.currentIndex + 1) + " of " + total;
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.textContent = "";
+
+          els.optionsGrid.replaceChildren();
+          q.options.forEach(function (optText, idx) {
+            els.optionsGrid.appendChild(createOptionButton(optText, idx));
+          });
+
+          setPhoto(q);
+          setProgress(state.currentIndex);
+          prefetchNextPhoto();
+          startTimer();
+        }
+
+        function showResults() {
+          clearTimers();
+          const total = BREED_QUESTIONS.length;
+          const maxScore = total * POINTS_PER_CORRECT;
+          const allTimedOut = state.timeoutCount === total;
+
+          els.quizStage.hidden = true;
+          els.progressWrap.hidden = true;
+          els.questionCounter.textContent = allTimedOut ? "Time's Up!" : "Challenge Complete!";
+
+          if (allTimedOut) {
+            els.resultBadge.textContent = "Time's Up!";
+            els.resultTitle.textContent = "Time's Up!";
+            els.resultMessage.textContent =
+              "The clock ran out on every round. Try again and trust your quick breed instincts!";
+          } else if (state.correctCount >= 8) {
+            els.resultBadge.textContent = "Breed Flash Champion";
+            els.resultTitle.textContent = "Challenge Complete!";
+            els.resultMessage.textContent =
+              "Lightning fast! You nailed almost every dog and cat breed before the timer ran out.";
+          } else if (state.correctCount >= 5) {
+            els.resultBadge.textContent = "Quick Pet Spotter";
+            els.resultTitle.textContent = "Challenge Complete!";
+            els.resultMessage.textContent =
+              "Solid speed! Play again to beat the clock and spot all 10 breeds.";
+          } else {
+            els.resultBadge.textContent = "Keep Practicing";
+            els.resultTitle.textContent = "Challenge Complete!";
+            els.resultMessage.textContent =
+              "Good run! Play another round to sharpen your dog and cat breed speed.";
+          }
+
+          els.correctStat.textContent = state.correctCount + " / " + total;
+          els.finalScore.textContent = state.score + " / " + maxScore;
+          els.timeoutStat.textContent = String(state.timeoutCount);
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function resetQuiz() {
+          clearTimers();
+          state.currentIndex = 0;
+          state.score = 0;
+          state.correctCount = 0;
+          state.timeoutCount = 0;
+          state.timeLeft = QUESTION_TIME_SECONDS;
+          state.answered = false;
+
+          els.scoreValue.textContent = "0";
+          els.quizStage.classList.remove("is-transitioning");
+          els.resultScreen.hidden = true;
+          els.quizStage.hidden = false;
+          els.progressWrap.hidden = false;
+
+          renderQuestion();
+        }
+
+        els.playAgainBtn.addEventListener("click", resetQuiz);
+
+        document.addEventListener("keydown", function (event) {
+          if (els.quizStage.hidden || state.answered) return;
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          const key = event.key.toUpperCase();
+          const keyIndex = ["1", "2", "3", "4"].indexOf(key);
+          const letterIndex = LETTERS.indexOf(key);
+          const optionIndex = keyIndex !== -1 ? keyIndex : letterIndex;
+
+          if (optionIndex !== -1) {
+            handleAnswer(optionIndex);
+          }
+        });
+
+        renderQuestion();
+      })();
+    </script>
+  </body>
+</html>
