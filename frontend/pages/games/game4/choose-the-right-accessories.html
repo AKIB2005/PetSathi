@@ -1,0 +1,2208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose the Right Accessories | PetSathi</title>
+    <meta
+      name="description"
+      content="Style 5 adorable pets across themed challenges by adding, swapping, and removing collars, bows, bandanas, hats, and pet ID tags directly on each pet."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #f2fbd7;
+        --sky-mid: #cbe987;
+        --sky-low: #8fd253;
+        --meadow: #71bf44;
+        --bush-fill: rgba(58, 127, 43, 0.34);
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-bright: #5fb848;
+        --green-deep: #2f7529;
+        --green-soft: #e6f6da;
+        --cream: #fff9e9;
+        --cream-warm: #fff3d2;
+        --cream-shadow: #d9cba5;
+        --white: #ffffff;
+        --yellow: #ffd447;
+        --ink: #214e24;
+        --ink-muted: #4b7047;
+        --focus-ring: #16441f;
+        --card-shadow: 0 18px 34px rgba(34, 83, 25, 0.17);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 36%,
+          var(--sky-low) 72%,
+          var(--meadow) 100%
+        );
+        position: relative;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Full-screen illustrated sunny meadow backdrop matching Issue #457 */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -42%;
+        left: 50%;
+        width: 190vmax;
+        height: 190vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.24) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 20deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        filter: blur(2px);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cloud-left {
+        top: 7%;
+        left: -2%;
+        width: 240px;
+        height: 54px;
+      }
+      .cloud-left::before {
+        width: 96px;
+        height: 76px;
+        top: -32px;
+        left: 34px;
+      }
+      .cloud-left::after {
+        width: 72px;
+        height: 58px;
+        top: -20px;
+        left: 118px;
+      }
+
+      .cloud-right {
+        top: 8%;
+        right: -2%;
+        width: 260px;
+        height: 58px;
+      }
+      .cloud-right::before {
+        width: 102px;
+        height: 82px;
+        top: -34px;
+        left: 44px;
+      }
+      .cloud-right::after {
+        width: 78px;
+        height: 62px;
+        top: -22px;
+        right: 36px;
+      }
+
+      .hill {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 46vh;
+        background: radial-gradient(
+          ellipse at 50% 10%,
+          rgba(128, 206, 79, 0.65),
+          rgba(83, 166, 52, 0.84)
+        );
+      }
+
+      .hill-front {
+        bottom: -30vh;
+        height: 42vh;
+        background: linear-gradient(180deg, rgba(83, 170, 52, 0.56), rgba(61, 142, 41, 0.92));
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: rgba(41, 110, 32, 0.24);
+      }
+
+      .paw-1 { top: 27%; left: 7%; transform: rotate(-18deg); }
+      .paw-2 { top: 34%; left: 19%; width: 24px; height: 24px; transform: rotate(14deg); }
+      .paw-3 { top: 45%; left: 3%; width: 28px; height: 28px; transform: rotate(-8deg); }
+      .paw-4 { top: 61%; left: 4%; width: 32px; height: 32px; transform: rotate(22deg); }
+      .paw-5 { top: 24%; right: 7%; transform: rotate(18deg); }
+      .paw-6 { top: 33%; right: 20%; width: 24px; height: 24px; transform: rotate(-16deg); }
+      .paw-7 { top: 53%; right: 4%; width: 30px; height: 30px; transform: rotate(15deg); }
+      .paw-8 { bottom: 16%; right: 13%; width: 28px; height: 28px; transform: rotate(-20deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 112px;
+        color: var(--bush-fill);
+      }
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 18px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 20px rgba(32, 81, 24, 0.14);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.25));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.3ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main container */
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 0;
+        max-width: 860px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 42px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 28px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.7rem, 3.4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #338530;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.28))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      @media (min-width: 760px) {
+        .title-block h1 {
+          white-space: nowrap;
+        }
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 12px;
+      }
+
+      .challenge-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      /* Two-Column Styling Stage matching Issue #457 */
+      .stage {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(270px, 42%) minmax(0, 1fr);
+        gap: clamp(16px, 2.4vw, 28px);
+        align-items: stretch;
+      }
+
+      .pet-panel {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        display: flex;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: 12px;
+        left: -40px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-16deg);
+      }
+
+      .photo-sparks .spark {
+        right: 4px;
+      }
+
+      .pet-stage-inner {
+        position: relative;
+        width: 100%;
+        min-height: 298px;
+        padding: 12px;
+        border-radius: 22px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 24%, rgba(255, 255, 224, 0.58), transparent 56%),
+          linear-gradient(180deg, #dcf5bc 0%, #aae06c 54%, #6ab93f 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .pet-badge-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.95);
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(24, 65, 21, 0.2);
+      }
+
+      .pet-svg {
+        width: 100%;
+        max-width: 318px;
+        height: auto;
+        display: block;
+      }
+
+      .pet-body-group {
+        display: none;
+      }
+
+      .pet-stage-inner[data-pet="dog"] .pet-dog,
+      .pet-stage-inner[data-pet="cat"] .pet-cat,
+      .pet-stage-inner[data-pet="rabbit"] .pet-rabbit,
+      .pet-stage-inner[data-pet="parrot"] .pet-parrot,
+      .pet-stage-inner[data-pet="corgi"] .pet-corgi {
+        display: block;
+      }
+
+      /* Accessory SVG Layers */
+      .acc-layer {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: opacity 0.2s ease, transform 0.22s ease;
+      }
+
+      .acc-layer.is-worn {
+        opacity: 1;
+      }
+
+      .eyes-happy,
+      .style-sparkles {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .eyes-open {
+        opacity: 1;
+        transition: opacity 0.2s ease;
+      }
+
+      .pet-stage-inner.is-finished .eyes-happy,
+      .pet-stage-inner.is-finished .style-sparkles {
+        opacity: 1;
+      }
+
+      .pet-stage-inner.is-finished .eyes-open {
+        opacity: 0;
+      }
+
+      .pet-stage-inner.is-finished .style-sparkles {
+        animation: sparkle-bob 0.8s ease-out infinite alternate;
+      }
+
+      @keyframes sparkle-bob {
+        0% { transform: translateY(2px) scale(0.95); }
+        100% { transform: translateY(-5px) scale(1.05); }
+      }
+
+      /* Right Frosted Cream Accessory Selection Panel */
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(14px, 1.9vw, 22px);
+        border-radius: 30px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.92);
+        box-shadow: 0 14px 28px rgba(34, 83, 25, 0.14);
+      }
+
+      .question-meta {
+        display: flex;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: #f3faea;
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .question-text {
+        margin: 0 0 12px;
+        font-family: var(--font-body);
+        font-size: clamp(0.94rem, 1.3vw, 1.16rem);
+        font-weight: 900;
+        line-height: 1.25;
+        color: var(--forest);
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 921px) {
+        .question-text {
+          white-space: nowrap;
+        }
+      }
+
+      .accessory-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .acc-btn {
+        position: relative;
+        width: 100%;
+        min-height: 60px;
+        padding: 10px 13px;
+        border-radius: 17px;
+        border: 3px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-body);
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 14px rgba(32, 81, 24, 0.14);
+        transition:
+          transform 0.14s ease,
+          border-color 0.14s ease,
+          background 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .acc-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: #ffffff;
+        box-shadow:
+          0 6px 0 var(--green-deep),
+          0 12px 18px rgba(32, 81, 24, 0.18);
+      }
+
+      .acc-btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 4px 10px rgba(32, 81, 24, 0.14);
+      }
+
+      .acc-btn:disabled {
+        cursor: default;
+        opacity: 0.78;
+      }
+
+      .acc-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-size: 0.96rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .acc-copy {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .acc-name {
+        font-size: 0.88rem;
+        font-weight: 900;
+        line-height: 1.15;
+      }
+
+      .acc-slot {
+        font-size: 0.7rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .acc-btn.is-active {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 12px 20px rgba(47, 117, 41, 0.24);
+      }
+
+      .acc-btn.is-active .acc-icon {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--green-deep);
+      }
+
+      .acc-btn.is-active .acc-slot {
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      /* Equipped / Removable Chips */
+      .equipped-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+        min-height: 28px;
+      }
+
+      .equipped-label {
+        font-size: 0.74rem;
+        font-weight: 900;
+        color: var(--forest);
+        margin-right: 2px;
+      }
+
+      .equipped-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: var(--cream);
+        color: var(--forest);
+        font-family: var(--font-body);
+        font-size: 0.73rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .equipped-chip:hover:not(:disabled) {
+        background: var(--white);
+      }
+
+      .equipped-chip:disabled {
+        cursor: default;
+      }
+
+      .equipped-empty {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .feedback-region {
+        margin-top: 8px;
+      }
+
+      .feedback-box {
+        padding: 8px 12px;
+        border-radius: 15px;
+        border: 2px solid #7cc966;
+        background: #eaf8e2;
+        color: var(--ink);
+        font-size: 0.84rem;
+        line-height: 1.36;
+        text-wrap: pretty;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.08);
+      }
+
+      .feedback-box[hidden] {
+        display: none;
+      }
+
+      .feedback-title {
+        font-weight: 900;
+        color: var(--green-deep);
+        margin-right: 6px;
+      }
+
+      .action-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .clear-btn {
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .clear-btn:hover:not(:disabled) {
+        background: var(--green-soft);
+      }
+
+      .clear-btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      .finish-btn,
+      .next-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease;
+      }
+
+      .finish-btn:hover:not(:disabled),
+      .next-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .finish-btn:active:not(:disabled),
+      .next-btn:active,
+      .play-again-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .finish-btn:disabled {
+        opacity: 0.56;
+        cursor: default;
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 1020px;
+        margin: 15px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        animation: paw-wiggle 0.4s ease;
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 22px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #dfcfb0 0%, #eadbb7 100%);
+        box-shadow:
+          inset 0 2px 5px rgba(59, 97, 36, 0.16),
+          0 5px 12px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .style-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+      }
+
+      .style-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .style-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+      }
+
+      .style-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 18px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .sparks,
+        .photo-sparks {
+          display: none;
+        }
+        .stage {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+        .pet-stage-inner {
+          min-height: 256px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.88rem;
+        }
+        .accessory-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-paw {
+          width: 44px;
+          height: 44px;
+        }
+        .progress-wrap {
+          gap: 12px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .acc-btn,
+        .clear-btn,
+        .equipped-chip,
+        .back-btn,
+        .finish-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .score-star.star-pop,
+        .progress-paw.paw-wiggle,
+        .pet-stage-inner.is-finished .style-sparkles {
+          animation: none;
+        }
+        .back-btn,
+        .acc-btn,
+        .finish-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn,
+        .acc-layer,
+        .style-progress::-webkit-progress-value {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Choose the Right Accessories game</a>
+
+    <!-- Sunny meadow backdrop matching Issue #457 -->
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud cloud-left"></div>
+      <div class="cloud cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-7" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-8" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="pet-care-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Pet Care Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Style score">
+          <svg
+            id="scoreStar"
+            class="score-star"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd447"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Choose the Right Accessories!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Pick collars, bows, bandanas, hats &amp; tags!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="challengeCounter" class="challenge-counter">Challenge 1 of 5</div>
+        </div>
+
+        <section id="styleStage" class="stage" aria-labelledby="challengePrompt">
+          <!-- Left White-Framed Pet Character with Live Accessories -->
+          <div class="pet-panel">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+
+            <div id="petStageInner" class="pet-stage-inner" data-pet="dog">
+              <span id="petBadgeTag" class="pet-badge-tag">🐶 Buddy · Puppy</span>
+
+              <svg
+                class="pet-svg"
+                viewBox="0 0 320 264"
+                role="img"
+                aria-label="Pet character preview wearing selected accessories"
+              >
+                <ellipse cx="160" cy="228" rx="146" ry="38" fill="#63b53c" opacity="0.5" />
+                <ellipse cx="160" cy="236" rx="92" ry="16" fill="#4f992e" opacity="0.55" />
+
+                <!-- Sparkles on finish -->
+                <g class="style-sparkles" fill="#ffd447">
+                  <path d="M52 72l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+                  <path d="M266 64l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+                  <circle cx="80" cy="138" r="5" />
+                  <circle cx="242" cy="136" r="5" />
+                </g>
+
+                <!-- Pet 1: Buddy Dog -->
+                <g class="pet-body-group pet-dog">
+                  <path d="M110 166c0-32 22-54 50-54s50 22 50 54v62h-100z" fill="#e6a651" />
+                  <ellipse cx="160" cy="186" rx="26" ry="32" fill="#fce4b8" />
+                  <ellipse cx="102" cy="112" rx="17" ry="34" transform="rotate(14 102 112)" fill="#b9722d" />
+                  <ellipse cx="218" cy="112" rx="17" ry="34" transform="rotate(-14 218 112)" fill="#b9722d" />
+                  <circle cx="160" cy="112" r="48" fill="#f0b663" />
+                  <ellipse cx="160" cy="127" rx="23" ry="16" fill="#fce7c4" />
+                  <ellipse cx="160" cy="119" rx="9" ry="6" fill="#3a281d" />
+                  <g class="eyes-open" fill="#2b1e16">
+                    <circle cx="140" cy="103" r="5.8" />
+                    <circle cx="180" cy="103" r="5.8" />
+                    <circle cx="138" cy="101" r="2" fill="#ffffff" />
+                    <circle cx="178" cy="101" r="2" fill="#ffffff" />
+                  </g>
+                  <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round">
+                    <path d="M133 104c4-7 10-7 14 0" />
+                    <path d="M173 104c4-7 10-7 14 0" />
+                  </g>
+                  <path d="M150 131c5 6 15 6 20 0" stroke="#533827" stroke-width="3" fill="none" stroke-linecap="round" />
+                  <ellipse cx="128" cy="228" rx="16" ry="10" fill="#f4c47a" />
+                  <ellipse cx="192" cy="228" rx="16" ry="10" fill="#f4c47a" />
+                </g>
+
+                <!-- Pet 2: Milo Cat -->
+                <g class="pet-body-group pet-cat">
+                  <path d="M116 168c0-30 20-52 44-52s44 22 44 52v60h-88z" fill="#f09a4b" />
+                  <ellipse cx="160" cy="188" rx="22" ry="30" fill="#fff2de" />
+                  <polygon points="116,92 124,48 152,82" fill="#e58636" />
+                  <polygon points="204,92 196,48 168,82" fill="#e58636" />
+                  <polygon points="122,86 127,59 146,81" fill="#f8b7b0" />
+                  <polygon points="198,86 193,59 174,81" fill="#f8b7b0" />
+                  <circle cx="160" cy="112" r="45" fill="#f4a259" />
+                  <ellipse cx="160" cy="126" rx="21" ry="15" fill="#fff3e0" />
+                  <polygon points="154,119 166,119 160,126" fill="#e87a82" />
+                  <g stroke="#8e5225" stroke-width="2" stroke-linecap="round">
+                    <line x1="127" y1="121" x2="100" y2="117" />
+                    <line x1="127" y1="127" x2="100" y2="131" />
+                    <line x1="193" y1="121" x2="220" y2="117" />
+                    <line x1="193" y1="127" x2="220" y2="131" />
+                  </g>
+                  <g class="eyes-open" fill="#234f26">
+                    <circle cx="141" cy="103" r="5.6" />
+                    <circle cx="179" cy="103" r="5.6" />
+                    <circle cx="139" cy="101" r="1.9" fill="#ffffff" />
+                    <circle cx="177" cy="101" r="1.9" fill="#ffffff" />
+                  </g>
+                  <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round">
+                    <path d="M134 104c4-6 10-6 14 0" />
+                    <path d="M172 104c4-6 10-6 14 0" />
+                  </g>
+                  <path d="M150 130c5 5 15 5 20 0" stroke="#78421d" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                  <ellipse cx="130" cy="228" rx="15" ry="9" fill="#f6b272" />
+                  <ellipse cx="190" cy="228" rx="15" ry="9" fill="#f6b272" />
+                </g>
+
+                <!-- Pet 3: Clover Rabbit -->
+                <g class="pet-body-group pet-rabbit">
+                  <path d="M116 168c0-30 20-52 44-52s44 22 44 52v60h-88z" fill="#f7f4ec" />
+                  <ellipse cx="134" cy="64" rx="13" ry="38" transform="rotate(-10 134 64)" fill="#f7f4ec" />
+                  <ellipse cx="186" cy="64" rx="13" ry="38" transform="rotate(10 186 64)" fill="#f7f4ec" />
+                  <ellipse cx="134" cy="66" rx="6.5" ry="26" transform="rotate(-10 134 66)" fill="#f5b4ba" />
+                  <ellipse cx="186" cy="66" rx="6.5" ry="26" transform="rotate(10 186 66)" fill="#f5b4ba" />
+                  <circle cx="160" cy="114" r="44" fill="#ffffff" />
+                  <ellipse cx="132" cy="121" rx="8" ry="5" fill="#f8c2c7" opacity="0.72" />
+                  <ellipse cx="188" cy="121" rx="8" ry="5" fill="#f8c2c7" opacity="0.72" />
+                  <ellipse cx="160" cy="119" rx="6.5" ry="4.8" fill="#ea7e8a" />
+                  <g class="eyes-open" fill="#2b1e16">
+                    <circle cx="141" cy="105" r="5.2" />
+                    <circle cx="179" cy="105" r="5.2" />
+                    <circle cx="139" cy="103" r="1.8" fill="#ffffff" />
+                    <circle cx="177" cy="103" r="1.8" fill="#ffffff" />
+                  </g>
+                  <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.4" fill="none" stroke-linecap="round">
+                    <path d="M134 106c4-6 10-6 14 0" />
+                    <path d="M172 106c4-6 10-6 14 0" />
+                  </g>
+                  <path d="M150 128c5 5 15 5 20 0" stroke="#7d645d" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                  <ellipse cx="132" cy="228" rx="16" ry="9" fill="#ece6d9" />
+                  <ellipse cx="188" cy="228" rx="16" ry="9" fill="#ece6d9" />
+                </g>
+
+                <!-- Pet 4: Kiwi Parrot -->
+                <g class="pet-body-group pet-parrot">
+                  <path d="M116 170c0-32 20-56 44-56s44 24 44 56v56h-88z" fill="#46b148" />
+                  <ellipse cx="160" cy="186" rx="24" ry="26" fill="#ffd95a" />
+                  <path d="M148 64c8-15 24-15 28 3" fill="#46b148" />
+                  <circle cx="160" cy="110" r="42" fill="#52c454" />
+                  <ellipse cx="135" cy="106" rx="11.5" ry="10.5" fill="#ffffff" />
+                  <ellipse cx="185" cy="106" rx="11.5" ry="10.5" fill="#ffffff" />
+                  <path d="M149 116c0-7 22-7 22 0-3 15-11 21-11 21s-8-6-11-21z" fill="#f39c2b" />
+                  <g class="eyes-open" fill="#1e2d1a">
+                    <circle cx="136" cy="106" r="5" />
+                    <circle cx="184" cy="106" r="5" />
+                    <circle cx="134" cy="104" r="1.6" fill="#ffffff" />
+                    <circle cx="182" cy="104" r="1.6" fill="#ffffff" />
+                  </g>
+                  <g class="eyes-happy" stroke="#1e2d1a" stroke-width="3.2" fill="none" stroke-linecap="round">
+                    <path d="M130 107c4-5 9-5 12 0" />
+                    <path d="M178 107c4-5 9-5 12 0" />
+                  </g>
+                  <ellipse cx="140" cy="227" rx="13" ry="6" fill="#e89428" />
+                  <ellipse cx="180" cy="227" rx="13" ry="6" fill="#e89428" />
+                </g>
+
+                <!-- Pet 5: Peanut Corgi -->
+                <g class="pet-body-group pet-corgi">
+                  <path d="M110 168c0-32 22-54 50-54s50 22 50 54v60h-100z" fill="#df8b3c" />
+                  <ellipse cx="160" cy="186" rx="28" ry="34" fill="#fffaf0" />
+                  <polygon points="116,96 106,46 150,76" fill="#df8b3c" />
+                  <polygon points="204,96 214,46 170,76" fill="#df8b3c" />
+                  <polygon points="122,90 115,58 143,78" fill="#f7c8b8" />
+                  <polygon points="198,90 205,58 177,78" fill="#f7c8b8" />
+                  <circle cx="160" cy="112" r="46" fill="#e89c4f" />
+                  <ellipse cx="160" cy="128" rx="24" ry="17" fill="#fffaf0" />
+                  <ellipse cx="160" cy="120" rx="9" ry="6" fill="#3a281d" />
+                  <g class="eyes-open" fill="#2b1e16">
+                    <circle cx="140" cy="103" r="5.6" />
+                    <circle cx="180" cy="103" r="5.6" />
+                    <circle cx="138" cy="101" r="1.9" fill="#ffffff" />
+                    <circle cx="178" cy="101" r="1.9" fill="#ffffff" />
+                  </g>
+                  <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round">
+                    <path d="M133 104c4-7 10-7 14 0" />
+                    <path d="M173 104c4-7 10-7 14 0" />
+                  </g>
+                  <path d="M150 131c5 6 15 6 20 0" stroke="#533827" stroke-width="3" fill="none" stroke-linecap="round" />
+                  <ellipse cx="128" cy="228" rx="16" ry="9" fill="#fff8eb" />
+                  <ellipse cx="192" cy="228" rx="16" ry="9" fill="#fff8eb" />
+                </g>
+
+                <!-- Collar Layer (Neck) -->
+                <g id="acc-collar-green" class="acc-layer">
+                  <path d="M118 150c24 14 60 14 84 0v14c-24 14-60 14-84 0z" fill="#3f8f3a" stroke="#1f5b2a" stroke-width="2.5" />
+                </g>
+                <g id="acc-collar-red" class="acc-layer">
+                  <path d="M118 150c24 14 60 14 84 0v14c-24 14-60 14-84 0z" fill="#d84a36" stroke="#8a281c" stroke-width="2.5" />
+                </g>
+                <g id="acc-collar-blue" class="acc-layer">
+                  <path d="M118 150c24 14 60 14 84 0v14c-24 14-60 14-84 0z" fill="#3f84c7" stroke="#215385" stroke-width="2.5" />
+                </g>
+                <g id="acc-collar-gold" class="acc-layer">
+                  <path d="M118 150c24 14 60 14 84 0v14c-24 14-60 14-84 0z" fill="#f3be36" stroke="#9e6d00" stroke-width="2.5" />
+                </g>
+
+                <!-- Bandana Layer (Neck Front) -->
+                <g id="acc-bandana-green" class="acc-layer">
+                  <path d="M126 158c22 10 46 10 68 0l-34 48z" fill="#59b545" stroke="#256322" stroke-width="2.5" stroke-linejoin="round" />
+                  <circle cx="152" cy="176" r="4" fill="#fff9e9" />
+                  <circle cx="168" cy="176" r="4" fill="#fff9e9" />
+                  <circle cx="160" cy="189" r="3.6" fill="#fff9e9" />
+                </g>
+                <g id="acc-bandana-coral" class="acc-layer">
+                  <path d="M126 158c22 10 46 10 68 0l-34 48z" fill="#e86a58" stroke="#9b2e21" stroke-width="2.5" stroke-linejoin="round" />
+                  <circle cx="152" cy="176" r="4" fill="#ffd447" />
+                  <circle cx="168" cy="176" r="4" fill="#ffd447" />
+                  <circle cx="160" cy="189" r="3.6" fill="#ffd447" />
+                </g>
+
+                <!-- Pet ID Tag Layer (Hanging at Front Neck) -->
+                <g id="acc-tag-star" class="acc-layer">
+                  <circle cx="160" cy="166" r="4" fill="none" stroke="#c89200" stroke-width="2" />
+                  <path d="M160 169l4.2 8.2 9 1.3-6.5 6.3 1.5 9-8.2-4.3-8.2 4.3 1.5-9-6.5-6.3 9-1.3z" fill="#ffd447" stroke="#b67d00" stroke-width="2" stroke-linejoin="round" />
+                </g>
+                <g id="acc-tag-heart" class="acc-layer">
+                  <circle cx="160" cy="166" r="4" fill="none" stroke="#b43a4d" stroke-width="2" />
+                  <path d="M160 192c-16-10-16-24-4-24 4 0 4 4 4 4s0-4 4-4c12 0 12 14-4 24z" fill="#f07285" stroke="#a62e42" stroke-width="2" />
+                </g>
+                <g id="acc-tag-bone" class="acc-layer">
+                  <circle cx="160" cy="166" r="4" fill="none" stroke="#94783e" stroke-width="2" />
+                  <path d="M144 176a5 5 0 110 10h32a5 5 0 110-10a5 5 0 11-10 0h-12a5 5 0 11-10 0z" fill="#fff9e9" stroke="#a88b4e" stroke-width="2" />
+                </g>
+
+                <!-- Headwear Layer (Hats, Bow, Crown) -->
+                <g id="acc-hat-sun" class="acc-layer">
+                  <ellipse cx="160" cy="74" rx="54" ry="12" fill="#f7e0a0" stroke="#c39833" stroke-width="2.5" />
+                  <path d="M126 73c0-26 14-36 34-36s34 10 34 36z" fill="#fce9b4" stroke="#c39833" stroke-width="2.5" />
+                  <path d="M127 65c20 6 46 6 66 0v7c-20 6-46 6-66 0z" fill="#3f8f3a" />
+                </g>
+                <g id="acc-hat-party" class="acc-layer">
+                  <polygon points="134,74 160,18 186,74" fill="#e86a58" stroke="#9c2e22" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M142 56l36 0M149 41l22 0" stroke="#ffd447" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="160" cy="16" r="8" fill="#ffd447" stroke="#c08700" stroke-width="2" />
+                </g>
+                <g id="acc-bow-pink" class="acc-layer">
+                  <polygon points="196,80 176,68 176,92" fill="#f07285" stroke="#a62e42" stroke-width="2" stroke-linejoin="round" />
+                  <polygon points="196,80 216,68 216,92" fill="#f07285" stroke="#a62e42" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="196" cy="80" r="6" fill="#ffd447" stroke="#b67d00" stroke-width="1.8" />
+                </g>
+                <g id="acc-crown-flower" class="acc-layer">
+                  <path d="M122 72c24-10 52-10 76 0" stroke="#3f8f3a" stroke-width="6" fill="none" stroke-linecap="round" />
+                  <circle cx="132" cy="69" r="8" fill="#ffffff" stroke="#d5e6c4" stroke-width="1.5" />
+                  <circle cx="132" cy="69" r="3.5" fill="#ffd447" />
+                  <circle cx="160" cy="65" r="9" fill="#f6a6b2" stroke="#d97585" stroke-width="1.5" />
+                  <circle cx="160" cy="65" r="3.5" fill="#ffd447" />
+                  <circle cx="188" cy="69" r="8" fill="#ffffff" stroke="#d5e6c4" stroke-width="1.5" />
+                  <circle cx="188" cy="69" r="3.5" fill="#ffd447" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Right Unified Frosted Cream Accessory Picker -->
+          <div class="quiz-content">
+            <div class="question-meta">
+              <span id="challengeBadge" class="category-badge">🌿 Park Walk Style</span>
+            </div>
+
+            <h2 id="challengePrompt" class="question-text" tabindex="-1"></h2>
+
+            <div
+              id="accessoryGrid"
+              class="accessory-grid"
+              role="group"
+              aria-labelledby="challengePrompt"
+            ></div>
+
+            <div id="equippedRow" class="equipped-row" aria-live="polite"></div>
+
+            <div class="feedback-region" aria-live="polite">
+              <div id="feedbackBox" class="feedback-box" hidden></div>
+            </div>
+
+            <div class="action-row">
+              <button id="clearBtn" class="clear-btn" type="button" disabled>
+                Clear Accessories
+              </button>
+              <div>
+                <button id="finishBtn" class="finish-btn" type="button" disabled>
+                  Complete Look
+                </button>
+                <button id="nextBtn" class="next-btn" type="button" hidden>
+                  <span id="nextLabel">Next Challenge</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M9 5l7 7-7 7"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span class="result-badge">🌟 Pet Stylist Star</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">
+            All 5 Pets Styled &amp; Happy!
+          </h2>
+          <p class="result-message">
+            Great eye for cozy, pet-safe style! You dressed every pet with collars, bows, bandanas,
+            hats, and ID tags—and swapped pieces freely along the way.
+          </p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">100 / 100</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="petsStyledStat" class="stat-value">5 / 5</span>
+              <span class="stat-label">Pets Styled</span>
+            </div>
+            <div class="stat-card">
+              <span id="itemsUsedStat" class="stat-value">0</span>
+              <span class="stat-label">Accessories Applied</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="pet-care-games.html">
+              Back to Pet Care Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="styleProgress"
+                class="style-progress"
+                aria-label="Pet styling challenge progress"
+                max="100"
+                value="20"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">20%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi care game · Always choose comfy, safe accessories with a clear ID tag.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_STYLE = 20;
+
+        const ACCESSORIES = {
+          "collar-green": {
+            name: "Green Collar",
+            slot: "collar",
+            slotLabel: "Collar",
+            icon: "🟢",
+            svgId: "acc-collar-green",
+            tip: "Comfy meadow-green collar fits snug with room for two fingers."
+          },
+          "collar-red": {
+            name: "Berry Collar",
+            slot: "collar",
+            slotLabel: "Collar",
+            icon: "🔴",
+            svgId: "acc-collar-red",
+            tip: "Bright berry-red collar helps spot your pet easily outdoors."
+          },
+          "collar-blue": {
+            name: "Sky Collar",
+            slot: "collar",
+            slotLabel: "Collar",
+            icon: "🔵",
+            svgId: "acc-collar-blue",
+            tip: "Soft sky-blue collar adds cheerful everyday style."
+          },
+          "collar-gold": {
+            name: "Gold Collar",
+            slot: "collar",
+            slotLabel: "Collar",
+            icon: "🟡",
+            svgId: "acc-collar-gold",
+            tip: "Sunny gold collar pairs wonderfully with warm coats."
+          },
+          "bandana-green": {
+            name: "Meadow Bandana",
+            slot: "bandana",
+            slotLabel: "Bandana",
+            icon: "🧣",
+            svgId: "acc-bandana-green",
+            tip: "Soft cotton bandana tied loosely for breathable comfort."
+          },
+          "bandana-coral": {
+            name: "Coral Bandana",
+            slot: "bandana",
+            slotLabel: "Bandana",
+            icon: "🔺",
+            svgId: "acc-bandana-coral",
+            tip: "Cheerful spotted bandana perfect for photos and outings."
+          },
+          "tag-star": {
+            name: "Star ID Tag",
+            slot: "tag",
+            slotLabel: "Pet Tag",
+            icon: "⭐",
+            svgId: "acc-tag-star",
+            tip: "A shiny ID tag keeps contact info ready in case a pet wanders."
+          },
+          "tag-heart": {
+            name: "Heart ID Tag",
+            slot: "tag",
+            slotLabel: "Pet Tag",
+            icon: "💗",
+            svgId: "acc-tag-heart",
+            tip: "Cute heart-shaped tag adds safety with a sweet touch."
+          },
+          "tag-bone": {
+            name: "Bone Name Tag",
+            slot: "tag",
+            slotLabel: "Pet Tag",
+            icon: "🦴",
+            svgId: "acc-tag-bone",
+            tip: "Classic bone tag shows your pup's name clearly."
+          },
+          "hat-sun": {
+            name: "Sun Hat",
+            slot: "head",
+            slotLabel: "Hat",
+            icon: "👒",
+            svgId: "acc-hat-sun",
+            tip: "Lightweight sun hat brings cute shade for quick snapshots."
+          },
+          "hat-party": {
+            name: "Party Hat",
+            slot: "head",
+            slotLabel: "Hat",
+            icon: "🎉",
+            svgId: "acc-hat-party",
+            tip: "Festive striped cone hat makes birthday photos extra joyful."
+          },
+          "bow-pink": {
+            name: "Ribbon Bow",
+            slot: "head",
+            slotLabel: "Bow",
+            icon: "🎀",
+            svgId: "acc-bow-pink",
+            tip: "Soft lightweight bow clips gently beside the ear."
+          },
+          "crown-flower": {
+            name: "Flower Crown",
+            slot: "head",
+            slotLabel: "Crown",
+            icon: "🌼",
+            svgId: "acc-crown-flower",
+            tip: "Meadow flower crown completes a sweet garden photo look."
+          }
+        };
+
+        const CHALLENGES = [
+          {
+            petKey: "dog",
+            petTag: "🐶 Buddy · Puppy",
+            badge: "🌿 Sunny Park Walk",
+            prompt: "Style Buddy for a sunny park walk!",
+            options: ["collar-green", "collar-blue", "tag-bone", "bandana-green", "hat-sun", "tag-star"],
+            finishMsg: "Buddy is park-ready! Comfy collar, clear ID tag, and bright style make outdoor walks safe and fun."
+          },
+          {
+            petKey: "cat",
+            petTag: "🐱 Milo · Cat",
+            badge: "🏡 Cozy Home Portrait",
+            prompt: "Dress Milo for a cozy home portrait!",
+            options: ["collar-red", "collar-gold", "bow-pink", "tag-heart", "bandana-coral", "crown-flower"],
+            finishMsg: "Meow-velous! Milo looks adorable and cozy wearing lightweight indoor-friendly accessories."
+          },
+          {
+            petKey: "rabbit",
+            petTag: "🐰 Clover · Rabbit",
+            badge: "🌼 Garden Tea Photo",
+            prompt: "Style Clover for a spring garden photo!",
+            options: ["crown-flower", "bow-pink", "bandana-green", "collar-green", "hat-sun", "tag-heart"],
+            finishMsg: "Hop-tastic look! Clover's soft floral accessories make a charming garden snapshot."
+          },
+          {
+            petKey: "parrot",
+            petTag: "🦜 Kiwi · Parrot",
+            badge: "🎉 Birthday Party",
+            prompt: "Style Kiwi for a cheerful party photo!",
+            options: ["hat-party", "bow-pink", "collar-gold", "bandana-coral", "tag-star", "crown-flower"],
+            finishMsg: "Squawk hooray! Kiwi is all dressed up for party pictures—always keep sessions short and comfy."
+          },
+          {
+            petKey: "corgi",
+            petTag: "🐕 Peanut · Corgi",
+            badge: "☀️ Beach Day Look",
+            prompt: "Style Peanut for a breezy weekend outing!",
+            options: ["hat-sun", "collar-blue", "bandana-coral", "tag-bone", "collar-gold", "tag-star"],
+            finishMsg: "Pawsome look! Peanut is styled safely with a bright outing look and easy-to-spot ID tag."
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          challengeCounter: document.getElementById("challengeCounter"),
+          styleStage: document.getElementById("styleStage"),
+          petStageInner: document.getElementById("petStageInner"),
+          petBadgeTag: document.getElementById("petBadgeTag"),
+          challengeBadge: document.getElementById("challengeBadge"),
+          challengePrompt: document.getElementById("challengePrompt"),
+          accessoryGrid: document.getElementById("accessoryGrid"),
+          equippedRow: document.getElementById("equippedRow"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          clearBtn: document.getElementById("clearBtn"),
+          finishBtn: document.getElementById("finishBtn"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          finalScore: document.getElementById("finalScore"),
+          petsStyledStat: document.getElementById("petsStyledStat"),
+          itemsUsedStat: document.getElementById("itemsUsedStat"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          styleProgress: document.getElementById("styleProgress"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          challengeIndex: 0,
+          score: 0,
+          totalApplied: 0,
+          equippedBySlot: {},
+          finished: false
+        };
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function currentChallenge() {
+          return CHALLENGES[state.challengeIndex];
+        }
+
+        function equippedList() {
+          return Object.values(state.equippedBySlot).filter(Boolean);
+        }
+
+        function updateProgressUI(shouldAnimate) {
+          const total = CHALLENGES.length;
+          const pct = Math.min(100, Math.round(((state.challengeIndex + 1) / total) * 100));
+          els.challengeCounter.textContent =
+            "Challenge " + (state.challengeIndex + 1) + " of " + total;
+          els.styleProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+
+          if (shouldAnimate && !prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function showFeedback(titleText, bodyText) {
+          els.feedbackBox.replaceChildren();
+          const title = document.createElement("span");
+          title.className = "feedback-title";
+          title.textContent = titleText;
+          const body = document.createElement("span");
+          body.textContent = bodyText;
+          els.feedbackBox.appendChild(title);
+          els.feedbackBox.appendChild(body);
+          els.feedbackBox.hidden = false;
+        }
+
+        function syncAccessoryLayers() {
+          Object.values(ACCESSORIES).forEach(function (acc) {
+            const layer = document.getElementById(acc.svgId);
+            if (!layer) return;
+            const isWorn = Object.values(state.equippedBySlot).includes(
+              findKeyBySvgId(acc.svgId)
+            );
+            layer.classList.toggle("is-worn", isWorn);
+          });
+        }
+
+        function findKeyBySvgId(svgId) {
+          return Object.keys(ACCESSORIES).find(function (k) {
+            return ACCESSORIES[k].svgId === svgId;
+          });
+        }
+
+        function renderEquippedChips() {
+          const wornKeys = equippedList();
+          els.equippedRow.replaceChildren();
+
+          const label = document.createElement("span");
+          label.className = "equipped-label";
+          label.textContent = "Wearing:";
+          els.equippedRow.appendChild(label);
+
+          if (wornKeys.length === 0) {
+            const empty = document.createElement("span");
+            empty.className = "equipped-empty";
+            empty.textContent = "None yet — click any accessory to try it on!";
+            els.equippedRow.appendChild(empty);
+          } else {
+            wornKeys.forEach(function (accKey) {
+              const acc = ACCESSORIES[accKey];
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "equipped-chip";
+              chip.disabled = state.finished;
+              chip.textContent = state.finished
+                ? acc.icon + " " + acc.name
+                : acc.icon + " " + acc.name + " ×";
+              chip.setAttribute(
+                "aria-label",
+                state.finished ? acc.name : "Remove " + acc.name
+              );
+              chip.addEventListener("click", function () {
+                removeAccessory(accKey);
+              });
+              els.equippedRow.appendChild(chip);
+            });
+          }
+
+          els.clearBtn.disabled = wornKeys.length === 0 || state.finished;
+          els.finishBtn.disabled = wornKeys.length === 0 || state.finished;
+        }
+
+        function renderAccessoryButtons() {
+          const ch = currentChallenge();
+          const worn = equippedList();
+          els.accessoryGrid.replaceChildren();
+
+          ch.options.forEach(function (accKey) {
+            const acc = ACCESSORIES[accKey];
+            const isActive = worn.includes(accKey);
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "acc-btn" + (isActive ? " is-active" : "");
+            btn.dataset.accKey = accKey;
+            btn.disabled = state.finished;
+            btn.setAttribute("aria-pressed", String(isActive));
+
+            const icon = document.createElement("span");
+            icon.className = "acc-icon";
+            icon.setAttribute("aria-hidden", "true");
+            icon.textContent = acc.icon;
+
+            const copy = document.createElement("span");
+            copy.className = "acc-copy";
+
+            const name = document.createElement("span");
+            name.className = "acc-name";
+            name.textContent = acc.name;
+
+            const slot = document.createElement("span");
+            slot.className = "acc-slot";
+            slot.textContent = isActive ? "✓ Wearing" : acc.slotLabel;
+
+            copy.appendChild(name);
+            copy.appendChild(slot);
+            btn.appendChild(icon);
+            btn.appendChild(copy);
+
+            btn.addEventListener("click", function () {
+              toggleAccessory(accKey);
+            });
+
+            els.accessoryGrid.appendChild(btn);
+          });
+        }
+
+        function toggleAccessory(accKey) {
+          if (state.finished) return;
+          const acc = ACCESSORIES[accKey];
+          if (!acc) return;
+
+          if (state.equippedBySlot[acc.slot] === accKey) {
+            removeAccessory(accKey);
+            return;
+          }
+
+          const replacedKey = state.equippedBySlot[acc.slot];
+          state.equippedBySlot[acc.slot] = accKey;
+          state.totalApplied += 1;
+
+          syncAccessoryLayers();
+          renderAccessoryButtons();
+          renderEquippedChips();
+
+          if (replacedKey && ACCESSORIES[replacedKey]) {
+            showFeedback(
+              "Swapped to " + acc.name + "!",
+              acc.tip + " (Replaced " + ACCESSORIES[replacedKey].name + ".)"
+            );
+          } else {
+            showFeedback("Added " + acc.name + "!", acc.tip);
+          }
+        }
+
+        function removeAccessory(accKey) {
+          if (state.finished) return;
+          const acc = ACCESSORIES[accKey];
+          if (!acc) return;
+          if (state.equippedBySlot[acc.slot] === accKey) {
+            delete state.equippedBySlot[acc.slot];
+          }
+          syncAccessoryLayers();
+          renderAccessoryButtons();
+          renderEquippedChips();
+          showFeedback(
+            "Removed " + acc.name + ".",
+            "Try another accessory or swap colors anytime!"
+          );
+        }
+
+        function clearAccessories() {
+          if (state.finished || equippedList().length === 0) return;
+          state.equippedBySlot = {};
+          syncAccessoryLayers();
+          renderAccessoryButtons();
+          renderEquippedChips();
+          showFeedback(
+            "All accessories cleared.",
+            "Pick any collar, bow, bandana, hat, or pet tag to style again."
+          );
+        }
+
+        function finishLook() {
+          if (state.finished || equippedList().length === 0) return;
+          state.finished = true;
+          state.score += POINTS_PER_STYLE;
+
+          els.scoreValue.textContent = String(state.score);
+          if (!prefersReducedMotion()) {
+            els.scoreStar.classList.remove("star-pop");
+            void els.scoreStar.offsetWidth;
+            els.scoreStar.classList.add("star-pop");
+          }
+
+          els.petStageInner.classList.add("is-finished");
+          els.finishBtn.hidden = true;
+          const isLast = state.challengeIndex === CHALLENGES.length - 1;
+          els.nextLabel.textContent = isLast ? "See Final Result" : "Next Challenge";
+          els.nextBtn.hidden = false;
+
+          renderAccessoryButtons();
+          renderEquippedChips();
+          showFeedback(
+            "Styled! +" + POINTS_PER_STYLE + " pts",
+            currentChallenge().finishMsg
+          );
+        }
+
+        function renderChallenge(shouldMoveFocus) {
+          const ch = currentChallenge();
+          state.equippedBySlot = {};
+          state.finished = false;
+
+          els.petStageInner.dataset.pet = ch.petKey;
+          els.petStageInner.classList.remove("is-finished");
+          els.petBadgeTag.textContent = ch.petTag;
+          els.challengeBadge.textContent = ch.badge;
+          els.challengePrompt.textContent = ch.prompt;
+
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+          els.finishBtn.hidden = false;
+          els.nextBtn.hidden = true;
+
+          syncAccessoryLayers();
+          renderAccessoryButtons();
+          renderEquippedChips();
+          updateProgressUI(state.challengeIndex > 0);
+
+          if (shouldMoveFocus) {
+            els.challengePrompt.focus();
+          }
+        }
+
+        function nextChallenge() {
+          if (!state.finished) return;
+          if (state.challengeIndex < CHALLENGES.length - 1) {
+            state.challengeIndex += 1;
+            renderChallenge(true);
+          } else {
+            showResults();
+          }
+        }
+
+        function showResults() {
+          const total = CHALLENGES.length;
+          els.styleStage.hidden = true;
+          els.progressWrap.hidden = true;
+          els.challengeCounter.textContent = "Styling Complete!";
+
+          els.finalScore.textContent =
+            state.score + " / " + total * POINTS_PER_STYLE;
+          els.petsStyledStat.textContent = total + " / " + total;
+          els.itemsUsedStat.textContent = String(state.totalApplied);
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function resetGame() {
+          state.challengeIndex = 0;
+          state.score = 0;
+          state.totalApplied = 0;
+          state.equippedBySlot = {};
+          state.finished = false;
+
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.styleStage.hidden = false;
+          els.progressWrap.hidden = false;
+
+          renderChallenge(true);
+        }
+
+        els.clearBtn.addEventListener("click", clearAccessories);
+        els.finishBtn.addEventListener("click", finishLook);
+        els.nextBtn.addEventListener("click", nextChallenge);
+        els.playAgainBtn.addEventListener("click", resetGame);
+
+        renderChallenge(false);
+      })();
+    </script>
+  </body>
+</html>
