@@ -1,0 +1,1945 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Breed Quiz | PetSathi</title>
+    <meta
+      name="description"
+      content="Test your pet breed knowledge! Identify 20 dog and cat breeds from real photos and clues, earn points, and discover fun breed facts."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #f2fbd7;
+        --sky-mid: #cbe987;
+        --sky-low: #8fd253;
+        --meadow: #71bf44;
+        --meadow-deep: #489732;
+        --bush-fill: rgba(58, 127, 43, 0.34);
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-bright: #5fb848;
+        --green-deep: #2f7529;
+        --green-soft: #e6f6da;
+        --cream: #fff9e9;
+        --cream-warm: #fff3d2;
+        --cream-shadow: #d9cba5;
+        --white: #ffffff;
+        --yellow: #ffd447;
+        --amber: #e29400;
+        --amber-deep: #9c6200;
+        --coral: #d84a36;
+        --coral-soft: #fdeceb;
+        --coral-deep: #a93628;
+        --ink: #214e24;
+        --ink-muted: #4b7047;
+        --focus-ring: #16441f;
+        --card-shadow: 0 18px 34px rgba(34, 83, 25, 0.17);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 36%,
+          var(--sky-low) 72%,
+          var(--meadow) 100%
+        );
+        position: relative;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Full-screen illustrated sunny meadow backdrop */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -42%;
+        left: 50%;
+        width: 190vmax;
+        height: 190vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.24) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 20deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        filter: blur(2px);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cloud-left {
+        top: 7%;
+        left: -2%;
+        width: 240px;
+        height: 54px;
+      }
+      .cloud-left::before {
+        width: 96px;
+        height: 76px;
+        top: -32px;
+        left: 34px;
+      }
+      .cloud-left::after {
+        width: 72px;
+        height: 58px;
+        top: -20px;
+        left: 118px;
+      }
+
+      .cloud-right {
+        top: 8%;
+        right: -2%;
+        width: 260px;
+        height: 58px;
+      }
+      .cloud-right::before {
+        width: 102px;
+        height: 82px;
+        top: -34px;
+        left: 44px;
+      }
+      .cloud-right::after {
+        width: 78px;
+        height: 62px;
+        top: -22px;
+        right: 36px;
+      }
+
+      .hill {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 46vh;
+        background: radial-gradient(
+          ellipse at 50% 10%,
+          rgba(128, 206, 79, 0.65),
+          rgba(83, 166, 52, 0.84)
+        );
+      }
+
+      .hill-front {
+        bottom: -30vh;
+        height: 42vh;
+        background: linear-gradient(180deg, rgba(83, 170, 52, 0.56), rgba(61, 142, 41, 0.92));
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: rgba(41, 110, 32, 0.24);
+      }
+
+      .paw-1 { top: 27%; left: 7%; transform: rotate(-18deg); }
+      .paw-2 { top: 34%; left: 19%; width: 24px; height: 24px; transform: rotate(14deg); }
+      .paw-3 { top: 45%; left: 3%; width: 28px; height: 28px; transform: rotate(-8deg); }
+      .paw-4 { top: 61%; left: 4%; width: 32px; height: 32px; transform: rotate(22deg); }
+      .paw-5 { top: 24%; right: 7%; transform: rotate(18deg); }
+      .paw-6 { top: 33%; right: 20%; width: 24px; height: 24px; transform: rotate(-16deg); }
+      .paw-7 { top: 53%; right: 4%; width: 30px; height: 30px; transform: rotate(15deg); }
+      .paw-8 { bottom: 16%; right: 13%; width: 28px; height: 28px; transform: rotate(-20deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 112px;
+        color: var(--bush-fill);
+      }
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Main page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Navigation Bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 18px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 20px rgba(32, 81, 24, 0.14);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.25));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.3ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main quiz container */
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Title & Subtitle Banner */
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 0;
+        max-width: 780px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 42px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 28px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #338530;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.28))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-size: clamp(0.92rem, 1.3vw, 1.06rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Centered Question Counter Pill */
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 12px;
+      }
+
+      .question-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      /* Two-Column Quiz Stage */
+      .stage {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(270px, 42%) minmax(0, 1fr);
+        gap: clamp(16px, 2.4vw, 28px);
+        align-items: stretch;
+      }
+
+      .photo-panel {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        display: flex;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: 12px;
+        left: -40px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-16deg);
+      }
+
+      .photo-sparks .spark {
+        right: 4px;
+      }
+
+      .photo-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 296px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #dff0d1;
+      }
+
+      .photo-inner img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 296px;
+        max-height: 356px;
+        object-fit: cover;
+        object-position: center 35%;
+        transition: opacity 0.2s ease;
+      }
+
+      .photo-inner.is-loading img {
+        opacity: 0.45;
+      }
+
+      .photo-tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.94);
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(24, 65, 21, 0.2);
+      }
+
+      /* Unified Frosted Cream Quiz Panel (Matches Approved Reference) */
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(16px, 2vw, 24px);
+        border-radius: 30px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.92);
+        box-shadow: 0 14px 28px rgba(34, 83, 25, 0.14);
+      }
+
+      .question-meta {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: #f3faea;
+        color: var(--forest);
+        font-size: 0.8rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .question-text {
+        margin: 0 0 14px;
+        font-family: var(--font-body);
+        font-size: clamp(0.9rem, 1.32vw, 1.18rem);
+        font-weight: 900;
+        line-height: 1.25;
+        color: var(--forest);
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 921px) {
+        .question-text {
+          white-space: nowrap;
+        }
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .option {
+        position: relative;
+        width: 100%;
+        min-height: 60px;
+        padding: 10px 13px;
+        border-radius: 17px;
+        border: 3px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: clamp(0.88rem, 1.04vw, 0.98rem);
+        font-weight: 800;
+        line-height: 1.22;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        overflow-wrap: break-word;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 16px rgba(32, 81, 24, 0.14);
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease,
+          border-color 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .option:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: #ffffff;
+        box-shadow:
+          0 6px 0 var(--green-deep),
+          0 12px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      .option:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 4px 10px rgba(32, 81, 24, 0.14);
+      }
+
+      .option:disabled {
+        cursor: default;
+      }
+
+      .opt-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .opt-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .option.is-correct {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 12px 22px rgba(47, 117, 41, 0.24);
+      }
+
+      .option.is-correct .opt-badge {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--green-deep);
+      }
+
+      .option.is-wrong {
+        background: linear-gradient(180deg, #eb6a58 0%, var(--coral) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--coral-deep),
+          0 10px 18px rgba(169, 54, 40, 0.22);
+      }
+
+      .option.is-wrong .opt-badge {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--coral-deep);
+      }
+
+      .option.is-muted {
+        opacity: 0.72;
+      }
+
+      .feedback-region {
+        margin-top: 12px;
+      }
+
+      .feedback-box {
+        padding: 10px 14px;
+        border-radius: 16px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.88rem;
+        line-height: 1.4;
+        text-wrap: pretty;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.1);
+      }
+
+      .feedback-box[hidden] {
+        display: none;
+      }
+
+      .feedback-box.is-correct {
+        background: #eaf8e2;
+        border-color: #7cc966;
+      }
+
+      .feedback-box.is-wrong {
+        background: var(--coral-soft);
+        border-color: #eb8d80;
+      }
+
+      .feedback-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 900;
+        font-size: 0.94rem;
+        margin-right: 6px;
+      }
+
+      .feedback-box.is-correct .feedback-title {
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-wrong .feedback-title {
+        color: var(--coral-deep);
+      }
+
+      .next-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 12px;
+      }
+
+      .next-row[hidden] {
+        display: none;
+      }
+
+      .next-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease;
+      }
+
+      .next-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .next-btn:active,
+      .play-again-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      /* Bottom Progress Bar with Overlapping Paw Badge & % Label Outside Right */
+      .progress-wrap {
+        width: 100%;
+        max-width: 1020px;
+        margin: 16px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        animation: paw-wiggle 0.4s ease;
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 22px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #dfcfb0 0%, #eadbb7 100%);
+        box-shadow:
+          inset 0 2px 5px rgba(59, 97, 36, 0.16),
+          0 5px 12px rgba(32, 81, 24, 0.14);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        position: relative;
+        height: 100%;
+        width: 5%;
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.55),
+          0 0 8px rgba(102, 200, 74, 0.35);
+        transition: width 0.38s cubic-bezier(0.25, 0.9, 0.35, 1);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-screen[hidden] {
+        display: none;
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :is(a, button):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .sparks {
+          display: none;
+        }
+        .photo-sparks {
+          display: none;
+        }
+        .stage {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+        .photo-inner,
+        .photo-inner img {
+          min-height: 230px;
+          max-height: 290px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.88rem;
+        }
+        .options {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-paw {
+          width: 44px;
+          height: 44px;
+        }
+        .progress-wrap {
+          gap: 12px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .option,
+        .back-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Pet Breed Quiz</a>
+
+    <!-- Sunny meadow decorative layer matching Reference #457 -->
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud cloud-left"></div>
+      <div class="cloud cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-7" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-8" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="pet-knowledge-quiz.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Pet Knowledge Quiz</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg
+            id="scoreStar"
+            class="score-star"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd447"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Pet Breed Quiz!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Identify each dog and cat breed from its photo and clue!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="questionCounter" class="question-counter">Question 1 of 20</div>
+        </div>
+
+        <section id="quizStage" class="stage" aria-labelledby="questionText">
+          <div class="photo-panel">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <div id="photoFrame" class="photo-inner">
+              <img id="petPhoto" alt="" decoding="async" />
+              <span id="photoTag" class="photo-tag">Dog Breed</span>
+            </div>
+          </div>
+
+          <div class="quiz-content">
+            <div class="question-meta">
+              <span id="categoryBadge" class="category-badge">Dog Breed</span>
+            </div>
+
+            <h2 id="questionText" class="question-text" tabindex="-1"></h2>
+
+            <div
+              id="optionsGrid"
+              class="options"
+              role="group"
+              aria-labelledby="questionText"
+            ></div>
+
+            <div class="feedback-region" aria-live="polite">
+              <div id="feedbackBox" class="feedback-box" hidden></div>
+            </div>
+
+            <div id="nextRow" class="next-row" hidden>
+              <button id="nextBtn" class="next-btn" type="button">
+                <span id="nextLabel">Next Question</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 5l7 7-7 7"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">Breed Explorer</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">Quiz Complete!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">0 / 200</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="correctStat" class="stat-value">0 / 20</span>
+              <span class="stat-label">Correct Breeds</span>
+            </div>
+            <div class="stat-card">
+              <span id="accuracyStat" class="stat-value">0%</span>
+              <span class="stat-label">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="pet-knowledge-quiz.html">
+              Back to Pet Knowledge Quiz
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <div
+              id="progressTrack"
+              class="progress-track"
+              role="progressbar"
+              aria-label="Quiz progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="5"
+            >
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">5%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi learning game · Discover amazing dog and cat breeds worldwide.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_CORRECT = 10;
+        const LETTERS = ["A", "B", "C", "D"];
+
+        const BREED_QUESTIONS = [
+          {
+            species: "Dog Breed",
+            question: "Which golden dog loves water & fetch?",
+            options: ["Beagle", "Golden Retriever", "Labrador Retriever", "Pomeranian"],
+            correctIndex: 1,
+            image:
+              "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Medium-large cream-gold dog with long feathered coat sitting outdoors holding a yellow flower",
+            explanation:
+              "Golden Retrievers originated in Scotland in the 1800s and have a gentle 'soft mouth' for carrying items intact."
+          },
+          {
+            species: "Cat Breed",
+            question: "Name this flat-faced long-haired cat?",
+            options: ["Persian Cat", "Siamese Cat", "Bengal Cat", "Russian Blue"],
+            correctIndex: 0,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Persialainen.jpg/960px-Persialainen.jpg",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Fluffy golden-red cat with an ultra-long flowing coat and flat round face",
+            explanation:
+              "Persian Cats are famous for their long, luxurious coats, round expressive faces, and calm love of indoor lounging."
+          },
+          {
+            species: "Dog Breed",
+            question: "Which sled dog talks in playful howls?",
+            options: ["German Shepherd", "Rottweiler", "Siberian Husky", "Indian Pariah Dog"],
+            correctIndex: 2,
+            image:
+              "https://images.unsplash.com/photo-1605568427561-40dd23c2acea?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 25%",
+            imageAlt:
+              "Grey and white spitz-type dog sitting on grass with thick plush coat and upright triangular ears",
+            explanation:
+              "Bred by the Chukchi people for Arctic sledding, Siberian Huskies wear thick double coats and often 'talk' instead of bark."
+          },
+          {
+            species: "Cat Breed",
+            question: "Spot this vocal blue-eyed pointed cat?",
+            options: ["British Shorthair", "Siamese Cat", "Scottish Fold", "Maine Coon"],
+            correctIndex: 1,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Siamese_cat_Vaillante.JPG/960px-Siamese_cat_Vaillante.JPG",
+            objectPosition: "center 22%",
+            imageAlt:
+              "Slender cream cat with dark brown face mask, ears, paws, tail, and vivid blue eyes",
+            explanation:
+              "Originating in Thailand, Siamese Cats are lively, social extroverts known for dark coat points and deep sapphire-blue eyes."
+          },
+          {
+            species: "Dog Breed",
+            question: "Which floppy-eared hound tracks scents?",
+            options: ["Pug", "Beagle", "Shih Tzu", "Pomeranian"],
+            correctIndex: 1,
+            image: "https://images.dog.ceo/breeds/beagle/n02088364_11836.jpg",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Tricolour hound dog closeup in sunlight showing broad soft floppy ears and white-blazed muzzle",
+            explanation:
+              "Beagles pack roughly 220 million scent receptors—about 40 times more than humans—making them top-tier scent hounds."
+          },
+          {
+            species: "Cat Breed",
+            question: "Which cat is nicknamed Gentle Giant?",
+            options: ["American Shorthair", "Sphynx Cat", "Maine Coon", "Ragdoll"],
+            correctIndex: 2,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/M%C3%A2le_Black_Silver_Blotched_Tabby.jpeg/960px-M%C3%A2le_Black_Silver_Blotched_Tabby.jpeg",
+            objectPosition: "center 25%",
+            imageAlt:
+              "Large silver-tabby longhair cat with tall lynx-tipped ears and a thick neck ruff",
+            explanation:
+              "Maine Coons are America's native gentle giants, growing 11 to 20+ pounds with ear tufts and friendly, dog-like loyalty."
+          },
+          {
+            species: "Dog Breed",
+            question: "Identify this wrinkled flat-faced pup?",
+            options: ["Pug", "Shih Tzu", "Beagle", "Golden Retriever"],
+            correctIndex: 0,
+            image: "https://images.dog.ceo/breeds/pug/n02110958_11256.jpg",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Compact fawn-colored dog on green lawn with dark velvety mask, deep forehead wrinkles, and curled tail",
+            explanation:
+              "Adored in ancient Chinese imperial courts, Pugs carry the Latin motto 'Multum in Parvo'—a lot of dog in a small package."
+          },
+          {
+            species: "Cat Breed",
+            question: "Which hairless cat feels warm to pet?",
+            options: ["Russian Blue", "Persian Cat", "Scottish Fold", "Sphynx Cat"],
+            correctIndex: 3,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Sphynx_-_cat._img_031.jpg/960px-Sphynx_-_cat._img_031.jpg",
+            objectPosition: "center 24%",
+            imageAlt:
+              "Hairless pink-and-grey wrinkled cat with large bat-like ears sitting upright",
+            explanation:
+              "Sphynx Cats look bare yet have warm suede-like skin, big bat-like ears, and affectionate, playful personalities."
+          },
+          {
+            species: "Dog Breed",
+            question: "Which working dog excels in rescue?",
+            options: ["Labrador Retriever", "German Shepherd", "Rottweiler", "Siberian Husky"],
+            correctIndex: 1,
+            image:
+              "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 25%",
+            imageAlt:
+              "Black and tan herding dog portrait with large upright pointed ears and alert dark eyes",
+            explanation:
+              "Standardized in Germany in 1899 for herding, German Shepherds rank among the smartest breeds for police and search-and-rescue work."
+          },
+          {
+            species: "Cat Breed",
+            question: "Which breed has ears folded forward?",
+            options: ["British Shorthair", "Bengal Cat", "Scottish Fold", "American Shorthair"],
+            correctIndex: 2,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Scottish_Fold_-_CFF_cat_show_Heinola_2008-05-03_IMG_7882.JPG/960px-Scottish_Fold_-_CFF_cat_show_Heinola_2008-05-03_IMG_7882.JPG",
+            objectPosition: "center 28%",
+            imageAlt:
+              "Cream-coated cat with round owl-like eyes and small ears folded smoothly forward",
+            explanation:
+              "Scottish Folds trace back to a 1961 Scottish barn cat named Susie whose natural gene gives them owl-like eyes and folded ears."
+          },
+          {
+            species: "Dog Breed",
+            question: "Name the friendly swimmer with otter tail?",
+            options: ["Labrador Retriever", "Beagle", "Indian Pariah Dog", "Pomeranian"],
+            correctIndex: 0,
+            image:
+              "https://images.unsplash.com/photo-1564694202779-bc908c327862?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 25%",
+            imageAlt:
+              "Short-coated yellow sporting dog portrait with broad skull and drop ears",
+            explanation:
+              "Descended from Newfoundland water dogs, Labradors have water-resistant coats and thick 'otter tails' that act like rudders."
+          },
+          {
+            species: "Cat Breed",
+            question: "Spot this wild-looking spotted cat?",
+            options: ["Siamese Cat", "Bengal Cat", "Maine Coon", "Persian Cat"],
+            correctIndex: 1,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Paintedcats_Red_Star_standing.jpg/960px-Paintedcats_Red_Star_standing.jpg",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Sleek golden-brown cat covered in bold dark leopard-like rosettes standing up playfully",
+            explanation:
+              "Bengals earned their vivid spots from Asian Leopard Cat ancestry and are athletic climbers that often enjoy playing in water."
+          },
+          {
+            species: "Dog Breed",
+            question: "Which tiny fluffy spitz fits in arms?",
+            options: ["Shih Tzu", "Pug", "Pomeranian", "Beagle"],
+            correctIndex: 2,
+            image:
+              "https://images.unsplash.com/photo-1558236714-d1a6333fce68?auto=format&fit=crop&w=800&q=80",
+            objectPosition: "center 40%",
+            imageAlt:
+              "Small cloud-white puffball dog with fox-like face and tiny erect ears peeking from greenery",
+            explanation:
+              "Though tiny today, Pomeranians evolved from large Arctic sled dogs and rose to international fame through Queen Victoria."
+          },
+          {
+            species: "Cat Breed",
+            question: "Which blue-eyed cat goes limp held?",
+            options: ["Ragdoll", "Russian Blue", "Sphynx Cat", "Bengal Cat"],
+            correctIndex: 0,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ragdoll_from_Gatil_Ragbelas.jpg/960px-Ragdoll_from_Gatil_Ragbelas.jpg",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Large plush semi-longhair bicolor cat with white chest, creamy body, and oval blue eyes",
+            explanation:
+              "Ragdolls got their name because these gentle blue-eyed cats famously relax completely limp whenever lifted into someone's arms."
+          },
+          {
+            species: "Dog Breed",
+            question: "Name this sturdy black-and-rust dog?",
+            options: ["German Shepherd", "Siberian Husky", "Labrador Retriever", "Rottweiler"],
+            correctIndex: 3,
+            image:
+              "https://images.unsplash.com/photo-1567752881298-894bb81f9379?auto=format&fit=crop&w=900&q=80",
+            objectPosition: "center 30%",
+            imageAlt:
+              "Muscular short-haired black dog with crisp rust-tan eyebrow spots and muzzle markings",
+            explanation:
+              "Once called the 'Rottweiler Butcher's Dog' in Germany, Rottweilers pulled carts and guarded cattle while bonding closely with family."
+          },
+          {
+            species: "Cat Breed",
+            question: "Identify this plush teddy-bear cat?",
+            options: ["Scottish Fold", "British Shorthair", "American Shorthair", "Siamese Cat"],
+            correctIndex: 1,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Mystica_from_British_Empire_Cattery.jpg/960px-Mystica_from_British_Empire_Cattery.jpg",
+            objectPosition: "center 40%",
+            imageAlt:
+              "Stocky blue-grey cat with round chubby cheeks, dense plush coat, and coppery gold eyes",
+            explanation:
+              "Known for chunky cheeks and plush blue-grey coats, British Shorthairs inspired the smiling Cheshire Cat in Alice in Wonderland."
+          },
+          {
+            species: "Dog Breed",
+            question: "Which toy breed means Little Lion?",
+            options: ["Pomeranian", "Shih Tzu", "Pug", "Golden Retriever"],
+            correctIndex: 1,
+            image: "https://images.dog.ceo/breeds/shihtzu/n02086240_1205.jpg",
+            objectPosition: "center 30%",
+            imageAlt:
+              "Small long-coated white and tan companion dog with fluffy chrysanthemum facial hair and dark round eyes",
+            explanation:
+              "Meaning 'Little Lion Dog' in Mandarin, the Shih Tzu was treasured as an affectionate royal lap companion in Tibet and China."
+          },
+          {
+            species: "Cat Breed",
+            question: "Spot this silver-blue green-eyed cat?",
+            options: ["Bengal Cat", "Maine Coon", "Russian Blue", "Ragdoll"],
+            correctIndex: 2,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Russian_blue_kitten_%28cropped%29.jpg/960px-Russian_blue_kitten_%28cropped%29.jpg",
+            objectPosition: "center 28%",
+            imageAlt:
+              "Slender blue-grey shorthair cat with silvery tipped coat and wide emerald-green eyes",
+            explanation:
+              "Russian Blues grow plush double-layered silver-tipped coats that shimmer in sunlight alongside vivid emerald-green eyes."
+          },
+          {
+            species: "Dog Breed",
+            question: "Which hardy dog is native to India?",
+            options: ["Indian Pariah Dog", "Beagle", "German Shepherd", "Rottweiler"],
+            correctIndex: 0,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Dog_00154.JPG/960px-Dog_00154.JPG",
+            objectPosition: "center 35%",
+            imageAlt:
+              "Medium athletic tan-and-white short-haired native dog outdoors with semi-pricked ears and alert gaze",
+            explanation:
+              "Also known as the INDog, the Indian Pariah Dog is an ancient landrace over 4,500 years old—smart, alert, and naturally hardy."
+          },
+          {
+            species: "Cat Breed",
+            question: "Which tabby arrived to guard ships?",
+            options: ["Persian Cat", "Sphynx Cat", "British Shorthair", "American Shorthair"],
+            correctIndex: 3,
+            image:
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Jewelkatz_Romeo_Of_Stalker-Bars.jpg/960px-Jewelkatz_Romeo_Of_Stalker-Bars.jpg",
+            objectPosition: "center 45%",
+            imageAlt:
+              "Sturdy silver-and-black classic tabby cat with bold bullseye swirl pattern along its side",
+            explanation:
+              "Working mouser cats like the American Shorthair sailed with early pioneers to protect grain and ships, prized for silver-tabby swirls."
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          questionCounter: document.getElementById("questionCounter"),
+          quizStage: document.getElementById("quizStage"),
+          photoFrame: document.getElementById("photoFrame"),
+          petPhoto: document.getElementById("petPhoto"),
+          photoTag: document.getElementById("photoTag"),
+          categoryBadge: document.getElementById("categoryBadge"),
+          questionText: document.getElementById("questionText"),
+          optionsGrid: document.getElementById("optionsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          nextRow: document.getElementById("nextRow"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalScore: document.getElementById("finalScore"),
+          correctStat: document.getElementById("correctStat"),
+          accuracyStat: document.getElementById("accuracyStat"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          progressTrack: document.getElementById("progressTrack"),
+          progressFill: document.getElementById("progressFill"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          currentIndex: 0,
+          score: 0,
+          correctCount: 0,
+          answered: false
+        };
+
+        let activePhotoToken = 0;
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function setProgress(stepIndex) {
+          const total = BREED_QUESTIONS.length;
+          const pct = Math.min(100, Math.round(((stepIndex + 1) / total) * 100));
+          els.progressFill.style.width = pct + "%";
+          els.progressLabel.textContent = pct + "%";
+          els.progressTrack.setAttribute("aria-valuenow", String(pct));
+          if (!prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function setPhoto(item) {
+          const token = ++activePhotoToken;
+          els.photoFrame.classList.add("is-loading");
+          els.petPhoto.alt = item.imageAlt;
+          els.petPhoto.style.objectPosition = item.objectPosition || "center 35%";
+
+          const loader = new Image();
+          loader.onload = function () {
+            if (token !== activePhotoToken) return;
+            els.petPhoto.src = item.image;
+            els.photoFrame.classList.remove("is-loading");
+          };
+          loader.onerror = function () {
+            if (token !== activePhotoToken) return;
+            els.petPhoto.src = item.image;
+            els.photoFrame.classList.remove("is-loading");
+          };
+          loader.src = item.image;
+        }
+
+        function prefetchNextPhoto() {
+          const nextItem = BREED_QUESTIONS[state.currentIndex + 1];
+          if (!nextItem) return;
+          const preloader = new Image();
+          preloader.src = nextItem.image;
+        }
+
+        function createOptionButton(text, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option";
+          btn.dataset.index = String(idx);
+
+          const badge = document.createElement("span");
+          badge.className = "opt-badge";
+          badge.setAttribute("aria-hidden", "true");
+          badge.textContent = LETTERS[idx];
+
+          const label = document.createElement("span");
+          label.className = "opt-text";
+          label.textContent = text;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () {
+            handleAnswer(idx);
+          });
+          return btn;
+        }
+
+        function renderFeedback(isCorrect, correctBreed, explanation) {
+          els.feedbackBox.replaceChildren();
+          els.feedbackBox.className =
+            "feedback-box " + (isCorrect ? "is-correct" : "is-wrong");
+
+          const title = document.createElement("span");
+          title.className = "feedback-title";
+          title.textContent = isCorrect
+            ? "Spot on! +" + POINTS_PER_CORRECT + " pts"
+            : "Good try! It's the " + correctBreed + ".";
+
+          const fact = document.createElement("span");
+          fact.textContent = explanation;
+
+          els.feedbackBox.appendChild(title);
+          els.feedbackBox.appendChild(fact);
+          els.feedbackBox.hidden = false;
+        }
+
+        function setSpeciesBadge(el, species) {
+          el.replaceChildren();
+          const icon = document.createElement("span");
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = species.startsWith("Dog") ? "🐶" : "🐱";
+          const label = document.createElement("span");
+          label.textContent = species;
+          el.appendChild(icon);
+          el.appendChild(label);
+        }
+
+        function renderQuestion(shouldMoveFocus) {
+          const q = BREED_QUESTIONS[state.currentIndex];
+          const total = BREED_QUESTIONS.length;
+          state.answered = false;
+
+          els.questionCounter.textContent =
+            "Question " + (state.currentIndex + 1) + " of " + total;
+          setSpeciesBadge(els.photoTag, q.species);
+          setSpeciesBadge(els.categoryBadge, q.species);
+          els.questionText.textContent = q.question;
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+          els.nextRow.hidden = true;
+
+          els.optionsGrid.replaceChildren();
+          q.options.forEach(function (optText, idx) {
+            els.optionsGrid.appendChild(createOptionButton(optText, idx));
+          });
+
+          setPhoto(q);
+          setProgress(state.currentIndex);
+          prefetchNextPhoto();
+
+          if (shouldMoveFocus) {
+            els.questionText.focus();
+          }
+        }
+
+        function handleAnswer(selectedIndex) {
+          if (state.answered) return;
+          state.answered = true;
+
+          const q = BREED_QUESTIONS[state.currentIndex];
+          const isCorrect = selectedIndex === q.correctIndex;
+          const optionButtons = els.optionsGrid.querySelectorAll(".option");
+
+          if (isCorrect) {
+            state.score += POINTS_PER_CORRECT;
+            state.correctCount += 1;
+            els.scoreValue.textContent = String(state.score);
+            if (!prefersReducedMotion()) {
+              els.scoreStar.classList.remove("star-pop");
+              void els.scoreStar.offsetWidth;
+              els.scoreStar.classList.add("star-pop");
+            }
+          }
+
+          optionButtons.forEach(function (btn, idx) {
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            if (idx === q.correctIndex) {
+              btn.classList.add("is-correct");
+            } else if (idx === selectedIndex) {
+              btn.classList.add("is-wrong");
+            } else {
+              btn.classList.add("is-muted");
+            }
+          });
+
+          renderFeedback(isCorrect, q.options[q.correctIndex], q.explanation);
+
+          const isLast = state.currentIndex === BREED_QUESTIONS.length - 1;
+          els.nextLabel.textContent = isLast ? "See Final Score" : "Next Question";
+          els.nextRow.hidden = false;
+        }
+
+        function getResultTier(accuracy) {
+          if (accuracy >= 90) {
+            return {
+              badge: "Grand Breed Master",
+              title: "You Know Every Tail & Whisker!",
+              message:
+                "Outstanding! Your eye for dog and cat breed traits, origins, and clues is practically encyclopedic."
+            };
+          }
+          if (accuracy >= 70) {
+            return {
+              badge: "Sharp Pet Spotter",
+              title: "Great Breed Knowledge!",
+              message:
+                "Well done! You spotted most breeds cleanly and picked up cool facts about both dogs and cats."
+            };
+          }
+          if (accuracy >= 45) {
+            return {
+              badge: "Rising Breed Detective",
+              title: "Nice Progress!",
+              message:
+                "You're getting good at reading coat patterns and ear shapes—play again to beat your personal best!"
+            };
+          }
+          return {
+            badge: "Curious Pet Friend",
+            title: "Keep Exploring Breeds!",
+            message:
+              "Every round teaches something new about dogs and cats worldwide. Try again now that you know the clues!"
+          };
+        }
+
+        function showResults() {
+          const total = BREED_QUESTIONS.length;
+          const maxScore = total * POINTS_PER_CORRECT;
+          const accuracy = Math.round((state.correctCount / total) * 100);
+          const tier = getResultTier(accuracy);
+
+          els.quizStage.hidden = true;
+          els.progressWrap.hidden = true;
+          els.questionCounter.textContent = "Quiz Complete!";
+
+          els.resultBadge.textContent = tier.badge;
+          els.resultTitle.textContent = tier.title;
+          els.resultMessage.textContent = tier.message;
+          els.finalScore.textContent = state.score + " / " + maxScore;
+          els.correctStat.textContent = state.correctCount + " / " + total;
+          els.accuracyStat.textContent = accuracy + "%";
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function nextQuestion() {
+          if (!state.answered) return;
+          if (state.currentIndex < BREED_QUESTIONS.length - 1) {
+            state.currentIndex += 1;
+            renderQuestion(true);
+          } else {
+            showResults();
+          }
+        }
+
+        function resetQuiz() {
+          state.currentIndex = 0;
+          state.score = 0;
+          state.correctCount = 0;
+          state.answered = false;
+
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.quizStage.hidden = false;
+          els.progressWrap.hidden = false;
+
+          renderQuestion(true);
+        }
+
+        els.nextBtn.addEventListener("click", nextQuestion);
+        els.playAgainBtn.addEventListener("click", resetQuiz);
+
+        document.addEventListener("keydown", function (event) {
+          if (els.quizStage.hidden) return;
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          const key = event.key.toUpperCase();
+          const keyIndex = ["1", "2", "3", "4"].indexOf(key);
+          const letterIndex = LETTERS.indexOf(key);
+          const optionIndex = keyIndex !== -1 ? keyIndex : letterIndex;
+
+          if (optionIndex !== -1 && !state.answered) {
+            handleAnswer(optionIndex);
+          } else if (event.key === "Enter" && state.answered && !els.nextRow.hidden) {
+            const activeTag = document.activeElement && document.activeElement.tagName;
+            if (activeTag !== "BUTTON" && activeTag !== "A") {
+              event.preventDefault();
+              nextQuestion();
+            }
+          }
+        });
+
+        renderQuestion(false);
+      })();
+    </script>
+  </body>
+</html>
