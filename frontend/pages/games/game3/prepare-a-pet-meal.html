@@ -1,0 +1,2511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prepare a Pet Meal | PetSathi</title>
+    <meta
+      name="description"
+      content="Prepare balanced sample meals for 4 different pets by choosing suitable ingredients with real photos, removing unsafe items, and completing each bowl."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #f2fbd7;
+        --sky-mid: #cbe987;
+        --sky-low: #8fd253;
+        --meadow: #71bf44;
+        --bush-fill: rgba(58, 127, 43, 0.34);
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-bright: #5fb848;
+        --green-deep: #2f7529;
+        --green-soft: #e6f6da;
+        --cream: #fff9e9;
+        --cream-warm: #fff3d2;
+        --cream-shadow: #d9cba5;
+        --white: #ffffff;
+        --yellow: #ffd447;
+        --coral: #d84a36;
+        --coral-soft: #fdeceb;
+        --coral-deep: #a93628;
+        --ink: #214e24;
+        --ink-muted: #4b7047;
+        --focus-ring: #16441f;
+        --card-shadow: 0 18px 34px rgba(34, 83, 25, 0.17);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 36%,
+          var(--sky-low) 72%,
+          var(--meadow) 100%
+        );
+        position: relative;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny meadow illustrated backdrop matching Issue #457 */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -42%;
+        left: 50%;
+        width: 190vmax;
+        height: 190vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.24) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 20deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        filter: blur(2px);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cloud-left {
+        top: 7%;
+        left: -2%;
+        width: 240px;
+        height: 54px;
+      }
+      .cloud-left::before {
+        width: 96px;
+        height: 76px;
+        top: -32px;
+        left: 34px;
+      }
+      .cloud-left::after {
+        width: 72px;
+        height: 58px;
+        top: -20px;
+        left: 118px;
+      }
+
+      .cloud-right {
+        top: 8%;
+        right: -2%;
+        width: 260px;
+        height: 58px;
+      }
+      .cloud-right::before {
+        width: 102px;
+        height: 82px;
+        top: -34px;
+        left: 44px;
+      }
+      .cloud-right::after {
+        width: 78px;
+        height: 62px;
+        top: -22px;
+        right: 36px;
+      }
+
+      .hill {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 46vh;
+        background: radial-gradient(
+          ellipse at 50% 10%,
+          rgba(128, 206, 79, 0.65),
+          rgba(83, 166, 52, 0.84)
+        );
+      }
+
+      .hill-front {
+        bottom: -30vh;
+        height: 42vh;
+        background: linear-gradient(180deg, rgba(83, 170, 52, 0.56), rgba(61, 142, 41, 0.92));
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: rgba(41, 110, 32, 0.24);
+      }
+
+      .paw-1 { top: 27%; left: 7%; transform: rotate(-18deg); }
+      .paw-2 { top: 34%; left: 19%; width: 24px; height: 24px; transform: rotate(14deg); }
+      .paw-3 { top: 45%; left: 3%; width: 28px; height: 28px; transform: rotate(-8deg); }
+      .paw-4 { top: 61%; left: 4%; width: 32px; height: 32px; transform: rotate(22deg); }
+      .paw-5 { top: 24%; right: 7%; transform: rotate(18deg); }
+      .paw-6 { top: 33%; right: 20%; width: 24px; height: 24px; transform: rotate(-16deg); }
+      .paw-7 { top: 53%; right: 4%; width: 30px; height: 30px; transform: rotate(15deg); }
+      .paw-8 { bottom: 16%; right: 13%; width: 28px; height: 28px; transform: rotate(-20deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 112px;
+        color: var(--bush-fill);
+      }
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+        transition:
+          transform 0.15s ease,
+          filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 18px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 20px rgba(32, 81, 24, 0.14);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.25));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.3ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main content */
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 0;
+        max-width: 840px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 42px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 28px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.1vw, 3.35rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #338530;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.28))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      @media (min-width: 760px) {
+        .title-block h1 {
+          white-space: nowrap;
+        }
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-size: clamp(0.92rem, 1.3vw, 1.05rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 12px;
+      }
+
+      .challenge-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      /* Two-Column Interactive Pet & Meal Prep Stage */
+      .stage {
+        width: 100%;
+        max-width: 1060px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(290px, 41%) minmax(0, 1fr);
+        gap: clamp(16px, 2.2vw, 26px);
+        align-items: stretch;
+      }
+
+      .pet-bowl-panel {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        display: flex;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: 12px;
+        left: -40px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-16deg);
+      }
+
+      .photo-sparks .spark {
+        right: 4px;
+      }
+
+      .bowl-stage-inner {
+        position: relative;
+        width: 100%;
+        min-height: 318px;
+        padding: 12px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: linear-gradient(180deg, #e7f9d7 0%, #c6ee97 58%, #88d050 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .bowl-top-tags {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        z-index: 2;
+      }
+
+      .pet-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.95);
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(24, 65, 21, 0.16);
+      }
+
+      .bowl-status-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 12px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.95);
+        color: var(--green-deep);
+        font-size: 0.75rem;
+        font-weight: 900;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 4px 10px rgba(24, 65, 21, 0.14);
+      }
+
+      .bowl-status-tag.is-warn {
+        color: var(--coral-deep);
+        background: var(--coral-soft);
+      }
+
+      .bowl-status-tag.is-ready {
+        color: var(--white);
+        background: var(--green);
+      }
+
+      .character-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .character-svg {
+        width: 100%;
+        max-width: 310px;
+        height: auto;
+        display: block;
+      }
+
+      .pet-group {
+        display: none;
+      }
+
+      .bowl-stage-inner[data-pet="dog"] .pet-dog,
+      .bowl-stage-inner[data-pet="cat"] .pet-cat,
+      .bowl-stage-inner[data-pet="rabbit"] .pet-rabbit,
+      .bowl-stage-inner[data-pet="parrot"] .pet-parrot {
+        display: block;
+      }
+
+      .eyes-happy,
+      .serve-sparkles {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .eyes-open {
+        opacity: 1;
+        transition: opacity 0.2s ease;
+      }
+
+      .bowl-stage-inner.is-served .eyes-happy,
+      .bowl-stage-inner.is-served .serve-sparkles {
+        opacity: 1;
+      }
+
+      .bowl-stage-inner.is-served .eyes-open {
+        opacity: 0;
+      }
+
+      .bowl-stage-inner.is-served .serve-sparkles {
+        animation: float-sparkle 0.8s ease-out infinite alternate;
+      }
+
+      @keyframes float-sparkle {
+        0% { transform: translateY(2px) scale(0.95); }
+        100% { transform: translateY(-5px) scale(1.05); }
+      }
+
+      .bowl-slot {
+        opacity: 0;
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: opacity 0.2s ease, transform 0.25s ease;
+      }
+
+      .bowl-slot.is-visible {
+        opacity: 1;
+      }
+
+      .bowl-tray {
+        padding: 8px 10px;
+        border-radius: 16px;
+        border: 2px solid var(--white);
+        background: rgba(255, 250, 238, 0.94);
+        box-shadow: 0 4px 12px rgba(24, 65, 21, 0.14);
+      }
+
+      .bowl-tray-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .bowl-tray-title {
+        font-size: 0.74rem;
+        font-weight: 900;
+        color: var(--forest);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .clear-bowl-btn {
+        padding: 2px 10px;
+        border-radius: 999px;
+        border: 1.5px solid #96cc7b;
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-body);
+        font-size: 0.72rem;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .clear-bowl-btn:hover:not(:disabled) {
+        background: var(--green-soft);
+      }
+
+      .clear-bowl-btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      .bowl-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        min-height: 28px;
+        align-items: center;
+      }
+
+      .bowl-empty-note {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .bowl-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 2px solid #79c75e;
+        background: #eaf8e2;
+        color: var(--forest);
+        font-family: var(--font-body);
+        font-size: 0.75rem;
+        font-weight: 900;
+        cursor: pointer;
+        transition: background 0.14s ease, transform 0.12s ease;
+      }
+
+      .bowl-chip:hover:not(:disabled) {
+        transform: translateY(-1px);
+        background: var(--white);
+      }
+
+      .bowl-chip.is-unsafe {
+        border-color: var(--coral);
+        background: var(--coral-soft);
+        color: var(--coral-deep);
+      }
+
+      .bowl-chip:disabled {
+        cursor: default;
+      }
+
+      /* Right Frosted Cream Panel */
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(14px, 1.8vw, 20px);
+        border-radius: 30px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.92);
+        box-shadow: 0 14px 28px rgba(34, 83, 25, 0.14);
+      }
+
+      .question-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: #f3faea;
+        color: var(--forest);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .sample-note-badge {
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1.5px solid var(--cream-shadow);
+        background: var(--cream);
+        color: var(--ink-muted);
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+
+      .question-text {
+        margin: 0 0 4px;
+        font-family: var(--font-body);
+        font-size: clamp(0.95rem, 1.32vw, 1.18rem);
+        font-weight: 900;
+        line-height: 1.24;
+        color: var(--forest);
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 921px) {
+        .question-text {
+          white-space: nowrap;
+        }
+      }
+
+      .challenge-instruction {
+        margin: 0 0 11px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        line-height: 1.35;
+      }
+
+      /* 3x2 Ingredient Option Cards matching #457 cream-green card language */
+      .ingredients-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .ingredient-btn {
+        position: relative;
+        width: 100%;
+        padding: 6px;
+        border-radius: 17px;
+        border: 2.5px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-body);
+        text-align: center;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 14px rgba(32, 81, 24, 0.12);
+        transition:
+          transform 0.14s ease,
+          border-color 0.14s ease,
+          background 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .ingredient-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: #ffffff;
+        box-shadow:
+          0 6px 0 var(--green-deep),
+          0 12px 18px rgba(32, 81, 24, 0.16);
+      }
+
+      .ingredient-btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 4px 10px rgba(32, 81, 24, 0.12);
+      }
+
+      .ingredient-btn:disabled {
+        cursor: default;
+      }
+
+      .ingredient-thumb-wrap {
+        width: 100%;
+        height: 60px;
+        border-radius: 11px;
+        overflow: hidden;
+        background: #eaf5df;
+      }
+
+      .ingredient-thumb {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .ingredient-name {
+        font-size: 0.78rem;
+        font-weight: 900;
+        line-height: 1.15;
+      }
+
+      .ingredient-state {
+        margin-top: auto;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 1.5px solid #cfe7b4;
+        color: var(--forest);
+        font-size: 0.67rem;
+        font-weight: 900;
+      }
+
+      .ingredient-btn.is-in-bowl-safe {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 18px rgba(47, 117, 41, 0.24);
+      }
+
+      .ingredient-btn.is-in-bowl-safe .ingredient-state {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--green-deep);
+      }
+
+      .ingredient-btn.is-in-bowl-unsafe {
+        background: linear-gradient(180deg, #eb6a58 0%, var(--coral) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--coral-deep),
+          0 10px 18px rgba(169, 54, 40, 0.22);
+      }
+
+      .ingredient-btn.is-in-bowl-unsafe .ingredient-state {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--coral-deep);
+      }
+
+      .feedback-region {
+        margin-top: 10px;
+      }
+
+      .feedback-box {
+        padding: 8px 12px;
+        border-radius: 15px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.84rem;
+        line-height: 1.36;
+        text-wrap: pretty;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.1);
+      }
+
+      .feedback-box[hidden] {
+        display: none;
+      }
+
+      .feedback-box.is-correct {
+        background: #eaf8e2;
+        border-color: #7cc966;
+      }
+
+      .feedback-box.is-wrong {
+        background: var(--coral-soft);
+        border-color: #eb8d80;
+      }
+
+      .feedback-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 900;
+        font-size: 0.9rem;
+        margin-right: 6px;
+      }
+
+      .feedback-box.is-correct .feedback-title {
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-wrong .feedback-title {
+        color: var(--coral-deep);
+      }
+
+      .action-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .meal-readout {
+        font-size: 0.8rem;
+        font-weight: 900;
+        color: var(--forest);
+      }
+
+      .serve-btn,
+      .next-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition:
+          transform 0.14s ease,
+          filter 0.14s ease,
+          opacity 0.14s ease;
+      }
+
+      .serve-btn:hover:not(:disabled),
+      .next-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .serve-btn:active:not(:disabled),
+      .next-btn:active,
+      .play-again-btn:active {
+        transform: translateY(2px);
+        box-shadow:
+          0 2px 0 var(--green-deep),
+          0 6px 12px rgba(32, 81, 24, 0.16);
+      }
+
+      .serve-btn.is-pending {
+        opacity: 0.78;
+      }
+
+      /* Bottom Progress Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 1060px;
+        margin: 14px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        animation: paw-wiggle 0.4s ease;
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 22px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #dfcfb0 0%, #eadbb7 100%);
+        box-shadow:
+          inset 0 2px 5px rgba(59, 97, 36, 0.16),
+          0 5px 12px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .meal-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+      }
+
+      .meal-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .meal-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+      }
+
+      .meal-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 18px;
+        max-width: 520px;
+        color: var(--ink-muted);
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease;
+      }
+
+      .result-back-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .sparks,
+        .photo-sparks {
+          display: none;
+        }
+        .stage {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+        .bowl-stage-inner {
+          min-height: 270px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.88rem;
+        }
+        .ingredients-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-paw {
+          width: 44px;
+          height: 44px;
+        }
+        .progress-wrap {
+          gap: 12px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .ingredient-btn,
+        .bowl-chip,
+        .clear-bowl-btn,
+        .back-btn,
+        .serve-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .score-star.star-pop,
+        .progress-paw.paw-wiggle,
+        .bowl-stage-inner.is-served .serve-sparkles {
+          animation: none;
+        }
+        .back-btn,
+        .ingredient-btn,
+        .bowl-chip,
+        .serve-btn,
+        .next-btn,
+        .play-again-btn,
+        .result-back-btn,
+        .meal-progress::-webkit-progress-value {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Prepare a Pet Meal game</a>
+
+    <!-- Sunny meadow backdrop matching Issue #457 -->
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud cloud-left"></div>
+      <div class="cloud cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-7" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-8" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="food-feeding-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Food &amp; Feeding Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg
+            id="scoreStar"
+            class="score-star"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd447"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Prepare a Pet Meal!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Add 3 suitable ingredients to build a fun sample bowl for each pet!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="challengeCounter" class="challenge-counter">Challenge 1 of 4</div>
+        </div>
+
+        <section id="mealStage" class="stage" aria-labelledby="challengePrompt">
+          <!-- Left Pet Character + Empty-to-Full Bowl Scene -->
+          <div class="pet-bowl-panel">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+
+            <div id="bowlStageInner" class="bowl-stage-inner" data-pet="dog">
+              <div class="bowl-top-tags">
+                <span id="petTag" class="pet-tag">🐶 Sunny · Dog</span>
+                <span id="bowlStatusPill" class="bowl-status-tag">Empty Bowl (0/3)</span>
+              </div>
+
+              <div class="character-wrap">
+                <svg
+                  class="character-svg"
+                  viewBox="0 0 320 218"
+                  role="img"
+                  aria-label="Friendly pet character waiting beside its food bowl"
+                >
+                  <!-- Soft sunlit ground shadow -->
+                  <ellipse cx="160" cy="196" rx="110" ry="16" fill="#67b33a" opacity="0.55" />
+
+                  <!-- Celebration sparkles -->
+                  <g class="serve-sparkles" fill="#ffd447">
+                    <path d="M56 44l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" />
+                    <path d="M262 38l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+                    <circle cx="88" cy="94" r="5" />
+                    <circle cx="234" cy="92" r="5" />
+                  </g>
+
+                  <!-- Pet 1: Sunny the Dog -->
+                  <g class="pet-group pet-dog">
+                    <path d="M116 142c0-28 20-48 44-48s44 20 44 48v24h-88z" fill="#e6a651" />
+                    <ellipse cx="160" cy="146" rx="22" ry="19" fill="#fce4b8" />
+                    <!-- Floppy ears -->
+                    <ellipse cx="105" cy="76" rx="16" ry="30" transform="rotate(14 105 76)" fill="#b9722d" />
+                    <ellipse cx="215" cy="76" rx="16" ry="30" transform="rotate(-14 215 76)" fill="#b9722d" />
+                    <!-- Head -->
+                    <circle cx="160" cy="76" r="46" fill="#f0b663" />
+                    <ellipse cx="160" cy="90" rx="22" ry="16" fill="#fce7c4" />
+                    <ellipse cx="160" cy="83" rx="9" ry="6" fill="#3a281d" />
+                    <!-- Eyes -->
+                    <g class="eyes-open" fill="#2b1e16">
+                      <circle cx="141" cy="68" r="5.5" />
+                      <circle cx="179" cy="68" r="5.5" />
+                      <circle cx="139" cy="66" r="1.8" fill="#ffffff" />
+                      <circle cx="177" cy="66" r="1.8" fill="#ffffff" />
+                    </g>
+                    <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round">
+                      <path d="M134 69c4-7 10-7 14 0" />
+                      <path d="M172 69c4-7 10-7 14 0" />
+                    </g>
+                    <path d="M150 94c5 6 15 6 20 0" stroke="#533827" stroke-width="3" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Pet 2: Milo the Cat -->
+                  <g class="pet-group pet-cat">
+                    <path d="M122 142c0-26 17-46 38-46s38 20 38 46v24h-76z" fill="#f09a4b" />
+                    <ellipse cx="160" cy="146" rx="19" ry="18" fill="#fff2de" />
+                    <!-- Pointed ears -->
+                    <polygon points="116,58 124,20 150,48" fill="#e58636" />
+                    <polygon points="204,58 196,20 170,48" fill="#e58636" />
+                    <polygon points="122,52 127,29 144,47" fill="#f8b7b0" />
+                    <polygon points="198,52 193,29 176,47" fill="#f8b7b0" />
+                    <circle cx="160" cy="78" r="43" fill="#f4a259" />
+                    <ellipse cx="160" cy="91" rx="20" ry="14" fill="#fff3e0" />
+                    <polygon points="154,84 166,84 160,91" fill="#e87a82" />
+                    <!-- Whiskers -->
+                    <g stroke="#8e5225" stroke-width="2" stroke-linecap="round">
+                      <line x1="128" y1="86" x2="104" y2="83" />
+                      <line x1="128" y1="92" x2="104" y2="95" />
+                      <line x1="192" y1="86" x2="216" y2="83" />
+                      <line x1="192" y1="92" x2="216" y2="95" />
+                    </g>
+                    <g class="eyes-open" fill="#234f26">
+                      <circle cx="142" cy="70" r="5.5" />
+                      <circle cx="178" cy="70" r="5.5" />
+                      <circle cx="140" cy="68" r="1.8" fill="#ffffff" />
+                      <circle cx="176" cy="68" r="1.8" fill="#ffffff" />
+                    </g>
+                    <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.5" fill="none" stroke-linecap="round">
+                      <path d="M135 71c4-6 10-6 14 0" />
+                      <path d="M171 71c4-6 10-6 14 0" />
+                    </g>
+                    <path d="M151 95c4 5 14 5 18 0" stroke="#78421d" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Pet 3: Clover the Rabbit -->
+                  <g class="pet-group pet-rabbit">
+                    <path d="M122 144c0-26 17-46 38-46s38 20 38 46v22h-76z" fill="#f7f4ec" />
+                    <!-- Tall bunny ears -->
+                    <ellipse cx="136" cy="36" rx="13" ry="34" transform="rotate(-10 136 36)" fill="#f7f4ec" />
+                    <ellipse cx="184" cy="36" rx="13" ry="34" transform="rotate(10 184 36)" fill="#f7f4ec" />
+                    <ellipse cx="136" cy="38" rx="6.5" ry="23" transform="rotate(-10 136 38)" fill="#f5b4ba" />
+                    <ellipse cx="184" cy="38" rx="6.5" ry="23" transform="rotate(10 184 38)" fill="#f5b4ba" />
+                    <circle cx="160" cy="82" r="42" fill="#ffffff" />
+                    <ellipse cx="134" cy="88" rx="8" ry="5" fill="#f8c2c7" opacity="0.7" />
+                    <ellipse cx="186" cy="88" rx="8" ry="5" fill="#f8c2c7" opacity="0.7" />
+                    <ellipse cx="160" cy="85" rx="6" ry="4.5" fill="#ea7e8a" />
+                    <g class="eyes-open" fill="#2b1e16">
+                      <circle cx="142" cy="73" r="5" />
+                      <circle cx="178" cy="73" r="5" />
+                      <circle cx="140" cy="71" r="1.7" fill="#ffffff" />
+                      <circle cx="176" cy="71" r="1.7" fill="#ffffff" />
+                    </g>
+                    <g class="eyes-happy" stroke="#2b1e16" stroke-width="3.4" fill="none" stroke-linecap="round">
+                      <path d="M135 74c4-6 10-6 14 0" />
+                      <path d="M171 74c4-6 10-6 14 0" />
+                    </g>
+                    <path d="M151 94c4 5 14 5 18 0" stroke="#7d645d" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Pet 4: Kiwi the Parrot -->
+                  <g class="pet-group pet-parrot">
+                    <path d="M122 146c0-28 17-50 38-50s38 22 38 50v20h-76z" fill="#46b148" />
+                    <ellipse cx="160" cy="144" rx="22" ry="20" fill="#ffd95a" />
+                    <!-- Crest -->
+                    <path d="M148 34c8-14 22-14 26 2" fill="#46b148" />
+                    <circle cx="160" cy="76" r="40" fill="#52c454" />
+                    <ellipse cx="136" cy="72" rx="11" ry="10" fill="#ffffff" />
+                    <ellipse cx="184" cy="72" rx="11" ry="10" fill="#ffffff" />
+                    <!-- Beak -->
+                    <path d="M150 82c0-7 20-7 20 0-3 14-10 20-10 20s-7-6-10-20z" fill="#f39c2b" />
+                    <g class="eyes-open" fill="#1e2d1a">
+                      <circle cx="137" cy="72" r="5" />
+                      <circle cx="183" cy="72" r="5" />
+                      <circle cx="135" cy="70" r="1.6" fill="#ffffff" />
+                      <circle cx="181" cy="70" r="1.6" fill="#ffffff" />
+                    </g>
+                    <g class="eyes-happy" stroke="#1e2d1a" stroke-width="3.2" fill="none" stroke-linecap="round">
+                      <path d="M131 73c4-5 9-5 12 0" />
+                      <path d="M177 73c4-5 9-5 12 0" />
+                    </g>
+                  </g>
+
+                  <!-- Foreground Interactive Empty-to-Full Pet Food Bowl -->
+                  <g id="petBowlSvg">
+                    <!-- Bowl back rim -->
+                    <ellipse cx="160" cy="154" rx="68" ry="18" fill="#d9edd0" stroke="#2f7529" stroke-width="3" />
+                    <!-- Bowl inner well (looks visibly empty at 0 items) -->
+                    <ellipse cx="160" cy="156" rx="58" ry="13" fill="#fffaf0" />
+
+                    <!-- Food Slots inside the bowl -->
+                    <g id="bowlSlot0" class="bowl-slot">
+                      <ellipse cx="134" cy="155" rx="22" ry="8" fill="#b47435" />
+                      <circle cx="126" cy="152" r="5" fill="#9a5c22" />
+                      <circle cx="139" cy="151" r="5" fill="#c98440" />
+                      <circle cx="145" cy="156" r="4.5" fill="#8b501c" />
+                    </g>
+
+                    <g id="bowlSlot1" class="bowl-slot">
+                      <ellipse cx="184" cy="155" rx="22" ry="8" fill="#59b545" />
+                      <circle cx="177" cy="152" r="5" fill="#f28c28" />
+                      <circle cx="190" cy="151" r="5" fill="#f28c28" />
+                      <circle cx="183" cy="157" r="4.5" fill="#76cf58" />
+                    </g>
+
+                    <g id="bowlSlot2" class="bowl-slot">
+                      <ellipse cx="160" cy="150" rx="23" ry="9" fill="#ff9e38" />
+                      <circle cx="152" cy="147" r="4.8" fill="#579c3f" />
+                      <circle cx="164" cy="146" r="4.8" fill="#ffd447" />
+                      <circle cx="159" cy="152" r="4.5" fill="#ef7e22" />
+                    </g>
+
+                    <!-- Bowl front curved ceramic body -->
+                    <path
+                      d="M92 154c0 24 22 44 68 44s68-20 68-44c-14 10-40 15-68 15s-54-5-68-15z"
+                      fill="#42963b"
+                      stroke="#2f7529"
+                      stroke-width="3"
+                    />
+                    <path
+                      d="M114 182c14 5 30 7 46 7 12 0 24-1 36-4"
+                      stroke="#89d66e"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                      fill="none"
+                      opacity="0.7"
+                    />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Interactive Bowl Chips Tray: Remove/Change Before Serving -->
+              <div class="bowl-tray">
+                <div class="bowl-tray-head">
+                  <span class="bowl-tray-title">🥣 In Bowl (Click Item to Remove)</span>
+                  <button id="clearBowlBtn" class="clear-bowl-btn" type="button" disabled>
+                    Clear Bowl
+                  </button>
+                </div>
+                <div id="bowlChips" class="bowl-chips" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Unified Frosted Cream Ingredient Selection Panel -->
+          <div class="quiz-content">
+            <div class="question-meta">
+              <span id="petBadge" class="category-badge">🐶 Meal For: Sunny (Dog)</span>
+              <span class="sample-note-badge">Playful Sample Meal Activity</span>
+            </div>
+
+            <h2 id="challengePrompt" class="question-text" tabindex="-1"></h2>
+            <p id="challengeInstruction" class="challenge-instruction"></p>
+
+            <div
+              id="ingredientsGrid"
+              class="ingredients-grid"
+              role="group"
+              aria-labelledby="challengePrompt"
+            ></div>
+
+            <div class="feedback-region" aria-live="polite">
+              <div id="feedbackBox" class="feedback-box" hidden></div>
+            </div>
+
+            <div class="action-row">
+              <span id="mealReadout" class="meal-readout">Selected: 0 of 3 suitable items</span>
+              <div>
+                <button id="serveMealBtn" class="serve-btn is-pending" type="button">
+                  Serve Sample Meal
+                </button>
+                <button id="nextBtn" class="next-btn" type="button" hidden>
+                  <span id="nextLabel">Next Challenge</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M9 5l7 7-7 7"
+                      stroke="currentColor"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">Pet Meal Prep Helper</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">
+            All 4 Sample Pet Meals Served!
+          </h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">0 / 100</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="mealsStat" class="stat-value">4 / 4</span>
+              <span class="stat-label">Meals Prepared</span>
+            </div>
+            <div class="stat-card">
+              <span id="accuracyStat" class="stat-value">100%</span>
+              <span class="stat-label">Clean Selections</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="food-feeding-games.html">
+              Back to Food &amp; Feeding Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="mealProgress"
+                class="meal-progress"
+                aria-label="Meal preparation challenge progress"
+                max="100"
+                value="25"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">25%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi educational sample game · Not veterinary or nutritional advice; consult a vet for your pet's diet.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const REQUIRED_ITEMS = 3;
+        const POINTS_PER_MEAL = 25;
+
+        const MEAL_CHALLENGES = [
+          {
+            id: "dog-meal",
+            petKey: "dog",
+            petTag: "🐶 Sunny · Adult Dog",
+            petBadge: "🐶 Meal For: Sunny (Adult Dog)",
+            prompt: "Prepare a sample meal for Sunny the Dog!",
+            instruction:
+              "Choose 3 dog-safe items (balanced kibble plus veggie/fiber toppers) and leave out harmful treats.",
+            completedSummary:
+              "Bowl served! Kibble, carrots, and plain pumpkin make a fun balanced sample bowl for Sunny.",
+            ingredients: [
+              {
+                id: "dog-kibble",
+                name: "Dog Kibble",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Dog_food_in_a_bowl.jpg/500px-Dog_food_in_a_bowl.jpg",
+                imageAlt: "Dry adult dog kibble pellets in a bowl",
+                reason: "Great base! Complete adult dog kibble provides balanced protein, fats, and minerals."
+              },
+              {
+                id: "dog-chocolate",
+                name: "Dark Chocolate",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Green_and_Black%27s_dark_chocolate_bar_2.jpg/500px-Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+                imageAlt: "Broken bar of dark chocolate",
+                reason: "Unsafe for dogs! Theobromine in chocolate harms their heart and nerves—click to remove it."
+              },
+              {
+                id: "dog-carrots",
+                name: "Fresh Carrots",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Vegetable-Carrot-Bundle-wStalks.jpg/500px-Vegetable-Carrot-Bundle-wStalks.jpg",
+                imageAlt: "Washed crunchy orange carrots",
+                reason: "Healthy topper! Bite-sized carrot rounds add gentle crunch and vitamins for dogs."
+              },
+              {
+                id: "dog-grapes",
+                name: "Whole Grapes",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Grapes%2C_Rostov-on-Don%2C_Russia.jpg/500px-Grapes%2C_Rostov-on-Don%2C_Russia.jpg",
+                imageAlt: "Cluster of purple and green grapes",
+                reason: "Unsafe for dogs! Even small amounts of grapes can injure canine kidneys—remove before serving."
+              },
+              {
+                id: "dog-pumpkin",
+                name: "Plain Pumpkin",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/500px-FrenchMarketPumpkinsB.jpg",
+                imageAlt: "Fresh orange cooking pumpkins",
+                reason: "Nice fiber pick! Plain, unsweetened cooked pumpkin supports gentle canine digestion."
+              },
+              {
+                id: "dog-onions",
+                name: "Raw Onions",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/500px-Mixed_onions.jpg",
+                imageAlt: "Red and yellow cooking onions",
+                reason: "Unsafe for dogs! Onions damage red blood cells and never belong in a dog's bowl—remove them."
+              }
+            ]
+          },
+          {
+            id: "cat-meal",
+            petKey: "cat",
+            petTag: "🐱 Milo · Adult Cat",
+            petBadge: "🐱 Meal For: Milo (Adult Cat)",
+            prompt: "Prepare a sample meal for Milo the Cat!",
+            instruction:
+              "Add 3 cat-friendly items (taurine-rich cat food, gentle fiber, and herb topper) while skipping feline hazards.",
+            completedSummary:
+              "Purr-fect sample bowl! Complete cat food with pumpkin and a catnip pinch keeps Milo happy.",
+            ingredients: [
+              {
+                id: "cat-milk",
+                name: "Cow's Milk",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glass_of_Milk_%2833657535532%29.jpg/500px-Glass_of_Milk_%2833657535532%29.jpg",
+                imageAlt: "Glass of white cow milk",
+                reason: "Unsuitable for adult cats! Most cats lack lactase, so milk causes stomach upset—remove it."
+              },
+              {
+                id: "cat-kibble",
+                name: "Cat Kibble",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg/500px-Gastrointestinal_Haiball_cat_dry_food_%28Royal_Canin%29.jpg",
+                imageAlt: "Balanced cat dry kibble pieces",
+                reason: "Essential base! Formulated cat food provides vital taurine that cats need daily."
+              },
+              {
+                id: "cat-onions",
+                name: "Chopped Onions",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/500px-Mixed_onions.jpg",
+                imageAlt: "Sliced purple and yellow onions",
+                reason: "Unsafe for cats! Onions and garlic harm cat red blood cells—click to take them out."
+              },
+              {
+                id: "cat-pumpkin",
+                name: "Plain Pumpkin",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/FrenchMarketPumpkinsB.jpg/500px-FrenchMarketPumpkinsB.jpg",
+                imageAlt: "Fresh orange cooking pumpkins",
+                reason: "Gentle addition! A tiny spoon of plain unsweetened cooked pumpkin helps feline hairball transit."
+              },
+              {
+                id: "cat-catnip",
+                name: "Catnip Leaves",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Catnip_flowers.jpg/500px-Catnip_flowers.jpg",
+                imageAlt: "Fresh catnip blossoms and leaves",
+                reason: "Fun topper! Non-toxic catnip gives cats joyful sensory enrichment alongside dinner."
+              },
+              {
+                id: "cat-coffee",
+                name: "Coffee Beans",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/500px-Roasted_coffee_beans.jpg",
+                imageAlt: "Dark roasted coffee beans",
+                reason: "Unsafe for cats! Caffeine overstimulates feline hearts and nerves—remove from the bowl."
+              }
+            ]
+          },
+          {
+            id: "rabbit-meal",
+            petKey: "rabbit",
+            petTag: "🐰 Clover · Rabbit",
+            petBadge: "🐰 Meal For: Clover (Adult Rabbit)",
+            prompt: "Prepare a sample meal for Clover the Bunny!",
+            instruction:
+              "Select 3 herbivore items (grass hay plus safe washed greens) and avoid starchy or toxic foods.",
+            completedSummary:
+              "Hop-worthy bowl! Timothy hay, crisp romaine, and cucumber suit Clover's gentle herbivore tummy.",
+            ingredients: [
+              {
+                id: "rabbit-hay",
+                name: "Timothy Hay",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Roundbale1.jpg/500px-Roundbale1.jpg",
+                imageAlt: "Bales of dried grass timothy hay",
+                reason: "Top staple! Grass hay should make up most of a rabbit's food to support teeth and gut fiber."
+              },
+              {
+                id: "rabbit-bread",
+                name: "White Bread",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Wei%C3%9Fbrot-1.jpg/500px-Wei%C3%9Fbrot-1.jpg",
+                imageAlt: "Sliced loaf of white bread",
+                reason: "Unsuitable for rabbits! Heavy starch and carbs disrupt delicate bunny digestion—remove bread."
+              },
+              {
+                id: "rabbit-romaine",
+                name: "Romaine Lettuce",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Starr_070730-7911_Lactuca_sativa.jpg/500px-Starr_070730-7911_Lactuca_sativa.jpg",
+                imageAlt: "Fresh heads of crisp green romaine lettuce",
+                reason: "Great leafy green! Dark crisp romaine provides daily hydration and vitamins for rabbits."
+              },
+              {
+                id: "rabbit-avocado",
+                name: "Fresh Avocado",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Persea_americana_fruit_2.JPG/500px-Persea_americana_fruit_2.JPG",
+                imageAlt: "Avocados hanging on a tree branch",
+                reason: "Unsafe for rabbits! Avocado contains persin, which harms bunnies—remove it from the bowl."
+              },
+              {
+                id: "rabbit-cucumber",
+                name: "Fresh Cucumber",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ARS_cucumber.jpg/500px-ARS_cucumber.jpg",
+                imageAlt: "Fresh garden cucumbers",
+                reason: "Refreshing bite! Small washed cucumber rounds make a light hydrating side for adult rabbits."
+              },
+              {
+                id: "rabbit-chocolate",
+                name: "Dark Chocolate",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Green_and_Black%27s_dark_chocolate_bar_2.jpg/500px-Green_and_Black%27s_dark_chocolate_bar_2.jpg",
+                imageAlt: "Square pieces of dark chocolate",
+                reason: "Unsafe for rabbits! Sugar and cocoa stimulants are toxic to small pets—remove it right away."
+              }
+            ]
+          },
+          {
+            id: "parrot-meal",
+            petKey: "parrot",
+            petTag: "🦜 Kiwi · Pet Parrot",
+            petBadge: "🦜 Meal For: Kiwi (Pet Parrot)",
+            prompt: "Prepare a sample meal for Kiwi the Parrot!",
+            instruction:
+              "Select 3 bird-safe ingredients (seeds plus colorful chopped veggies) and avoid toxic or salty snacks.",
+            completedSummary:
+              "Bright and colorful! Seed mix with sweet bell peppers and broccoli is a balanced sample bowl for Kiwi.",
+            ingredients: [
+              {
+                id: "parrot-avocado",
+                name: "Fresh Avocado",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Persea_americana_fruit_2.JPG/500px-Persea_americana_fruit_2.JPG",
+                imageAlt: "Fresh avocados on a leafy stem",
+                reason: "Toxic for birds! Persin in avocado can cause severe heart and breathing distress—remove it!"
+              },
+              {
+                id: "parrot-seed",
+                name: "Bird Seed Mix",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bird_seed_mixture_in_feeder.jpg/500px-Bird_seed_mixture_in_feeder.jpg",
+                imageAlt: "Clean pet bird seed and grain mixture",
+                reason: "Crunchy grain base! Balanced seed blends pair nicely with veggies (and pellets) for pet birds."
+              },
+              {
+                id: "parrot-chips",
+                name: "Salted Chips",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/500px-Potato-Chips.jpg",
+                imageAlt: "Deep-fried salted potato chips",
+                reason: "Unsafe for birds! Heavy salt and frying oil harm tiny avian kidneys—remove chips from the bowl."
+              },
+              {
+                id: "parrot-pepper",
+                name: "Bell Peppers",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Green-Yellow-Red-Pepper-2009.jpg/500px-Green-Yellow-Red-Pepper-2009.jpg",
+                imageAlt: "Red, yellow, and green sweet bell peppers",
+                reason: "Colorful favorite! Sweet bell peppers deliver vitamin A and C to support healthy parrot feathers."
+              },
+              {
+                id: "parrot-broccoli",
+                name: "Fresh Broccoli",
+                safe: true,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Broccoli_and_cross_section_edit.jpg/500px-Broccoli_and_cross_section_edit.jpg",
+                imageAlt: "Fresh green broccoli florets",
+                reason: "Healthy green! Chopped broccoli florets add calcium and enrichment nibbles for curious parrots."
+              },
+              {
+                id: "parrot-coffee",
+                name: "Coffee Beans",
+                safe: false,
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/500px-Roasted_coffee_beans.jpg",
+                imageAlt: "Roasted brown coffee beans",
+                reason: "Unsafe for birds! Caffeine is dangerous for fast avian heartbeats—take it out immediately."
+              }
+            ]
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          challengeCounter: document.getElementById("challengeCounter"),
+          mealStage: document.getElementById("mealStage"),
+          bowlStageInner: document.getElementById("bowlStageInner"),
+          petTag: document.getElementById("petTag"),
+          bowlStatusPill: document.getElementById("bowlStatusPill"),
+          bowlSlot0: document.getElementById("bowlSlot0"),
+          bowlSlot1: document.getElementById("bowlSlot1"),
+          bowlSlot2: document.getElementById("bowlSlot2"),
+          clearBowlBtn: document.getElementById("clearBowlBtn"),
+          bowlChips: document.getElementById("bowlChips"),
+          petBadge: document.getElementById("petBadge"),
+          challengePrompt: document.getElementById("challengePrompt"),
+          challengeInstruction: document.getElementById("challengeInstruction"),
+          ingredientsGrid: document.getElementById("ingredientsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          mealReadout: document.getElementById("mealReadout"),
+          serveMealBtn: document.getElementById("serveMealBtn"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalScore: document.getElementById("finalScore"),
+          mealsStat: document.getElementById("mealsStat"),
+          accuracyStat: document.getElementById("accuracyStat"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          mealProgress: document.getElementById("mealProgress"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          challengeIndex: 0,
+          score: 0,
+          selectedIds: [],
+          pickedUnsafeOnce: false,
+          cleanMeals: 0,
+          completedChallenge: false
+        };
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function currentChallenge() {
+          return MEAL_CHALLENGES[state.challengeIndex];
+        }
+
+        function findIngredient(ingId) {
+          return currentChallenge().ingredients.find(function (item) {
+            return item.id === ingId;
+          });
+        }
+
+        function bowlAnalysis() {
+          const items = state.selectedIds.map(findIngredient).filter(Boolean);
+          const safeCount = items.filter(function (i) {
+            return i.safe;
+          }).length;
+          const unsafeCount = items.filter(function (i) {
+            return !i.safe;
+          }).length;
+          return {
+            items: items,
+            safeCount: safeCount,
+            unsafeCount: unsafeCount,
+            readyToServe: safeCount === REQUIRED_ITEMS && unsafeCount === 0
+          };
+        }
+
+        function setFeedback(isOk, titleText, bodyText) {
+          els.feedbackBox.replaceChildren();
+          els.feedbackBox.className = "feedback-box " + (isOk ? "is-correct" : "is-wrong");
+
+          const strong = document.createElement("span");
+          strong.className = "feedback-title";
+          strong.textContent = titleText;
+
+          const body = document.createElement("span");
+          body.textContent = bodyText;
+
+          els.feedbackBox.appendChild(strong);
+          els.feedbackBox.appendChild(body);
+          els.feedbackBox.hidden = false;
+        }
+
+        function updateProgressBar(shouldAnimate) {
+          const total = MEAL_CHALLENGES.length;
+          const pct = Math.min(
+            100,
+            Math.round(((state.challengeIndex + 1) / total) * 100)
+          );
+          els.challengeCounter.textContent =
+            "Challenge " + (state.challengeIndex + 1) + " of " + total;
+          els.mealProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+
+          if (shouldAnimate && !prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function renderBowlUI() {
+          const info = bowlAnalysis();
+          const slots = [els.bowlSlot0, els.bowlSlot1, els.bowlSlot2];
+
+          slots.forEach(function (slotEl, idx) {
+            if (idx < state.selectedIds.length) {
+              slotEl.classList.add("is-visible");
+            } else {
+              slotEl.classList.remove("is-visible");
+            }
+          });
+
+          els.bowlStatusPill.classList.remove("is-warn", "is-ready");
+          if (state.completedChallenge) {
+            els.bowlStatusPill.textContent = "Meal Served!";
+            els.bowlStatusPill.classList.add("is-ready");
+          } else if (info.unsafeCount > 0) {
+            els.bowlStatusPill.textContent = "Remove Unsafe Item";
+            els.bowlStatusPill.classList.add("is-warn");
+          } else if (info.readyToServe) {
+            els.bowlStatusPill.textContent = "Bowl Ready (3/3)";
+            els.bowlStatusPill.classList.add("is-ready");
+          } else if (state.selectedIds.length === 0) {
+            els.bowlStatusPill.textContent = "Empty Bowl (0/3)";
+          } else {
+            els.bowlStatusPill.textContent =
+              "In Bowl (" + info.safeCount + "/" + REQUIRED_ITEMS + ")";
+          }
+
+          els.mealReadout.textContent =
+            "Suitable in bowl: " + info.safeCount + " of " + REQUIRED_ITEMS;
+
+          els.clearBowlBtn.disabled =
+            state.selectedIds.length === 0 || state.completedChallenge;
+
+          els.bowlChips.replaceChildren();
+          if (info.items.length === 0) {
+            const note = document.createElement("span");
+            note.className = "bowl-empty-note";
+            note.textContent = "Bowl is empty — select 3 ingredients to add.";
+            els.bowlChips.appendChild(note);
+          } else {
+            info.items.forEach(function (item) {
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "bowl-chip" + (item.safe ? "" : " is-unsafe");
+              chip.disabled = state.completedChallenge;
+              chip.textContent = state.completedChallenge
+                ? (item.safe ? "✓ " : "⚠ ") + item.name
+                : (item.safe ? "✓ " : "⚠ ") + item.name + " ×";
+              chip.setAttribute(
+                "aria-label",
+                state.completedChallenge
+                  ? item.name
+                  : "Remove " + item.name + " from bowl"
+              );
+              chip.addEventListener("click", function () {
+                removeFromBowl(item.id);
+              });
+              els.bowlChips.appendChild(chip);
+            });
+          }
+
+          if (!state.completedChallenge) {
+            if (info.readyToServe) {
+              els.serveMealBtn.classList.remove("is-pending");
+            } else {
+              els.serveMealBtn.classList.add("is-pending");
+            }
+          }
+        }
+
+        function renderIngredientCards() {
+          const ch = currentChallenge();
+          els.ingredientsGrid.replaceChildren();
+
+          ch.ingredients.forEach(function (item) {
+            const inBowl = state.selectedIds.includes(item.id);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "ingredient-btn";
+            btn.disabled = state.completedChallenge;
+            if (inBowl) {
+              btn.classList.add(
+                item.safe ? "is-in-bowl-safe" : "is-in-bowl-unsafe"
+              );
+            }
+            btn.setAttribute("aria-pressed", String(inBowl));
+
+            const thumbWrap = document.createElement("span");
+            thumbWrap.className = "ingredient-thumb-wrap";
+            const img = document.createElement("img");
+            img.className = "ingredient-thumb";
+            img.src = item.image;
+            img.alt = item.imageAlt;
+            img.loading = "eager";
+            img.decoding = "async";
+            thumbWrap.appendChild(img);
+
+            const nameEl = document.createElement("span");
+            nameEl.className = "ingredient-name";
+            nameEl.textContent = item.name;
+
+            const badge = document.createElement("span");
+            badge.className = "ingredient-state";
+            if (!inBowl) {
+              badge.textContent = "+ Add to Bowl";
+            } else if (item.safe) {
+              badge.textContent = "✓ In Bowl";
+            } else {
+              badge.textContent = "⚠ Remove";
+            }
+
+            btn.appendChild(thumbWrap);
+            btn.appendChild(nameEl);
+            btn.appendChild(badge);
+            btn.addEventListener("click", function () {
+              toggleIngredient(item.id);
+            });
+
+            els.ingredientsGrid.appendChild(btn);
+          });
+        }
+
+        function toggleIngredient(ingId) {
+          if (state.completedChallenge) return;
+          const idx = state.selectedIds.indexOf(ingId);
+          if (idx !== -1) {
+            removeFromBowl(ingId);
+            return;
+          }
+
+          if (state.selectedIds.length >= REQUIRED_ITEMS) {
+            setFeedback(
+              false,
+              "Bowl holds 3 items!",
+              "Remove or swap any item in the bowl before adding another ingredient."
+            );
+            return;
+          }
+
+          const item = findIngredient(ingId);
+          if (!item) return;
+
+          state.selectedIds.push(ingId);
+          if (!item.safe) {
+            state.pickedUnsafeOnce = true;
+            setFeedback(false, "Unsuitable choice!", item.reason);
+          } else {
+            const info = bowlAnalysis();
+            if (info.readyToServe) {
+              setFeedback(
+                true,
+                "Balanced bowl ready!",
+                item.reason + " Click Serve Sample Meal when you're happy with your choices."
+              );
+            } else {
+              setFeedback(true, "Good ingredient!", item.reason);
+            }
+          }
+
+          renderIngredientCards();
+          renderBowlUI();
+        }
+
+        function removeFromBowl(ingId) {
+          if (state.completedChallenge) return;
+          const item = findIngredient(ingId);
+          state.selectedIds = state.selectedIds.filter(function (id) {
+            return id !== ingId;
+          });
+          if (item) {
+            setFeedback(
+              true,
+              "Removed " + item.name + ".",
+              "Pick another pet-safe ingredient to fill the bowl."
+            );
+          }
+          renderIngredientCards();
+          renderBowlUI();
+        }
+
+        function clearBowl() {
+          if (state.completedChallenge || state.selectedIds.length === 0) return;
+          state.selectedIds = [];
+          setFeedback(
+            true,
+            "Bowl cleared.",
+            "Choose 3 suitable ingredients to build the sample meal."
+          );
+          renderIngredientCards();
+          renderBowlUI();
+        }
+
+        function serveMeal() {
+          /* Guard: prevent completing a meal more than once or serving unsafe ingredients */
+          if (state.completedChallenge) return;
+
+          const info = bowlAnalysis();
+          if (info.unsafeCount > 0) {
+            setFeedback(
+              false,
+              "Wait — unsafe item in bowl!",
+              "Please remove any unsafe ingredient highlighted in red before serving."
+            );
+            return;
+          }
+          if (info.safeCount < REQUIRED_ITEMS) {
+            setFeedback(
+              false,
+              "Need " + (REQUIRED_ITEMS - info.safeCount) + " more!",
+              "Add " + REQUIRED_ITEMS + " suitable ingredients to complete this sample meal."
+            );
+            return;
+          }
+
+          state.completedChallenge = true;
+          state.score += POINTS_PER_MEAL;
+          if (!state.pickedUnsafeOnce) {
+            state.cleanMeals += 1;
+          }
+
+          els.scoreValue.textContent = String(state.score);
+          if (!prefersReducedMotion()) {
+            els.scoreStar.classList.remove("star-pop");
+            void els.scoreStar.offsetWidth;
+            els.scoreStar.classList.add("star-pop");
+          }
+
+          els.bowlStageInner.classList.add("is-served");
+          els.serveMealBtn.hidden = true;
+          const isLast = state.challengeIndex === MEAL_CHALLENGES.length - 1;
+          els.nextLabel.textContent = isLast ? "See Final Result" : "Next Challenge";
+          els.nextBtn.hidden = false;
+
+          setFeedback(
+            true,
+            "Meal Complete! +" + POINTS_PER_MEAL + " pts",
+            currentChallenge().completedSummary
+          );
+
+          renderIngredientCards();
+          renderBowlUI();
+        }
+
+        function renderChallenge(shouldMoveFocus) {
+          const ch = currentChallenge();
+          state.selectedIds = [];
+          state.pickedUnsafeOnce = false;
+          state.completedChallenge = false;
+
+          els.bowlStageInner.dataset.pet = ch.petKey;
+          els.bowlStageInner.classList.remove("is-served");
+          els.petTag.textContent = ch.petTag;
+          els.petBadge.textContent = ch.petBadge;
+          els.challengePrompt.textContent = ch.prompt;
+          els.challengeInstruction.textContent = ch.instruction;
+
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+          els.serveMealBtn.hidden = false;
+          els.nextBtn.hidden = true;
+
+          renderIngredientCards();
+          renderBowlUI();
+          updateProgressBar(state.challengeIndex > 0);
+
+          if (shouldMoveFocus) {
+            els.challengePrompt.focus();
+          }
+        }
+
+        function nextChallenge() {
+          if (!state.completedChallenge) return;
+          if (state.challengeIndex < MEAL_CHALLENGES.length - 1) {
+            state.challengeIndex += 1;
+            renderChallenge(true);
+          } else {
+            showResultScreen();
+          }
+        }
+
+        function showResultScreen() {
+          const total = MEAL_CHALLENGES.length;
+          const maxScore = total * POINTS_PER_MEAL;
+          const cleanPct = Math.round((state.cleanMeals / total) * 100);
+
+          els.mealStage.hidden = true;
+          els.progressWrap.hidden = true;
+          els.challengeCounter.textContent = "All Meals Prepared!";
+
+          els.resultBadge.textContent =
+            cleanPct === 100 ? "Master Pet Meal Builder" : "Caring Pet Chef";
+          els.resultMessage.textContent =
+            "You built sample bowls for a dog, cat, rabbit, and parrot—removing unsafe items and keeping species needs distinct. This is an educational sample activity; always ask a veterinarian before planning real pet diets.";
+          els.finalScore.textContent = state.score + " / " + maxScore;
+          els.mealsStat.textContent = total + " / " + total;
+          els.accuracyStat.textContent = cleanPct + "%";
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function resetGame() {
+          state.challengeIndex = 0;
+          state.score = 0;
+          state.cleanMeals = 0;
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.mealStage.hidden = false;
+          els.progressWrap.hidden = false;
+          renderChallenge(true);
+        }
+
+        els.clearBowlBtn.addEventListener("click", clearBowl);
+        els.serveMealBtn.addEventListener("click", serveMeal);
+        els.nextBtn.addEventListener("click", nextChallenge);
+        els.playAgainBtn.addEventListener("click", resetGame);
+
+        renderChallenge(false);
+      })();
+    </script>
+  </body>
+</html>
