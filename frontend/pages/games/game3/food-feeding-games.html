@@ -1,1 +1,930 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Explore Food &amp; Feeding Games on PetSathi — Feed the Puppy, Choose the Right Food, Food Sorting Challenge, Healthy vs Unhealthy Treats, and Prepare a Pet Meal." />
+  <title>Food &amp; Feeding Games | PetSathi Games Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../../../css/global.css" />
+  <link rel="stylesheet" href="../../../css/home.css" />
+  <link rel="stylesheet" href="../../../css/inner.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    /* Font Awesome 6 Free Webfont Safeguard */
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src:
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    .fa-regular {
+      font-weight: 400 !important;
+    }
+
+    body {
+      background: #ffffff;
+    }
+
+    /* ========================================================
+       1. HERO SECTION (PetSathi Standard Typography & Visual)
+       ======================================================== */
+    .feeding-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #eaf2e9;
+      color: var(--green);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .feeding-hero .hero-copy h1 {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: clamp(2.5rem, 4.4vw, 3.8rem) !important;
+      font-weight: 700 !important;
+      line-height: 1.14 !important;
+      color: #1a2e22 !important;
+      margin: 0 0 20px !important;
+      letter-spacing: -0.6px !important;
+    }
+
+    .feeding-hero .hero-copy h1 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    .feeding-hero .hero-copy > p {
+      max-width: 540px;
+      font-size: 1.12rem;
+      line-height: 1.8;
+      color: #506256;
+      margin: 0 0 28px;
+    }
+
+    .feeding-hero .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .feeding-hero .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .feeding-hero .floating-card i {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .feeding-hero .floating-card b {
+      color: var(--green);
+    }
+
+    /* ========================================================
+       2. TWO-PAW SECTION HEADING (PetSathi Standard)
+       ======================================================== */
+    .feeding-section {
+      padding: 40px 0 70px;
+    }
+
+    .dog-topics-heading {
+      position: relative;
+      max-width: 1400px;
+      margin: 15px auto 40px;
+      padding: 44px 35px 38px;
+      background: #fafcf7 !important;
+      border: 1px solid #dcebc9;
+      border-radius: 35px;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .corner-wave {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+      width: 220px;
+      height: 130px;
+    }
+
+    .paw {
+      position: absolute;
+      color: rgba(115, 173, 91, 0.22);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .paw-left-1 {
+      top: 66px;
+      left: 108px;
+      font-size: 58px;
+      transform: rotate(20deg);
+    }
+
+    .paw-left-2 {
+      bottom: 24px;
+      left: 82px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .paw-right-1 {
+      top: 60px;
+      right: 75px;
+      font-size: 56px;
+      transform: rotate(18deg);
+    }
+
+    .paw-right-2 {
+      bottom: 35px;
+      right: 140px;
+      font-size: 38px;
+      transform: rotate(-15deg);
+    }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 20px;
+      margin-bottom: 16px;
+      border-radius: 50px;
+      border: 1px solid #dcebc9;
+      background: #edf6df;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      box-shadow: 0 1px 4px rgba(36, 107, 67, 0.06);
+    }
+
+    .dog-topics-heading h2 {
+      color: #263b30;
+      font-size: clamp(24px, 3.2vw, 36px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    .dog-topics-heading h2 span {
+      color: #28764a;
+    }
+
+    .dog-topics-heading p {
+      color: #64736a;
+      margin: 0 auto;
+      max-width: 700px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ========================================================
+       3. FIVE FOOD & FEEDING GAME CARDS (3 Columns, Left-Aligned)
+       ======================================================== */
+    .feeding-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .feeding-game-card {
+      min-width: 0;
+      height: 100%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .feeding-game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: #cbd9ce;
+    }
+
+    .feeding-game-media {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      background: #f0f3eb;
+      flex-shrink: 0;
+    }
+
+    .feeding-game-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transition: transform 0.35s ease;
+    }
+
+    .feeding-game-card:hover .feeding-game-media img {
+      transform: scale(1.05);
+    }
+
+    .feeding-game-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(4px);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .feeding-game-badge i {
+      font-size: 0.82rem;
+      color: var(--green);
+    }
+
+    .feeding-game-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .feeding-game-body h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      color: #1a2e22;
+      letter-spacing: -0.2px;
+    }
+
+    .feeding-game-body p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 22px;
+      flex-grow: 1;
+      color: var(--muted);
+    }
+
+    .feeding-game-actions {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #edf4ec;
+    }
+
+    .game-play-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 20px;
+      font-size: 0.92rem;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s ease, transform 0.22s ease, box-shadow 0.25s ease;
+    }
+
+    .feeding-game-card:hover .game-play-btn {
+      background: var(--dark);
+    }
+
+    .game-play-btn i {
+      font-size: 0.82rem;
+      transition: transform 0.25s ease;
+    }
+
+    .game-play-btn:hover i {
+      transform: translateX(3px);
+    }
+
+    /* Quick Nav & Filter Strip (Exact Reference to index.html) */
+    .guides-nav-strip {
+      padding: 42px 36px 38px;
+    }
+
+    .guides-nav-grid {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      width: 100%;
+    }
+
+    .guide-nav-item {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 9px;
+      padding: 6px 14px 6px 6px;
+      height: 52px;
+      background: #edf7f0;
+      border: 1.5px solid #cce4d2;
+      border-radius: 9999px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(35, 80, 50, 0.04);
+      min-width: 0;
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif !important;
+    }
+
+    .guide-nav-item:hover {
+      background: #e4f4e8;
+      border-color: #237847;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(35, 100, 55, 0.14);
+    }
+
+    .guide-nav-item.active {
+      background: #1e6f43;
+      border-color: #1e6f43;
+      box-shadow: 0 10px 24px -2px rgba(25, 110, 60, 0.42), 0 4px 10px -2px rgba(25, 110, 60, 0.25);
+    }
+
+    .guide-nav-item.active:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -2px rgba(25, 110, 60, 0.5);
+    }
+
+    .guide-nav-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #d1ecda;
+      color: #1e6f43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.02rem;
+      line-height: 1;
+      transition: all 0.22s ease;
+    }
+
+    .guide-nav-item:hover:not(.active) .guide-nav-icon {
+      background: #1e6f43;
+      color: #ffffff;
+    }
+
+    .guide-nav-item.active .guide-nav-icon {
+      background: #ffffff;
+      color: #1e6f43;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .guide-nav-label {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1c2b20;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .guide-nav-item.active .guide-nav-label {
+      color: #ffffff;
+    }
+
+    .feeding-empty-state {
+      text-align: center;
+      padding: 36px 24px;
+      background: #fafcf7;
+      border: 1px solid #dcebc9;
+      border-radius: 20px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    /* ========================================================
+       4. RESPONSIVE DESIGN
+       ======================================================== */
+    @media (max-width: 1120px) {
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        flex: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .feeding-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .paw-left-1 {
+        left: 24px;
+        font-size: 40px;
+      }
+
+      .paw-left-2 {
+        left: 16px;
+        font-size: 28px;
+      }
+
+      .paw-right-1 {
+        right: 24px;
+        font-size: 40px;
+      }
+
+      .paw-right-2 {
+        right: 44px;
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .guides-nav-strip {
+        padding: 30px 18px 24px;
+        border-radius: 24px;
+      }
+
+      .guides-nav-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .guide-nav-item {
+        width: 100%;
+        height: 48px;
+        padding: 4px 12px 4px 4px;
+      }
+
+      .guide-nav-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.94rem;
+      }
+
+      .guide-nav-label {
+        font-size: 0.85rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .feeding-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dog-topics-heading {
+        padding: 34px 18px 28px;
+        border-radius: 24px;
+      }
+
+      .paw {
+        display: none;
+      }
+
+      .feeding-game-media {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Shared Site Header -->
+  <div id="header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero feeding-hero section-wrap" id="food-feeding-hero">
+      <div class="hero-copy">
+        <div class="feeding-badge-strip">
+          <i class="fa-solid fa-bone" aria-hidden="true"></i>
+          Food &amp; Feeding &bull; Challenges
+        </div>
+        <h1>Wholesome <em>Food &amp; Feeding</em> Games</h1>
+        <p>
+          Explore playful feeding challenges designed around healthy pet nutrition. Serve meals to hungry puppies, sort
+          food categories, compare treats, and build balanced bowls for every pet.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="#food-feeding-games" id="hero-cta-browse">
+            Explore Feeding Games <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a class="button button-outline" href="../index.html" id="hero-cta-back-games">
+            Back to Games Zone
+          </a>
+        </div>
+        <div class="hero-note">
+          <i class="fa-solid fa-paw" style="color: #286849; margin-right: 6px;" aria-hidden="true"></i>
+          Five nutrition-inspired games teaching smart treats and happy mealtime habits.
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=1000&q=85"
+          alt="Fresh wholesome dog food with balanced meat, vegetables, and kibble in a bowl" class="hero-photo"
+          loading="eager" />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-bone" aria-hidden="true"></i>
+          <span><b>5 Feeding Games</b><small>Smart meals &amp; healthy treats</small></span>
+        </div>
+        <div class="floating-card card-bottom">
+          <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+          <span><b>Nutrition Play</b><small>Sort, serve &amp; build bowls</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation & Filter Section -->
+    <section class="quick-nav-band" id="food-quick-nav" aria-label="Quick Navigation and Filter">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">Explore Dedicated <span>Food &amp; Feeding Games</span></h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search puppy meal, food sorting, healthy treats, balanced bowl..."
+                aria-label="Search Food and Feeding Games">
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-filters-btn" class="guides-nav-reset-btn" type="button"
+              aria-label="Reset search and filters">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="guides-nav-grid" role="tablist" aria-label="Food and Feeding Game Filters">
+          <button type="button" class="guide-nav-item active" data-filter="all" role="tab" aria-selected="true">
+            <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">All Feeding</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="feed-the-puppy" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bone" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Feed Puppy</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="choose-the-right-food" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Right Food</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="food-sorting-challenge" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Food Sorting</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="healthy-vs-unhealthy-treats" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Healthy Treats</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="prepare-a-pet-meal" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Prepare Meal</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Five Food & Feeding Games Section -->
+    <section class="section feeding-section" id="food-feeding-games">
+      <div class="section-wrap">
+        <div class="dog-topics-heading">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <div class="paw paw-left-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-left-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-1"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+          <div class="paw paw-right-2"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-bone" aria-hidden="true"></i>
+              Food &amp; Feeding Collection
+            </span>
+            <h2>
+              Choose Your <span>Food &amp; Feeding Game</span>
+            </h2>
+            <p>
+              Pick any of the five food-focused challenges below to learn safe ingredients, smart portions, and balanced
+              mealtime choices for happy pets.
+            </p>
+          </div>
+        </div>
+
+        <div class="feeding-grid">
+          <!-- 1. Feed the Puppy -->
+          <article class="feeding-game-card" id="feed-the-puppy" data-game-id="feed-the-puppy"
+            data-future-route="feed-the-puppy.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-bone" aria-hidden="true"></i> Meal Service</span>
+              <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85"
+                alt="Healthy prepared dog meal in a feeding bowl" loading="eager" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Feed the Puppy</h3>
+              <p>Choose and serve suitable food to a hungry puppy for happy tail wags and healthy energy.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="#feed-the-puppy" data-game-slug="feed-the-puppy"
+                  data-future-href="feed-the-puppy.html" aria-label="Play Feed the Puppy">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Choose the Right Food -->
+          <article class="feeding-game-card" id="choose-the-right-food" data-game-id="choose-the-right-food"
+            data-future-route="choose-the-right-food.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Species Match</span>
+              <img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=900&q=85"
+                alt="Bowl filled with crunchy dry kibble pet food" loading="eager" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Choose the Right Food</h3>
+              <p>Identify appropriate food for different pets across dogs, cats, birds, rabbits, and fish.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="#choose-the-right-food" data-game-slug="choose-the-right-food"
+                  data-future-href="choose-the-right-food.html" aria-label="Play Choose the Right Food">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Food Sorting Challenge -->
+          <article class="feeding-game-card" id="food-sorting-challenge" data-game-id="food-sorting-challenge"
+            data-future-route="food-sorting-challenge.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Category Sort</span>
+              <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=900&q=85"
+                alt="Fresh crunchy orange carrots for sorting pet ingredients" loading="eager" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Food Sorting Challenge</h3>
+              <p>Sort pet foods into their correct categories including kibble, greens, grains, and protein.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="#food-sorting-challenge" data-game-slug="food-sorting-challenge"
+                  data-future-href="food-sorting-challenge.html" aria-label="Play Food Sorting Challenge">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Healthy vs Unhealthy Treats -->
+          <article class="feeding-game-card" id="healthy-vs-unhealthy-treats" data-game-id="healthy-vs-unhealthy-treats"
+            data-future-route="healthy-vs-unhealthy-treats.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Safety Check</span>
+              <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=85"
+                alt="Crisp sliced red apples representing pet-safe treats" loading="eager" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Healthy vs Unhealthy Treats</h3>
+              <p>Identify healthy and unhealthy treats for pets to avoid unsafe snacks at home.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="#healthy-vs-unhealthy-treats"
+                  data-game-slug="healthy-vs-unhealthy-treats" data-future-href="healthy-vs-unhealthy-treats.html"
+                  aria-label="Play Healthy vs Unhealthy Treats">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Prepare a Pet Meal -->
+          <article class="feeding-game-card" id="prepare-a-pet-meal" data-game-id="prepare-a-pet-meal"
+            data-future-route="prepare-a-pet-meal.html">
+            <div class="feeding-game-media">
+              <span class="feeding-game-badge"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Balanced Bowl</span>
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85"
+                alt="Fresh whole food nutrition bowl prepared with balanced ingredients" loading="eager" />
+            </div>
+            <div class="feeding-game-body">
+              <h3>Prepare a Pet Meal</h3>
+              <p>Create a balanced meal by selecting suitable food items, veggies, and wholesome portions.</p>
+              <div class="feeding-game-actions">
+                <a class="button game-play-btn" href="#prepare-a-pet-meal" data-game-slug="prepare-a-pet-meal"
+                  data-future-href="prepare-a-pet-meal.html" aria-label="Play Prepare a Pet Meal">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="feeding-empty-state" id="feeding-empty" hidden>
+          No matching feeding games found. Click <strong>Reset Filters</strong> to see all five Food &amp; Feeding games.
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="cta section-wrap" aria-labelledby="feeding-cta-title">
+      <div>
+        <div class="eyebrow">EXPLORE MORE IN PETSATHI GAMES ZONE</div>
+        <h2 id="feeding-cta-title">Ready for More <em>Healthy Fun?</em></h2>
+        <p>Return to the Games Zone to browse puzzles, care routines, and trivia, or explore PetSathi's nutrition and feeding guides for your pet.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="../index.html" id="cta-back-games-zone">
+          Back to Games Zone <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="../../pets/dogs/food.html" id="cta-explore-nutrition">Explore Feeding Guides</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Site Footer -->
+  <div id="footer"></div>
+
+  <script src="../../../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const searchBox = document.getElementById("guide-search-box");
+      const clearBtn = document.getElementById("clear-search-btn");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const feedbackEl = document.getElementById("search-feedback");
+      const filterPills = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const gameCards = Array.from(document.querySelectorAll(".feeding-grid .feeding-game-card"));
+      const emptyEl = document.getElementById("feeding-empty");
+
+      let activeFilter = "all";
+
+      function applyFilter() {
+        const raw = searchBox ? searchBox.value : "";
+        const query = raw.trim().toLowerCase();
+
+        if (clearBtn) clearBtn.classList.toggle("visible", query.length > 0);
+        if (resetBtn) resetBtn.classList.toggle("has-filters", query.length > 0 || activeFilter !== "all");
+
+        let matchCount = 0;
+        gameCards.forEach(function (card) {
+          const catMatch = activeFilter === "all" || card.dataset.gameId === activeFilter;
+          const textMatch = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          const show = catMatch && textMatch;
+          card.style.display = show ? "" : "none";
+          if (show) matchCount++;
+        });
+
+        if (emptyEl) emptyEl.hidden = matchCount > 0;
+
+        if (feedbackEl) {
+          if (!query && activeFilter === "all") {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          } else if (query) {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = matchCount > 0
+              ? 'Showing ' + matchCount + ' matching feeding game' + (matchCount === 1 ? '' : 's') + ' for "' + raw.trim() + '"'
+              : 'No feeding games match "' + raw.trim() + '". Click Reset Filters to see all five feeding games.';
+          } else {
+            const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
+            const label = activePill ? activePill.textContent.trim() : activeFilter;
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = "Showing feeding game: " + label;
+          }
+        }
+      }
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          filterPills.forEach(function (p) {
+            p.classList.remove("active");
+            p.setAttribute("aria-selected", "false");
+          });
+          pill.classList.add("active");
+          pill.setAttribute("aria-selected", "true");
+          activeFilter = pill.dataset.filter || "all";
+          applyFilter();
+        });
+      });
+
+      if (searchBox) {
+        searchBox.addEventListener("input", applyFilter);
+      }
+
+      function resetAll() {
+        if (searchBox) searchBox.value = "";
+        activeFilter = "all";
+        filterPills.forEach(function (p) {
+          const isAll = p.dataset.filter === "all";
+          p.classList.toggle("active", isAll);
+          p.setAttribute("aria-selected", String(isAll));
+        });
+        applyFilter();
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener("click", function () {
+          if (searchBox) {
+            searchBox.value = "";
+            searchBox.focus();
+          }
+          applyFilter();
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAll);
+      }
+    });
+  </script>
+</body>
+
+</html>
