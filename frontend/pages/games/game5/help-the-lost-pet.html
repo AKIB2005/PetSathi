@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help the Lost Pet | PetSathi</title>
+    <meta
+      name="description"
+      content="Guide Pip the lost puppy home across 5 interactive adventure levels! Avoid obstacles, uncover trail clues, collect helpful items, and celebrate safely at home."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #f2fbd7;
+        --sky-mid: #cbe987;
+        --sky-low: #8fd253;
+        --meadow: #71bf44;
+        --bush-fill: rgba(58, 127, 43, 0.34);
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-deep: #2f7529;
+        --green-soft: #e6f6da;
+        --cream: #fff9e9;
+        --cream-shadow: #d9cba5;
+        --white: #ffffff;
+        --yellow: #ffd447;
+        --coral: #d84a36;
+        --coral-soft: #fdeceb;
+        --coral-deep: #a93628;
+        --ink: #214e24;
+        --ink-muted: #4b7047;
+        --focus-ring: #16441f;
+        --card-shadow: 0 18px 34px rgba(34, 83, 25, 0.17);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+        --spring-easing: linear(
+          0, 0.016 0.5%, 0.06 1%, 0.226 2%, 1.116 5.4%, 1.375 6.6%, 1.527 7.7%,
+          1.585 8.8%, 1.559 9.8%, 0.937 14.3%, 0.693 16.6%, 0.657 17.7%,
+          0.729 19.8%, 1.042 23.3%, 1.201 26.7%, 1.156 28.8%, 0.925 33.4%,
+          0.882 35.6%, 1.045 42.4%, 1.069 44.5%, 0.96 53.4%, 1.024 62.3%, 1
+        );
+      }
+
+      @supports not (animation-timing-function: linear(0, 1)) {
+        :root {
+          --spring-easing: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: linear-gradient(
+          180deg,
+          var(--sky-top) 0%,
+          var(--sky-mid) 36%,
+          var(--sky-low) 72%,
+          var(--meadow) 100%
+        );
+        position: relative;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny Meadow Decorative Layer (Issue #457) */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -42%;
+        left: 50%;
+        width: 190vmax;
+        height: 190vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.24) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 20deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.48) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud {
+        position: absolute;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.56);
+        filter: blur(2px);
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .cloud-left { top: 7%; left: -2%; width: 240px; height: 54px; }
+      .cloud-left::before { width: 96px; height: 76px; top: -32px; left: 34px; }
+      .cloud-left::after { width: 72px; height: 58px; top: -20px; left: 118px; }
+
+      .cloud-right { top: 8%; right: -2%; width: 260px; height: 58px; }
+      .cloud-right::before { width: 102px; height: 82px; top: -34px; left: 44px; }
+      .cloud-right::after { width: 78px; height: 62px; top: -22px; right: 36px; }
+
+      .hill {
+        position: absolute;
+        left: -10%;
+        right: -10%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 46vh;
+        background: radial-gradient(
+          ellipse at 50% 10%,
+          rgba(128, 206, 79, 0.65),
+          rgba(83, 166, 52, 0.84)
+        );
+      }
+
+      .hill-front {
+        bottom: -30vh;
+        height: 42vh;
+        background: linear-gradient(180deg, rgba(83, 170, 52, 0.56), rgba(61, 142, 41, 0.92));
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 36px;
+        height: 36px;
+        color: rgba(41, 110, 32, 0.24);
+      }
+
+      .paw-1 { top: 27%; left: 7%; transform: rotate(-18deg); }
+      .paw-2 { top: 34%; left: 19%; width: 24px; height: 24px; transform: rotate(14deg); }
+      .paw-3 { top: 45%; left: 3%; width: 28px; height: 28px; transform: rotate(-8deg); }
+      .paw-4 { top: 61%; left: 4%; width: 32px; height: 32px; transform: rotate(22deg); }
+      .paw-5 { top: 24%; right: 7%; transform: rotate(18deg); }
+      .paw-6 { top: 33%; right: 20%; width: 24px; height: 24px; transform: rotate(-16deg); }
+      .paw-7 { top: 53%; right: 4%; width: 30px; height: 30px; transform: rotate(15deg); }
+      .paw-8 { bottom: 16%; right: 13%; width: 28px; height: 28px; transform: rotate(-20deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 112px;
+        color: var(--bush-fill);
+      }
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Main Page Shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 14px clamp(14px, 3vw, 28px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 18px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+        transition: background-color 0.15s ease, filter 0.15s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .back-btn {
+          transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .back-btn:hover {
+          transform: translateY(-2px);
+        }
+        .back-btn:active {
+          transform: translateY(2px);
+        }
+      }
+
+      .back-btn:hover {
+        filter: brightness(1.04);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 18px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 20px rgba(32, 81, 24, 0.14);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.25));
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .score-star.star-pop {
+          animation: star-pop 0.45s var(--spring-easing);
+        }
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.28); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.5ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .quiz-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      /* Title & Subtitle Banner */
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 4px auto 0;
+        max-width: 780px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 58px;
+        height: 48px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -74px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -74px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 34px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 42px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 28px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 4.4vw, 3.45rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: 0.01em;
+        color: #338530;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.28))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 8px auto 0;
+        padding: 6px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-size: clamp(0.88rem, 1.25vw, 1.02rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.14);
+      }
+
+      .ribbon-paw {
+        width: 19px;
+        height: 19px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* Centered Level Counter Pill */
+      .hud {
+        display: flex;
+        justify-content: center;
+        margin: 10px auto 12px;
+      }
+
+      .level-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.18);
+      }
+
+      /* Two-Column Adventure Map + Control Stage */
+      .stage {
+        width: 100%;
+        max-width: 1020px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(280px, 43%) minmax(0, 1fr);
+        gap: clamp(16px, 2.3vw, 26px);
+        align-items: stretch;
+      }
+
+      /* Left Map Frame matching Issue #457 White Card Frame */
+      .map-panel {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow: var(--card-shadow);
+        display: flex;
+      }
+
+      .photo-sparks {
+        position: absolute;
+        top: 12px;
+        left: -40px;
+        width: 44px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-16deg);
+      }
+
+      .photo-sparks .spark {
+        right: 4px;
+      }
+
+      .map-inner {
+        position: relative;
+        width: 100%;
+        padding: 12px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, #d7f2ba 0%, #9fd86a 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        justify-content: space-between;
+      }
+
+      .map-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .map-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 2px solid var(--white);
+        background: rgba(255, 249, 233, 0.95);
+        color: var(--forest);
+        font-size: 0.74rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        box-shadow: 0 3px 8px rgba(24, 65, 21, 0.16);
+      }
+
+      .map-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 7px;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .map-row {
+        display: contents;
+      }
+
+      .tile-btn {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        min-height: 44px;
+        padding: 2px;
+        border-radius: 13px;
+        border: 2px solid #b8d89c;
+        background: #fff9e9;
+        color: var(--forest);
+        font-size: clamp(1.15rem, 1.9vw, 1.48rem);
+        font-weight: 900;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 3px 0 #c9d9b4;
+        transition: background-color 0.14s ease, border-color 0.14s ease;
+      }
+
+      .tile-btn.is-wall {
+        background: linear-gradient(180deg, #559f3c 0%, #3d822c 100%);
+        border-color: #2f6c22;
+        box-shadow: 0 3px 0 #265a1a;
+        cursor: not-allowed;
+      }
+
+      .tile-btn.is-start {
+        background: #edf9de;
+        border-color: #7cc65e;
+      }
+
+      .tile-btn.is-path {
+        color: #8f9e73;
+      }
+
+      .tile-btn.is-visited {
+        background: #e9f7df;
+        border-color: #8bcf71;
+        color: var(--green);
+      }
+
+      .tile-btn.is-adjacent {
+        border-color: var(--green);
+        box-shadow:
+          0 0 0 2px rgba(63, 143, 58, 0.25),
+          0 3px 0 var(--green-deep);
+      }
+
+      .tile-btn.is-item,
+      .tile-btn.is-clue {
+        background: #fff3cb;
+        border-color: #e4b640;
+      }
+
+      .tile-btn.is-home {
+        background: linear-gradient(180deg, #e7f9dc 0%, #cdeeb6 100%);
+        border-color: var(--green);
+      }
+
+      .tile-btn.is-home.is-locked {
+        opacity: 0.85;
+        border-style: dashed;
+      }
+
+      .tile-btn.is-player {
+        background: linear-gradient(180deg, #ffe785 0%, #ffd447 100%);
+        border-color: var(--white);
+        box-shadow:
+          0 0 0 3px var(--green),
+          0 4px 0 #b88208;
+        z-index: 2;
+      }
+
+      .tile-btn.is-shake {
+        background: #fdeceb;
+        border-color: var(--coral);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .tile-btn.is-adjacent:hover {
+          transform: translateY(-2px);
+        }
+        .tile-btn.is-player {
+          animation: pip-hop 0.35s var(--spring-easing);
+        }
+        .tile-btn.is-shake {
+          animation: blocked-shake 0.32s ease;
+        }
+      }
+
+      @keyframes pip-hop {
+        0% { transform: scale(0.86); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes blocked-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        75% { transform: translateX(4px); }
+      }
+
+      .tile-sub {
+        font-size: 0.6rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        margin-top: 1px;
+      }
+
+      .tile-btn.is-wall .tile-sub {
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .pip-avatar {
+        width: 34px;
+        height: 34px;
+        display: block;
+      }
+
+      .map-legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 12px;
+        padding: 6px 10px;
+        border-radius: 14px;
+        background: rgba(255, 251, 238, 0.86);
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      /* Unified Frosted Cream Control Panel */
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+        padding: clamp(14px, 1.9vw, 22px);
+        border-radius: 30px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.92);
+        box-shadow: 0 14px 28px rgba(34, 83, 25, 0.14);
+      }
+
+      .question-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        border: 2px solid #96cc7b;
+        background: #f3faea;
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .item-status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        border: 2px solid #e7c873;
+        background: #fff6db;
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+      }
+
+      .item-status-chip.is-collected {
+        border-color: #7cc966;
+        background: #eaf8e2;
+        color: var(--green-deep);
+      }
+
+      .question-text {
+        margin: 0 0 12px;
+        font-family: var(--font-body);
+        font-size: clamp(0.9rem, 1.24vw, 1.12rem);
+        font-weight: 900;
+        line-height: 1.25;
+        color: var(--forest);
+        overflow-wrap: break-word;
+      }
+
+      @media (min-width: 921px) {
+        .question-text {
+          white-space: nowrap;
+        }
+      }
+
+      .clue-banner {
+        padding: 8px 12px;
+        margin-top: 11px;
+        border-radius: 14px;
+        border: 2px solid #dce8c7;
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.83rem;
+        font-weight: 800;
+        line-height: 1.34;
+      }
+
+      /* 2x2 Directional Action Cards matching Option Button Styling */
+      .directions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+      }
+
+      .dir-btn {
+        width: 100%;
+        min-height: 56px;
+        padding: 9px 12px;
+        border-radius: 17px;
+        border: 3px solid var(--green);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+        font-weight: 900;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 16px rgba(32, 81, 24, 0.14);
+        transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .dir-btn {
+          transition:
+            transform 0.14s ease,
+            background-color 0.14s ease,
+            border-color 0.14s ease,
+            opacity 0.14s ease;
+        }
+        .dir-btn:hover:not(:disabled) {
+          transform: translateY(-2px);
+        }
+        .dir-btn:active:not(:disabled) {
+          transform: translateY(2px);
+        }
+      }
+
+      .dir-btn:hover:not(:disabled) {
+        background: #ffffff;
+      }
+
+      .dir-btn.is-edge-blocked {
+        border-color: #70ab63;
+        opacity: 0.78;
+      }
+
+      .dir-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .items-tray {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: 10px;
+        padding-top: 9px;
+        border-top: 2px dashed #ded4b6;
+      }
+
+      #itemsTraySlots {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .tray-label {
+        font-size: 0.78rem;
+        font-weight: 900;
+        color: var(--forest);
+        margin-right: 4px;
+      }
+
+      .tray-slot {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 2px solid #d9d0b2;
+        background: rgba(255, 255, 255, 0.7);
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .tray-slot.is-earned {
+        border-color: #7cc966;
+        background: #eaf8e2;
+        color: var(--green-deep);
+      }
+
+      .feedback-region {
+        margin-top: 10px;
+      }
+
+      .feedback-box {
+        padding: 9px 13px;
+        border-radius: 16px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.85rem;
+        line-height: 1.38;
+        text-wrap: pretty;
+        box-shadow: 0 5px 12px rgba(32, 81, 24, 0.08);
+      }
+
+      .feedback-box.is-good {
+        background: #eaf8e2;
+        border-color: #7cc966;
+      }
+
+      .feedback-box.is-bad {
+        background: var(--coral-soft);
+        border-color: #eb8d80;
+      }
+
+      .feedback-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-weight: 900;
+        font-size: 0.9rem;
+        margin-right: 6px;
+      }
+
+      .feedback-box.is-good .feedback-title {
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-bad .feedback-title {
+        color: var(--coral-deep);
+      }
+
+      /* Bottom Level Progress Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 1020px;
+        margin: 15px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 22px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .progress-paw.paw-wiggle {
+          animation: paw-wiggle 0.4s ease;
+        }
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .level-progress {
+        width: 100%;
+        height: 22px;
+        margin-left: 20px;
+        padding: 0;
+        appearance: none;
+        border: 3px solid var(--white);
+        border-radius: 999px;
+        background: linear-gradient(180deg, #dfcfb0 0%, #eadbb7 100%);
+        box-shadow:
+          inset 0 2px 5px rgba(59, 97, 36, 0.16),
+          0 5px 12px rgba(32, 81, 24, 0.14);
+        overflow: clip;
+      }
+
+      .level-progress::-webkit-progress-bar {
+        background: transparent;
+        padding: 2px;
+      }
+
+      .level-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.55),
+          0 0 8px rgba(102, 200, 74, 0.35);
+        transition: inline-size 0.38s ease;
+      }
+
+      .level-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: repeating-linear-gradient(
+          -45deg,
+          #7dd959 0px,
+          #7dd959 12px,
+          #56ba3e 12px,
+          #56ba3e 24px
+        );
+        box-shadow:
+          inset 0 2px 3px rgba(255, 255, 255, 0.55),
+          0 0 8px rgba(102, 200, 74, 0.35);
+        transition: inline-size 0.38s ease;
+      }
+
+      .progress-label {
+        min-width: 4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Success Screen (Per Level Home & Final Completion) */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 18px;
+        max-width: 520px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .primary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 20px rgba(32, 81, 24, 0.2);
+        transition: background-color 0.14s ease, filter 0.14s ease;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .primary-btn {
+          transition: transform 0.14s ease, filter 0.14s ease;
+        }
+        .primary-btn:hover {
+          transform: translateY(-2px);
+        }
+        .primary-btn:active {
+          transform: translateY(2px);
+        }
+      }
+
+      .primary-btn:hover {
+        filter: brightness(1.05);
+      }
+
+      .secondary-btn,
+      .result-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.02rem;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition: background-color 0.14s ease;
+      }
+
+      .secondary-btn:hover,
+      .result-back-btn:hover {
+        background: var(--green-soft);
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :is(a, button):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 920px) {
+        .sparks,
+        .photo-sparks {
+          display: none;
+        }
+        .stage {
+          grid-template-columns: 1fr;
+          max-width: 580px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .page-shell {
+          padding: 12px 12px 14px;
+        }
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.86rem;
+          padding: 5px 14px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .subtitle-ribbon {
+          padding: 6px 16px;
+          font-size: 0.86rem;
+        }
+        .tile-btn {
+          font-size: 1.04rem;
+          border-radius: 10px;
+        }
+        .pip-avatar {
+          width: 26px;
+          height: 26px;
+        }
+        .directions-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .progress-paw {
+          width: 44px;
+          height: 44px;
+        }
+        .progress-wrap {
+          gap: 12px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .tile-btn,
+        .dir-btn,
+        .back-btn,
+        .primary-btn,
+        .secondary-btn,
+        .result-back-btn {
+          min-block-size: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Help the Lost Pet Game</a>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud cloud-left"></div>
+      <div class="cloud cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-2" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-3" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-4" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-5" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-6" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-7" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+      <svg class="paw-float paw-8" viewBox="0 0 64 64" fill="currentColor">
+        <ellipse cx="32" cy="42" rx="14" ry="12" />
+        <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+        <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+        <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+        <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+      </svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path
+          d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z"
+        />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="adventure-training.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Adventure &amp; Training</span>
+        </a>
+
+        <div class="score-pill" aria-label="Adventure points">
+          <svg id="scoreStar" class="score-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd447"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="quiz-main" tabindex="-1">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1>Help the Lost Pet!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+            <span>Find clues, collect helpful items, and guide Pip safely home!</span>
+            <svg class="ribbon-paw" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <ellipse cx="32" cy="42" rx="14" ry="12" />
+              <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+              <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+              <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+              <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div id="levelCounter" class="level-counter">Level 1 of 5</div>
+        </div>
+
+        <section id="adventureStage" class="stage" aria-labelledby="levelHeading">
+          <!-- Left Adventure Map Card -->
+          <div class="map-panel">
+            <div class="photo-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+
+            <div class="map-inner">
+              <div class="map-top-bar">
+                <span id="mapTag" class="map-tag">🐶 Pip · Lost Puppy</span>
+                <span id="movesTag" class="map-tag">🐾 Moves: 0</span>
+              </div>
+
+              <div
+                id="mapGrid"
+                class="map-grid"
+                role="grid"
+                aria-label="Adventure map with start, obstacles, clues, items, and pet home"
+              ></div>
+
+              <div class="map-legend" aria-hidden="true">
+                <span>🚩 Start</span>
+                <span>🔍 Clue</span>
+                <span id="legendObstacle">🌳 Blocked</span>
+                <span>🏡 Home</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Unified Frosted Cream Control Panel -->
+          <div class="quiz-content">
+            <div class="question-meta">
+              <span id="levelBadge" class="category-badge">🗺️ Level 1 · Sunny Park</span>
+              <span id="itemChip" class="item-status-chip">🏷️ Need: Collar Tag</span>
+            </div>
+
+            <h2 id="levelHeading" class="question-text" tabindex="-1"></h2>
+
+            <div
+              id="directionsGrid"
+              class="directions-grid"
+              role="group"
+              aria-label="Move Pip along the trail"
+            >
+              <button id="dirNorth" class="dir-btn" type="button" data-dir="north">
+                <span class="dir-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Go North (Up)</span>
+              </button>
+              <button id="dirSouth" class="dir-btn" type="button" data-dir="south">
+                <span class="dir-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Go South (Down)</span>
+              </button>
+              <button id="dirWest" class="dir-btn" type="button" data-dir="west">
+                <span class="dir-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Go West (Left)</span>
+              </button>
+              <button id="dirEast" class="dir-btn" type="button" data-dir="east">
+                <span class="dir-badge" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span>Go East (Right)</span>
+              </button>
+            </div>
+
+            <div id="clueBanner" class="clue-banner">
+              🔍 Trail Tip: Step onto the Clue tile or pick an open direction to begin!
+            </div>
+
+            <div class="items-tray" aria-label="Collected adventure items">
+              <span class="tray-label">🎒 Collected Items:</span>
+              <div id="itemsTraySlots"></div>
+            </div>
+
+            <div class="feedback-region" aria-live="polite">
+              <div id="feedbackBox" class="feedback-box" hidden></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Level & Adventure Home Success Screen -->
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">🏡 Trail Complete!</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">Pip Reached Home Safely!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="statScore" class="stat-value">0</span>
+              <span class="stat-label">Adventure Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="statItems" class="stat-value">0 / 5</span>
+              <span class="stat-label">Items Collected</span>
+            </div>
+            <div class="stat-card">
+              <span id="statLevel" class="stat-value">1 / 5</span>
+              <span class="stat-label">Levels Cleared</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="nextLevelBtn" class="primary-btn" type="button">
+              <span>Next Level</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 5l7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button id="playAgainBtn" class="secondary-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="result-back-btn" href="adventure-training.html">
+              Back to Adventure &amp; Training
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="currentColor">
+                <ellipse cx="32" cy="42" rx="14" ry="12" />
+                <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+                <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+                <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+                <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+              </svg>
+            </div>
+            <progress
+              id="levelProgress"
+              class="level-progress"
+              aria-label="Level progress"
+              max="100"
+              value="20"
+            ></progress>
+          </div>
+          <span id="progressLabel" class="progress-label">20%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi learning game · Help Pip read trail clues and safely reach his cozy home!
+      </footer>
+    </div>
+
+    <template id="pipAvatarTemplate">
+      <svg class="pip-avatar" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M16 14c-6 4-10 14-6 22 3 4 9 3 11-3z" fill="#b86b2b" stroke="#5d3210" stroke-width="3" />
+        <path d="M48 14c6 4 10 14 6 22-3 4-9 3-11-3z" fill="#b86b2b" stroke="#5d3210" stroke-width="3" />
+        <ellipse cx="32" cy="34" rx="18" ry="16" fill="#f4b366" stroke="#5d3210" stroke-width="3" />
+        <ellipse cx="32" cy="40" rx="10" ry="7.5" fill="#fff3d6" />
+        <circle cx="25" cy="31" r="2.6" fill="#2d1908" />
+        <circle cx="39" cy="31" r="2.6" fill="#2d1908" />
+        <ellipse cx="32" cy="37" rx="3.4" ry="2.4" fill="#4a2810" />
+        <path d="M19 48c7 5 19 5 26 0" fill="none" stroke="#3f8f3a" stroke-width="5" stroke-linecap="round" />
+      </svg>
+    </template>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const ITEM_POINTS = 10;
+        const CLUE_POINTS = 5;
+        const HOME_POINTS = 20;
+
+        const DIRECTIONS = {
+          north: { dr: -1, dc: 0, label: "North" },
+          south: { dr: 1, dc: 0, label: "South" },
+          west: { dr: 0, dc: -1, label: "West" },
+          east: { dr: 0, dc: 1, label: "East" }
+        };
+
+        /* 5 distinct 5x5 grids verified with Start(S), Clue(C), Item(I), Obstacles(#), Paths(.), Home(H) */
+        const LEVELS = [
+          {
+            id: 1,
+            name: "Sunny Park Gate",
+            prompt: "Grab Pip's Collar Tag, then head to Home!",
+            item: { icon: "🏷️", name: "Collar Tag" },
+            clueText:
+              "Trail Clue: Pip dropped his Collar Tag southwest by row 3 before looping east to Home!",
+            obstacleIcon: "🌳",
+            obstacleName: "thick hedge",
+            grid: [
+              ["S", ".", "C", "#", "H"],
+              ["#", "#", ".", "#", "."],
+              [".", "I", ".", ".", "."],
+              [".", "#", "#", "#", "."],
+              [".", ".", ".", "#", "."]
+            ]
+          },
+          {
+            id: 2,
+            name: "Stepping Stone Brook",
+            prompt: "Find the Water Flask and cross east!",
+            item: { icon: "💧", name: "Water Flask" },
+            clueText:
+              "Trail Clue: Head north past the rocks for the Water Flask, then cross east toward Home!",
+            obstacleIcon: "🪨",
+            obstacleName: "mossy boulder",
+            grid: [
+              [".", ".", "#", "I", "."],
+              [".", "#", ".", ".", "."],
+              ["S", ".", "C", "#", "H"],
+              ["#", ".", "#", ".", "."],
+              [".", ".", ".", ".", "#"]
+            ]
+          },
+          {
+            id: 3,
+            name: "Clover Maze Trail",
+            prompt: "Grab the Park Map and find the cottage!",
+            item: { icon: "🗺️", name: "Park Map" },
+            clueText:
+              "Trail Clue: Follow the high northern lane west past the pine trees to find Home!",
+            obstacleIcon: "🌲",
+            obstacleName: "pine grove",
+            grid: [
+              ["H", "#", ".", ".", "C"],
+              [".", "#", ".", "#", "."],
+              [".", ".", ".", "#", "."],
+              ["#", "#", ".", ".", "I"],
+              ["S", ".", ".", "#", "."]
+            ]
+          },
+          {
+            id: 4,
+            name: "Whispering Pines",
+            prompt: "Collect the Cozy Lantern to light Home!",
+            item: { icon: "🔦", name: "Cozy Lantern" },
+            clueText:
+              "Trail Clue: Loop around the west stones to grab the Cozy Lantern, then head east and south!",
+            obstacleIcon: "🌊",
+            obstacleName: "deep puddle",
+            grid: [
+              [".", ".", "I", ".", "."],
+              [".", "#", "#", "#", "."],
+              [".", ".", "C", ".", "."],
+              ["#", ".", "#", ".", "#"],
+              ["S", ".", "#", ".", "H"]
+            ]
+          },
+          {
+            id: 5,
+            name: "Backyard Gate Finale",
+            prompt: "Get the Yard Key to open Pip's Home!",
+            item: { icon: "🔑", name: "Yard Key" },
+            clueText:
+              "Trail Clue: Take the Yard Key from row 1 through the sunny northeast lane to Pip's House!",
+            obstacleIcon: "🌿",
+            obstacleName: "bramble bush",
+            grid: [
+              [".", "I", ".", "#", "H"],
+              [".", "#", ".", ".", "."],
+              [".", "#", "C", "#", "."],
+              [".", ".", ".", "#", "."],
+              ["S", "#", ".", ".", "."]
+            ]
+          }
+        ];
+
+        const els = {
+          scoreStar: document.getElementById("scoreStar"),
+          scoreValue: document.getElementById("scoreValue"),
+          levelCounter: document.getElementById("levelCounter"),
+          adventureStage: document.getElementById("adventureStage"),
+          mapTag: document.getElementById("mapTag"),
+          movesTag: document.getElementById("movesTag"),
+          mapGrid: document.getElementById("mapGrid"),
+          legendObstacle: document.getElementById("legendObstacle"),
+          pipAvatarTemplate: document.getElementById("pipAvatarTemplate"),
+          levelBadge: document.getElementById("levelBadge"),
+          itemChip: document.getElementById("itemChip"),
+          levelHeading: document.getElementById("levelHeading"),
+          clueBanner: document.getElementById("clueBanner"),
+          itemsTraySlots: document.getElementById("itemsTraySlots"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          statScore: document.getElementById("statScore"),
+          statItems: document.getElementById("statItems"),
+          statLevel: document.getElementById("statLevel"),
+          nextLevelBtn: document.getElementById("nextLevelBtn"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          levelProgress: document.getElementById("levelProgress"),
+          progressPaw: document.getElementById("progressPaw"),
+          progressLabel: document.getElementById("progressLabel"),
+          dirNorth: document.getElementById("dirNorth"),
+          dirSouth: document.getElementById("dirSouth"),
+          dirWest: document.getElementById("dirWest"),
+          dirEast: document.getElementById("dirEast")
+        };
+
+        const state = {
+          levelIndex: 0,
+          score: 0,
+          moves: 0,
+          playerRow: 0,
+          playerCol: 0,
+          itemCollectedThisLevel: false,
+          clueFoundThisLevel: false,
+          levelCleared: false,
+          levelsClearedCount: 0,
+          collectedItems: new Set(),
+          visitedKeys: new Set(),
+          blockedTileKey: null
+        };
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function cellKey(r, c) {
+          return r + "," + c;
+        }
+
+        function findCell(grid, target) {
+          for (let r = 0; r < grid.length; r++) {
+            for (let c = 0; c < grid[r].length; c++) {
+              if (grid[r][c] === target) return { r, c };
+            }
+          }
+          return { r: 0, c: 0 };
+        }
+
+        function addScore(points) {
+          state.score += points;
+          els.scoreValue.textContent = String(state.score);
+          if (!prefersReducedMotion()) {
+            els.scoreStar.classList.remove("star-pop");
+            void els.scoreStar.offsetWidth;
+            els.scoreStar.classList.add("star-pop");
+          }
+        }
+
+        function setProgress(levelIdx) {
+          const pct = Math.min(100, Math.round(((levelIdx + 1) / LEVELS.length) * 100));
+          els.levelProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+          if (!prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function showFeedback(isGood, titleText, messageText) {
+          els.feedbackBox.replaceChildren();
+          els.feedbackBox.className = "feedback-box " + (isGood ? "is-good" : "is-bad");
+
+          const title = document.createElement("span");
+          title.className = "feedback-title";
+          title.textContent = titleText;
+
+          const body = document.createElement("span");
+          body.textContent = messageText;
+
+          els.feedbackBox.appendChild(title);
+          els.feedbackBox.appendChild(body);
+          els.feedbackBox.hidden = false;
+        }
+
+        function renderTray() {
+          els.itemsTraySlots.replaceChildren();
+          LEVELS.forEach(function (lvl) {
+            const slot = document.createElement("span");
+            const earned = state.collectedItems.has(lvl.id);
+            slot.className = "tray-slot" + (earned ? " is-earned" : "");
+            slot.textContent = lvl.item.icon + " " + (earned ? lvl.item.name + " ✓" : "L" + lvl.id);
+            els.itemsTraySlots.appendChild(slot);
+          });
+        }
+
+        function createPipAvatar() {
+          return els.pipAvatarTemplate.content.firstElementChild.cloneNode(true);
+        }
+
+        function updateDirectionHints(level) {
+          Object.keys(DIRECTIONS).forEach(function (dirKey) {
+            const d = DIRECTIONS[dirKey];
+            const nr = state.playerRow + d.dr;
+            const nc = state.playerCol + d.dc;
+            const btn = document.getElementById(
+              "dir" + d.label
+            );
+            const inBounds = nr >= 0 && nr < level.grid.length && nc >= 0 && nc < level.grid[0].length;
+            const blocked = !inBounds || level.grid[nr][nc] === "#";
+            btn.classList.toggle("is-edge-blocked", blocked);
+          });
+        }
+
+        function renderMap() {
+          const level = LEVELS[state.levelIndex];
+          els.mapGrid.replaceChildren();
+
+          for (let r = 0; r < level.grid.length; r++) {
+            const rowEl = document.createElement("div");
+            rowEl.className = "map-row";
+            rowEl.setAttribute("role", "row");
+
+            for (let c = 0; c < level.grid[r].length; c++) {
+              const cell = level.grid[r][c];
+              const isPlayer = r === state.playerRow && c === state.playerCol;
+              const dist = Math.abs(r - state.playerRow) + Math.abs(c - state.playerCol);
+              const isAdjacent = dist === 1;
+              const key = cellKey(r, c);
+
+              const tileBtn = document.createElement("button");
+              tileBtn.type = "button";
+              tileBtn.className = "tile-btn";
+              tileBtn.dataset.row = String(r);
+              tileBtn.dataset.col = String(c);
+              tileBtn.setAttribute("role", "gridcell");
+              tileBtn.tabIndex = isPlayer ? 0 : -1;
+
+              let labelText = "Row " + (r + 1) + " Column " + (c + 1);
+
+              if (cell === "#") {
+                tileBtn.classList.add("is-wall");
+                tileBtn.setAttribute("aria-disabled", "true");
+                tileBtn.textContent = level.obstacleIcon;
+                const sub = document.createElement("span");
+                sub.className = "tile-sub";
+                sub.textContent = "Block";
+                tileBtn.appendChild(sub);
+                labelText += ", Blocked by " + level.obstacleName;
+              } else if (isPlayer) {
+                tileBtn.classList.add("is-player");
+                tileBtn.appendChild(createPipAvatar());
+                const sub = document.createElement("span");
+                sub.className = "tile-sub";
+                sub.textContent = "Pip";
+                tileBtn.appendChild(sub);
+                labelText += ", Pip is here";
+              } else if (cell === "H") {
+                tileBtn.classList.add("is-home");
+                if (!state.itemCollectedThisLevel) tileBtn.classList.add("is-locked");
+                tileBtn.textContent = "🏡";
+                const sub = document.createElement("span");
+                sub.className = "tile-sub";
+                sub.textContent = state.itemCollectedThisLevel ? "Home" : "Gate";
+                tileBtn.appendChild(sub);
+                labelText += ", Pet Home destination";
+              } else if (cell === "I" && !state.itemCollectedThisLevel) {
+                tileBtn.classList.add("is-item");
+                tileBtn.textContent = level.item.icon;
+                const sub = document.createElement("span");
+                sub.className = "tile-sub";
+                sub.textContent = "Item";
+                tileBtn.appendChild(sub);
+                labelText += ", Collect " + level.item.name;
+              } else if (cell === "C" && !state.clueFoundThisLevel) {
+                tileBtn.classList.add("is-clue");
+                tileBtn.textContent = "🔍";
+                const sub = document.createElement("span");
+                sub.className = "tile-sub";
+                sub.textContent = "Clue";
+                tileBtn.appendChild(sub);
+                labelText += ", Find trail clue";
+              } else if (cell === "S") {
+                tileBtn.classList.add("is-start");
+                tileBtn.textContent = "🚩";
+                const sub = document.createElement("span");
+                sub.className = "tile-sub";
+                sub.textContent = "Start";
+                tileBtn.appendChild(sub);
+                labelText += ", Start point";
+              } else {
+                tileBtn.classList.add("is-path");
+                if (state.visitedKeys.has(key)) tileBtn.classList.add("is-visited");
+                tileBtn.textContent = state.visitedKeys.has(key) ? "🐾" : "•";
+                labelText += ", Open trail path";
+              }
+
+              if (isAdjacent && cell !== "#") {
+                tileBtn.classList.add("is-adjacent");
+              }
+
+              if (state.blockedTileKey === key) {
+                tileBtn.classList.add("is-shake");
+              }
+
+              tileBtn.setAttribute("aria-label", labelText);
+              tileBtn.addEventListener("click", function () {
+                handleTileClick(r, c);
+              });
+
+              rowEl.appendChild(tileBtn);
+            }
+            els.mapGrid.appendChild(rowEl);
+          }
+
+          els.movesTag.textContent = "🐾 Moves: " + state.moves;
+          els.legendObstacle.textContent = level.obstacleIcon + " Blocked";
+          updateDirectionHints(level);
+        }
+
+        function handleTileClick(targetR, targetC) {
+          if (state.levelCleared) return;
+          const dr = targetR - state.playerRow;
+          const dc = targetC - state.playerCol;
+          if (Math.abs(dr) + Math.abs(dc) !== 1) {
+            if (targetR === state.playerRow && targetC === state.playerCol) return;
+            showFeedback(
+              false,
+              "One step at a time!",
+              "Pick a stepping-stone square right next to Pip, or use the direction buttons."
+            );
+            return;
+          }
+          attemptMove(dr, dc);
+        }
+
+        function attemptMove(dr, dc) {
+          if (state.levelCleared) return;
+          const level = LEVELS[state.levelIndex];
+          const nr = state.playerRow + dr;
+          const nc = state.playerCol + dc;
+          state.blockedTileKey = null;
+
+          if (nr < 0 || nr >= level.grid.length || nc < 0 || nc >= level.grid[0].length) {
+            showFeedback(
+              false,
+              "Trail boundary!",
+              "That leads outside the park—stay on the open stepping-stone path."
+            );
+            renderMap();
+            return;
+          }
+
+          const targetCell = level.grid[nr][nc];
+          if (targetCell === "#") {
+            state.blockedTileKey = cellKey(nr, nc);
+            showFeedback(
+              false,
+              "Blocked Path!",
+              "A " + level.obstacleName + " blocks that square. Choose an open path instead!"
+            );
+            renderMap();
+            return;
+          }
+
+          /* Valid move */
+          state.playerRow = nr;
+          state.playerCol = nc;
+          state.moves += 1;
+          state.visitedKeys.add(cellKey(nr, nc));
+
+          if (targetCell === "C" && !state.clueFoundThisLevel) {
+            state.clueFoundThisLevel = true;
+            addScore(CLUE_POINTS);
+            els.clueBanner.textContent = "🔍 " + level.clueText;
+            showFeedback(
+              true,
+              "Clue Found! +" + CLUE_POINTS + " pts",
+              level.clueText
+            );
+          } else if (targetCell === "I" && !state.itemCollectedThisLevel) {
+            state.itemCollectedThisLevel = true;
+            state.collectedItems.add(level.id);
+            addScore(ITEM_POINTS);
+            els.itemChip.classList.add("is-collected");
+            els.itemChip.textContent = level.item.icon + " Collected: " + level.item.name + " ✓";
+            renderTray();
+            showFeedback(
+              true,
+              "Item Collected! +" + ITEM_POINTS + " pts",
+              "Awesome! Pip picked up the " + level.item.name + ". Now guide him to Home (🏡)!"
+            );
+          } else if (targetCell === "H") {
+            if (!state.itemCollectedThisLevel) {
+              showFeedback(
+                false,
+                "Gate Closed!",
+                "Almost home! First collect the " + level.item.name + " (" + level.item.icon + ") along the trail."
+              );
+            } else {
+              state.levelCleared = true;
+              state.levelsClearedCount = Math.max(state.levelsClearedCount, state.levelIndex + 1);
+              addScore(HOME_POINTS);
+              renderMap();
+              showSuccessScreen(level);
+              return;
+            }
+          } else {
+            showFeedback(
+              true,
+              "Safe Step!",
+              state.itemCollectedThisLevel
+                ? "Good path! Follow the trail toward Home (🏡)."
+                : "Good path! Look for the " + level.item.name + " (" + level.item.icon + ") or a Clue (🔍)."
+            );
+          }
+
+          renderMap();
+        }
+
+        function showSuccessScreen(level) {
+          const isFinalLevel = state.levelIndex === LEVELS.length - 1;
+          els.adventureStage.hidden = true;
+          els.progressWrap.hidden = true;
+
+          els.levelCounter.textContent = isFinalLevel
+            ? "Adventure Complete!"
+            : "Level " + level.id + " Complete!";
+
+          els.resultBadge.textContent = isFinalLevel
+            ? "🏆 All 5 Trails Completed!"
+            : "🏡 Safe at Home · Level " + level.id;
+          els.resultTitle.textContent = isFinalLevel
+            ? "Pip Is Back Home Forever!"
+            : "Pip Reached Home in " + level.name + "!";
+          els.resultMessage.textContent = isFinalLevel
+            ? "Incredible adventure! You solved all 5 park trails, followed every clue, collected all 5 helpful items, and brought Pip safely home."
+            : "Awesome pathfinding! Pip collected the " +
+              level.item.name +
+              " and avoided every obstacle. Ready for the next trail?";
+
+          els.statScore.textContent = String(state.score);
+          els.statItems.textContent = state.collectedItems.size + " / " + LEVELS.length;
+          els.statLevel.textContent = state.levelsClearedCount + " / " + LEVELS.length;
+
+          els.nextLevelBtn.hidden = isFinalLevel;
+          els.resultScreen.hidden = false;
+          if (!isFinalLevel) {
+            els.nextLevelBtn.focus();
+          } else {
+            els.resultTitle.focus();
+          }
+        }
+
+        function loadLevel(idx, shouldMoveFocus) {
+          state.levelIndex = idx;
+          const level = LEVELS[idx];
+          const start = findCell(level.grid, "S");
+
+          state.playerRow = start.r;
+          state.playerCol = start.c;
+          state.moves = 0;
+          state.itemCollectedThisLevel = false;
+          state.clueFoundThisLevel = false;
+          state.levelCleared = false;
+          state.blockedTileKey = null;
+          state.visitedKeys = new Set([cellKey(start.r, start.c)]);
+
+          els.resultScreen.hidden = true;
+          els.adventureStage.hidden = false;
+          els.progressWrap.hidden = false;
+
+          els.levelCounter.textContent = "Level " + (idx + 1) + " of " + LEVELS.length;
+          els.levelBadge.textContent = "🗺️ Level " + level.id + " · " + level.name;
+          els.levelHeading.textContent = level.prompt;
+          els.itemChip.classList.remove("is-collected");
+          els.itemChip.textContent = level.item.icon + " Need: " + level.item.name;
+          els.clueBanner.textContent =
+            "🔍 Trail Tip: Step onto Clue (🔍) or follow open stepping stones around " +
+            level.obstacleName +
+            "s.";
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+
+          renderTray();
+          renderMap();
+          setProgress(idx);
+
+          if (shouldMoveFocus) {
+            els.levelHeading.focus();
+          }
+        }
+
+        function resetGame() {
+          state.score = 0;
+          state.levelsClearedCount = 0;
+          state.collectedItems.clear();
+          els.scoreValue.textContent = "0";
+          loadLevel(0, true);
+        }
+
+        ["north", "south", "west", "east"].forEach(function (dirKey) {
+          const btn = document.getElementById("dir" + DIRECTIONS[dirKey].label);
+          btn.addEventListener("click", function () {
+            const d = DIRECTIONS[dirKey];
+            attemptMove(d.dr, d.dc);
+          });
+        });
+
+        els.nextLevelBtn.addEventListener("click", function () {
+          if (state.levelIndex < LEVELS.length - 1) {
+            loadLevel(state.levelIndex + 1, true);
+          }
+        });
+
+        els.playAgainBtn.addEventListener("click", resetGame);
+
+        /* Accessible spatial arrow-key navigation scoped to #mapGrid only */
+        els.mapGrid.addEventListener("keydown", function (event) {
+          if (els.adventureStage.hidden || state.levelCleared) return;
+          if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+
+          const keyMap = {
+            ArrowUp: DIRECTIONS.north,
+            ArrowDown: DIRECTIONS.south,
+            ArrowLeft: DIRECTIONS.west,
+            ArrowRight: DIRECTIONS.east
+          };
+          const move = keyMap[event.key];
+          if (!move) return;
+
+          const level = LEVELS[state.levelIndex];
+          const nr = state.playerRow + move.dr;
+          const nc = state.playerCol + move.dc;
+          const inBounds =
+            nr >= 0 && nr < level.grid.length && nc >= 0 && nc < level.grid[0].length;
+          if (!inBounds) return;
+
+          event.preventDefault();
+          attemptMove(move.dr, move.dc);
+          const activeTile = els.mapGrid.querySelector(".tile-btn.is-player");
+          if (activeTile) activeTile.focus();
+        });
+
+        loadLevel(0, false);
+      })();
+    </script>
+  </body>
+</html>
