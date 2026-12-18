@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Play Daily Pet Care Challenge on PetSathi. Complete all 8 daily pet care routine tasks to keep your companion happy and healthy.">
+  <title>Daily Pet Care Challenge | PetSathi Games</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-top: #cbf0a3;
+      --bg-mid: #b2e685;
+      --bg-low: #84d64c;
+      --forest: #175425;
+      --green-btn: #256f2c;
+      --green-btn-dark: #195520;
+      --green-border: #2c8a37;
+      --cream: #fdfbe6;
+      --cream-warm: #f9f3cf;
+      --cream-track: #e6dfb8;
+      --gold: #fbbf24;
+      --gold-light: #fde047;
+      --done-bg: #dff6da;
+      --done-border: #1e7c33;
+      --card-shadow: 0 12px 28px rgba(20, 72, 26, 0.14);
+      --pill-shadow: 0 6px 16px rgba(20, 72, 26, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--forest);
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 224, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(255, 255, 232, 0.42) 0%, transparent 38%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 58%, var(--bg-low) 100%);
+    }
+
+    /* Decorative Meadow Backdrop (Hills, Foliage & Paw Stamps) */
+    .meadow-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .meadow-hills {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 36vh;
+      min-height: 220px;
+    }
+
+    .paw-bg {
+      position: absolute;
+      color: rgba(29, 107, 42, 0.15);
+      user-select: none;
+    }
+
+    .paw-bg-1 { top: 16%; left: 7%; font-size: 3.1rem; transform: rotate(-18deg); }
+    .paw-bg-2 { top: 14%; left: 15%; font-size: 1.9rem; transform: rotate(12deg); opacity: 0.7; }
+    .paw-bg-3 { top: 17%; right: 8%; font-size: 3rem; transform: rotate(16deg); }
+    .paw-bg-4 { bottom: 26%; left: 4%; font-size: 2.8rem; transform: rotate(-10deg); }
+    .paw-bg-5 { bottom: 16%; left: 53%; font-size: 2.7rem; transform: rotate(14deg); }
+    .paw-bg-6 { bottom: 18%; right: 17%; font-size: 2.4rem; transform: rotate(-14deg); }
+
+    .foliage {
+      position: absolute;
+      bottom: -8px;
+      width: clamp(120px, 14vw, 220px);
+      height: auto;
+      opacity: 0.9;
+    }
+
+    .foliage-left {
+      left: -12px;
+    }
+
+    .foliage-right {
+      right: -12px;
+      transform: scaleX(-1);
+    }
+
+    /* Main Stage Container */
+    .game-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 20px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px 10px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2b8333 0%, var(--green-btn-dark) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--pill-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-back .btn-icon-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--green-btn-dark);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .btn-back:hover,
+    .btn-back:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      outline: none;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid #ffffff;
+      box-shadow: var(--pill-shadow);
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .score-pill i {
+      color: #f59e0b;
+      font-size: 1.15rem;
+      filter: drop-shadow(0 1px 1px rgba(180, 83, 9, 0.25));
+    }
+
+    .btn-restart-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(253, 251, 230, 0.95);
+      border: 2px solid var(--green-border);
+      color: var(--forest);
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(20, 72, 26, 0.12);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-restart-top:hover,
+    .btn-restart-top:focus-visible {
+      background: #ffffff;
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* Title & Curved Banner Header */
+    .hero-header {
+      text-align: center;
+      margin-top: -4px;
+    }
+
+    .title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .burst-svg {
+      width: 34px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .burst-svg.right {
+      transform: scaleX(-1);
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(2rem, 4.3vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.4px;
+      color: var(--forest);
+      paint-order: stroke fill;
+      -webkit-text-stroke: 8px #ffffff;
+      text-shadow: 0 4px 10px rgba(20, 72, 26, 0.18);
+    }
+
+    .subtitle-ribbon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 10px auto 0;
+      padding: 9px 26px;
+      background: var(--cream);
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(20, 72, 26, 0.12);
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(0.95rem, 1.8vw, 1.18rem);
+      font-weight: 500;
+      color: var(--forest);
+    }
+
+    .subtitle-ribbon i {
+      color: var(--green-btn);
+      font-size: 1rem;
+    }
+
+    /* Status & Live Feedback Strip */
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .routine-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2b8333 0%, var(--green-btn-dark) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      box-shadow: var(--pill-shadow);
+    }
+
+    .feedback-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid #e6a825;
+      color: var(--forest);
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 14px rgba(20, 72, 26, 0.11);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feedback-pill.is-updated {
+      border-color: var(--done-border);
+      background: #e9fbe5;
+      animation: popFeedback 0.35s ease;
+    }
+
+    .feedback-pill i {
+      color: #1f7a32;
+      font-size: 1rem;
+    }
+
+    @keyframes popFeedback {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    /* Main 2-Column Interactive Board */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 0.92fr) minmax(0, 1.32fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left Card: Pet Character & Companion Scene */
+    .pet-stage-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pet-corner-burst {
+      position: absolute;
+      top: -12px;
+      left: -20px;
+      width: 34px;
+      height: 36px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .pet-card {
+      flex: 1;
+      background: linear-gradient(180deg, #effce3 0%, #c6ed9f 100%);
+      border: 5px solid #ffffff;
+      border-radius: 26px;
+      box-shadow: var(--card-shadow);
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pet-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .pet-name-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--forest);
+      font-family: "Fredoka", sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      box-shadow: 0 3px 10px rgba(23, 84, 37, 0.1);
+    }
+
+    .pet-mood-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1.5px solid var(--green-border);
+      color: var(--forest);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .pet-svg-stage {
+      width: 100%;
+      max-width: 310px;
+      margin: 6px auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pet-svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 10px 16px rgba(23, 84, 37, 0.14));
+    }
+
+    .pet-character-group {
+      transform-origin: center bottom;
+      transition: transform 0.35s ease;
+    }
+
+    .pet-svg-stage.is-happy .pet-character-group {
+      animation: puppyBounce 0.6s ease;
+    }
+
+    @keyframes puppyBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-9px) scale(1.03); }
+    }
+
+    .pet-tail {
+      transform-origin: 205px 180px;
+      animation: wagTail 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes wagTail {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(12deg); }
+    }
+
+    .pet-speech {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid rgba(44, 138, 55, 0.32);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.45;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(23, 84, 37, 0.08);
+    }
+
+    /* Care prop badges inside pet stage */
+    .pet-prop {
+      opacity: 0;
+      transform: scale(0.7);
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .pet-prop.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Right Side: 8 Daily Care Task Cards (2x4 Grid matching ref_457 card aesthetic) */
+    .checklist-panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-content: center;
+    }
+
+    .task-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 82px;
+      padding: 13px 16px;
+      border-radius: 20px;
+      background: var(--cream);
+      border: 3px solid var(--green-border);
+      box-shadow: 0 8px 18px rgba(20, 72, 26, 0.1);
+      color: var(--forest);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .task-card:hover:not(:disabled),
+    .task-card:focus-visible:not(:disabled) {
+      transform: translateY(-3px);
+      background: #ffffff;
+      box-shadow: 0 12px 24px rgba(20, 72, 26, 0.18);
+      outline: none;
+    }
+
+    .task-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #e7f6dc;
+      border: 2px solid rgba(44, 138, 55, 0.25);
+      color: var(--green-btn);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .task-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-title {
+      display: block;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.04rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 3px;
+    }
+
+    .task-hint {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #46734d;
+      line-height: 1.3;
+    }
+
+    .task-check-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid var(--green-border);
+      background: #ffffff;
+      color: transparent;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Completed Task State */
+    .task-card.is-done {
+      background: var(--done-bg);
+      border-color: var(--done-border);
+      box-shadow: 0 4px 12px rgba(20, 72, 26, 0.09);
+      cursor: default;
+    }
+
+    .task-card.is-done .task-icon-box {
+      background: var(--green-btn);
+      border-color: var(--green-btn);
+      color: #ffffff;
+    }
+
+    .task-card.is-done .task-title {
+      color: #164921;
+    }
+
+    .task-card.is-done .task-hint {
+      color: #266b34;
+    }
+
+    .task-card.is-done .task-check-circle {
+      background: var(--green-btn);
+      border-color: var(--green-btn);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    /* Completion Screen Card (Replaces Grid Smoothly When 8/8 Complete) */
+    .completion-card {
+      background: var(--cream);
+      border: 5px solid #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 18px 38px rgba(20, 72, 26, 0.2);
+      padding: 34px 28px;
+      text-align: center;
+      max-width: 760px;
+      width: 100%;
+      margin: 6px auto;
+      animation: popFeedback 0.4s ease;
+    }
+
+    .challenge-grid[hidden],
+    .completion-card[hidden] {
+      display: none;
+    }
+
+    .completion-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #3fb94d 0%, var(--green-btn-dark) 100%);
+      border: 4px solid #ffffff;
+      color: #fde047;
+      font-size: 2.1rem;
+      box-shadow: 0 10px 22px rgba(23, 84, 37, 0.22);
+      margin-bottom: 14px;
+    }
+
+    .completion-card h2 {
+      margin: 0 0 10px;
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      color: var(--forest);
+    }
+
+    .completion-card p {
+      max-width: 560px;
+      margin: 0 auto 20px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #2f6539;
+      line-height: 1.6;
+    }
+
+    .completion-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .summary-chip {
+      background: #e9fbe5;
+      border: 2px solid #8fd18b;
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .summary-chip i {
+      color: var(--green-btn);
+    }
+
+    .completion-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-game {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2f9439 0%, var(--green-btn-dark) 100%);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--pill-shadow);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary-game:hover,
+    .btn-primary-game:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      outline: none;
+    }
+
+    .btn-secondary-game {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 3px solid var(--green-border);
+      color: var(--forest);
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(20, 72, 26, 0.1);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-secondary-game:hover,
+    .btn-secondary-game:focus-visible {
+      transform: translateY(-2px);
+      background: #eefbe8;
+      outline: none;
+    }
+
+    /* Bottom Progress Bar (Matches Issue #457 Reference Design) */
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 960px;
+      margin: 4px auto 0;
+    }
+
+    .progress-track-shell {
+      position: relative;
+      flex: 1;
+      height: 30px;
+      background: var(--cream-track);
+      border: 4px solid #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(20, 72, 26, 0.14);
+      padding-left: 24px;
+      overflow: visible;
+      display: flex;
+      align-items: center;
+    }
+
+    .progress-paw-orb {
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(20, 72, 26, 0.18);
+      display: grid;
+      place-items: center;
+      color: var(--green-btn);
+      font-size: 1.25rem;
+      z-index: 2;
+    }
+
+    .progress-fill-track {
+      width: 100%;
+      height: 100%;
+      border-radius: 0 999px 999px 0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #54ce4b 0%, #2b9436 100%);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-percent-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2px solid #ffffff;
+      box-shadow: 0 5px 12px rgba(20, 72, 26, 0.12);
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--forest);
+      white-space: nowrap;
+    }
+
+    /* Responsive Rules */
+    @media (max-width: 980px) {
+      .game-shell {
+        min-height: auto;
+        padding: 18px 18px 26px;
+      }
+
+      .challenge-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .pet-stage-wrap {
+        max-width: 480px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .pet-svg-stage {
+        max-width: 240px;
+      }
+
+      .completion-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .top-bar {
+        justify-content: center;
+      }
+
+      .top-actions-right {
+        justify-content: center;
+      }
+
+      .game-title {
+        -webkit-text-stroke: 5px #ffffff;
+      }
+
+      .burst-svg {
+        display: none;
+      }
+
+      .subtitle-ribbon {
+        padding: 8px 16px;
+        gap: 8px;
+        border-radius: 18px;
+      }
+
+      .checklist-panel {
+        grid-template-columns: 1fr;
+        gap: 11px;
+      }
+
+      .task-card {
+        min-height: 72px;
+        padding: 12px 14px;
+      }
+
+      .completion-card {
+        padding: 26px 18px;
+      }
+
+      .completion-summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-bar-wrap {
+        gap: 10px;
+      }
+
+      .progress-paw-orb {
+        width: 42px;
+        height: 42px;
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Meadow Hills, Paw Prints & Leafy Decorations -->
+  <div class="meadow-backdrop" aria-hidden="true">
+    <svg class="meadow-hills" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,160 C240,60 440,220 720,145 C1000,70 1220,210 1440,120 L1440,320 L0,320 Z" fill="#92dd5d" opacity="0.55"></path>
+      <path d="M0,210 C310,120 600,260 910,175 C1150,110 1320,185 1440,150 L1440,320 L0,320 Z" fill="#78ce43" opacity="0.72"></path>
+    </svg>
+
+    <i class="fa-solid fa-paw paw-bg paw-bg-1"></i>
+    <i class="fa-solid fa-paw paw-bg paw-bg-2"></i>
+    <i class="fa-solid fa-paw paw-bg paw-bg-3"></i>
+    <i class="fa-solid fa-paw paw-bg paw-bg-4"></i>
+    <i class="fa-solid fa-paw paw-bg paw-bg-5"></i>
+    <i class="fa-solid fa-paw paw-bg paw-bg-6"></i>
+
+    <svg class="foliage foliage-left" viewBox="0 0 220 260" fill="none">
+      <path d="M18 258 C24 190 52 140 94 102 C64 148 56 196 62 258 Z" fill="#3a9d41" opacity="0.85"></path>
+      <path d="M0 258 C18 208 48 184 88 176 C56 202 36 226 30 258 Z" fill="#2c8234" opacity="0.9"></path>
+      <path d="M44 258 C66 204 104 176 150 172 C108 198 86 224 78 258 Z" fill="#46ae4a" opacity="0.8"></path>
+    </svg>
+    <svg class="foliage foliage-right" viewBox="0 0 220 260" fill="none">
+      <path d="M18 258 C24 190 52 140 94 102 C64 148 56 196 62 258 Z" fill="#3a9d41" opacity="0.85"></path>
+      <path d="M0 258 C18 208 48 184 88 176 C56 202 36 226 30 258 Z" fill="#2c8234" opacity="0.9"></path>
+      <path d="M44 258 C66 204 104 176 150 172 C108 198 86 224 78 258 Z" fill="#46ae4a" opacity="0.8"></path>
+    </svg>
+  </div>
+
+  <main class="game-shell">
+    <!-- Top Bar: Back Button + Completed Counter & Restart -->
+    <header class="top-bar">
+      <a href="pet-care-games.html" class="btn-back">
+        <span class="btn-icon-circle"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>
+        <span>Back to Pet Care Games</span>
+      </a>
+
+      <div class="top-actions-right">
+        <button type="button" class="btn-restart-top" id="restartTopBtn">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          <span>Restart Challenge</span>
+        </button>
+        <div class="score-pill" aria-live="polite">
+          <i class="fa-solid fa-star" aria-hidden="true"></i>
+          <span id="topTaskCounter">Completed: 0 / 8</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Game Heading & Curved Ribbon Subtitle -->
+    <section class="hero-header" aria-label="Game Title">
+      <div class="title-row">
+        <svg class="burst-svg left" viewBox="0 0 40 42" fill="none" aria-hidden="true">
+          <path d="M34 10 L10 5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M34 21 L4 21" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M34 32 L12 37" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"></path>
+        </svg>
+        <h1 class="game-title">Daily Pet Care Challenge!</h1>
+        <svg class="burst-svg right" viewBox="0 0 40 42" fill="none" aria-hidden="true">
+          <path d="M34 10 L10 5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M34 21 L4 21" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M34 32 L12 37" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="subtitle-ribbon">
+        <i class="fa-solid fa-paw" aria-hidden="true"></i>
+        <span>Complete every daily care routine step to keep Buddy happy &amp; thriving!</span>
+        <i class="fa-solid fa-paw" aria-hidden="true"></i>
+      </div>
+    </section>
+
+    <!-- Counter Pill & Live Task Feedback -->
+    <div class="status-strip">
+      <div class="routine-counter-pill" id="routineCounterPill">
+        <i class="fa-solid fa-clipboard-check" aria-hidden="true"></i>
+        <span id="routineCounterText">Task 0 of 8 Completed</span>
+      </div>
+      <div class="feedback-pill" id="feedbackBanner" role="status" aria-live="polite">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        <span id="feedbackText">Select any care task to begin Buddy's daily routine!</span>
+      </div>
+    </div>
+
+    <!-- Active Challenge View: Pet Character + 8-Task Checklist -->
+    <section class="challenge-grid" id="challengeBoard" aria-label="Daily Pet Care Workspace">
+      <!-- Left Card: Reactive Pet Character -->
+      <div class="pet-stage-wrap">
+        <svg class="pet-corner-burst" viewBox="0 0 40 42" fill="none" aria-hidden="true">
+          <path d="M34 10 L10 5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M34 21 L4 21" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"></path>
+          <path d="M34 32 L12 37" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"></path>
+        </svg>
+
+        <article class="pet-card" aria-label="Pet Character Buddy">
+          <div class="pet-card-top">
+            <span class="pet-name-tag"><i class="fa-solid fa-dog" aria-hidden="true"></i> Buddy the Pup</span>
+            <span class="pet-mood-tag" id="petMoodBadge">
+              <i class="fa-solid fa-sun" aria-hidden="true"></i> Waiting for Care
+            </span>
+          </div>
+
+          <div class="pet-svg-stage" id="petStage">
+            <svg viewBox="0 0 320 265" role="img" aria-label="Illustrated friendly golden puppy waiting on a sunny meadow">
+              <!-- Ground Meadow Shadow & Cozy Mat -->
+              <ellipse cx="160" cy="226" rx="118" ry="22" fill="#8ad45b" opacity="0.55"></ellipse>
+              <g class="pet-prop" id="prop-rest">
+                <ellipse cx="160" cy="224" rx="88" ry="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"></ellipse>
+                <ellipse cx="160" cy="222" rx="70" ry="11" fill="#fde68a"></ellipse>
+              </g>
+
+              <!-- Clean Living Area Sparkles -->
+              <g class="pet-prop" id="prop-clean">
+                <path d="M46 66 L50 54 L54 66 L66 70 L54 74 L50 86 L46 74 L34 70 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"></path>
+                <path d="M266 56 L269 47 L272 56 L281 59 L272 62 L269 71 L266 62 L257 59 Z" fill="#fef08a" stroke="#eab308" stroke-width="1.5"></path>
+              </g>
+
+              <!-- Puppy Character -->
+              <g class="pet-character-group">
+                <!-- Wagging Tail -->
+                <path class="pet-tail" d="M204 185 C228 175 240 152 232 138" fill="none" stroke="#d98a3c" stroke-width="16" stroke-linecap="round"></path>
+
+                <!-- Body -->
+                <ellipse cx="160" cy="182" rx="54" ry="44" fill="#f3b05a" stroke="#9e5a1d" stroke-width="3"></ellipse>
+                <ellipse cx="154" cy="186" rx="28" ry="28" fill="#fde3b6"></ellipse>
+
+                <!-- Green Collar & Gold Tag -->
+                <path d="M122 146 Q160 162 198 146" fill="none" stroke="#256f2c" stroke-width="9" stroke-linecap="round"></path>
+                <circle cx="160" cy="158" r="7" fill="#fbbf24" stroke="#9e5a1d" stroke-width="2"></circle>
+
+                <!-- Floppy Ears -->
+                <ellipse cx="105" cy="94" rx="18" ry="34" transform="rotate(14 105 94)" fill="#c9792b" stroke="#9e5a1d" stroke-width="3"></ellipse>
+                <ellipse cx="215" cy="94" rx="18" ry="34" transform="rotate(-14 215 94)" fill="#c9792b" stroke="#9e5a1d" stroke-width="3"></ellipse>
+
+                <!-- Head -->
+                <circle cx="160" cy="98" r="50" fill="#f7bc6c" stroke="#9e5a1d" stroke-width="3"></circle>
+
+                <!-- Snout & Cheeks -->
+                <ellipse cx="160" cy="116" rx="24" ry="18" fill="#fff3dc"></ellipse>
+                <circle cx="127" cy="108" r="7" fill="#f9a8a8" opacity="0.55"></circle>
+                <circle cx="193" cy="108" r="7" fill="#f9a8a8" opacity="0.55"></circle>
+
+                <!-- Expressive Eyes -->
+                <circle cx="138" cy="90" r="7.5" fill="#2c1e12"></circle>
+                <circle cx="135.5" cy="87.5" r="2.5" fill="#ffffff"></circle>
+                <circle cx="182" cy="90" r="7.5" fill="#2c1e12"></circle>
+                <circle cx="179.5" cy="87.5" r="2.5" fill="#ffffff"></circle>
+
+                <!-- Nose & Smile -->
+                <ellipse cx="160" cy="106" rx="9" ry="6.5" fill="#3a2314"></ellipse>
+                <path d="M148 117 Q160 129 172 117" fill="none" stroke="#3a2314" stroke-width="3" stroke-linecap="round"></path>
+
+                <!-- Paws -->
+                <ellipse cx="134" cy="218" rx="15" ry="10" fill="#fde3b6" stroke="#9e5a1d" stroke-width="2.5"></ellipse>
+                <ellipse cx="186" cy="218" rx="15" ry="10" fill="#fde3b6" stroke="#9e5a1d" stroke-width="2.5"></ellipse>
+              </g>
+
+              <!-- Water Bowl (Task 1) -->
+              <g class="pet-prop" id="prop-water">
+                <path d="M36 218 L44 236 L88 236 L96 218 Z" fill="#256f2c" stroke="#ffffff" stroke-width="2"></path>
+                <ellipse cx="66" cy="218" rx="30" ry="7" fill="#60a5fa"></ellipse>
+                <path d="M55 218 Q66 214 77 218" fill="none" stroke="#dbeafe" stroke-width="2" stroke-linecap="round"></path>
+              </g>
+
+              <!-- Food Bowl (Task 2) -->
+              <g class="pet-prop" id="prop-food">
+                <path d="M224 218 L232 236 L276 236 L284 218 Z" fill="#d97706" stroke="#ffffff" stroke-width="2"></path>
+                <ellipse cx="254" cy="218" rx="28" ry="8" fill="#92400e"></ellipse>
+                <circle cx="244" cy="215" r="4.5" fill="#b45309"></circle>
+                <circle cx="255" cy="213" r="5" fill="#78350f"></circle>
+                <circle cx="265" cy="216" r="4.5" fill="#b45309"></circle>
+              </g>
+
+              <!-- Coat Shine Brush Glow (Task 3) -->
+              <g class="pet-prop" id="prop-brush">
+                <circle cx="204" cy="64" r="14" fill="#fef9c3" stroke="#eab308" stroke-width="2.5"></circle>
+                <path d="M198 64 L202 68 L211 59" fill="none" stroke="#256f2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              </g>
+
+              <!-- Play Toy Ball (Task 6) -->
+              <g class="pet-prop" id="prop-play">
+                <circle cx="96" cy="212" r="14" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"></circle>
+                <path d="M85 207 Q96 214 107 207" fill="none" stroke="#fef08a" stroke-width="3"></path>
+              </g>
+
+              <!-- Walk Sunburst / Footprints (Task 5) -->
+              <g class="pet-prop" id="prop-walk">
+                <circle cx="52" cy="136" r="16" fill="#dcfce7" stroke="#2c8a37" stroke-width="2.5"></circle>
+                <path d="M46 138 L52 130 L58 138" fill="none" stroke="#175425" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+              </g>
+
+              <!-- Health Check Heart Badge (Task 7) -->
+              <g class="pet-prop" id="prop-health">
+                <circle cx="268" cy="136" r="16" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5"></circle>
+                <path d="M268 144 C261 139 258 135 258 131 C258 128 261 126 264 126 C266 126 267.5 127 268 128.5 C268.5 127 270 126 272 126 C275 126 278 128 278 131 C278 135 275 139 268 144 Z" fill="#ef4444"></path>
+              </g>
+            </svg>
+          </div>
+
+          <div class="pet-speech" id="petSpeech">
+            "Woof! Ready for a fresh start today—let's check off my 8 daily care tasks together!"
+          </div>
+        </article>
+      </div>
+
+      <!-- Right Panel: 8 Daily Care Checklist Cards -->
+      <div class="checklist-panel" id="taskList" role="group" aria-label="Daily Pet Care Checklist"></div>
+    </section>
+
+    <!-- Final Success Message Screen (Shown When All 8 Tasks Are Completed) -->
+    <section class="completion-card" id="completionCard" hidden aria-live="polite">
+      <div class="completion-badge">
+        <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+      </div>
+      <h2>Awesome Job! Routine Complete!</h2>
+      <p>
+        You completed all 8 daily pet care tasks! Buddy is hydrated, fed, clean, exercised, checked, and resting comfortably thanks to your thoughtful care.
+      </p>
+      <div class="completion-summary-grid" aria-label="Completed routine summary">
+        <div class="summary-chip"><i class="fa-solid fa-droplet" aria-hidden="true"></i> Fresh Water</div>
+        <div class="summary-chip"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Healthy Food</div>
+        <div class="summary-chip"><i class="fa-solid fa-brush" aria-hidden="true"></i> Coat Brushed</div>
+        <div class="summary-chip"><i class="fa-solid fa-broom" aria-hidden="true"></i> Space Cleaned</div>
+        <div class="summary-chip"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Daily Walk</div>
+        <div class="summary-chip"><i class="fa-solid fa-baseball" aria-hidden="true"></i> Playtime Fun</div>
+        <div class="summary-chip"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> Health Check</div>
+        <div class="summary-chip"><i class="fa-solid fa-bed" aria-hidden="true"></i> Cozy Rest</div>
+      </div>
+      <div class="completion-actions">
+        <button type="button" class="btn-primary-game" id="restartFinalBtn">
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+          <span>Restart Challenge</span>
+        </button>
+        <a href="pet-care-games.html" class="btn-secondary-game">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Pet Care Games</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bottom Progress Bar with Paw Badge -->
+    <div class="progress-bar-wrap" aria-label="Daily Care Progress">
+      <div class="progress-track-shell" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="progressRole">
+        <div class="progress-paw-orb" aria-hidden="true">
+          <i class="fa-solid fa-paw"></i>
+        </div>
+        <div class="progress-fill-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <span class="progress-percent-pill" id="progressPercent">0%</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DAILY_TASKS = [
+        {
+          id: "water",
+          title: "Give fresh water",
+          hint: "Refill bowl with clean water",
+          icon: "fa-droplet",
+          propId: "prop-water",
+          feedback: "Fresh water poured! Buddy is happily hydrated.",
+          petQuote: "\"Slurp, slurp! Cold fresh water feels amazing!\""
+        },
+        {
+          id: "food",
+          title: "Provide food",
+          hint: "Serve a balanced daily meal",
+          icon: "fa-bowl-food",
+          propId: "prop-food",
+          feedback: "Nutritious meal served! Energy levels are up.",
+          petQuote: "\"Yum! That wholesome meal hit the spot!\""
+        },
+        {
+          id: "brush",
+          title: "Brush the pet",
+          hint: "Groom fur gently for shine",
+          icon: "fa-brush",
+          propId: "prop-brush",
+          feedback: "Coat brushed smooth! Buddy's fur is soft and shiny.",
+          petQuote: "\"Ooh, brushing feels so soothing—look at that shine!\""
+        },
+        {
+          id: "clean",
+          title: "Clean the pet's living area",
+          hint: "Tidy bedding and floor space",
+          icon: "fa-broom",
+          propId: "prop-clean",
+          feedback: "Living space sparkling clean! Fresh and cozy habitat.",
+          petQuote: "\"Everything is spotless and smells so fresh!\""
+        },
+        {
+          id: "walk",
+          title: "Take the pet for a walk",
+          hint: "Enjoy safe outdoor exercise",
+          icon: "fa-person-walking",
+          propId: "prop-walk",
+          feedback: "Great outdoor walk finished! Tail wagging happily.",
+          petQuote: "\"What a fun walk in the sunshine—so many sniffs!\""
+        },
+        {
+          id: "play",
+          title: "Spend time playing",
+          hint: "Bond with toys and fetch",
+          icon: "fa-baseball",
+          propId: "prop-play",
+          feedback: "Playtime complete! Buddy loves spending time with you.",
+          petQuote: "\"Best game of fetch ever! Let's keep smiling!\""
+        },
+        {
+          id: "check",
+          title: "Check the pet's general condition",
+          hint: "Inspect eyes, ears & paws",
+          icon: "fa-stethoscope",
+          propId: "prop-health",
+          feedback: "Wellness check passed! Bright eyes, clean paws, healthy pup.",
+          petQuote: "\"All clear from nose to tail—healthy and strong!\""
+        },
+        {
+          id: "rest",
+          title: "Give the pet a comfortable resting place",
+          hint: "Settle Buddy on a cozy cushion",
+          icon: "fa-bed",
+          propId: "prop-rest",
+          feedback: "Cozy resting spot ready! Buddy is relaxed and peaceful.",
+          petQuote: "\"Mmm, this soft bed is pure heaven after a busy day!\""
+        }
+      ];
+
+      const completedTasks = new Set();
+      let completionTimer = null;
+
+      const taskListEl = document.getElementById("taskList");
+      const challengeBoardEl = document.getElementById("challengeBoard");
+      const completionCardEl = document.getElementById("completionCard");
+      const topCounterEl = document.getElementById("topTaskCounter");
+      const routineCounterEl = document.getElementById("routineCounterText");
+      const feedbackBannerEl = document.getElementById("feedbackBanner");
+      const feedbackTextEl = document.getElementById("feedbackText");
+      const progressFillEl = document.getElementById("progressFill");
+      const progressRoleEl = document.getElementById("progressRole");
+      const progressPercentEl = document.getElementById("progressPercent");
+      const petStageEl = document.getElementById("petStage");
+      const petMoodBadgeEl = document.getElementById("petMoodBadge");
+      const petSpeechEl = document.getElementById("petSpeech");
+      const restartTopBtn = document.getElementById("restartTopBtn");
+      const restartFinalBtn = document.getElementById("restartFinalBtn");
+
+      function updateMoodLabel(count) {
+        if (count === 0) {
+          petMoodBadgeEl.innerHTML = '<i class="fa-solid fa-sun" aria-hidden="true"></i> Waiting for Care';
+        } else if (count < 4) {
+          petMoodBadgeEl.innerHTML = '<i class="fa-solid fa-face-smile" aria-hidden="true"></i> Warming Up';
+        } else if (count < DAILY_TASKS.length) {
+          petMoodBadgeEl.innerHTML = '<i class="fa-solid fa-heart" aria-hidden="true"></i> Happy &amp; Active';
+        } else {
+          petMoodBadgeEl.innerHTML = '<i class="fa-solid fa-crown" aria-hidden="true"></i> 100% Thriving!';
+        }
+      }
+
+      function updateProgressUI() {
+        const total = DAILY_TASKS.length;
+        const count = completedTasks.size;
+        const percent = Math.round((count / total) * 100);
+
+        topCounterEl.textContent = `Completed: ${count} / ${total}`;
+        routineCounterEl.textContent = `Task ${count} of ${total} Completed`;
+        progressFillEl.style.width = `${percent}%`;
+        progressRoleEl.setAttribute("aria-valuenow", String(count));
+        progressPercentEl.textContent = `${percent}%`;
+        updateMoodLabel(count);
+      }
+
+      function showPetReaction(task) {
+        const propEl = document.getElementById(task.propId);
+        if (propEl) {
+          propEl.classList.add("is-visible");
+        }
+
+        petStageEl.classList.remove("is-happy");
+        void petStageEl.offsetWidth;
+        petStageEl.classList.add("is-happy");
+
+        petSpeechEl.textContent = task.petQuote;
+        feedbackTextEl.textContent = `${task.feedback} (${completedTasks.size}/${DAILY_TASKS.length})`;
+
+        feedbackBannerEl.classList.remove("is-updated");
+        void feedbackBannerEl.offsetWidth;
+        feedbackBannerEl.classList.add("is-updated");
+      }
+
+      function handleTaskClick(task, cardEl) {
+        // Each task can only be counted once per challenge run.
+        if (completedTasks.has(task.id)) return;
+
+        completedTasks.add(task.id);
+        cardEl.classList.add("is-done");
+        cardEl.disabled = true;
+        cardEl.setAttribute("aria-checked", "true");
+
+        updateProgressUI();
+        showPetReaction(task);
+
+        if (completedTasks.size === DAILY_TASKS.length) {
+          completionTimer = window.setTimeout(() => {
+            challengeBoardEl.hidden = true;
+            completionCardEl.hidden = false;
+            feedbackTextEl.textContent = "All 8 daily care tasks completed! Buddy is thrilled!";
+          }, 550);
+        }
+      }
+
+      function renderChecklist() {
+        taskListEl.innerHTML = "";
+        DAILY_TASKS.forEach((task) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "task-card";
+          btn.setAttribute("role", "checkbox");
+          btn.setAttribute("aria-checked", "false");
+          btn.dataset.taskId = task.id;
+
+          btn.innerHTML = `
+            <span class="task-icon-box"><i class="fa-solid ${task.icon}" aria-hidden="true"></i></span>
+            <span class="task-copy">
+              <span class="task-title">${task.title}</span>
+              <span class="task-hint">${task.hint}</span>
+            </span>
+            <span class="task-check-circle" aria-hidden="true">
+              <i class="fa-solid fa-check"></i>
+            </span>
+          `;
+
+          btn.addEventListener("click", () => handleTaskClick(task, btn));
+          taskListEl.appendChild(btn);
+        });
+      }
+
+      function restartChallenge() {
+        if (completionTimer) {
+          clearTimeout(completionTimer);
+          completionTimer = null;
+        }
+
+        completedTasks.clear();
+        challengeBoardEl.hidden = false;
+        completionCardEl.hidden = true;
+
+        document.querySelectorAll(".pet-prop").forEach((el) => el.classList.remove("is-visible"));
+        petStageEl.classList.remove("is-happy");
+        feedbackBannerEl.classList.remove("is-updated");
+
+        feedbackTextEl.textContent = "Select any care task to begin Buddy's daily routine!";
+        petSpeechEl.textContent = "\"Woof! Ready for a fresh start today—let's check off my 8 daily care tasks together!\"";
+
+        renderChecklist();
+        updateProgressUI();
+      }
+
+      restartTopBtn.addEventListener("click", restartChallenge);
+      restartFinalBtn.addEventListener("click", restartChallenge);
+
+      renderChecklist();
+      updateProgressUI();
+    })();
+  </script>
+</body>
+</html>
