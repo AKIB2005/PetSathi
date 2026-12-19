@@ -1,0 +1,2191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Complete the Pet Picture! | PetSathi</title>
+    <meta
+      name="description"
+      content="Visual jigsaw puzzle game with 12 incomplete pet pictures! Pick the matching missing piece from 4 visual options to complete every pet scene."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #d4f49f;
+        --sky-mid: #b2e873;
+        --sky-low: #8cd84f;
+        --meadow: #68c136;
+        --bush-fill: #327e22;
+        --forest: #1f5b24;
+        --green: #388d31;
+        --green-bright: #5bc043;
+        --green-deep: #266b21;
+        --green-soft: #e6f6da;
+        --cream: #fffbe9;
+        --cream-warm: #fff5d4;
+        --cream-shadow: #d7cba2;
+        --white: #ffffff;
+        --yellow: #ffd43b;
+        --red: #d93829;
+        --red-soft: #fdeceb;
+        --red-deep: #a5271d;
+        --ink: #1e4f20;
+        --ink-muted: #466d42;
+        --focus-ring: #16441f;
+        --card-shadow: 0 16px 30px rgba(32, 86, 22, 0.2);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 75% 55% at 50% 24%, rgba(235, 252, 189, 0.85) 0%, transparent 70%),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 38%,
+            var(--sky-low) 72%,
+            var(--meadow) 100%
+          );
+        position: relative;
+        overflow-x: clip;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny meadow illustrated backdrop matching Issue #457 UI reference */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        width: 185vmax;
+        height: 185vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.22) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 22deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud-float {
+        position: absolute;
+        top: 6%;
+        width: 190px;
+        height: 54px;
+        border-radius: 999px;
+        background: radial-gradient(ellipse at 45% 45%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.08));
+        filter: blur(4px);
+      }
+
+      .cloud-left { left: 2%; }
+      .cloud-right { right: 3%; top: 8%; width: 210px; }
+
+      .hill {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 44vh;
+        background: radial-gradient(
+          ellipse at 50% 12%,
+          rgba(162, 232, 82, 0.72),
+          rgba(116, 204, 58, 0.9)
+        );
+      }
+
+      .hill-front {
+        bottom: -31vh;
+        height: 42vh;
+        background: linear-gradient(180deg, #8fd93e 0%, #60b833 100%);
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        color: rgba(48, 128, 32, 0.24);
+      }
+
+      .paw-1 { top: 15%; left: 6%; width: 44px; height: 44px; transform: rotate(-16deg); }
+      .paw-2 { top: 18%; left: 15%; width: 26px; height: 26px; transform: rotate(14deg); }
+      .paw-3 { top: 17%; right: 6%; width: 42px; height: 42px; transform: rotate(18deg); }
+      .paw-4 { bottom: 26%; left: 3%; width: 32px; height: 32px; transform: rotate(-20deg); }
+      .paw-5 { bottom: 18%; right: 14%; width: 30px; height: 30px; transform: rotate(16deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 115px;
+        color: var(--bush-fill);
+        opacity: 0.72;
+      }
+
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 12px clamp(12px, 2.5vw, 24px) 14px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 20px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #4fa83c 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 18px rgba(32, 81, 24, 0.2);
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--green-deep);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 20px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.15);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.28));
+      }
+
+      .score-star.star-pop {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.6ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Title & Hero Counter */
+      .game-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: -22px auto 12px;
+        max-width: 820px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 56px;
+        height: 46px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -70px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -70px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 32px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 40px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 26px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.95rem, 4vw, 3.15rem);
+        font-weight: 800;
+        line-height: 1.04;
+        color: #2c7e27;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.24))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        margin: 6px auto 0;
+        padding: 5px 24px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(226, 214, 178, 0.85);
+        background: linear-gradient(180deg, #fffef6 0%, #fcf4d6 100%);
+        color: var(--forest);
+        font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 rgba(196, 185, 146, 0.45),
+          0 10px 18px rgba(32, 81, 24, 0.12);
+      }
+
+      .ribbon-paw {
+        width: 18px;
+        height: 18px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      .counter-row {
+        margin-top: 9px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .question-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(255, 255, 255, 0.85);
+        background: linear-gradient(180deg, #4da43b 0%, #2d7d24 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        box-shadow:
+          0 4px 0 #1f6019,
+          0 8px 14px rgba(32, 81, 24, 0.2);
+      }
+
+      /* Two-Column Stage matching Issue #457 UI reference */
+      .puzzle-stage {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(300px, 1.02fr) minmax(340px, 1fr);
+        align-items: center;
+        gap: clamp(16px, 2.6vw, 28px);
+      }
+
+      /* Left Column: Incomplete Pet Picture Card */
+      .picture-column {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .picture-sparks {
+        position: absolute;
+        top: 6px;
+        left: -44px;
+        width: 50px;
+        height: 44px;
+        pointer-events: none;
+        transform: rotate(-18deg);
+        z-index: 2;
+      }
+
+      .picture-sparks .spark {
+        right: 6px;
+      }
+
+      .picture-panel {
+        position: relative;
+        width: 100%;
+        padding: 8px;
+        border-radius: 30px;
+        background: var(--white);
+        box-shadow:
+          0 8px 0 rgba(53, 128, 38, 0.16),
+          var(--card-shadow);
+      }
+
+      .picture-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 23px;
+        overflow: hidden;
+        background: #eaf6dc;
+      }
+
+      .picture-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .pet-tag-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 2px solid rgba(226, 214, 178, 0.85);
+        background: rgba(255, 252, 239, 0.95);
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        box-shadow: 0 3px 8px rgba(31, 88, 22, 0.16);
+      }
+
+      .slot-glow-ring {
+        fill: none;
+        stroke: #24b634;
+        stroke-width: 6;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: piece-snap 0.4s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+      }
+
+      @keyframes piece-snap {
+        0% { transform: scale(0.95); opacity: 0.4; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      /* Right Column: Cream Card with Prompt + 2x2 Piece Options + Feedback */
+      .options-card {
+        padding: clamp(16px, 2vw, 22px);
+        border-radius: 28px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.95);
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 13px;
+      }
+
+      .card-top-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .category-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 14px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 1.5px solid #8ad072;
+        color: var(--forest);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .puzzle-prompt {
+        margin: 4px 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+        font-weight: 800;
+        line-height: 1.25;
+        color: var(--forest);
+      }
+
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .piece-option {
+        position: relative;
+        width: 100%;
+        padding: 10px 10px 11px;
+        border-radius: 20px;
+        border: 3px solid #48a436;
+        background: linear-gradient(180deg, #fffef8 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-body);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        box-shadow:
+          0 4px 0 #378a29,
+          0 8px 16px rgba(32, 81, 24, 0.14);
+        transition:
+          transform 0.14s ease,
+          background 0.14s ease,
+          border-color 0.14s ease,
+          box-shadow 0.14s ease;
+      }
+
+      .piece-option:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: var(--white);
+        box-shadow:
+          0 6px 0 #378a29,
+          0 12px 20px rgba(32, 81, 24, 0.2);
+      }
+
+      .piece-option:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #378a29;
+      }
+
+      .piece-option:disabled {
+        cursor: default;
+      }
+
+      .piece-option.is-correct {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 12px 20px rgba(47, 117, 41, 0.26);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop-correct 0.28s ease;
+        }
+      }
+
+      .piece-option.is-wrong {
+        background: linear-gradient(180deg, #eb6a58 0%, var(--red) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow:
+          0 4px 0 var(--red-deep),
+          0 10px 18px rgba(169, 54, 40, 0.24);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: shake-wrong 0.32s ease;
+        }
+      }
+
+      .piece-option.is-muted {
+        opacity: 0.62;
+      }
+
+      @keyframes pop-correct {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes shake-wrong {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+      }
+
+      .piece-header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .option-letter {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 1.5px solid #8bd070;
+        color: var(--green-deep);
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .piece-option.is-correct .option-letter {
+        background: var(--white);
+        color: var(--green-deep);
+        border-color: var(--white);
+      }
+
+      .piece-option.is-wrong .option-letter {
+        background: var(--white);
+        color: var(--red-deep);
+        border-color: var(--white);
+      }
+
+      .piece-label {
+        font-size: 0.88rem;
+        font-weight: 800;
+        line-height: 1.2;
+        text-align: left;
+      }
+
+      .piece-preview {
+        width: 100%;
+        height: 82px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.72);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+      }
+
+      .piece-preview svg {
+        width: 100%;
+        height: 100%;
+        max-width: 126px;
+        display: block;
+      }
+
+      /* Feedback & Next Puzzle Action Row */
+      .feedback-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .feedback-box {
+        padding: 10px 14px;
+        border-radius: 16px;
+        border: 2px solid var(--white);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.9rem;
+        font-weight: 800;
+        line-height: 1.4;
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.1);
+      }
+
+      .feedback-box.is-correct {
+        background: #eaf8e2;
+        border-color: #7cc966;
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-wrong {
+        background: var(--red-soft);
+        border-color: #eb8d80;
+        color: var(--red-deep);
+      }
+
+      .feedback-title {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        margin-bottom: 2px;
+      }
+
+      .next-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 18px rgba(32, 81, 24, 0.22);
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .next-btn {
+        width: 100%;
+      }
+
+      .next-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 20px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition: transform 0.14s ease, background 0.14s ease;
+      }
+
+      .secondary-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      /* Bottom Native <progress> Bar matching Issue #457 */
+      .progress-wrap {
+        width: 100%;
+        max-width: 820px;
+        margin: 14px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 26px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: paw-wiggle 0.4s ease;
+        }
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 26px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #e5dac0 0%, #ede3cb 100%);
+        box-shadow: 0 6px 14px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .puzzle-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg:
+          repeating-linear-gradient(
+            -55deg,
+            rgba(255, 255, 255, 0.22) 0 10px,
+            rgba(255, 255, 255, 0) 10px 20px
+          ),
+          linear-gradient(180deg, #83e348 0%, #5ec72f 100%);
+      }
+
+      .puzzle-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .puzzle-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      .puzzle-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 10px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 10px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h1[tabindex="-1"], h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 1024px) {
+        .title-block {
+          margin-top: 6px;
+        }
+        .sparks,
+        .picture-sparks {
+          display: none;
+        }
+      }
+
+      @media (max-width: 880px) {
+        .puzzle-stage {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.82rem;
+          padding: 5px 12px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .options-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .piece-preview {
+          height: 92px;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .back-btn,
+        .piece-option,
+        .next-btn,
+        .play-again-btn,
+        .secondary-btn {
+          min-block-size: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Complete the Pet Picture</a>
+
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute; overflow: hidden">
+      <symbol id="paw-icon" viewBox="0 0 64 64">
+        <g fill="currentColor">
+          <ellipse cx="32" cy="42" rx="14" ry="12" />
+          <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+          <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+          <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+          <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud-float cloud-left"></div>
+      <div class="cloud-float cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-2" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-3" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-4" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-5" aria-hidden="true"><use href="#paw-icon" /></svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="puzzle-brain-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Puzzle &amp; Brain Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg id="scoreStar" class="score-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd43b"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1 id="main-content" tabindex="-1">Complete the Pet Picture!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" aria-hidden="true"><use href="#paw-icon" /></svg>
+            <span>Look closely and pick the missing piece to complete each pet!</span>
+            <svg class="ribbon-paw" aria-hidden="true"><use href="#paw-icon" /></svg>
+          </div>
+
+          <div class="counter-row">
+            <div id="questionCounter" class="question-pill">Puzzle 1 of 12</div>
+          </div>
+        </div>
+
+        <section id="puzzleStage" class="puzzle-stage" aria-label="Pet picture puzzle">
+          <div class="picture-column">
+            <div class="picture-sparks" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <div class="picture-panel">
+              <div class="picture-frame">
+                <svg
+                  id="pictureSvg"
+                  class="picture-svg"
+                  viewBox="0 0 480 360"
+                  role="img"
+                  aria-label="Incomplete pet picture waiting for missing jigsaw piece"
+                  xmlns="http://www.w3.org/2000/svg"
+                ></svg>
+                <div id="petTagBadge" class="pet-tag-badge">Golden Puppy</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="options-card">
+            <div>
+              <div class="card-top-meta">
+                <span id="categoryBadge" class="category-pill">Dogs · Puzzle Picture</span>
+              </div>
+              <h2 class="puzzle-prompt">Which missing piece completes the picture?</h2>
+            </div>
+
+            <div id="optionsGrid" class="options-grid" role="group" aria-label="Missing piece choices"></div>
+
+            <div class="feedback-row">
+              <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite" hidden></div>
+              <button id="nextBtn" class="next-btn" type="button" hidden>
+                <span id="nextLabel">Next Puzzle</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M9 5l7 7-7 7"
+                    stroke="currentColor"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">Picture Puzzle Champion</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">All 12 Pictures Completed!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">0 / 120</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="correctStat" class="stat-value">0 / 12</span>
+              <span class="stat-label">Solved</span>
+            </div>
+            <div class="stat-card">
+              <span id="accuracyStat" class="stat-value">0%</span>
+              <span class="stat-label">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="secondary-btn" href="puzzle-brain-games.html">
+              Back to Puzzle &amp; Brain Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg aria-hidden="true"><use href="#paw-icon" /></svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="puzzleProgress"
+                class="puzzle-progress"
+                aria-label="Puzzle progress"
+                max="100"
+                value="8"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">8%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi puzzle game · Spot matching colors, patterns, and outlines to complete every pet!
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const POINTS_PER_PUZZLE = 10;
+        const LETTERS = ["A", "B", "C", "D"];
+
+        /* Exact interlocking jigsaw paths splitting 480x360 into 4 quadrants */
+        const QUADS = {
+          tl: {
+            path: "M0 0 H240 V74 C266 66 266 114 240 106 V180 H136 C144 206 96 206 104 180 H0 Z",
+            viewBox: "-10 -10 284 222",
+            cx: 120,
+            cy: 90
+          },
+          tr: {
+            path: "M240 0 H480 V180 H376 C384 206 336 206 344 180 H240 V106 C266 114 266 66 240 74 Z",
+            viewBox: "224 -10 266 222",
+            cx: 360,
+            cy: 90
+          },
+          bl: {
+            path: "M0 180 H104 C96 206 144 206 136 180 H240 V254 C266 246 266 294 240 286 V360 H0 Z",
+            viewBox: "-10 164 284 206",
+            cx: 120,
+            cy: 270
+          },
+          br: {
+            path: "M240 180 H344 C336 206 384 206 376 180 H480 V360 H240 V286 C266 294 266 246 240 254 Z",
+            viewBox: "224 164 266 206",
+            cx: 360,
+            cy: 270
+          }
+        };
+
+        const PUZZLES = [
+          {
+            id: "golden-puppy",
+            pet: "Golden Puppy",
+            category: "Dogs",
+            missingQuad: "tr",
+            prompt: "Which missing piece finishes the Golden Puppy's ear & sunny sky?",
+            fact: "Golden Retrievers have soft, water-repellent golden coats and gentle floppy ears.",
+            options: [
+              { label: "Golden Floppy Ear", kind: "correct", isCorrect: true },
+              { label: "Striped Cat Ear", kind: "cat-ear-sky", isCorrect: false },
+              { label: "Pointed Husky Ear", kind: "husky-night", isCorrect: false },
+              { label: "Tall Bunny Ear", kind: "bunny-ear-tr", isCorrect: false }
+            ]
+          },
+          {
+            id: "ginger-tabby",
+            pet: "Ginger Tabby Cat",
+            category: "Cats",
+            missingQuad: "tl",
+            prompt: "Which missing piece completes the Ginger Tabby's left ear & eye?",
+            fact: "Orange tabby cats always carry an 'M' tabby pattern shape on their forehead.",
+            options: [
+              { label: "Spotted Purple Ear", kind: "purple-ear-tl", isCorrect: false },
+              { label: "Ginger Tabby Ear", kind: "correct", isCorrect: true },
+              { label: "Brown Puppy Ear", kind: "dog-ear-mint", isCorrect: false },
+              { label: "Green Pond Frog", kind: "frog-tl", isCorrect: false }
+            ]
+          },
+          {
+            id: "garden-bunny",
+            pet: "Backyard Bunny",
+            category: "Rabbits",
+            missingQuad: "tl",
+            prompt: "Which missing piece completes the Bunny's tall ears above the carrot?",
+            fact: "Rabbits can swivel their long ears up to 270 degrees to listen for gentle sounds.",
+            options: [
+              { label: "Parrot Head Crest", kind: "parrot-tl", isCorrect: false },
+              { label: "Orange Fish Tail", kind: "fish-tl", isCorrect: false },
+              { label: "Tall White Bunny Ears", kind: "correct", isCorrect: true },
+              { label: "Floppy Yellow Ears", kind: "dog-ear-tl", isCorrect: false }
+            ]
+          },
+          {
+            id: "scarlet-macaw",
+            pet: "Scarlet Macaw Parrot",
+            category: "Birds",
+            missingQuad: "br",
+            prompt: "Which missing piece matches the Scarlet Macaw's rainbow wing & tail?",
+            fact: "Scarlet macaws display dazzling red, yellow, and cobalt-blue flight feathers.",
+            options: [
+              { label: "Curled Orange Cat Tail", kind: "cat-tail-br", isCorrect: false },
+              { label: "Green Turtle Shell", kind: "turtle-br", isCorrect: false },
+              { label: "Blue Fish Fin", kind: "blue-fin-br", isCorrect: false },
+              { label: "Rainbow Macaw Tail", kind: "correct", isCorrect: true }
+            ]
+          },
+          {
+            id: "sunny-goldfish",
+            pet: "Aquarium Goldfish",
+            category: "Fish",
+            missingQuad: "tr",
+            prompt: "Which missing piece completes the Goldfish's flowing tail fin?",
+            fact: "Goldfish have fan-shaped caudal fins that steer gracefully through aquarium water.",
+            options: [
+              { label: "Flowing Goldfish Tail", kind: "correct", isCorrect: true },
+              { label: "Green Bird Wing", kind: "bird-wing-tr", isCorrect: false },
+              { label: "Dark Shark Fin", kind: "shark-fin-tr", isCorrect: false },
+              { label: "Spotted Cat Tail", kind: "spotted-tail-tr", isCorrect: false }
+            ]
+          },
+          {
+            id: "pond-turtle",
+            pet: "Basking Pond Turtle",
+            category: "Reptiles",
+            missingQuad: "tl",
+            prompt: "Which missing piece restores the top of the Pond Turtle's patterned shell?",
+            fact: "A turtle's domed shell is made of sturdy scutes fused right to its backbone.",
+            options: [
+              { label: "Yellow Duck Head", kind: "duck-tl", isCorrect: false },
+              { label: "Patterned Turtle Shell", kind: "correct", isCorrect: true },
+              { label: "Pink Fluffy Puff", kind: "pink-wool-tl", isCorrect: false },
+              { label: "Red Striped Roof", kind: "roof-tl", isCorrect: false }
+            ]
+          },
+          {
+            id: "happy-corgi",
+            pet: "Happy Corgi",
+            category: "Dogs",
+            missingQuad: "bl",
+            prompt: "Which missing piece completes the Corgi's fluffy chest & red collar tag?",
+            fact: "Welsh Corgis have thick cream chest ruffs and big, cheerful upright ears.",
+            options: [
+              { label: "Coral Reef Floor", kind: "coral-bl", isCorrect: false },
+              { label: "Polka-Dot Cat Paws", kind: "polka-paws-bl", isCorrect: false },
+              { label: "Corgi Chest & Collar", kind: "correct", isCorrect: true },
+              { label: "Brown Hedgehog", kind: "hedgehog-bl", isCorrect: false }
+            ]
+          },
+          {
+            id: "playful-kitten",
+            pet: "Playful Gray Kitten",
+            category: "Cats",
+            missingQuad: "br",
+            prompt: "Which missing piece completes the Gray Kitten batting the pink yarn ball?",
+            fact: "Kittens practice pouncing and coordination by swatting rolled yarn and feather toys.",
+            options: [
+              { label: "Crunchy Orange Carrot", kind: "carrot-br", isCorrect: false },
+              { label: "Red Chew Bone", kind: "bone-br", isCorrect: false },
+              { label: "Ocean Seashell", kind: "shell-br", isCorrect: false },
+              { label: "Pink Yarn & Paw", kind: "correct", isCorrect: true }
+            ]
+          },
+          {
+            id: "cheeky-hamster",
+            pet: "Golden Hamster",
+            category: "Small Pets",
+            missingQuad: "bl",
+            prompt: "Which missing piece completes the Hamster's puffy cheek & sunflower seed?",
+            fact: "Hamsters can tuck nearly half their body weight of seeds inside stretchy cheek pouches.",
+            options: [
+              { label: "Hamster Cheek & Seed", kind: "correct", isCorrect: true },
+              { label: "Red Crab Claw", kind: "crab-bl", isCorrect: false },
+              { label: "Green Scaly Snout", kind: "gator-bl", isCorrect: false },
+              { label: "Dark Pony Hoof", kind: "hoof-bl", isCorrect: false }
+            ]
+          },
+          {
+            id: "bearded-dragon",
+            pet: "Sunny Bearded Dragon",
+            category: "Reptiles",
+            missingQuad: "tr",
+            prompt: "Which missing piece completes the Bearded Dragon's spiky neck & sun lamp?",
+            fact: "Bearded dragons love basking under warm heat lamps on textured rocks.",
+            options: [
+              { label: "Snowy Pine Branch", kind: "snow-tr", isCorrect: false },
+              { label: "Spiky Neck & Sun", kind: "correct", isCorrect: true },
+              { label: "Purple Octopus Arm", kind: "octopus-tr", isCorrect: false },
+              { label: "White Cockatoo Crest", kind: "cockatoo-tr", isCorrect: false }
+            ]
+          },
+          {
+            id: "tricolor-guineapig",
+            pet: "Calico Guinea Pig",
+            category: "Small Pets",
+            missingQuad: "br",
+            prompt: "Which missing piece completes the Guinea Pig's coat & crisp green lettuce?",
+            fact: "Guinea pigs love crunchy vitamin-rich romaine lettuce and gentle hay snacks.",
+            options: [
+              { label: "Spiky Green Tail", kind: "iguana-tail-br", isCorrect: false },
+              { label: "Curly Pink Tail", kind: "pig-tail-br", isCorrect: false },
+              { label: "Brown Coat & Lettuce", kind: "correct", isCorrect: true },
+              { label: "Blue Feather Tail", kind: "blue-tail-br", isCorrect: false }
+            ]
+          },
+          {
+            id: "sunny-budgie",
+            pet: "Sky-Blue Budgie",
+            category: "Birds",
+            missingQuad: "tl",
+            prompt: "Which missing piece completes the Sky-Blue Budgie's yellow face & bright eye?",
+            fact: "Budgerigars (parakeets) are playful social birds with cheerful yellow face masks.",
+            options: [
+              { label: "Droopy Hound Nose", kind: "hound-tl", isCorrect: false },
+              { label: "Dark Bat Wing", kind: "bat-tl", isCorrect: false },
+              { label: "Icy Seal Head", kind: "seal-tl", isCorrect: false },
+              { label: "Yellow Budgie Head", kind: "correct", isCorrect: true }
+            ]
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          questionCounter: document.getElementById("questionCounter"),
+          pictureSvg: document.getElementById("pictureSvg"),
+          petTagBadge: document.getElementById("petTagBadge"),
+          categoryBadge: document.getElementById("categoryBadge"),
+          puzzlePrompt: document.querySelector(".puzzle-prompt"),
+          optionsGrid: document.getElementById("optionsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          puzzleStage: document.getElementById("puzzleStage"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalScore: document.getElementById("finalScore"),
+          correctStat: document.getElementById("correctStat"),
+          accuracyStat: document.getElementById("accuracyStat"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          progressPaw: document.getElementById("progressPaw"),
+          puzzleProgress: document.getElementById("puzzleProgress"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          currentIndex: 0,
+          score: 0,
+          correctCount: 0,
+          answered: false,
+          currentOptions: [],
+          correctIndex: 0
+        };
+
+        function svgEl(tag, attrs, parent) {
+          const node = document.createElementNS(SVG_NS, tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+              node.setAttribute(k, String(attrs[k]));
+            });
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        }
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        /* Draw each complete 480x360 pet illustration so full scene & correct jigsaw crop align pixel-for-pixel */
+        function drawPetScene(parent, puzzleId) {
+          if (puzzleId === "golden-puppy") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 225, fill: "#8ed6ff" }, parent);
+            svgEl("circle", { cx: 74, cy: 60, r: 34, fill: "#ffe26a" }, parent);
+            svgEl("ellipse", { cx: 360, cy: 66, rx: 62, ry: 22, fill: "#ffffff", opacity: "0.92" }, parent);
+            svgEl("ellipse", { cx: 398, cy: 56, rx: 34, ry: 20, fill: "#ffffff", opacity: "0.92" }, parent);
+            svgEl("rect", { x: 0, y: 220, width: 480, height: 140, fill: "#70c441" }, parent);
+            // Golden puppy torso + legs
+            svgEl("ellipse", { cx: 240, cy: 274, rx: 74, ry: 54, fill: "#efb864", stroke: "#9e6720", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 240, cy: 278, rx: 40, ry: 34, fill: "#fbe4ad" }, parent);
+            svgEl("rect", { x: 186, y: 292, width: 28, height: 42, rx: 14, fill: "#efb864", stroke: "#9e6720", "stroke-width": 3 }, parent);
+            svgEl("rect", { x: 266, y: 292, width: 28, height: 42, rx: 14, fill: "#efb864", stroke: "#9e6720", "stroke-width": 3 }, parent);
+            // Red collar
+            svgEl("rect", { x: 194, y: 212, width: 92, height: 16, rx: 8, fill: "#d94537", stroke: "#8a1f15", "stroke-width": 2.5 }, parent);
+            svgEl("circle", { cx: 240, cy: 230, r: 9, fill: "#ffd43b", stroke: "#b38300", "stroke-width": 2 }, parent);
+            // Head & floppy ears (right ear lies cleanly across tr quadrant!)
+            svgEl("ellipse", { cx: 168, cy: 158, rx: 24, ry: 48, fill: "#cc8a36", stroke: "#8c5716", "stroke-width": 3.5, transform: "rotate(14 168 158)" }, parent);
+            svgEl("ellipse", { cx: 312, cy: 158, rx: 24, ry: 48, fill: "#cc8a36", stroke: "#8c5716", "stroke-width": 3.5, transform: "rotate(-14 312 158)" }, parent);
+            svgEl("circle", { cx: 240, cy: 148, r: 66, fill: "#f4c16d", stroke: "#9e6720", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 240, cy: 166, rx: 38, ry: 28, fill: "#fce5b4" }, parent);
+            svgEl("circle", { cx: 214, cy: 136, r: 8, fill: "#231710" }, parent);
+            svgEl("circle", { cx: 266, cy: 136, r: 8, fill: "#231710" }, parent);
+            svgEl("circle", { cx: 217, cy: 133, r: 2.5, fill: "#ffffff" }, parent);
+            svgEl("circle", { cx: 269, cy: 133, r: 2.5, fill: "#ffffff" }, parent);
+            svgEl("ellipse", { cx: 240, cy: 154, rx: 14, ry: 10, fill: "#2b1b12" }, parent);
+            svgEl("path", { d: "M222 170q18 16 36 0", fill: "none", stroke: "#2b1b12", "stroke-width": 3.5, "stroke-linecap": "round" }, parent);
+            svgEl("circle", { cx: 92, cy: 298, r: 22, fill: "#e64838", stroke: "#9c281c", "stroke-width": 3 }, parent);
+          } else if (puzzleId === "ginger-tabby") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 245, fill: "#d9f3dc" }, parent);
+            svgEl("rect", { x: 0, y: 245, width: 480, height: 115, fill: "#dfb27c" }, parent);
+            // Sunlight patch on wall right
+            svgEl("rect", { x: 320, y: 36, width: 114, height: 120, rx: 8, fill: "#bde6ff", stroke: "#8f5c2d", "stroke-width": 5 }, parent);
+            // Coral cushion + ginger cat
+            svgEl("ellipse", { cx: 240, cy: 290, rx: 144, ry: 44, fill: "#f26b5e", stroke: "#b3382c", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 240, cy: 246, rx: 78, ry: 52, fill: "#f39d4b", stroke: "#9c5111", "stroke-width": 4 }, parent);
+            svgEl("path", { d: "M314 276q54 8 44-40", fill: "none", stroke: "#f39d4b", "stroke-width": 20, "stroke-linecap": "round" }, parent);
+            // Pointed ears & tabby head (tl holds left ear, left eye, left whiskers)
+            svgEl("polygon", { points: "178,128 168,58 224,96", fill: "#eb8a38", stroke: "#9c5111", "stroke-width": 4 }, parent);
+            svgEl("polygon", { points: "184,116 178,74 214,98", fill: "#f9b6c2" }, parent);
+            svgEl("polygon", { points: "302,128 312,58 256,96", fill: "#eb8a38", stroke: "#9c5111", "stroke-width": 4 }, parent);
+            svgEl("polygon", { points: "296,116 302,74 266,98", fill: "#f9b6c2" }, parent);
+            svgEl("circle", { cx: 240, cy: 152, r: 64, fill: "#f7a959", stroke: "#9c5111", "stroke-width": 4 }, parent);
+            svgEl("path", { d: "M222 108l8 16 10-12 10 12 8-16", fill: "none", stroke: "#b55d14", "stroke-width": 4, "stroke-linecap": "round" }, parent);
+            svgEl("circle", { cx: 214, cy: 146, r: 9, fill: "#388d31" }, parent);
+            svgEl("circle", { cx: 266, cy: 146, r: 9, fill: "#388d31" }, parent);
+            svgEl("circle", { cx: 214, cy: 146, r: 4, fill: "#122110" }, parent);
+            svgEl("circle", { cx: 266, cy: 146, r: 4, fill: "#122110" }, parent);
+            svgEl("polygon", { points: "232,162 248,162 240,172", fill: "#eb6f82" }, parent);
+            svgEl("path", { d: "M154 156h42M154 170h42M284 156h42M284 170h42", stroke: "#8c4a12", "stroke-width": 3, "stroke-linecap": "round" }, parent);
+          } else if (puzzleId === "garden-bunny") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 225, fill: "#a4e1ff" }, parent);
+            svgEl("ellipse", { cx: 365, cy: 64, rx: 52, ry: 20, fill: "#ffffff", opacity: "0.9" }, parent);
+            svgEl("rect", { x: 0, y: 222, width: 480, height: 138, fill: "#6cc744" }, parent);
+            // Tall bunny ears (spanning across tl!)
+            svgEl("ellipse", { cx: 208, cy: 96, rx: 20, ry: 66, fill: "#ffffff", stroke: "#8f887a", "stroke-width": 3.5, transform: "rotate(-10 208 96)" }, parent);
+            svgEl("ellipse", { cx: 208, cy: 96, rx: 10, ry: 46, fill: "#f9b4c2", transform: "rotate(-10 208 96)" }, parent);
+            svgEl("ellipse", { cx: 268, cy: 94, rx: 20, ry: 66, fill: "#ffffff", stroke: "#8f887a", "stroke-width": 3.5, transform: "rotate(10 268 94)" }, parent);
+            svgEl("ellipse", { cx: 268, cy: 94, rx: 10, ry: 46, fill: "#f9b4c2", transform: "rotate(10 268 94)" }, parent);
+            // Fluffy body & face
+            svgEl("ellipse", { cx: 240, cy: 268, rx: 72, ry: 58, fill: "#ffffff", stroke: "#8f887a", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 240, cy: 176, r: 58, fill: "#ffffff", stroke: "#8f887a", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 218, cy: 168, r: 7.5, fill: "#231710" }, parent);
+            svgEl("circle", { cx: 262, cy: 168, r: 7.5, fill: "#231710" }, parent);
+            svgEl("ellipse", { cx: 240, cy: 184, rx: 9, ry: 6, fill: "#f26b82" }, parent);
+            // Crunchy orange carrot beside bunny
+            svgEl("polygon", { points: "326,284 416,256 392,310", fill: "#ff8c26", stroke: "#b35200", "stroke-width": 3 }, parent);
+            svgEl("path", { d: "M402 276l26-20M404 282l28 4", stroke: "#2d8a32", "stroke-width": 6, "stroke-linecap": "round" }, parent);
+          } else if (puzzleId === "scarlet-macaw") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 360, fill: "#95e0a8" }, parent);
+            svgEl("circle", { cx: 88, cy: 70, r: 38, fill: "#ffe26a", opacity: "0.7" }, parent);
+            // Rainforest branch
+            svgEl("path", { d: "M40 248Q220 220 440 236", fill: "none", stroke: "#7a4a1e", "stroke-width": 20, "stroke-linecap": "round" }, parent);
+            svgEl("ellipse", { cx: 92, cy: 196, rx: 46, ry: 18, fill: "#388d31", transform: "rotate(-24 92 196)" }, parent);
+            // Scarlet macaw head + sweeping rainbow wing & tail in br
+            svgEl("path", { d: "M272 222L364 334L322 344L250 240Z", fill: "#2a7ee3", stroke: "#184f94", "stroke-width": 3 }, parent);
+            svgEl("ellipse", { cx: 234, cy: 186, rx: 48, ry: 68, fill: "#e63b2e", stroke: "#8c1b12", "stroke-width": 4, transform: "rotate(-16 234 186)" }, parent);
+            svgEl("ellipse", { cx: 266, cy: 204, rx: 32, ry: 54, fill: "#ffbe26", stroke: "#b37b00", "stroke-width": 3, transform: "rotate(-22 266 204)" }, parent);
+            svgEl("ellipse", { cx: 282, cy: 222, rx: 24, ry: 44, fill: "#2e8ae8", stroke: "#184f94", "stroke-width": 3, transform: "rotate(-24 282 222)" }, parent);
+            svgEl("circle", { cx: 206, cy: 108, r: 44, fill: "#e63b2e", stroke: "#8c1b12", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 198, cy: 108, rx: 24, ry: 18, fill: "#fff7e2" }, parent);
+            svgEl("circle", { cx: 198, cy: 104, r: 6.5, fill: "#111111" }, parent);
+            svgEl("path", { d: "M166 106q-30 4-24 30l30-8z", fill: "#ffd43b", stroke: "#9c7000", "stroke-width": 3 }, parent);
+          } else if (puzzleId === "sunny-goldfish") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 290, fill: "#62cbf4" }, parent);
+            svgEl("path", { d: "M0 290Q160 272 320 290T480 284V360H0Z", fill: "#f2d28a" }, parent);
+            svgEl("path", { d: "M72 296Q52 210 86 120", fill: "none", stroke: "#319938", "stroke-width": 16, "stroke-linecap": "round" }, parent);
+            // Air bubbles (in tr)
+            [[318,76,12],[348,46,16],[408,100,10]].forEach(function (b) {
+              svgEl("circle", { cx: b[0], cy: b[1], r: b[2], fill: "rgba(255,255,255,0.48)", stroke: "#ffffff", "stroke-width": 2.5 }, parent);
+            });
+            // Flowing fan tail in tr
+            svgEl("path", { d: "M256 170C318 112 396 86 414 136C378 158 378 184 414 206C386 244 316 218 256 184Z", fill: "#ffb833", stroke: "#ad4f00", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 204, cy: 176, rx: 88, ry: 54, fill: "#ff8c26", stroke: "#ad4f00", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 204, cy: 192, rx: 56, ry: 24, fill: "#ffc470" }, parent);
+            svgEl("circle", { cx: 154, cy: 162, r: 12, fill: "#ffffff", stroke: "#222", "stroke-width": 2 }, parent);
+            svgEl("circle", { cx: 151, cy: 162, r: 6, fill: "#111111" }, parent);
+            svgEl("path", { d: "M126 184q12 10 24 0", fill: "none", stroke: "#8c3b00", "stroke-width": 3.5, "stroke-linecap": "round" }, parent);
+          } else if (puzzleId === "pond-turtle") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 210, fill: "#9de0ff" }, parent);
+            svgEl("rect", { x: 0, y: 210, width: 480, height: 150, fill: "#4bb2e6" }, parent);
+            svgEl("ellipse", { cx: 108, cy: 290, rx: 58, ry: 22, fill: "#48a63e" }, parent);
+            svgEl("rect", { x: 84, y: 234, width: 300, height: 34, rx: 16, fill: "#8f592a", stroke: "#5c3412", "stroke-width": 3.5 }, parent);
+            // Domed patterned turtle shell (tl + tr top dome!)
+            svgEl("path", { d: "M138 232a102 104 0 01204 0z", fill: "#478f36", stroke: "#234f18", "stroke-width": 4 }, parent);
+            svgEl("polygon", { points: "194,154 244,142 276,174 236,204 188,188", fill: "#75bd55", stroke: "#2c6120", "stroke-width": 3 }, parent);
+            svgEl("polygon", { points: "152,188 184,188 188,224 148,224", fill: "#75bd55", stroke: "#2c6120", "stroke-width": 3 }, parent);
+            svgEl("circle", { cx: 368, cy: 190, r: 34, fill: "#69b04f", stroke: "#234f18", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 380, cy: 182, r: 6, fill: "#111111" }, parent);
+            svgEl("path", { d: "M366 202q14 8 24-2", fill: "none", stroke: "#234f18", "stroke-width": 3, "stroke-linecap": "round" }, parent);
+          } else if (puzzleId === "happy-corgi") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 220, fill: "#a2e2ff" }, parent);
+            svgEl("rect", { x: 0, y: 220, width: 480, height: 140, fill: "#75c644" }, parent);
+            // Fluffy white chest ruff + red collar + gold star tag (crosses into bl!)
+            svgEl("ellipse", { cx: 240, cy: 266, rx: 78, ry: 58, fill: "#e3953e", stroke: "#8c5115", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 226, cy: 268, rx: 52, ry: 48, fill: "#fffaf0" }, parent);
+            svgEl("rect", { x: 182, y: 204, width: 116, height: 18, rx: 9, fill: "#e04235", stroke: "#8f1b11", "stroke-width": 2.5 }, parent);
+            svgEl("circle", { cx: 224, cy: 226, r: 13, fill: "#ffd43b", stroke: "#b38300", "stroke-width": 2.5 }, parent);
+            // Corgi upright fox-like ears & white blaze
+            svgEl("polygon", { points: "162,126 144,44 214,88", fill: "#e3953e", stroke: "#8c5115", "stroke-width": 4 }, parent);
+            svgEl("polygon", { points: "166,112 156,64 202,92", fill: "#f9b4c2" }, parent);
+            svgEl("polygon", { points: "318,126 336,44 266,88", fill: "#e3953e", stroke: "#8c5115", "stroke-width": 4 }, parent);
+            svgEl("polygon", { points: "314,112 324,64 278,92", fill: "#f9b4c2" }, parent);
+            svgEl("ellipse", { cx: 240, cy: 148, rx: 70, ry: 58, fill: "#e3953e", stroke: "#8c5115", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 240, cy: 164, rx: 46, ry: 34, fill: "#fffaf0" }, parent);
+            svgEl("circle", { cx: 212, cy: 138, r: 8, fill: "#231710" }, parent);
+            svgEl("circle", { cx: 268, cy: 138, r: 8, fill: "#231710" }, parent);
+            svgEl("ellipse", { cx: 240, cy: 156, rx: 12, ry: 8, fill: "#231710" }, parent);
+          } else if (puzzleId === "playful-kitten") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 225, fill: "#f5eedc" }, parent);
+            svgEl("rect", { x: 0, y: 225, width: 480, height: 135, fill: "#e7d2ae" }, parent);
+            svgEl("ellipse", { cx: 250, cy: 292, rx: 168, ry: 40, fill: "#fff9ec", stroke: "#cbb38a", "stroke-width": 3 }, parent);
+            // Gray kitten on left + pink yarn ball & outstretched paw in br!
+            svgEl("polygon", { points: "148,136 140,76 188,108", fill: "#9da8b5", stroke: "#4c5763", "stroke-width": 3.5 }, parent);
+            svgEl("polygon", { points: "242,136 250,76 202,108", fill: "#9da8b5", stroke: "#4c5763", "stroke-width": 3.5 }, parent);
+            svgEl("ellipse", { cx: 194, cy: 248, rx: 66, ry: 48, fill: "#adb7c4", stroke: "#4c5763", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 194, cy: 152, r: 54, fill: "#adb7c4", stroke: "#4c5763", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 174, cy: 146, r: 7.5, fill: "#2a6e3f" }, parent);
+            svgEl("circle", { cx: 214, cy: 146, r: 7.5, fill: "#2a6e3f" }, parent);
+            svgEl("polygon", { points: "188,160 200,160 194,168", fill: "#eb6f82" }, parent);
+            // Outstretched striped paw & bright pink yarn ball in br
+            svgEl("path", { d: "M246 250l42-14", stroke: "#adb7c4", "stroke-width": 22, "stroke-linecap": "round" }, parent);
+            svgEl("circle", { cx: 344, cy: 268, r: 34, fill: "#f26389", stroke: "#a8244b", "stroke-width": 3.5 }, parent);
+            svgEl("path", { d: "M318 256q26-16 52 0M322 278q22 14 44-4M334 236q-4 32 16 64", fill: "none", stroke: "#ffc2d4", "stroke-width": 3, "stroke-linecap": "round" }, parent);
+            svgEl("path", { d: "M376 286q34 24 64-4", fill: "none", stroke: "#f26389", "stroke-width": 5, "stroke-linecap": "round" }, parent);
+          } else if (puzzleId === "cheeky-hamster") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 245, fill: "#dff3ce" }, parent);
+            svgEl("rect", { x: 0, y: 245, width: 480, height: 115, fill: "#ecd6a8" }, parent);
+            // Fluffy hamster body + huge puffy cheek + striped sunflower seed in bl
+            svgEl("circle", { cx: 184, cy: 114, r: 24, fill: "#e6aa5c", stroke: "#8a561a", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 296, cy: 114, r: 24, fill: "#e6aa5c", stroke: "#8a561a", "stroke-width": 3.5 }, parent);
+            svgEl("ellipse", { cx: 240, cy: 224, rx: 92, ry: 82, fill: "#f2be72", stroke: "#8a561a", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 186, cy: 204, r: 34, fill: "#fff2d6" }, parent);
+            svgEl("circle", { cx: 294, cy: 204, r: 34, fill: "#fff2d6" }, parent);
+            svgEl("circle", { cx: 212, cy: 158, r: 9, fill: "#1f140c" }, parent);
+            svgEl("circle", { cx: 268, cy: 158, r: 9, fill: "#1f140c" }, parent);
+            svgEl("ellipse", { cx: 240, cy: 178, rx: 9, ry: 6, fill: "#f0758c" }, parent);
+            // Striped sunflower seed held by tiny paw in bl
+            svgEl("ellipse", { cx: 202, cy: 254, rx: 14, ry: 22, fill: "#4a433d", stroke: "#24201c", "stroke-width": 2.5, transform: "rotate(-20 202 254)" }, parent);
+            svgEl("line", { x1: 198, y1: 236, x2: 206, y2: 270, stroke: "#fff7db", "stroke-width": 3 }, parent);
+            svgEl("circle", { cx: 182, cy: 258, r: 12, fill: "#f7b5c0", stroke: "#a85c6b", "stroke-width": 2 }, parent);
+          } else if (puzzleId === "bearded-dragon") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 240, fill: "#ffefc7" }, parent);
+            // Glowing basking lamp sun in tr
+            svgEl("circle", { cx: 382, cy: 58, r: 32, fill: "#ffcf3b" }, parent);
+            svgEl("circle", { cx: 382, cy: 58, r: 46, fill: "#ffcf3b", opacity: "0.28" }, parent);
+            svgEl("path", { d: "M0 240Q190 198 340 236T480 218V360H0Z", fill: "#e39d5b" }, parent);
+            svgEl("ellipse", { cx: 240, cy: 290, rx: 162, ry: 44, fill: "#b87a42", stroke: "#75461b", "stroke-width": 4 }, parent);
+            // Bearded dragon body + spiky frill collar extending into tr!
+            svgEl("ellipse", { cx: 240, cy: 232, rx: 94, ry: 44, fill: "#d9943d", stroke: "#7a4912", "stroke-width": 3.5 }, parent);
+            svgEl("path", { d: "M330 232q76 8 108-26", fill: "none", stroke: "#c9822d", "stroke-width": 22, "stroke-linecap": "round" }, parent);
+            svgEl("polygon", { points: "248,136 294,148 280,174 306,178 272,202", fill: "#e6a74e", stroke: "#7a4912", "stroke-width": 3 }, parent);
+            svgEl("ellipse", { cx: 214, cy: 158, rx: 56, ry: 42, fill: "#ebb15e", stroke: "#7a4912", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 196, cy: 146, r: 7, fill: "#1f150c" }, parent);
+            svgEl("path", { d: "M172 172q28 12 66 2", fill: "none", stroke: "#7a4912", "stroke-width": 3.5, "stroke-linecap": "round" }, parent);
+          } else if (puzzleId === "tricolor-guineapig") {
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 225, fill: "#e8f6da" }, parent);
+            svgEl("rect", { x: 0, y: 225, width: 480, height: 135, fill: "#dfbf82" }, parent);
+            // Chubby calico guinea pig + crisp green lettuce leaf in br
+            svgEl("ellipse", { cx: 248, cy: 232, rx: 126, ry: 74, fill: "#ffffff", stroke: "#694726", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 194, cy: 218, rx: 64, ry: 58, fill: "#d97832" }, parent);
+            svgEl("ellipse", { cx: 306, cy: 236, rx: 62, ry: 54, fill: "#694224" }, parent);
+            svgEl("circle", { cx: 148, cy: 174, r: 16, fill: "#d97832", stroke: "#694726", "stroke-width": 3 }, parent);
+            svgEl("circle", { cx: 162, cy: 216, r: 8, fill: "#1a110a" }, parent);
+            svgEl("ellipse", { cx: 126, cy: 238, rx: 10, ry: 7, fill: "#f28da1" }, parent);
+            // Crisp green lettuce leaves in br
+            svgEl("path", { d: "M304 284c-16-24 20-48 44-32c20-18 56 6 40 34c18 22-14 48-42 34c-22 14-56-10-42-36z", fill: "#5ec746", stroke: "#2d7820", "stroke-width": 3.5 }, parent);
+          } else {
+            // sunny-budgie
+            svgEl("rect", { x: 0, y: 0, width: 480, height: 360, fill: "#dcf3e6" }, parent);
+            svgEl("path", { d: "M128 242h224", stroke: "#9c622b", "stroke-width": 16, "stroke-linecap": "round" }, parent);
+            svgEl("line", { x1: 152, y1: 14, x2: 152, y2: 242, stroke: "#b88a48", "stroke-width": 5 }, parent);
+            svgEl("line", { x1: 328, y1: 14, x2: 328, y2: 242, stroke: "#b88a48", "stroke-width": 5 }, parent);
+            // Budgie body & sky-blue chest + bright yellow head in tl!
+            svgEl("ellipse", { cx: 246, cy: 204, rx: 52, ry: 68, fill: "#4ab6ec", stroke: "#1f6899", "stroke-width": 4 }, parent);
+            svgEl("ellipse", { cx: 274, cy: 214, rx: 28, ry: 52, fill: "#2880bf", stroke: "#184e78", "stroke-width": 3, transform: "rotate(-10 274 214)" }, parent);
+            svgEl("circle", { cx: 216, cy: 122, r: 42, fill: "#ffe259", stroke: "#b38300", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 200, cy: 118, r: 7, fill: "#111111" }, parent);
+            svgEl("circle", { cx: 202, cy: 116, r: 2.2, fill: "#ffffff" }, parent);
+            svgEl("path", { d: "M176 122q-20 4-14 22l18-8z", fill: "#ffb833", stroke: "#9c6200", "stroke-width": 2.5 }, parent);
+          }
+        }
+
+        /* Draw visual distractors matching exact quadrant coordinates */
+        function drawDistractorScene(parent, kind) {
+          if (kind === "cat-ear-sky") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#8ed6ff" }, parent);
+            svgEl("polygon", { points: "306,126 320,42 256,88", fill: "#e88a35", stroke: "#8f4d12", "stroke-width": 4 }, parent);
+            svgEl("polygon", { points: "302,114 310,60 268,90", fill: "#f9b4c2" }, parent);
+            svgEl("circle", { cx: 244, cy: 152, r: 58, fill: "#f4a558", stroke: "#8f4d12", "stroke-width": 4 }, parent);
+          } else if (kind === "husky-night") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#8ed6ff" }, parent);
+            svgEl("ellipse", { cx: 360, cy: 66, rx: 52, ry: 20, fill: "#ffffff", opacity: "0.9" }, parent);
+            svgEl("polygon", { points: "294,128 318,36 254,84", fill: "#38414f", stroke: "#181d26", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 240, cy: 152, r: 62, fill: "#ffffff", stroke: "#38414f", "stroke-width": 4 }, parent);
+          } else if (kind === "bunny-ear-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#8ed6ff" }, parent);
+            svgEl("ellipse", { cx: 294, cy: 96, rx: 18, ry: 64, fill: "#ffffff", stroke: "#8c8475", "stroke-width": 3.5, transform: "rotate(12 294 96)" }, parent);
+            svgEl("ellipse", { cx: 294, cy: 96, rx: 9, ry: 44, fill: "#f9b4c2", transform: "rotate(12 294 96)" }, parent);
+          } else if (kind === "purple-ear-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#d9f3dc" }, parent);
+            svgEl("polygon", { points: "178,128 168,58 224,96", fill: "#9e63d6", stroke: "#582c85", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 240, cy: 152, r: 64, fill: "#b585e8", stroke: "#582c85", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 204, cy: 140, r: 10, fill: "#ffd43b" }, parent);
+          } else if (kind === "dog-ear-mint") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#d9f3dc" }, parent);
+            svgEl("ellipse", { cx: 164, cy: 154, rx: 24, ry: 48, fill: "#8c5628", stroke: "#4f2d11", "stroke-width": 3.5, transform: "rotate(12 164 154)" }, parent);
+            svgEl("circle", { cx: 240, cy: 152, r: 64, fill: "#cfa06e", stroke: "#4f2d11", "stroke-width": 4 }, parent);
+          } else if (kind === "frog-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#d9f3dc" }, parent);
+            svgEl("ellipse", { cx: 132, cy: 136, rx: 64, ry: 22, fill: "#48a63e" }, parent);
+            svgEl("circle", { cx: 132, cy: 108, r: 34, fill: "#5ec746", stroke: "#266b21", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 118, cy: 84, r: 10, fill: "#ffffff", stroke: "#266b21", "stroke-width": 2.5 }, parent);
+            svgEl("circle", { cx: 146, cy: 84, r: 10, fill: "#ffffff", stroke: "#266b21", "stroke-width": 2.5 }, parent);
+          } else if (kind === "parrot-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#a4e1ff" }, parent);
+            svgEl("circle", { cx: 170, cy: 112, r: 44, fill: "#e63b2e", stroke: "#8c1b12", "stroke-width": 4 }, parent);
+            svgEl("path", { d: "M130 110l-28 18 28 8z", fill: "#ffd43b", stroke: "#9c7000", "stroke-width": 2.5 }, parent);
+          } else if (kind === "fish-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#a4e1ff" }, parent);
+            svgEl("ellipse", { cx: 158, cy: 116, rx: 52, ry: 32, fill: "#ff8c26", stroke: "#ad4f00", "stroke-width": 3.5 }, parent);
+            svgEl("polygon", { points: "110,116 74,88 74,144", fill: "#ffb833", stroke: "#ad4f00", "stroke-width": 3 }, parent);
+          } else if (kind === "dog-ear-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#a4e1ff" }, parent);
+            svgEl("ellipse", { cx: 168, cy: 148, rx: 24, ry: 48, fill: "#cc8a36", stroke: "#8c5716", "stroke-width": 3.5, transform: "rotate(16 168 148)" }, parent);
+            svgEl("circle", { cx: 240, cy: 156, r: 58, fill: "#f4c16d", stroke: "#8c5716", "stroke-width": 3.5 }, parent);
+          } else if (kind === "cat-tail-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 206, fill: "#95e0a8" }, parent);
+            svgEl("path", { d: "M240 232Q340 226 440 236", fill: "none", stroke: "#7a4a1e", "stroke-width": 20, "stroke-linecap": "round" }, parent);
+            svgEl("path", { d: "M248 258c44 4 72 34 52 68", fill: "none", stroke: "#f39d4b", "stroke-width": 24, "stroke-linecap": "round" }, parent);
+            svgEl("ellipse", { cx: 368, cy: 292, rx: 40, ry: 22, fill: "#f39d4b", stroke: "#9c5111", "stroke-width": 3 }, parent);
+          } else if (kind === "turtle-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 206, fill: "#95e0a8" }, parent);
+            svgEl("path", { d: "M240 232Q340 226 440 236", fill: "none", stroke: "#7a4a1e", "stroke-width": 20, "stroke-linecap": "round" }, parent);
+            svgEl("ellipse", { cx: 342, cy: 266, rx: 72, ry: 44, fill: "#478f36", stroke: "#234f18", "stroke-width": 4 }, parent);
+            svgEl("path", { d: "M304 266h76M324 236l36 60M360 236l-36 60", stroke: "#84ba5c", "stroke-width": 3.5 }, parent);
+          } else if (kind === "blue-fin-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 206, fill: "#95e0a8" }, parent);
+            svgEl("path", { d: "M240 232Q340 226 440 236", fill: "none", stroke: "#7a4a1e", "stroke-width": 20, "stroke-linecap": "round" }, parent);
+            svgEl("path", { d: "M256 266l94-44-16 88z", fill: "#3b8be8", stroke: "#1d589c", "stroke-width": 3.5 }, parent);
+          } else if (kind === "bird-wing-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#62cbf4" }, parent);
+            svgEl("ellipse", { cx: 326, cy: 132, rx: 64, ry: 34, fill: "#33a348", stroke: "#1c5e27", "stroke-width": 3.5, transform: "rotate(-18 326 132)" }, parent);
+          } else if (kind === "shark-fin-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#62cbf4" }, parent);
+            svgEl("path", { d: "M284 168q26-96 84-112-16 64 2 112z", fill: "#708499", stroke: "#2e3945", "stroke-width": 3.5 }, parent);
+          } else if (kind === "spotted-tail-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#62cbf4" }, parent);
+            svgEl("path", { d: "M254 156q72-64 134-36", fill: "none", stroke: "#d99d4c", "stroke-width": 22, "stroke-linecap": "round" }, parent);
+            svgEl("circle", { cx: 326, cy: 122, r: 7, fill: "#5a3418" }, parent);
+          } else if (kind === "duck-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#9de0ff" }, parent);
+            svgEl("circle", { cx: 146, cy: 128, r: 44, fill: "#ffe259", stroke: "#c49400", "stroke-width": 3.5 }, parent);
+            svgEl("ellipse", { cx: 102, cy: 136, rx: 20, ry: 10, fill: "#ff8c26" }, parent);
+          } else if (kind === "pink-wool-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#9de0ff" }, parent);
+            svgEl("circle", { cx: 156, cy: 144, r: 48, fill: "#f7a8be", stroke: "#b85c75", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 204, cy: 140, r: 42, fill: "#f7a8be" }, parent);
+          } else if (kind === "roof-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#9de0ff" }, parent);
+            svgEl("polygon", { points: "70,180 156,74 240,180", fill: "#d94b3d", stroke: "#8f2419", "stroke-width": 4 }, parent);
+          } else if (kind === "coral-bl") {
+            svgEl("rect", { x: -15, y: 164, width: 285, height: 60, fill: "#a2e2ff" }, parent);
+            svgEl("rect", { x: -15, y: 220, width: 285, height: 150, fill: "#75c644" }, parent);
+            svgEl("path", { d: "M90 290v-64M126 290v-48M156 290v-58", stroke: "#f07292", "stroke-width": 16, "stroke-linecap": "round" }, parent);
+          } else if (kind === "polka-paws-bl") {
+            svgEl("rect", { x: -15, y: 164, width: 285, height: 60, fill: "#a2e2ff" }, parent);
+            svgEl("rect", { x: -15, y: 220, width: 285, height: 150, fill: "#75c644" }, parent);
+            svgEl("ellipse", { cx: 168, cy: 256, rx: 52, ry: 44, fill: "#9da8b5", stroke: "#4c5763", "stroke-width": 3 }, parent);
+            svgEl("circle", { cx: 164, cy: 226, r: 16, fill: "#3b8be8" }, parent);
+            svgEl("circle", { cx: 158, cy: 222, r: 4, fill: "#ffffff" }, parent);
+          } else if (kind === "hedgehog-bl") {
+            svgEl("rect", { x: -15, y: 164, width: 285, height: 60, fill: "#a2e2ff" }, parent);
+            svgEl("rect", { x: -15, y: 220, width: 285, height: 150, fill: "#75c644" }, parent);
+            svgEl("ellipse", { cx: 156, cy: 266, rx: 64, ry: 44, fill: "#7a5b3e", stroke: "#45321f", "stroke-width": 4 }, parent);
+            svgEl("circle", { cx: 112, cy: 268, r: 22, fill: "#e6cfa8" }, parent);
+          } else if (kind === "carrot-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 206, fill: "#e7d2ae" }, parent);
+            svgEl("polygon", { points: "294,284 396,246 376,306", fill: "#ff8c26", stroke: "#b35200", "stroke-width": 3.5 }, parent);
+          } else if (kind === "bone-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 206, fill: "#e7d2ae" }, parent);
+            svgEl("rect", { x: 296, y: 256, width: 92, height: 26, rx: 10, fill: "#e64838", stroke: "#9c281c", "stroke-width": 3 }, parent);
+            svgEl("circle", { cx: 296, cy: 258, r: 14, fill: "#e64838" }, parent);
+            svgEl("circle", { cx: 388, cy: 278, r: 14, fill: "#e64838" }, parent);
+          } else if (kind === "shell-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 206, fill: "#e7d2ae" }, parent);
+            svgEl("ellipse", { cx: 344, cy: 270, rx: 46, ry: 34, fill: "#9cc9f5", stroke: "#3b75ad", "stroke-width": 3.5 }, parent);
+          } else if (kind === "crab-bl") {
+            svgEl("rect", { x: -15, y: 164, width: 285, height: 82, fill: "#dff3ce" }, parent);
+            svgEl("rect", { x: -15, y: 245, width: 285, height: 125, fill: "#ecd6a8" }, parent);
+            svgEl("circle", { cx: 152, cy: 256, r: 34, fill: "#e64838", stroke: "#8f1c13", "stroke-width": 3.5 }, parent);
+            svgEl("path", { d: "M124 236c-14-18 8-34 22-18", fill: "none", stroke: "#e64838", "stroke-width": 12 }, parent);
+          } else if (kind === "gator-bl") {
+            svgEl("rect", { x: -15, y: 164, width: 285, height: 82, fill: "#dff3ce" }, parent);
+            svgEl("rect", { x: -15, y: 245, width: 285, height: 125, fill: "#ecd6a8" }, parent);
+            svgEl("rect", { x: 82, y: 232, width: 136, height: 50, rx: 18, fill: "#48993b", stroke: "#224f1a", "stroke-width": 3.5 }, parent);
+            svgEl("polygon", { points: "106,282 114,296 122,282", fill: "#ffffff" }, parent);
+          } else if (kind === "hoof-bl") {
+            svgEl("rect", { x: -15, y: 164, width: 285, height: 82, fill: "#dff3ce" }, parent);
+            svgEl("rect", { x: -15, y: 245, width: 285, height: 125, fill: "#ecd6a8" }, parent);
+            svgEl("rect", { x: 132, y: 200, width: 48, height: 84, rx: 10, fill: "#694224" }, parent);
+            svgEl("rect", { x: 126, y: 272, width: 60, height: 30, rx: 8, fill: "#2e2722" }, parent);
+          } else if (kind === "snow-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#ffefc7" }, parent);
+            svgEl("polygon", { points: "294,160 356,64 418,160", fill: "#388d31", stroke: "#1f5b24", "stroke-width": 3 }, parent);
+            svgEl("circle", { cx: 356, cy: 56, r: 14, fill: "#ffffff" }, parent);
+          } else if (kind === "octopus-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#ffefc7" }, parent);
+            svgEl("path", { d: "M272 150q44-76 92-36t44-68", fill: "none", stroke: "#b76be8", "stroke-width": 22, "stroke-linecap": "round" }, parent);
+          } else if (kind === "cockatoo-tr") {
+            svgEl("rect", { x: 220, y: -15, width: 270, height: 220, fill: "#ffefc7" }, parent);
+            svgEl("path", { d: "M284 150q32-84 82-72-24 44-42 74z", fill: "#ffffff", stroke: "#b5b0a1", "stroke-width": 3 }, parent);
+          } else if (kind === "iguana-tail-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 62, fill: "#e8f6da" }, parent);
+            svgEl("rect", { x: 220, y: 225, width: 270, height: 145, fill: "#dfbf82" }, parent);
+            svgEl("path", { d: "M256 266q82 32 158-24", fill: "none", stroke: "#5ec746", "stroke-width": 24, "stroke-linecap": "round" }, parent);
+          } else if (kind === "pig-tail-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 62, fill: "#e8f6da" }, parent);
+            svgEl("rect", { x: 220, y: 225, width: 270, height: 145, fill: "#dfbf82" }, parent);
+            svgEl("circle", { cx: 304, cy: 256, r: 44, fill: "#f7a4ba", stroke: "#b85c75", "stroke-width": 3.5 }, parent);
+            svgEl("path", { d: "M348 250q28-24 14 14t36-10", fill: "none", stroke: "#f7a4ba", "stroke-width": 8, "stroke-linecap": "round" }, parent);
+          } else if (kind === "blue-tail-br") {
+            svgEl("rect", { x: 220, y: 164, width: 270, height: 62, fill: "#e8f6da" }, parent);
+            svgEl("rect", { x: 220, y: 225, width: 270, height: 145, fill: "#dfbf82" }, parent);
+            svgEl("polygon", { points: "268,240 398,284 366,326 254,268", fill: "#3b8be8", stroke: "#1d589c", "stroke-width": 3.5 }, parent);
+          } else if (kind === "hound-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#dcf3e6" }, parent);
+            svgEl("ellipse", { cx: 146, cy: 132, rx: 32, ry: 56, fill: "#8c5628", stroke: "#4f2d11", "stroke-width": 3.5 }, parent);
+            svgEl("ellipse", { cx: 102, cy: 138, rx: 14, ry: 10, fill: "#231710" }, parent);
+          } else if (kind === "bat-tl") {
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#dcf3e6" }, parent);
+            svgEl("path", { d: "M64 134q54-68 118-10l-34 32q-40-18-84-22z", fill: "#4a435c", stroke: "#1e1a29", "stroke-width": 3 }, parent);
+          } else {
+            // seal-tl
+            svgEl("rect", { x: -15, y: -15, width: 285, height: 225, fill: "#dcf3e6" }, parent);
+            svgEl("circle", { cx: 144, cy: 122, r: 44, fill: "#a8b4bf", stroke: "#505c66", "stroke-width": 3.5 }, parent);
+            svgEl("circle", { cx: 126, cy: 112, r: 6.5, fill: "#111111" }, parent);
+            svgEl("ellipse", { cx: 112, cy: 128, rx: 8, ry: 5, fill: "#231710" }, parent);
+          }
+        }
+
+        function renderMainPicture(puzzle, isSolved) {
+          const svg = els.pictureSvg;
+          svg.replaceChildren();
+          svg.setAttribute(
+            "aria-label",
+            isSolved
+              ? "Completed pet picture of " + puzzle.pet
+              : "Incomplete pet picture of " + puzzle.pet + " with a missing puzzle piece"
+          );
+
+          const fullArt = svgEl("g", { id: "fullArtGroup" }, svg);
+          drawPetScene(fullArt, puzzle.id);
+
+          /* Subtle jigsaw seams across all 4 quadrants */
+          const seamGroup = svgEl("g", { id: "jigsawSeams", "pointer-events": "none" }, svg);
+          Object.keys(QUADS).forEach(function (qKey) {
+            svgEl(
+              "path",
+              {
+                d: QUADS[qKey].path,
+                fill: "none",
+                stroke: "rgba(255, 255, 255, 0.62)",
+                "stroke-width": 2.4
+              },
+              seamGroup
+            );
+          });
+
+          const missingSpec = QUADS[puzzle.missingQuad];
+          if (!isSolved) {
+            const hole = svgEl("g", { id: "missingSlotLayer" }, svg);
+            svgEl(
+              "path",
+              {
+                d: missingSpec.path,
+                fill: "#eff8e3",
+                stroke: "#388d31",
+                "stroke-width": 4.5,
+                "stroke-dasharray": "9 6"
+              },
+              hole
+            );
+            svgEl(
+              "circle",
+              {
+                cx: missingSpec.cx,
+                cy: missingSpec.cy,
+                r: 28,
+                fill: "#ffffff",
+                stroke: "#82c86a",
+                "stroke-width": 3
+              },
+              hole
+            );
+            const qMark = svgEl(
+              "text",
+              {
+                x: missingSpec.cx,
+                y: missingSpec.cy + 11,
+                "text-anchor": "middle",
+                fill: "#266b21",
+                "font-family": "Baloo 2, Nunito, sans-serif",
+                "font-size": 34,
+                "font-weight": 800
+              },
+              hole
+            );
+            qMark.textContent = "?";
+          } else {
+            const snap = svgEl("g", { id: "completedGlowLayer" }, svg);
+            svgEl(
+              "path",
+              {
+                d: missingSpec.path,
+                class: "slot-glow-ring"
+              },
+              snap
+            );
+          }
+        }
+
+        function buildOptionPieceSvg(puzzle, option, idx) {
+          const quad = QUADS[puzzle.missingQuad];
+          const svg = svgEl("svg", { viewBox: quad.viewBox, "aria-hidden": "true" });
+          const defs = svgEl("defs", null, svg);
+          const clipId = "clip-" + puzzle.id + "-" + idx;
+          const cp = svgEl("clipPath", { id: clipId }, defs);
+          svgEl("path", { d: quad.path }, cp);
+
+          const clipped = svgEl("g", { "clip-path": "url(#" + clipId + ")" }, svg);
+          if (option.isCorrect) {
+            drawPetScene(clipped, puzzle.id);
+          } else {
+            drawDistractorScene(clipped, option.kind);
+          }
+
+          svgEl(
+            "path",
+            {
+              d: quad.path,
+              fill: "none",
+              stroke: "#388d31",
+              "stroke-width": 4.2,
+              "stroke-linejoin": "round"
+            },
+            svg
+          );
+          return svg;
+        }
+
+        function setProgress(stepIndex) {
+          const total = PUZZLES.length;
+          const pct = Math.min(100, Math.round(((stepIndex + 1) / total) * 100));
+          els.puzzleProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+          if (!prefersReducedMotion()) {
+            els.progressPaw.classList.remove("paw-wiggle");
+            void els.progressPaw.offsetWidth;
+            els.progressPaw.classList.add("paw-wiggle");
+          }
+        }
+
+        function createOptionButton(puzzle, option, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "piece-option";
+          btn.dataset.index = String(idx);
+
+          const header = document.createElement("div");
+          header.className = "piece-header";
+
+          const letter = document.createElement("span");
+          letter.className = "option-letter";
+          letter.setAttribute("aria-hidden", "true");
+          letter.textContent = LETTERS[idx];
+
+          const label = document.createElement("span");
+          label.className = "piece-label";
+          label.textContent = option.label;
+
+          const preview = document.createElement("div");
+          preview.className = "piece-preview";
+          preview.appendChild(buildOptionPieceSvg(puzzle, option, idx));
+
+          header.appendChild(letter);
+          header.appendChild(label);
+          btn.appendChild(header);
+          btn.appendChild(preview);
+
+          btn.addEventListener("click", function () {
+            handleAnswer(idx);
+          });
+          return btn;
+        }
+
+        function showFeedback(isCorrect, correctLabel, factText) {
+          els.feedbackBox.replaceChildren();
+          els.feedbackBox.className =
+            "feedback-box " + (isCorrect ? "is-correct" : "is-wrong");
+
+          const title = document.createElement("span");
+          title.className = "feedback-title";
+          title.textContent = isCorrect
+            ? "Awesome! Picture completed! +" + POINTS_PER_PUZZLE + " pts"
+            : "Not quite! Look for \"" + correctLabel + "\" to complete the picture.";
+
+          const fact = document.createElement("span");
+          fact.textContent = factText;
+
+          els.feedbackBox.appendChild(title);
+          els.feedbackBox.appendChild(fact);
+          els.feedbackBox.hidden = false;
+        }
+
+        function renderPuzzle(shouldFocusFirstOption) {
+          const puzzle = PUZZLES[state.currentIndex];
+          const total = PUZZLES.length;
+          state.answered = false;
+          state.currentOptions = puzzle.options.slice();
+          state.correctIndex = state.currentOptions.findIndex(function (opt) {
+            return opt.isCorrect;
+          });
+
+          els.questionCounter.textContent = "Puzzle " + (state.currentIndex + 1) + " of " + total;
+          els.petTagBadge.textContent = puzzle.pet;
+          els.categoryBadge.textContent = puzzle.category + " · Piece Match";
+          els.puzzlePrompt.textContent = puzzle.prompt;
+
+          els.feedbackBox.hidden = true;
+          els.feedbackBox.replaceChildren();
+          els.nextBtn.hidden = true;
+
+          renderMainPicture(puzzle, false);
+
+          els.optionsGrid.replaceChildren();
+          state.currentOptions.forEach(function (opt, idx) {
+            els.optionsGrid.appendChild(createOptionButton(puzzle, opt, idx));
+          });
+
+          setProgress(state.currentIndex);
+
+          if (shouldFocusFirstOption && els.optionsGrid.children[0]) {
+            els.optionsGrid.children[0].focus();
+          }
+        }
+
+        function handleAnswer(selectedIndex) {
+          /* Guard: prevent multiple answers for the same puzzle */
+          if (state.answered) return;
+          state.answered = true;
+
+          const puzzle = PUZZLES[state.currentIndex];
+          const isCorrect = selectedIndex === state.correctIndex;
+          const optionButtons = els.optionsGrid.querySelectorAll(".piece-option");
+
+          if (isCorrect) {
+            state.score += POINTS_PER_PUZZLE;
+            state.correctCount += 1;
+            els.scoreValue.textContent = String(state.score);
+            if (!prefersReducedMotion()) {
+              els.scoreStar.classList.remove("star-pop");
+              void els.scoreStar.offsetWidth;
+              els.scoreStar.classList.add("star-pop");
+            }
+          }
+
+          optionButtons.forEach(function (btn, idx) {
+            btn.disabled = true;
+            btn.setAttribute("aria-disabled", "true");
+            if (idx === state.correctIndex) {
+              btn.classList.add("is-correct");
+            } else if (idx === selectedIndex) {
+              btn.classList.add("is-wrong");
+            } else {
+              btn.classList.add("is-muted");
+            }
+          });
+
+          /* Snap the matching piece cleanly into the pet picture before advancing */
+          renderMainPicture(puzzle, true);
+
+          const correctLabel = state.currentOptions[state.correctIndex].label;
+          showFeedback(isCorrect, correctLabel, puzzle.fact);
+
+          const isLast = state.currentIndex === PUZZLES.length - 1;
+          els.nextLabel.textContent = isLast ? "See Final Score" : "Next Puzzle";
+          els.nextBtn.hidden = false;
+        }
+
+        function showResults() {
+          const total = PUZZLES.length;
+          const maxScore = total * POINTS_PER_PUZZLE;
+          const accuracy = Math.round((state.correctCount / total) * 100);
+
+          els.puzzleStage.hidden = true;
+          els.progressWrap.hidden = true;
+
+          els.resultBadge.textContent =
+            accuracy >= 80 ? "Picture Puzzle Champion" : "Observant Pet Friend";
+          els.resultMessage.textContent =
+            accuracy >= 80
+              ? "Fantastic eye! You spotted almost every missing pet detail and completed the whole gallery."
+              : "Nice effort! Play again to match even more missing ears, tails, shells, and wings.";
+          els.finalScore.textContent = state.score + " / " + maxScore;
+          els.correctStat.textContent = state.correctCount + " / " + total;
+          els.accuracyStat.textContent = accuracy + "%";
+
+          els.resultScreen.hidden = false;
+          els.resultTitle.focus();
+        }
+
+        function nextPuzzle() {
+          if (!state.answered) return;
+          if (state.currentIndex < PUZZLES.length - 1) {
+            state.currentIndex += 1;
+            renderPuzzle(true);
+          } else {
+            showResults();
+          }
+        }
+
+        function resetGame() {
+          state.currentIndex = 0;
+          state.score = 0;
+          state.correctCount = 0;
+          state.answered = false;
+
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.puzzleStage.hidden = false;
+          els.progressWrap.hidden = false;
+          renderPuzzle(false);
+        }
+
+        els.nextBtn.addEventListener("click", nextPuzzle);
+        els.playAgainBtn.addEventListener("click", resetGame);
+
+        resetGame();
+      })();
+    </script>
+  </body>
+</html>
