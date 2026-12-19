@@ -11,17 +11,13 @@
   --cg-surface: #f7faf6;
   --cg-white: #ffffff;
   --cg-ink: var(--ink, #1a2e22);
-  --cg-body: #3e5045;
+  --cg-body: #55665c;
   --cg-muted: var(--muted, #5b6d62);
-  --cg-line: #dce5dc;
-  --cg-danger: #c0392b;
-  --cg-danger-bg: #fdf1ef;
-  --cg-warn: #c46a05;
-  --cg-warn-bg: #fff6e6;
-  --cg-radius: 18px;
-  --cg-radius-sm: 12px;
-  --cg-shadow: 0 4px 16px rgba(30, 72, 46, 0.05);
-  --cg-shadow-hover: 0 12px 28px rgba(30, 72, 46, 0.1);
+  --cg-line: #dcebc9;
+  --cg-radius: 24px;
+  --cg-radius-sm: 14px;
+  --cg-shadow: 0 4px 18px rgba(35, 75, 45, 0.04);
+  --cg-shadow-hover: 0 18px 36px rgba(35, 75, 45, 0.1);
 }
 
 html,
@@ -173,28 +169,18 @@ body.cg-page .fa-brands::before {
   color: var(--cg-dark);
 }
 
-.cg-hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.cg-hero-note {
   margin-top: 24px;
-}
-
-.cg-meta-pill {
+  color: #64736a;
+  font-size: 0.92rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--cg-white);
-  border: 1px solid var(--cg-line);
-  color: var(--cg-body);
-  font-size: 0.83rem;
-  font-weight: 700;
 }
 
-.cg-meta-pill i {
-  color: var(--cg-green);
+.cg-hero-note i {
+  color: #e25c80;
 }
 
 .cg-hero-visual {
@@ -365,6 +351,7 @@ body.cg-page .guide-nav-item.is-dimmed {
   color: #263b30;
   font-size: clamp(24px, 3.2vw, 36px);
   font-weight: 700;
+  letter-spacing: -0.01em;
   margin: 0 0 12px;
   line-height: 1.2;
   display: flex;
@@ -466,7 +453,7 @@ body.cg-page .guide-nav-item.is-dimmed {
 .cg-section-banner .paw-right-2 { bottom: 32px; right: 128px; font-size: 36px; transform: rotate(-15deg); }
 
 /* --------------------------------------------------------------------------
-   3. Core Community Pillars Section
+   3. Core Community Pillars Section (Vertical centered green cards)
    -------------------------------------------------------------------------- */
 .cg-core-values {
   padding: 52px 24px 56px;
@@ -478,63 +465,72 @@ body.cg-page .guide-nav-item.is-dimmed {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 24px;
 }
 
 .cg-value-box {
-  background: var(--cg-surface);
+  background: var(--cg-white);
   border: 1px solid var(--cg-line);
   border-radius: var(--cg-radius);
-  padding: 22px 22px;
+  padding: 34px 26px;
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  text-align: left;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   box-shadow: var(--cg-shadow);
   transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .cg-value-box:hover {
-  transform: translateY(-3px);
-  background: var(--cg-white);
-  border-color: #b7d2be;
+  transform: translateY(-6px);
+  border-color: var(--cg-green);
   box-shadow: var(--cg-shadow-hover);
 }
 
 .cg-value-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--cg-soft);
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #eaf5ed 0%, #d8ebd9 100%);
   color: var(--cg-green);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  margin: 0 auto 20px;
   flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(40, 104, 73, 0.12);
+  transition:
+    transform 0.28s ease,
+    background 0.28s ease,
+    color 0.28s ease;
+}
+
+.cg-value-box:hover .cg-value-icon {
+  transform: scale(1.08) rotate(-4deg);
+  background: var(--cg-green);
+  color: var(--cg-white);
 }
 
 .cg-value-info h4 {
-  margin: 0 0 4px;
-  font-size: 1.04rem;
-  font-weight: 800;
+  margin: 0 0 10px;
+  font-size: 1.24rem;
+  font-weight: 700;
   color: var(--cg-ink);
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 .cg-value-info p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--cg-body);
-  line-height: 1.56;
+  line-height: 1.64;
 }
 
 /* --------------------------------------------------------------------------
-   4. All 10 Guideline Cards Section
+   4. All 10 Guideline Cards Section (Vertical centered PetSathi green cards)
    -------------------------------------------------------------------------- */
 .cg-main-section {
   padding: 56px 24px 60px;
@@ -546,7 +542,7 @@ body.cg-page .guide-nav-item.is-dimmed {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
   align-items: stretch;
 }
 
@@ -554,88 +550,104 @@ body.cg-page .guide-nav-item.is-dimmed {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   background: var(--cg-white);
   border: 1px solid var(--cg-line);
-  border-top: 4px solid var(--cg-green);
   border-radius: var(--cg-radius);
-  padding: 24px 24px 22px;
+  padding: 32px 26px 26px;
   box-shadow: var(--cg-shadow);
   scroll-margin-top: 96px;
   transition:
-    transform 0.22s ease,
-    border-color 0.22s ease,
-    box-shadow 0.22s ease;
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
 }
 
 .cg-card:hover {
-  transform: translateY(-4px);
-  border-color: #b7d2be;
-  border-top-color: var(--cg-dark);
+  transform: translateY(-6px);
+  border-color: var(--cg-green);
   box-shadow: var(--cg-shadow-hover);
 }
 
 .cg-card-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  width: 100%;
 }
 
 .cg-card-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--cg-soft);
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #eaf5ed 0%, #d8ebd9 100%);
   color: var(--cg-green);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
   flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(40, 104, 73, 0.12);
   transition:
-    background-color 0.22s ease,
-    color 0.22s ease;
+    transform 0.28s ease,
+    background 0.28s ease,
+    color 0.28s ease;
 }
 
 .cg-card:hover .cg-card-icon {
+  transform: scale(1.08) rotate(-4deg);
   background: var(--cg-green);
   color: var(--cg-white);
 }
 
 .cg-card-meta {
-  flex: 1;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
 }
 
 .cg-card-number {
-  display: inline-block;
-  margin-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 9999px;
+  background: #f0f7f1;
+  border: 1px solid #cce5d4;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--cg-green);
+  color: #1e6843;
 }
 
 .cg-card-title {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--cg-ink);
-  line-height: 1.28;
+  line-height: 1.26;
 }
 
 .cg-card-desc {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
+  max-width: 50ch;
   font-size: 0.93rem;
   color: var(--cg-body);
-  line-height: 1.62;
+  line-height: 1.64;
+  text-align: center;
 }
 
 .cg-card-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -643,19 +655,21 @@ body.cg-page .guide-nav-item.is-dimmed {
 }
 
 .cg-card-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  font-size: 0.9rem;
+  display: block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f7fbf5;
+  border: 1px solid #e2efe3;
+  font-size: 0.89rem;
   color: var(--cg-ink);
   line-height: 1.54;
+  text-align: center;
 }
 
 .cg-card-list li i {
   color: var(--cg-green);
   font-size: 0.9rem;
-  margin-top: 4px;
-  flex-shrink: 0;
+  margin-right: 6px;
 }
 
 .cg-inline-link {
@@ -670,66 +684,16 @@ body.cg-page .guide-nav-item.is-dimmed {
   color: var(--cg-dark);
 }
 
-/* Semantic Card Variants */
-.cg-card.prohibited {
-  border-top-color: var(--cg-danger);
-}
-
-.cg-card.prohibited .cg-card-icon {
-  background: var(--cg-danger-bg);
-  color: var(--cg-danger);
-}
-
-.cg-card.prohibited:hover {
-  border-top-color: var(--cg-danger);
-}
-
-.cg-card.prohibited:hover .cg-card-icon {
-  background: var(--cg-danger);
-  color: var(--cg-white);
-}
-
-.cg-card.prohibited .cg-card-number,
-.cg-card.prohibited .cg-card-list li i {
-  color: var(--cg-danger);
-}
-
-.cg-card.violations {
-  border-top-color: var(--cg-warn);
-}
-
-.cg-card.violations .cg-card-icon {
-  background: var(--cg-warn-bg);
-  color: var(--cg-warn);
-}
-
-.cg-card.violations:hover {
-  border-top-color: var(--cg-warn);
-}
-
-.cg-card.violations:hover .cg-card-icon {
-  background: var(--cg-warn);
-  color: var(--cg-white);
-}
-
-.cg-card.violations .cg-card-number,
-.cg-card.violations .cg-card-list li i {
-  color: var(--cg-warn);
-}
-
-.cg-card.reporting {
-  border-top-color: var(--cg-dark);
-}
-
 /* Card Footer Action (Section 07) */
 .cg-card-action {
   margin-top: 16px;
-  padding-top: 8px;
+  padding-top: 6px;
+  width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
+  justify-content: center;
+  gap: 6px;
 }
 
 .cg-card-action-text {
@@ -742,7 +706,7 @@ body.cg-page .guide-nav-item.is-dimmed {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--cg-green);
   text-decoration: none;
@@ -757,19 +721,20 @@ body.cg-page .guide-nav-item.is-dimmed {
   gap: 9px;
 }
 
-/* Contact Info Mini-Grid (Section 10) */
+/* Contact Info Mini-Grid (Section 10 - vertical centered green cards) */
 .cg-contact-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
   margin-top: auto;
   padding-top: 6px;
 }
 
 .cg-contact-item {
   background: var(--cg-surface);
-  padding: 14px 10px;
-  border-radius: var(--cg-radius-sm);
+  padding: 16px 10px;
+  border-radius: 16px;
   border: 1px solid var(--cg-line);
   text-align: center;
   text-decoration: none;
@@ -778,7 +743,7 @@ body.cg-page .guide-nav-item.is-dimmed {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -787,13 +752,21 @@ body.cg-page .guide-nav-item.is-dimmed {
 }
 
 .cg-contact-item i {
-  font-size: 1.15rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eaf5ed 0%, #d8ebd9 100%);
   color: var(--cg-green);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .cg-contact-item span.title {
   font-weight: 800;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   line-height: 1.25;
 }
 
@@ -808,7 +781,13 @@ body.cg-page .guide-nav-item.is-dimmed {
   background: var(--cg-white);
   border-color: var(--cg-green);
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(40, 104, 73, 0.12);
+  box-shadow: 0 8px 18px rgba(40, 104, 73, 0.12);
+}
+
+.cg-contact-item:hover i,
+.cg-contact-item:focus-visible i {
+  background: var(--cg-green);
+  color: var(--cg-white);
 }
 
 /* Empty search state */
@@ -832,6 +811,7 @@ body.cg-page .guide-nav-item.is-dimmed {
 .cg-empty-state h3 {
   margin: 0 0 8px;
   font-size: 1.25rem;
+  letter-spacing: -0.01em;
   color: var(--cg-ink);
 }
 
@@ -883,8 +863,11 @@ body.cg-page :where(a, button):focus-visible {
     margin-inline: auto;
   }
 
-  .cg-hero-actions,
-  .cg-hero-meta {
+  .cg-hero-actions {
+    justify-content: center;
+  }
+
+  .cg-hero-note {
     justify-content: center;
   }
 
@@ -1026,9 +1009,11 @@ body.cg-page :where(a, button):focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .cg-value-box,
+  .cg-value-icon,
   .cg-card,
   .cg-card-icon,
   .cg-contact-item,
+  .cg-contact-item i,
   .cg-card-action a.button-link,
   .skip-link {
     transition: none !important;
