@@ -69,6 +69,19 @@
         margin-bottom: 16px;
       }
 
+      /* Fill the window under the site header (84px, or 74px on narrow screens) */
+      .puzzle-hero {
+        min-height: calc(100vh - 84px);
+        min-height: calc(100svh - 84px);
+      }
+
+      @media (max-width: 850px) {
+        .puzzle-hero {
+          min-height: calc(100vh - 74px);
+          min-height: calc(100svh - 74px);
+        }
+      }
+
       .puzzle-hero .hero-copy h1 {
         font-family: "Times New Roman", Times, serif !important;
         font-size: clamp(2.5rem, 4.4vw, 3.8rem) !important;
@@ -288,6 +301,29 @@
 
       .puzzle-game-card:hover .puzzle-game-media img {
         transform: scale(1.05);
+      }
+
+      /* Portrait photos: show the whole picture over a soft blurred copy of
+         itself (--media-bg), so the card keeps the same size and look as the
+         others. A photo on a plain black background just sets background: #000 */
+      .puzzle-game-media--portrait::before {
+        content: "";
+        position: absolute;
+        inset: -24px;
+        z-index: 0;
+        background: var(--media-bg) center / cover no-repeat;
+        filter: blur(18px) saturate(1.1);
+      }
+
+      .puzzle-game-media--portrait img {
+        position: relative;
+        z-index: 1;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .puzzle-game-media--portrait .puzzle-game-badge {
+        z-index: 2;
       }
 
       .puzzle-game-badge {
@@ -898,7 +934,12 @@
               data-game-id="find-the-hidden-pet"
               data-future-route="find-the-hidden-pet.html"
             >
-              <div class="puzzle-game-media">
+              <div
+                class="puzzle-game-media puzzle-game-media--portrait"
+                style="
+                  --media-bg: url(&quot;https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=85&quot;);
+                "
+              >
                 <span class="puzzle-game-badge"
                   ><i
                     class="fa-solid fa-magnifying-glass"
@@ -1018,7 +1059,10 @@
               data-game-id="complete-the-pet-picture"
               data-future-route="complete-the-pet-picture.html"
             >
-              <div class="puzzle-game-media">
+              <div
+                class="puzzle-game-media puzzle-game-media--portrait"
+                style="background: #000"
+              >
                 <span class="puzzle-game-badge"
                   ><i class="fa-solid fa-image" aria-hidden="true"></i> Pattern
                   Fit</span
@@ -1026,7 +1070,6 @@
                 <img
                   src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=900&q=85"
                   alt="Colorful tropical aquarium fish swimming in bright water"
-                  style="object-position: center 68%"
                   loading="eager"
                 />
               </div>
