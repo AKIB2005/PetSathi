@@ -1,6 +1,7 @@
 /* ==========================================================================
    PetSathi - Cookie Policy Page Stylesheet (frontend/css/cookie-policy.css)
-   Green & cream theme matching the PetSathi design language.
+   Hero: white & green theme matching the PetSathi design language.
+   Sections & sidebar: reuse the Disclaimer page styles (disclaimer.css).
    Full-height page layout so the footer stays at the bottom on short pages.
    ========================================================================== */
 
@@ -8,7 +9,6 @@
   --cookie-header-height: 84px;
 }
 
-/* ---------- Full-height page layout ---------- */
 html {
   scroll-padding-top: 24px;
 }
@@ -19,7 +19,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: hidden;
-  background: var(--cream);
+  background: #ffffff;
 }
 
 #header,
@@ -54,6 +54,25 @@ main#main-content {
 
 .skip-link:focus {
   transform: translateY(0);
+}
+
+/* ---------- Font Awesome icon protection (global.css overrides font-family) ---------- */
+body [class*="fa-"],
+body [class*="fa-"]::before,
+body .fa-solid,
+body .fa-solid::before {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  font-variant: normal !important;
+  text-rendering: auto !important;
+  line-height: 1 !important;
+}
+
+body .fa-brands,
+body .fa-brands::before {
+  font-family: "Font Awesome 6 Brands" !important;
+  font-weight: 400 !important;
 }
 
 /* ---------- Hero section ---------- */
@@ -92,15 +111,6 @@ main#main-content .cookie-hero-lede {
   min-width: 0;
 }
 
-.cookie-section-kicker {
-  color: var(--green);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 .cookie-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -121,8 +131,6 @@ main#main-content .cookie-hero-lede {
 
 .cookie-eyebrow svg,
 .cookie-hero-link svg,
-.cookie-type-icon svg,
-.cookie-contact-link svg,
 .cookie-float-icon svg {
   display: inline-block;
   flex-shrink: 0;
@@ -327,234 +335,12 @@ main#main-content .cookie-hero-link:focus-visible {
   font-weight: 400;
 }
 
-/* ---------- Content layout ---------- */
-.cookie-layout {
-  flex: 1 0 auto;
-  width: min(1160px, calc(100% - 48px));
-  max-width: 1160px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(28px, 5vw, 64px);
-  padding: clamp(36px, 5vw, 56px) 0 clamp(44px, 6vw, 72px);
+/* ---------- Content layout (Disclaimer page card + sidebar styles) ---------- */
+#cookie-details.disc-container {
   scroll-margin-top: 24px;
-}
-
-.cookie-toc {
-  position: sticky;
-  top: 24px;
-  padding: 20px 16px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #ffffff;
-  box-shadow: 0 10px 28px rgba(35, 57, 43, 0.05);
-}
-
-.cookie-toc h2 {
-  margin: 0 0 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-  color: var(--dark);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1rem;
-  letter-spacing: 0;
-}
-
-.cookie-toc nav {
-  display: grid;
-  gap: 2px;
-}
-
-.cookie-toc a {
-  padding: 8px 10px;
-  border-radius: 9px;
-  color: #4d6055;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.cookie-toc a:hover,
-.cookie-toc a:focus-visible {
-  background: var(--soft);
-  color: var(--green);
-}
-
-.cookie-content {
-  min-width: 0;
-  max-width: 840px;
-}
-
-.cookie-section {
-  padding: 0 0 30px;
-  margin: 0 0 30px;
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 24px;
-  background: transparent !important;
-}
-
-.cookie-section:last-child {
-  padding-bottom: 0;
-  margin-bottom: 0;
-  border-bottom: 0;
-}
-
-.cookie-section-kicker {
-  margin: 0 0 8px;
-  font-size: 0.68rem;
-}
-
-.cookie-section h2 {
-  margin: 0 0 14px;
-  color: var(--dark);
-  font-family: "Times New Roman", Times, serif;
-  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.cookie-section p,
-.cookie-list {
-  color: #455a4e;
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1rem;
-  line-height: 1.8;
-}
-
-.cookie-section p {
-  margin: 0 0 12px;
-  max-width: 74ch;
-}
-
-.cookie-section p:last-child {
-  margin-bottom: 0;
-}
-
-.cookie-section strong {
-  color: var(--dark);
-}
-
-.cookie-type-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 20px;
-}
-
-.cookie-type-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #ffffff;
-  text-align: left;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.cookie-type-card:hover {
-  border-color: #b8cfbb;
-  box-shadow: 0 10px 24px rgba(35, 57, 43, 0.08);
-  transform: translateY(-3px);
-}
-
-.cookie-type-icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  margin-bottom: 12px;
-  place-items: center;
-  border-radius: 12px;
-  color: var(--green);
-  background: #eaf1e7;
-}
-
-.cookie-type-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.cookie-type-icon.functional {
-  color: #916346;
-  background: #f8e9df;
-}
-
-.cookie-type-icon.analytics {
-  color: #597589;
-  background: #eaf1f3;
-}
-
-.cookie-type-icon.other {
-  color: #856840;
-  background: #f5f0df;
-}
-
-.cookie-type-card h3 {
-  margin: 0 0 6px;
-  color: var(--dark);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 1.02rem;
-  letter-spacing: -0.01em;
-}
-
-.cookie-type-card p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.cookie-list {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 12px;
-  padding-left: 22px;
-}
-
-.cookie-list li::marker {
-  color: var(--green);
-}
-
-main#main-content .cookie-contact {
-  padding: 24px;
-  border: 1px solid #dbe7d7 !important;
-  border-radius: 18px;
-  background: #f4f8f1 !important;
-}
-
-.cookie-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 2px;
-  color: var(--green);
-  font-family: "Times New Roman", Times, serif;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
-.cookie-contact-link svg {
-  width: 16px;
-  height: 16px;
-}
-
-.cookie-contact-link:hover,
-.cookie-contact-link:focus-visible {
-  color: var(--dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1000px) {
-  .cookie-layout {
-    grid-template-columns: 210px minmax(0, 1fr);
-    gap: 28px;
-  }
-}
-
 @media (max-width: 850px) {
   :root {
     --cookie-header-height: 74px;
@@ -574,29 +360,11 @@ main#main-content .cookie-contact {
   .cookie-photo-dog {
     height: 350px;
   }
-
-  .cookie-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-top: 32px;
-  }
-
-  .cookie-toc {
-    position: static;
-  }
-
-  .cookie-toc nav {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 600px) {
-  .cookie-hero-inner,
-  .cookie-layout {
-    width: min(100% - 32px, 1160px);
-  }
-
   .cookie-hero-inner {
+    width: min(100% - 32px, 1160px);
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     padding: 36px 0 44px;
@@ -655,44 +423,9 @@ main#main-content .cookie-contact {
     width: 18px;
     height: 18px;
   }
-
-  .cookie-layout {
-    gap: 24px;
-    padding-top: 26px;
-    padding-bottom: 40px;
-  }
-
-  .cookie-toc {
-    padding: 16px 14px;
-  }
-
-  .cookie-toc nav {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cookie-type-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .cookie-section {
-    padding-bottom: 24px;
-    margin-bottom: 24px;
-  }
-
-  .cookie-section p,
-  .cookie-list {
-    font-size: 0.95rem;
-    line-height: 1.75;
-  }
-
-  .cookie-contact {
-    padding: 20px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cookie-toc a,
-  .cookie-type-card,
   .cookie-hero-link,
   .skip-link {
     transition: none;
