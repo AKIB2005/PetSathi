@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play Match the Paw Prints on PetSathi: connect 8 pets with the paw prints they leave behind, keep an eye on your moves and score, and learn how animal tracks differ."
+    />
+    <title>Match the Paw Prints | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1d5a2a;
+        --green: #276f2b;
+        --green-bright: #3a9a35;
+        --leaf: #7cc94f;
+        --mint: #dff3c8;
+        --cream: #fff8e4;
+        --cream-edge: #ecdfb4;
+        --yellow: #ffd54a;
+        --ink: #24432b;
+        --muted: #55704e;
+        --good: #1d6b2c;
+        --bad: #a8301c;
+        --shadow: 0 10px 28px rgba(29, 90, 42, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7a2f'%3E%3Cellipse cx='50' cy='66' rx='24' ry='20'/%3E%3Cellipse cx='22' cy='42' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='78' cy='42' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% 108%, #8fd35f 0%, rgba(143, 211, 95, 0) 62%),
+          linear-gradient(180deg, #e6f6d0 0%, #cdeeb0 55%, #b5e38f 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Soft paw-print decoration behind the game */
+      .decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .decor span {
+        position: absolute;
+        width: clamp(34px, 5vw, 58px);
+        aspect-ratio: 1;
+        background: var(--paw) center / contain no-repeat;
+        opacity: 0.16;
+      }
+
+      .decor span:nth-child(1) { top: 16%; left: 6%; transform: rotate(-18deg); }
+      .decor span:nth-child(2) { top: 34%; right: 5%; transform: rotate(16deg); }
+      .decor span:nth-child(3) { top: 62%; left: 4%; transform: rotate(12deg); }
+      .decor span:nth-child(4) { top: 78%; right: 9%; transform: rotate(-12deg); }
+      .decor span:nth-child(5) { top: 8%; right: 22%; transform: rotate(8deg); }
+
+      .game {
+        position: relative;
+        z-index: 1;
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: clamp(14px, 3vw, 28px) clamp(14px, 3vw, 24px) 40px;
+      }
+
+      /* Top bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px 9px 10px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+        text-decoration: none;
+        box-shadow: 0 4px 0 var(--forest);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 var(--forest);
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--green);
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--forest);
+        box-shadow: var(--shadow);
+      }
+
+      .score-pill svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--yellow);
+        stroke: #e1a700;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+
+      .score-pill.bump {
+        animation: bump 0.45s ease;
+      }
+
+      /* Title */
+      .title-wrap {
+        text-align: center;
+        margin: clamp(14px, 3vw, 26px) 0 clamp(14px, 3vw, 22px);
+      }
+
+      h1 {
+        position: relative;
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3.1rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-shadow: 0 3px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      h1::before,
+      h1::after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        width: 34px;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--yellow);
+      }
+
+      h1::before { left: -48px; transform: rotate(-28deg); }
+      h1::after { right: -48px; transform: rotate(28deg); }
+
+      .subtitle {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 8px auto 0;
+        padding: 7px 24px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-weight: 800;
+        font-size: clamp(0.88rem, 2.4vw, 1rem);
+        color: var(--ink);
+      }
+
+      /* Meta row */
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .pill {
+        padding: 7px 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      .pill-light {
+        background: var(--cream);
+        color: var(--forest);
+        border: 2px solid var(--cream-edge);
+        padding: 5px 20px;
+      }
+
+      /* Board */
+      .board {
+        width: min(860px, 100%);
+        margin: 0 auto;
+        padding: clamp(16px, 3.5vw, 28px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .prompt {
+        margin: 0 0 16px;
+        font-weight: 800;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(12px, 3vw, 28px);
+        align-items: start;
+      }
+
+      .col-title {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding: 5px 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(8px, 1.6vw, 12px);
+      }
+
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        width: 100%;
+        aspect-ratio: 6 / 5;
+        padding: 8px 6px 6px;
+        border-radius: 18px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        box-shadow: 0 4px 0 var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--forest);
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+          border-color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* The picture fills whatever room the card has left; it never sets the card's size. */
+      .card svg {
+        flex: 1 1 0;
+        width: 100%;
+        min-width: 0;
+        min-height: 0;
+      }
+
+      .print-card svg {
+        color: #2f7a2f;
+        padding: 4px 0;
+      }
+
+      .card-label {
+        flex: 0 0 auto;
+        line-height: 1.1;
+      }
+
+      .card:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: var(--green-bright);
+      }
+
+      .card:focus-visible {
+        outline: 4px solid rgba(29, 90, 42, 0.45);
+        outline-offset: 3px;
+      }
+
+      .card.selected {
+        border-color: #e1a700;
+        background: #fff9d6;
+        box-shadow: 0 0 0 4px rgba(255, 213, 74, 0.6), 0 4px 0 #d1a21a;
+        transform: translateY(-2px);
+      }
+
+      .card.wrong {
+        border-color: var(--bad);
+        background: #ffe9e4;
+        animation: shake 0.4s ease;
+      }
+
+      .card.matched {
+        background: var(--mint);
+        border-color: var(--green-bright);
+        box-shadow: 0 4px 0 #b9dc93;
+        cursor: default;
+        animation: pop 0.35s ease;
+      }
+
+      .card.matched svg {
+        opacity: 0.85;
+      }
+
+      .card.matched::after {
+        content: "\2713";
+        position: absolute;
+        top: -9px;
+        right: -9px;
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--green-bright);
+        border: 2px solid #fff;
+        color: #fff;
+        font-size: 0.9rem;
+        line-height: 1;
+      }
+
+      .feedback {
+        min-height: 1.6em;
+        margin: 18px 0 0;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .feedback.good { color: var(--good); }
+      .feedback.bad { color: var(--bad); }
+
+      .fact {
+        min-height: 1.4em;
+        margin: 4px 0 0;
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--muted);
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .btn {
+        min-width: 130px;
+        padding: 12px 26px;
+        border: 0;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      }
+
+      .btn:focus-visible,
+      .back-btn:focus-visible {
+        outline: 4px solid rgba(29, 90, 42, 0.45);
+        outline-offset: 3px;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      /* Progress bar */
+      .progress {
+        position: relative;
+        width: min(760px, 100%);
+        height: 26px;
+        margin: 26px auto 0;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 3px solid var(--cream-edge);
+        box-shadow: var(--shadow);
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        min-width: 26px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--leaf), var(--green-bright));
+        transition: width 0.4s ease;
+      }
+
+      .progress-paw {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        margin-top: -20px;
+        border-radius: 50%;
+        background: #fff var(--paw) center / 62% no-repeat;
+        border: 3px solid var(--leaf);
+        box-shadow: 0 3px 8px rgba(29, 90, 42, 0.25);
+        transition: left 0.4s ease;
+      }
+
+      /* Result screen */
+      .result {
+        width: min(560px, 100%);
+        margin: 0 auto;
+        padding: clamp(22px, 5vw, 36px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .result h2 {
+        margin: 0 0 6px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
+        color: var(--forest);
+      }
+
+      .result h2:focus {
+        outline: none;
+      }
+
+      .result-message {
+        margin: 0 0 18px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .result-score {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding: 10px 28px;
+        border-radius: 22px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      .result-score strong {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .result-detail {
+        margin: 0 0 22px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .result .actions {
+        gap: 14px;
+        margin-top: 0;
+      }
+
+      .link-btn {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        background: var(--cream);
+        color: var(--forest);
+        border: 3px solid var(--leaf);
+        box-shadow: 0 5px 0 var(--cream-edge);
+      }
+
+      noscript p {
+        margin: 24px auto;
+        max-width: 480px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cream);
+        font-weight: 800;
+        text-align: center;
+      }
+
+      @keyframes pop {
+        from { transform: scale(0.9); }
+        to { transform: scale(1); }
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-7px); }
+        40% { transform: translateX(7px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+      }
+
+      @keyframes bump {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+      }
+
+      @media (max-width: 640px) {
+        h1::before,
+        h1::after {
+          display: none;
+        }
+
+        .back-btn {
+          font-size: 0.85rem;
+          padding-right: 14px;
+        }
+
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+
+        /* One column per side keeps every card big enough to tap. */
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .card {
+          aspect-ratio: auto;
+          height: 92px;
+          font-size: 0.9rem;
+        }
+
+        .col-title {
+          font-size: 0.95rem;
+          padding: 4px 16px;
+        }
+
+        .btn {
+          flex: 1 1 130px;
+        }
+
+        .result .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .result .actions .btn {
+          flex: 0 0 auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Pet pictures and paw-print patterns, drawn as reusable SVG symbols. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="pet-dog" viewBox="0 0 100 100">
+          <ellipse cx="22" cy="48" rx="10" ry="20" fill="#8a5a2b" transform="rotate(14 22 48)" />
+          <ellipse cx="78" cy="48" rx="10" ry="20" fill="#8a5a2b" transform="rotate(-14 78 48)" />
+          <circle cx="50" cy="52" r="28" fill="#c98b4a" />
+          <ellipse cx="50" cy="64" rx="15" ry="12" fill="#f6dfb9" />
+          <ellipse cx="50" cy="57" rx="6.5" ry="4.5" fill="#3b2a20" />
+          <circle cx="39" cy="46" r="3.5" fill="#2b2b2b" />
+          <circle cx="61" cy="46" r="3.5" fill="#2b2b2b" />
+          <circle cx="40" cy="45" r="1.1" fill="#fff" />
+          <circle cx="62" cy="45" r="1.1" fill="#fff" />
+          <ellipse cx="50" cy="72" rx="4.5" ry="3.4" fill="#f08aa0" />
+          <path d="M50 61v5M43 67q7 5 14 0" fill="none" stroke="#3b2a20" stroke-width="2" stroke-linecap="round" />
+        </symbol>
+
+        <symbol id="pet-cat" viewBox="0 0 100 100">
+          <path d="M24 44 L26 12 L46 28Z" fill="#f0a54a" />
+          <path d="M76 44 L74 12 L54 28Z" fill="#f0a54a" />
+          <path d="M29 36 L29.5 20 L40 29Z" fill="#f7b4c0" />
+          <path d="M71 36 L70.5 20 L60 29Z" fill="#f7b4c0" />
+          <circle cx="50" cy="56" r="28" fill="#f0a54a" />
+          <path d="M50 30v8M42 32l2 7M58 32l-2 7" stroke="#c97a22" stroke-width="3" stroke-linecap="round" fill="none" />
+          <ellipse cx="50" cy="67" rx="12" ry="9" fill="#fde3bd" />
+          <ellipse cx="38" cy="54" rx="5" ry="6" fill="#7bc043" />
+          <ellipse cx="62" cy="54" rx="5" ry="6" fill="#7bc043" />
+          <ellipse cx="38" cy="54" rx="1.8" ry="4.5" fill="#222" />
+          <ellipse cx="62" cy="54" rx="1.8" ry="4.5" fill="#222" />
+          <path d="M46 62h8l-4 5z" fill="#e8798f" />
+          <path d="M50 67q-4 5-8 3M50 67q4 5 8 3" fill="none" stroke="#7a4a1a" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M30 66l-16-3M30 70l-16 3M70 66l16-3M70 70l16 3" stroke="#7a4a1a" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        </symbol>
+
+        <symbol id="pet-rabbit" viewBox="0 0 100 100">
+          <ellipse cx="36" cy="26" rx="8" ry="22" fill="#f4f1ec" stroke="#cdc6bb" stroke-width="2" />
+          <ellipse cx="64" cy="26" rx="8" ry="22" fill="#f4f1ec" stroke="#cdc6bb" stroke-width="2" />
+          <ellipse cx="36" cy="28" rx="3.8" ry="15" fill="#f6b9c6" />
+          <ellipse cx="64" cy="28" rx="3.8" ry="15" fill="#f6b9c6" />
+          <ellipse cx="50" cy="64" rx="26" ry="23" fill="#f4f1ec" stroke="#cdc6bb" stroke-width="2" />
+          <circle cx="32" cy="70" r="5" fill="#f9cdd6" opacity="0.8" />
+          <circle cx="68" cy="70" r="5" fill="#f9cdd6" opacity="0.8" />
+          <circle cx="40" cy="60" r="3.3" fill="#2b2b2b" />
+          <circle cx="60" cy="60" r="3.3" fill="#2b2b2b" />
+          <ellipse cx="50" cy="68" rx="4" ry="3" fill="#f08aa0" />
+          <path d="M50 71v3M44 75q6 4 12 0" fill="none" stroke="#9a8f82" stroke-width="1.8" stroke-linecap="round" />
+          <rect x="47" y="76" width="6" height="6" rx="1.5" fill="#fff" stroke="#cdc6bb" stroke-width="1.2" />
+        </symbol>
+
+        <symbol id="pet-budgie" viewBox="0 0 100 100">
+          <path d="M42 28 Q50 12 58 28" fill="none" stroke="#5db63f" stroke-width="5" stroke-linecap="round" />
+          <circle cx="50" cy="54" r="29" fill="#7ed957" />
+          <ellipse cx="50" cy="48" rx="21" ry="17" fill="#ffe45c" />
+          <ellipse cx="29" cy="64" rx="5" ry="4" fill="#4aa3ff" />
+          <ellipse cx="71" cy="64" rx="5" ry="4" fill="#4aa3ff" />
+          <circle cx="40" cy="46" r="5.5" fill="#fff" stroke="#2b2b2b" stroke-width="1" />
+          <circle cx="60" cy="46" r="5.5" fill="#fff" stroke="#2b2b2b" stroke-width="1" />
+          <circle cx="40" cy="46" r="2.8" fill="#2b2b2b" />
+          <circle cx="60" cy="46" r="2.8" fill="#2b2b2b" />
+          <path d="M43 56 Q50 51 57 56 Q56 69 50 71 Q44 69 43 56Z" fill="#f59a23" />
+          <circle cx="47.5" cy="57.5" r="1" fill="#b86a0f" />
+          <circle cx="52.5" cy="57.5" r="1" fill="#b86a0f" />
+        </symbol>
+
+        <symbol id="pet-duck" viewBox="0 0 100 100">
+          <path d="M43 24 Q50 8 60 20 Q53 20 51 28Z" fill="#ffd54a" />
+          <circle cx="50" cy="48" r="28" fill="#ffd54a" />
+          <circle cx="29" cy="56" r="5" fill="#ffb08a" opacity="0.7" />
+          <circle cx="71" cy="56" r="5" fill="#ffb08a" opacity="0.7" />
+          <ellipse cx="50" cy="62" rx="19" ry="10" fill="#f58a1f" />
+          <path d="M34 62 Q50 67 66 62" fill="none" stroke="#c4650d" stroke-width="2" stroke-linecap="round" />
+          <circle cx="38" cy="43" r="3.6" fill="#2b2b2b" />
+          <circle cx="62" cy="43" r="3.6" fill="#2b2b2b" />
+          <circle cx="39" cy="42" r="1.1" fill="#fff" />
+          <circle cx="63" cy="42" r="1.1" fill="#fff" />
+        </symbol>
+
+        <symbol id="pet-horse" viewBox="0 0 100 100">
+          <path d="M34 26 L36 8 L46 22Z" fill="#a0693a" />
+          <path d="M66 26 L64 8 L54 22Z" fill="#a0693a" />
+          <path d="M40 10 Q50 2 60 10 L62 32 L38 32Z" fill="#4a2f1a" />
+          <path d="M30 24 Q50 14 70 24 L66 62 Q64 88 50 90 Q36 88 34 62Z" fill="#b57a45" />
+          <path d="M46 28 Q50 26 54 28 L53 64 Q50 66 47 64Z" fill="#fff" />
+          <ellipse cx="50" cy="78" rx="14" ry="11" fill="#d9a870" />
+          <ellipse cx="44" cy="79" rx="2.2" ry="3.2" fill="#4a2f1a" />
+          <ellipse cx="56" cy="79" rx="2.2" ry="3.2" fill="#4a2f1a" />
+          <circle cx="38" cy="44" r="3.5" fill="#2b2b2b" />
+          <circle cx="62" cy="44" r="3.5" fill="#2b2b2b" />
+          <circle cx="39" cy="43" r="1.1" fill="#fff" />
+          <circle cx="63" cy="43" r="1.1" fill="#fff" />
+        </symbol>
+
+        <symbol id="pet-goat" viewBox="0 0 100 100">
+          <path d="M34 28 Q22 6 8 14 Q22 16 30 34Z" fill="#cdb98a" stroke="#a89562" stroke-width="1.5" />
+          <path d="M66 28 Q78 6 92 14 Q78 16 70 34Z" fill="#cdb98a" stroke="#a89562" stroke-width="1.5" />
+          <ellipse cx="18" cy="46" rx="11" ry="6" fill="#e6e1d6" stroke="#bdb6a6" stroke-width="1.5" transform="rotate(20 18 46)" />
+          <ellipse cx="82" cy="46" rx="11" ry="6" fill="#e6e1d6" stroke="#bdb6a6" stroke-width="1.5" transform="rotate(-20 82 46)" />
+          <path d="M44 78 Q50 94 56 78Z" fill="#f2efe6" stroke="#bdb6a6" stroke-width="1.5" />
+          <path d="M30 32 Q50 24 70 32 Q72 56 64 72 Q50 82 36 72 Q28 56 30 32Z" fill="#f2efe6" stroke="#bdb6a6" stroke-width="2" />
+          <ellipse cx="40" cy="48" rx="4.8" ry="4.2" fill="#f2c94c" />
+          <ellipse cx="60" cy="48" rx="4.8" ry="4.2" fill="#f2c94c" />
+          <rect x="36.5" y="46.8" width="7" height="2.4" rx="1.2" fill="#222" />
+          <rect x="56.5" y="46.8" width="7" height="2.4" rx="1.2" fill="#222" />
+          <ellipse cx="50" cy="68" rx="9" ry="6" fill="#e9c9b8" />
+          <circle cx="46" cy="68" r="1.4" fill="#7a5a4a" />
+          <circle cx="54" cy="68" r="1.4" fill="#7a5a4a" />
+        </symbol>
+
+        <symbol id="pet-turtle" viewBox="0 0 100 100">
+          <ellipse cx="22" cy="40" rx="9" ry="7" fill="#9ccf6e" transform="rotate(-30 22 40)" />
+          <ellipse cx="78" cy="40" rx="9" ry="7" fill="#9ccf6e" transform="rotate(30 78 40)" />
+          <ellipse cx="24" cy="76" rx="9" ry="7" fill="#9ccf6e" transform="rotate(30 24 76)" />
+          <ellipse cx="76" cy="76" rx="9" ry="7" fill="#9ccf6e" transform="rotate(-30 76 76)" />
+          <path d="M46 84 L50 96 L54 84Z" fill="#9ccf6e" />
+          <circle cx="50" cy="20" r="12" fill="#9ccf6e" />
+          <circle cx="45.5" cy="18" r="2" fill="#2b2b2b" />
+          <circle cx="54.5" cy="18" r="2" fill="#2b2b2b" />
+          <path d="M45 25q5 3.5 10 0" fill="none" stroke="#3b6a2a" stroke-width="1.6" stroke-linecap="round" />
+          <ellipse cx="50" cy="57" rx="29" ry="27" fill="#4f9a3e" stroke="#2f6e2a" stroke-width="2.5" />
+          <polygon points="50,41 62,49 62,65 50,73 38,65 38,49" fill="none" stroke="#2f6e2a" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M50 41V31M62 49l10-6M62 65l10 6M50 73v11M38 65l-10 6M38 49l-10-6" fill="none" stroke="#2f6e2a" stroke-width="2.5" stroke-linecap="round" />
+        </symbol>
+
+        <!-- Paw prints: drawn in currentColor so the page can set the colour. -->
+        <symbol id="print-dog" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <ellipse cx="50" cy="68" rx="23" ry="19" />
+            <ellipse cx="20" cy="47" rx="9" ry="13" transform="rotate(-20 20 47)" />
+            <ellipse cx="38" cy="30" rx="9" ry="14" transform="rotate(-6 38 30)" />
+            <ellipse cx="62" cy="30" rx="9" ry="14" transform="rotate(6 62 30)" />
+            <ellipse cx="80" cy="47" rx="9" ry="13" transform="rotate(20 80 47)" />
+            <circle cx="14" cy="30" r="2.6" />
+            <circle cx="35" cy="11" r="2.6" />
+            <circle cx="65" cy="11" r="2.6" />
+            <circle cx="86" cy="30" r="2.6" />
+          </g>
+        </symbol>
+
+        <symbol id="print-cat" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M26 68 C26 52 74 52 74 68 C74 86 62 86 50 80 C38 86 26 86 26 68Z" />
+            <circle cx="20" cy="46" r="8.5" />
+            <circle cx="37" cy="30" r="8.5" />
+            <circle cx="63" cy="30" r="8.5" />
+            <circle cx="80" cy="46" r="8.5" />
+          </g>
+        </symbol>
+
+        <symbol id="print-rabbit" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <ellipse cx="31" cy="68" rx="9" ry="22" />
+            <ellipse cx="69" cy="68" rx="9" ry="22" />
+            <ellipse cx="41" cy="22" rx="6" ry="9" />
+            <ellipse cx="59" cy="22" rx="6" ry="9" />
+          </g>
+        </symbol>
+
+        <symbol id="print-budgie" viewBox="0 0 100 100">
+          <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+            <path d="M50 62V16" />
+            <path d="M50 62L21 32" />
+            <path d="M50 62L79 32" />
+            <path d="M50 62V90" />
+          </g>
+          <circle cx="50" cy="62" r="8" fill="currentColor" />
+        </symbol>
+
+        <symbol id="print-duck" viewBox="0 0 100 100">
+          <path d="M50 14 C58 14 90 66 90 82 C70 72 30 72 10 82 C10 66 42 14 50 14Z" fill="currentColor" />
+          <path d="M50 26V68M43 30L26 68M57 30L74 68" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+
+        <symbol id="print-horse" viewBox="0 0 100 100">
+          <path d="M28 86 C10 72 8 20 50 16 C92 20 90 72 72 86" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" />
+          <g fill="#fff">
+            <circle cx="15" cy="58" r="2.6" />
+            <circle cx="24" cy="36" r="2.6" />
+            <circle cx="76" cy="36" r="2.6" />
+            <circle cx="85" cy="58" r="2.6" />
+          </g>
+        </symbol>
+
+        <symbol id="print-goat" viewBox="0 0 100 100">
+          <g fill="currentColor">
+            <path d="M36 14 C48 34 47 72 40 90 C22 82 18 48 36 14Z" />
+            <path d="M64 14 C52 34 53 72 60 90 C78 82 82 48 64 14Z" />
+          </g>
+        </symbol>
+
+        <symbol id="print-turtle" viewBox="0 0 100 100">
+          <circle cx="50" cy="58" r="27" fill="currentColor" />
+          <g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round">
+            <path d="M27 37L18 29" />
+            <path d="M41 29L37 17" />
+            <path d="M59 29L63 17" />
+            <path d="M73 37L82 29" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="decor" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main class="game">
+      <div class="topbar">
+        <a class="back-btn" href="puzzle-brain-games.html">
+          <span class="back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back to Puzzle &amp; Brain Games</span>
+        </a>
+        <div class="score-pill" id="score-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" />
+          </svg>
+          <span>Score: <span id="score">0</span></span>
+        </div>
+      </div>
+
+      <div class="title-wrap">
+        <h1>Match the Paw Prints!</h1>
+        <p class="subtitle">Match each pet with the paw print it leaves behind!</p>
+      </div>
+
+      <noscript>
+        <p>This game needs JavaScript. Please turn it on to play.</p>
+      </noscript>
+
+      <section id="game-screen" aria-label="Paw print matching game">
+        <div class="meta">
+          <span class="pill" id="matches-pill">Matches: <span id="matches">0</span> of 8</span>
+          <span class="pill pill-light" id="moves-pill">Moves: <span id="moves">0</span></span>
+        </div>
+
+        <div class="board">
+          <p class="prompt" id="prompt">Pick a pet, then pick the paw print it leaves.</p>
+
+          <div class="columns">
+            <div class="column">
+              <h2 class="col-title" id="pets-title">Pets</h2>
+              <div class="grid" id="pets" role="group" aria-labelledby="pets-title"></div>
+            </div>
+            <div class="column">
+              <h2 class="col-title" id="prints-title">Paw prints</h2>
+              <div class="grid" id="prints" role="group" aria-labelledby="prints-title"></div>
+            </div>
+          </div>
+
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          <p class="fact" id="fact"></p>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="restart-btn">Restart Game</button>
+          </div>
+        </div>
+
+        <div
+          class="progress"
+          id="progress"
+          role="progressbar"
+          aria-label="Pairs matched"
+          aria-valuemin="0"
+          aria-valuemax="8"
+          aria-valuenow="0"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-paw" id="progress-paw" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="result" id="result-screen" aria-labelledby="result-title" hidden>
+        <h2 id="result-title" tabindex="-1">All pairs matched!</h2>
+        <p class="result-message" id="result-message"></p>
+        <div class="result-score">
+          <strong id="final-score">0</strong>
+          <span>out of <span id="max-score">80</span> points</span>
+        </div>
+        <p class="result-detail" id="result-detail"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="play-again-btn">Play Again</button>
+          <a class="btn link-btn" href="puzzle-brain-games.html">Back to Puzzle &amp; Brain Games</a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var SVG_NS = "http://www.w3.org/2000/svg";
+
+        // Each pet has exactly one paw print. "print" describes the track for screen readers.
+        var PETS = [
+          {
+            id: "dog",
+            name: "Dog",
+            print: "Four long toes with claw marks around a big pad",
+            fact: "Dogs keep their claws out, so their prints show small claw marks."
+          },
+          {
+            id: "cat",
+            name: "Cat",
+            print: "Four round toes around a three-lobed pad, no claw marks",
+            fact: "Cats pull their claws in, so their prints have no claw marks."
+          },
+          {
+            id: "rabbit",
+            name: "Rabbit",
+            print: "Two long back-foot marks with two small front marks",
+            fact: "Rabbits land their long back feet in front of their small front feet."
+          },
+          {
+            id: "budgie",
+            name: "Budgie",
+            print: "Three long thin toes pointing forward and one short toe pointing back",
+            fact: "Most birds have three toes pointing forward and one pointing back."
+          },
+          {
+            id: "duck",
+            name: "Duck",
+            print: "A wide triangle with three toes joined by webbing",
+            fact: "Ducks have webbed feet, so their prints are wide triangles."
+          },
+          {
+            id: "horse",
+            name: "Horse",
+            print: "A U-shaped mark, like a horseshoe",
+            fact: "A horse's hoof leaves a U-shaped print."
+          },
+          {
+            id: "goat",
+            name: "Goat",
+            print: "Two pointed halves side by side, like a split hoof",
+            fact: "Goats have split hooves, so each print has two halves."
+          },
+          {
+            id: "turtle",
+            name: "Turtle",
+            print: "A round pad with four short claws",
+            fact: "Turtles leave round prints with a few short claws."
+          }
+        ];
+
+        var TOTAL = PETS.length;
+        var POINTS_MATCH = 10;
+        var POINTS_MISS = 2;
+        var MISMATCH_MS = 800;
+        var FINISH_MS = 700;
+
+        var els = {
+          gameScreen: document.getElementById("game-screen"),
+          resultScreen: document.getElementById("result-screen"),
+          score: document.getElementById("score"),
+          scorePill: document.getElementById("score-pill"),
+          matches: document.getElementById("matches"),
+          moves: document.getElementById("moves"),
+          pets: document.getElementById("pets"),
+          prints: document.getElementById("prints"),
+          feedback: document.getElementById("feedback"),
+          fact: document.getElementById("fact"),
+          restart: document.getElementById("restart-btn"),
+          progress: document.getElementById("progress"),
+          progressFill: document.getElementById("progress-fill"),
+          progressPaw: document.getElementById("progress-paw"),
+          resultTitle: document.getElementById("result-title"),
+          resultMessage: document.getElementById("result-message"),
+          finalScore: document.getElementById("final-score"),
+          maxScore: document.getElementById("max-score"),
+          resultDetail: document.getElementById("result-detail"),
+          playAgain: document.getElementById("play-again-btn")
+        };
+
+        var state = {
+          matched: {},
+          selectedPet: null,
+          selectedPrint: null,
+          moves: 0,
+          matchCount: 0,
+          score: 0,
+          locked: false,
+          timer: null
+        };
+
+        // Cards by pet id, so the same card objects can be updated after a match.
+        var petCards = {};
+        var printCards = {};
+
+        function shuffle(list) {
+          var copy = list.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        // Shuffle the prints, but avoid a layout where most prints sit right across from their pet.
+        function shufflePrints(pets) {
+          var order = shuffle(pets);
+          var guard = 0;
+          while (guard < 30) {
+            var same = 0;
+            for (var i = 0; i < order.length; i++) {
+              if (order[i].id === pets[i].id) {
+                same += 1;
+              }
+            }
+            if (same <= 1) {
+              break;
+            }
+            order = shuffle(pets);
+            guard++;
+          }
+          return order;
+        }
+
+        function findPet(id) {
+          for (var i = 0; i < PETS.length; i++) {
+            if (PETS[i].id === id) {
+              return PETS[i];
+            }
+          }
+          return null;
+        }
+
+        function makeIcon(symbolId) {
+          var svg = document.createElementNS(SVG_NS, "svg");
+          svg.setAttribute("viewBox", "0 0 100 100");
+          svg.setAttribute("aria-hidden", "true");
+          svg.setAttribute("focusable", "false");
+          var use = document.createElementNS(SVG_NS, "use");
+          use.setAttribute("href", "#" + symbolId);
+          svg.appendChild(use);
+          return svg;
+        }
+
+        function makeCard(kind, pet) {
+          var card = document.createElement("button");
+          card.type = "button";
+          card.className = "card " + kind + "-card";
+          card.setAttribute("data-id", pet.id);
+          card.setAttribute("aria-pressed", "false");
+
+          if (kind === "pet") {
+            card.appendChild(makeIcon("pet-" + pet.id));
+            var label = document.createElement("span");
+            label.className = "card-label";
+            label.textContent = pet.name;
+            card.appendChild(label);
+          } else {
+            card.appendChild(makeIcon("print-" + pet.id));
+            card.setAttribute("aria-label", "Paw print: " + pet.print);
+          }
+
+          card.addEventListener("click", function () {
+            pick(kind, pet.id);
+          });
+          return card;
+        }
+
+        function setFeedback(message, type) {
+          els.feedback.textContent = message;
+          els.feedback.className = "feedback" + (type ? " " + type : "");
+        }
+
+        function updateScore() {
+          els.score.textContent = String(state.score);
+          els.scorePill.classList.remove("bump");
+          // Force a reflow so the animation can replay.
+          void els.scorePill.offsetWidth;
+          els.scorePill.classList.add("bump");
+        }
+
+        function updateStats() {
+          els.matches.textContent = String(state.matchCount);
+          els.moves.textContent = String(state.moves);
+          var percent = (state.matchCount / TOTAL) * 100;
+          els.progress.setAttribute("aria-valuenow", String(state.matchCount));
+          els.progressFill.style.width = percent + "%";
+          // Keep the paw marker inside the bar.
+          els.progressPaw.style.left = "calc(" + percent + "% - " + (percent / 100) * 40 + "px)";
+        }
+
+        function setSelected(card, on) {
+          if (!card) {
+            return;
+          }
+          card.classList.toggle("selected", on);
+          card.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+
+        function clearSelection() {
+          setSelected(petCards[state.selectedPet], false);
+          setSelected(printCards[state.selectedPrint], false);
+          state.selectedPet = null;
+          state.selectedPrint = null;
+        }
+
+        function focusNextOpenPet() {
+          for (var i = 0; i < els.pets.children.length; i++) {
+            var card = els.pets.children[i];
+            if (!card.disabled) {
+              card.focus();
+              return;
+            }
+          }
+          els.restart.focus();
+        }
+
+        function markMatched(id) {
+          var pet = findPet(id);
+          var petCard = petCards[id];
+          var printCard = printCards[id];
+          state.matched[id] = true;
+          [petCard, printCard].forEach(function (card) {
+            card.classList.remove("selected", "wrong");
+            card.classList.add("matched");
+            card.setAttribute("aria-pressed", "false");
+            card.disabled = true;
+          });
+          petCard.setAttribute("aria-label", pet.name + ", matched");
+          printCard.setAttribute("aria-label", "Paw print matched with " + pet.name);
+        }
+
+        function pick(kind, id) {
+          if (state.locked || state.matched[id]) {
+            return;
+          }
+
+          if (kind === "pet") {
+            var samePet = state.selectedPet === id;
+            setSelected(petCards[state.selectedPet], false);
+            state.selectedPet = samePet ? null : id;
+            setSelected(petCards[state.selectedPet], !samePet);
+          } else {
+            var samePrint = state.selectedPrint === id;
+            setSelected(printCards[state.selectedPrint], false);
+            state.selectedPrint = samePrint ? null : id;
+            setSelected(printCards[state.selectedPrint], !samePrint);
+          }
+
+          if (state.selectedPet && state.selectedPrint) {
+            evaluate();
+          } else {
+            setFeedback(
+              kind === "pet" ? "Now pick its paw print." : "Now pick the pet that leaves it.",
+              ""
+            );
+          }
+        }
+
+        function evaluate() {
+          var petId = state.selectedPet;
+          var printId = state.selectedPrint;
+          state.moves += 1;
+
+          if (petId === printId) {
+            var pet = findPet(petId);
+            state.matchCount += 1;
+            state.score += POINTS_MATCH;
+            markMatched(petId);
+            clearSelection();
+            updateScore();
+            updateStats();
+            setFeedback("Correct! " + pet.name + " matched. +" + POINTS_MATCH + " points", "good");
+            els.fact.textContent = pet.fact;
+
+            if (state.matchCount === TOTAL) {
+              state.locked = true;
+              state.timer = setTimeout(showResult, FINISH_MS);
+            } else {
+              focusNextOpenPet();
+            }
+            return;
+          }
+
+          state.score = Math.max(0, state.score - POINTS_MISS);
+          updateScore();
+          updateStats();
+          setFeedback("Not a match. Try again! -" + POINTS_MISS + " points", "bad");
+          els.fact.textContent = "";
+          petCards[petId].classList.add("wrong");
+          printCards[printId].classList.add("wrong");
+          state.locked = true;
+          state.timer = setTimeout(function () {
+            petCards[petId].classList.remove("wrong");
+            printCards[printId].classList.remove("wrong");
+            clearSelection();
+            state.locked = false;
+            state.timer = null;
+          }, MISMATCH_MS);
+        }
+
+        function resultMessageFor(moves) {
+          if (moves <= TOTAL + 2) {
+            return "Amazing! You have a sharp eye for animal tracks!";
+          }
+          if (moves <= TOTAL * 2) {
+            return "Well done! You know your paw prints.";
+          }
+          return "Good try! Play again to learn more about animal tracks.";
+        }
+
+        function showResult() {
+          state.timer = null;
+          els.gameScreen.hidden = true;
+          els.resultScreen.hidden = false;
+          els.finalScore.textContent = String(state.score);
+          els.maxScore.textContent = String(TOTAL * POINTS_MATCH);
+          els.resultMessage.textContent = resultMessageFor(state.moves);
+          els.resultDetail.textContent =
+            "Pairs matched: " + state.matchCount + " of " + TOTAL + " in " + state.moves + " moves";
+          els.resultTitle.focus();
+        }
+
+        function buildBoard() {
+          petCards = {};
+          printCards = {};
+          els.pets.textContent = "";
+          els.prints.textContent = "";
+
+          var pets = shuffle(PETS);
+          var prints = shufflePrints(pets);
+
+          pets.forEach(function (pet) {
+            var card = makeCard("pet", pet);
+            petCards[pet.id] = card;
+            els.pets.appendChild(card);
+          });
+          prints.forEach(function (pet) {
+            var card = makeCard("print", pet);
+            printCards[pet.id] = card;
+            els.prints.appendChild(card);
+          });
+        }
+
+        function startGame() {
+          if (state.timer) {
+            clearTimeout(state.timer);
+          }
+          state.matched = {};
+          state.selectedPet = null;
+          state.selectedPrint = null;
+          state.moves = 0;
+          state.matchCount = 0;
+          state.score = 0;
+          state.locked = false;
+          state.timer = null;
+
+          els.score.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.gameScreen.hidden = false;
+          setFeedback("", "");
+          els.fact.textContent = "";
+          buildBoard();
+          updateStats();
+        }
+
+        els.restart.addEventListener("click", startGame);
+        els.playAgain.addEventListener("click", startGame);
+
+        startGame();
+      })();
+    </script>
+  </body>
+</html>
