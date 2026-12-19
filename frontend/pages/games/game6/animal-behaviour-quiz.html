@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play PetSathi's Animal Behaviour Quiz — 20 interactive questions exploring dog and cat body language, tail movements, ear positions, sounds, playful signals, and stress cues."
+    />
+    <title>Animal Behaviour Quiz | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-deep: #2f7529;
+        --green-light: #79c64e;
+        --lime: #b7e96b;
+        --cream: #fff9e9;
+        --cream-deep: #f6edcf;
+        --cream-shadow: #d9cba5;
+        --yellow: #ffd447;
+        --yellow-deep: #e7b91f;
+        --coral: #d84a36;
+        --coral-deep: #a93628;
+        --ink: #2b4a31;
+        --muted: #6d8563;
+        --white: #ffffff;
+        --shadow-soft: 0 18px 45px rgba(29, 80, 57, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7529'%3E%3Cellipse cx='50' cy='65' rx='23' ry='19'/%3E%3Cellipse cx='20' cy='42' rx='10' ry='13' transform='rotate(-22 20 42)'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='13' transform='rotate(-8 40 26)'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='13' transform='rotate(8 60 26)'/%3E%3Cellipse cx='80' cy='42' rx='10' ry='13' transform='rotate(22 80 42)'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "Nunito", "Segoe UI", sans-serif;
+        background: #78ca50;
+        overflow-wrap: break-word;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        padding-bottom: 36px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% -14%, rgba(255, 255, 255, 0.95) 0 10%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(180deg, #c4ee83 0%, #9adf62 28%, #7bce51 62%, #56b844 100%);
+        isolation: isolate;
+      }
+
+      .sunrays {
+        position: absolute;
+        top: -42vmax;
+        left: 50%;
+        z-index: -2;
+        width: 118vmax;
+        height: 118vmax;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        opacity: 0.55;
+        pointer-events: none;
+        background: repeating-conic-gradient(
+          from 4deg,
+          rgba(255, 255, 255, 0.34) 0deg 7deg,
+          rgba(255, 255, 255, 0) 7deg 18deg
+        );
+        -webkit-mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+      }
+
+      .cloud {
+        position: absolute;
+        z-index: -2;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.32);
+        filter: blur(3px);
+        pointer-events: none;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .cloud-one { top: 12%; left: 4%; width: 170px; height: 58px; }
+      .cloud-one::before { width: 78px; height: 78px; left: 26px; bottom: 8px; }
+      .cloud-one::after { width: 58px; height: 58px; right: 22px; bottom: 4px; }
+
+      .cloud-two { top: 7%; right: 2%; width: 220px; height: 68px; opacity: 0.75; }
+      .cloud-two::before { width: 94px; height: 94px; left: 34px; bottom: 8px; }
+      .cloud-two::after { width: 70px; height: 70px; right: 28px; bottom: 5px; }
+
+      .cloud-three { top: 38%; left: -70px; width: 200px; height: 60px; opacity: 0.5; }
+      .cloud-three::before { width: 88px; height: 88px; left: 30px; bottom: 4px; }
+
+      .hill {
+        position: absolute;
+        z-index: -1;
+        border-radius: 50% 50% 0 0;
+        pointer-events: none;
+      }
+
+      .hill-left { left: -20vw; bottom: -23vh; width: 75vw; height: 56vh; background: rgba(45, 125, 48, 0.28); transform: rotate(4deg); }
+      .hill-right { right: -24vw; bottom: -29vh; width: 82vw; height: 66vh; background: rgba(34, 109, 43, 0.2); transform: rotate(-5deg); }
+      .hill-front { left: 16vw; bottom: -35vh; width: 90vw; height: 57vh; background: rgba(120, 200, 74, 0.45); }
+
+      .deco-paw {
+        position: absolute;
+        z-index: -1;
+        width: 46px;
+        height: 46px;
+        opacity: 0.17;
+        pointer-events: none;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .paw-1 { top: 20%; left: 8%; transform: rotate(-18deg); width: 54px; height: 54px; }
+      .paw-2 { top: 29%; left: 20%; transform: rotate(24deg) scale(0.7); }
+      .paw-3 { top: 17%; right: 9%; transform: rotate(14deg) scale(1.1); }
+      .paw-4 { top: 35%; right: 20%; transform: rotate(-20deg) scale(0.7); }
+      .paw-5 { top: 56%; left: 3%; transform: rotate(12deg) scale(0.85); }
+      .paw-6 { top: 64%; right: 3%; transform: rotate(-14deg); }
+      .paw-7 { top: 78%; left: 11%; transform: rotate(20deg) scale(0.65); }
+      .paw-8 { top: 82%; right: 13%; transform: rotate(-8deg) scale(0.8); }
+
+      .bush {
+        position: absolute;
+        bottom: -8px;
+        z-index: -1;
+        width: clamp(130px, 16vw, 230px);
+        height: auto;
+        color: rgba(36, 114, 43, 0.34);
+        pointer-events: none;
+      }
+
+      .bush-left { left: -12px; }
+      .bush-right { right: -12px; transform: scaleX(-1); }
+
+      .topbar {
+        position: relative;
+        z-index: 2;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .back-btn,
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .back-btn {
+        padding: 11px 22px;
+        color: var(--white);
+        font-size: 1.02rem;
+        line-height: 1.2;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 12px 22px rgba(31, 91, 42, 0.22);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 16px 26px rgba(31, 91, 42, 0.25);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 6px 12px rgba(31, 91, 42, 0.2);
+      }
+
+      :where(a:any-link, button, h1[tabindex="-1"], h2[tabindex="-1"]):focus-visible {
+        outline: 4px solid var(--yellow);
+        outline-offset: 3px;
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: var(--green-deep);
+        background: var(--white);
+        box-shadow: 0 2px 0 rgba(31, 91, 42, 0.22);
+      }
+
+      .back-arrow svg { width: 16px; height: 16px; }
+
+      .score-pill {
+        padding: 8px 20px;
+        color: var(--forest);
+        font-size: 1.1rem;
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        border: 4px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.16);
+      }
+
+      .score-pill .star {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        filter: drop-shadow(0 2px 0 #d59d14);
+        transform: rotate(-6deg);
+      }
+
+      .score-pill .star.star-pop {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.4s ease;
+        }
+      }
+
+      .score-pill .star svg { width: 30px; height: 30px; }
+
+      .score-pill strong {
+        min-width: 1.5ch;
+        color: var(--green-deep);
+        font-size: 1.28rem;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+
+      .title-block {
+        position: relative;
+        z-index: 1;
+        width: min(1000px, calc(100% - 32px));
+        margin: 4px auto 0;
+        text-align: center;
+      }
+
+      .title-block h1 {
+        margin: 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+        -webkit-text-stroke: 7px var(--white);
+        paint-order: stroke fill;
+        filter: drop-shadow(0 6px 0 rgba(47, 117, 41, 0.95))
+          drop-shadow(0 12px 12px rgba(31, 91, 42, 0.16));
+      }
+
+      .title-spark {
+        position: absolute;
+        top: 46%;
+        width: 54px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.45),
+          0 4px 0 rgba(231, 185, 31, 0.55);
+        pointer-events: none;
+      }
+
+      .title-spark::before,
+      .title-spark::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        width: 30px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 3px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .title-spark::before { top: -18px; transform: rotate(30deg); }
+      .title-spark::after { top: 20px; transform: rotate(-30deg); }
+
+      .spark-left { left: 3%; transform: rotate(-12deg); }
+      .spark-right { right: 3%; transform: rotate(12deg) scaleX(-1); }
+
+      .subtitle-ribbon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: 100%;
+        margin: 8px auto 0;
+        padding: 6px 28px;
+        color: #2d6b31;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(0.92rem, 1.55vw, 1.12rem);
+        font-weight: 700;
+        line-height: 1.25;
+        text-wrap: pretty;
+        background: linear-gradient(180deg, #fffdf7 0%, #f8efd8 100%);
+        border: 2px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.14);
+      }
+
+      .subtitle-ribbon .paw-mark {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        background: var(--paw) center / contain no-repeat;
+        transform: rotate(-12deg);
+      }
+
+      .subtitle-ribbon .paw-mark:last-child {
+        transform: rotate(12deg) scaleX(-1);
+      }
+
+      .hud {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 10px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .question-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 5px 24px;
+        color: var(--white);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 20px rgba(31, 91, 42, 0.18);
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 7px;
+        min-height: 28px;
+        margin-bottom: 5px;
+        padding: 3px 11px;
+        color: #2f6c2e;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        background: #eef7df;
+        border: 2px solid #cce3b0;
+        border-radius: 999px;
+      }
+
+      .category-badge span { font-size: 1rem; }
+
+      .quiz-card {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+        gap: clamp(18px, 2.7vw, 34px);
+        align-items: stretch;
+      }
+
+      .photo-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 320px;
+        padding: 8px;
+        background: var(--white);
+        border-radius: 28px;
+        box-shadow: 0 16px 34px rgba(31, 91, 42, 0.2);
+      }
+
+      .photo-spark {
+        position: absolute;
+        top: 12px;
+        left: -48px;
+        width: 38px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 2px rgba(255, 255, 255, 0.5),
+          0 3px 0 rgba(231, 185, 31, 0.5);
+        transform: rotate(-16deg);
+        pointer-events: none;
+      }
+
+      .photo-spark::before,
+      .photo-spark::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        width: 24px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .photo-spark::before { top: -15px; transform: rotate(28deg); }
+      .photo-spark::after { top: 16px; transform: rotate(-28deg); }
+
+      .photo-inner {
+        position: relative;
+        flex: 1;
+        min-height: 304px;
+        overflow: hidden;
+        border-radius: 22px;
+        background:
+          radial-gradient(circle at 35% 30%, #e7f9bf 0 28%, transparent 29%),
+          linear-gradient(145deg, #d7f1a2 0%, #8fd35e 100%);
+      }
+
+      .photo-inner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 32%;
+        opacity: 1;
+        transition: opacity 0.25s ease;
+      }
+
+      .photo-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 18px;
+        text-align: center;
+        font-size: clamp(4.5rem, 11vw, 7rem);
+        line-height: 1;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .photo-fallback-caption {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--forest);
+      }
+
+      .photo-inner.no-photo img,
+      .photo-inner.is-loading img {
+        opacity: 0;
+      }
+
+      .photo-inner.is-loading .photo-fallback {
+        opacity: 0.75;
+      }
+
+      .photo-inner.no-photo .photo-fallback {
+        opacity: 1;
+      }
+
+      .photo-pet {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: calc(100% - 30px);
+        padding: 5px 13px;
+        color: var(--green-deep);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(255, 253, 245, 0.94);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(31, 91, 42, 0.16);
+      }
+
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        padding: clamp(16px, 2vw, 24px);
+        background: rgba(255, 251, 238, 0.9);
+        border: 4px solid var(--white);
+        border-radius: 31px;
+        box-shadow:
+          var(--shadow-soft),
+          inset 0 0 0 1px rgba(217, 203, 165, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .question-text {
+        margin: 0 0 14px;
+        color: #225a2b;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+        font-weight: 700;
+        line-height: 1.28;
+        letter-spacing: -0.01em;
+        text-wrap: balance;
+      }
+
+      .question-text:focus:not(:focus-visible),
+      .result-card h2:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 62px;
+        padding: 10px 13px;
+        color: #245d2b;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(0.92rem, 1.25vw, 1.03rem);
+        font-weight: 600;
+        line-height: 1.28;
+        text-align: left;
+        background: linear-gradient(180deg, #fffef8 0%, #f8eed6 100%);
+        border: 3px solid var(--green);
+        border-radius: 18px;
+        box-shadow:
+          0 5px 0 var(--green-deep),
+          0 9px 16px rgba(31, 91, 42, 0.1);
+        cursor: pointer;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease,
+          background 0.16s ease,
+          border-color 0.16s ease,
+          opacity 0.16s ease;
+      }
+
+      .option:hover:not(:disabled) {
+        transform: translateY(-3px);
+        background: #fffef9;
+        border-color: var(--green-deep);
+        box-shadow:
+          0 8px 0 var(--green-deep),
+          0 14px 22px rgba(31, 91, 42, 0.14);
+      }
+
+      .option:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow:
+          0 3px 0 var(--green-deep),
+          0 5px 10px rgba(31, 91, 42, 0.12);
+      }
+
+      .option:disabled { cursor: default; }
+
+      .option .letter {
+        flex: 0 0 30px;
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        color: var(--green-deep);
+        font-size: 0.79rem;
+        font-weight: 800;
+        background: #eaf5d9;
+        border: 2px solid #b9da9b;
+        border-radius: 50%;
+      }
+
+      .option .option-text { flex: 1; }
+
+      .option.correct {
+        color: #1d5a27;
+        background: linear-gradient(180deg, #eefbdd 0%, #ccefa9 100%);
+        border-color: #2f8f39;
+        box-shadow:
+          0 5px 0 #23702b,
+          0 12px 20px rgba(47, 143, 57, 0.18);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.3s ease;
+        }
+      }
+
+      .option.correct .letter { color: #ffffff; background: #2f8f39; border-color: #23702b; }
+
+      .option.wrong {
+        color: #8f2b1e;
+        background: linear-gradient(180deg, #fff0ea 0%, #ffc9bc 100%);
+        border-color: var(--coral);
+        box-shadow:
+          0 5px 0 var(--coral-deep),
+          0 12px 20px rgba(168, 54, 40, 0.16);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: shake 0.38s ease;
+        }
+      }
+
+      .option.wrong .letter { color: #ffffff; background: var(--coral); border-color: var(--coral-deep); }
+
+      .option.dim { opacity: 0.55; }
+
+      .option .mark {
+        flex: 0 0 auto;
+        margin-left: auto;
+        font-size: 1.1rem;
+        font-weight: 900;
+      }
+
+      .feedback-region { margin-top: 12px; }
+      .feedback-region:has(> .feedback[hidden]) { margin-top: 0; }
+
+      .feedback {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 10px 13px;
+        border: 3px dashed;
+        border-radius: 16px;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: slide-up 0.28s ease;
+        }
+      }
+
+      .feedback.correct { color: #245d2b; background: #eaf8d8; border-color: #8bc34a; }
+      .feedback.wrong { color: #8f2b1e; background: #fff0e8; border-color: #f0a58f; }
+
+      .feedback-icon {
+        flex: 0 0 32px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 900;
+        border-radius: 50%;
+      }
+
+      .feedback.correct .feedback-icon { background: #3f9b3e; }
+      .feedback.wrong .feedback-icon { background: var(--coral); }
+
+      .feedback-title {
+        margin: 0;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.02rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .feedback-text {
+        margin: 3px 0 0;
+        color: inherit;
+        font-size: 0.89rem;
+        font-weight: 600;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .next-btn,
+      .play-again,
+      .result-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 24px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .next-btn {
+        align-self: flex-end;
+        margin-top: 10px;
+        padding: 10px 22px;
+        color: #ffffff;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.18);
+      }
+
+      .next-btn:hover,
+      .play-again:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 14px 22px rgba(31, 91, 42, 0.22);
+      }
+
+      .next-btn:active,
+      .play-again:active,
+      .result-back:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 5px 10px rgba(31, 91, 42, 0.16);
+      }
+
+      /* Bottom Native <progress> Bar matching Issue #457 */
+      .progress-wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 16px auto 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 54px;
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        margin-right: -18px;
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 4px solid var(--white);
+        border-radius: 50%;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .progress-paw::before {
+        content: "";
+        width: 27px;
+        height: 27px;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .progress-shell {
+        flex: 1;
+        height: 28px;
+        padding: 3px 3px 3px 20px;
+        background: #dfd1ad;
+        border: 4px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 4px 0 rgba(31, 91, 42, 0.14),
+          inset 0 3px 6px rgba(31, 91, 42, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .quiz-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg:
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.2) 0 8px,
+            rgba(255, 255, 255, 0) 8px 16px
+          ),
+          linear-gradient(90deg, #3d8f36 0%, #75c84a 60%, #9adb5d 100%);
+      }
+
+      .quiz-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .quiz-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        transition: inline-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      .quiz-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+      }
+
+      .progress-label {
+        flex: 0 0 auto;
+        min-width: 45px;
+        margin-left: 12px;
+        color: #2b6b30;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      .result-screen {
+        position: relative;
+        z-index: 1;
+        width: min(760px, calc(100% - 40px));
+        margin: 14px auto 0;
+      }
+
+      .result-card {
+        padding: clamp(24px, 5vw, 44px);
+        text-align: center;
+        background: rgba(255, 251, 238, 0.95);
+        border: 5px solid var(--white);
+        border-radius: 36px;
+        box-shadow:
+          0 24px 60px rgba(31, 91, 42, 0.22),
+          inset 0 0 0 2px rgba(217, 203, 165, 0.45);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.45s ease;
+        }
+      }
+
+      .result-badge {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 12px;
+        font-size: 3.2rem;
+        line-height: 1;
+        background: radial-gradient(circle at 35% 30%, #fff6c9 0 18%, var(--yellow) 60%, var(--yellow-deep) 100%);
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        box-shadow:
+          0 7px 0 #c99b14,
+          0 16px 26px rgba(31, 91, 42, 0.2);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: bob 2.4s ease-in-out infinite;
+        }
+      }
+
+      .result-kicker {
+        margin: 0;
+        color: #6b8a5e;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .result-card h2 {
+        margin: 5px 0 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .result-score {
+        margin: 8px 0 0;
+        color: var(--green);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(3.1rem, 8vw, 4.8rem);
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 5px 0 #dcecc7;
+      }
+
+      .result-score small {
+        color: #6d8a5e;
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-shadow: none;
+      }
+
+      .result-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 11px;
+        margin: 20px 0 16px;
+      }
+
+      .stat {
+        min-width: 122px;
+        padding: 9px 16px;
+        background: #f4f9ea;
+        border: 2px solid #dbe9c8;
+        border-radius: 16px;
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.3rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+
+      .stat span {
+        color: #78906a;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .result-message {
+        max-width: 530px;
+        margin: 0 auto 22px;
+        color: #4b664a;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.65;
+        text-wrap: pretty;
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .play-again {
+        color: #ffffff;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.18);
+      }
+
+      .result-back {
+        color: var(--green-deep);
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 3px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .result-back:hover {
+        transform: translateY(-2px);
+        background: #fffef8;
+        box-shadow:
+          0 7px 0 var(--cream-shadow),
+          0 14px 22px rgba(31, 91, 42, 0.18);
+      }
+
+      .page-footer {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 20px auto 0;
+        color: rgba(31, 91, 42, 0.78);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-align: center;
+      }
+
+      @keyframes pop {
+        0% { transform: scale(0.96); }
+        60% { transform: scale(1.015); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes slide-up {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-3px); }
+      }
+
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-6px) rotate(3deg); }
+      }
+
+      @media (max-width: 920px) {
+        .quiz-card { grid-template-columns: 1fr; }
+        .photo-panel { min-height: 265px; }
+        .photo-inner { height: 247px; min-height: 247px; }
+        .question-text { margin-bottom: 14px; }
+        .title-spark, .photo-spark { display: none; }
+      }
+
+      @media (max-width: 680px) {
+        .topbar,
+        .hud,
+        .quiz-card,
+        .progress-wrap,
+        .page-footer { width: calc(100% - 30px); }
+
+        .topbar { padding-top: 16px; gap: 10px; }
+
+        .back-btn {
+          gap: 7px;
+          min-height: 44px;
+          padding: 9px 13px;
+          font-size: 0.86rem;
+          border-width: 2px;
+        }
+
+        .back-arrow { width: 24px; height: 24px; }
+        .back-arrow svg { width: 13px; height: 13px; }
+
+        .score-pill { gap: 5px; padding: 6px 12px; font-size: 0.9rem; border-width: 3px; }
+        .score-pill .star { width: 24px; height: 24px; }
+        .score-pill .star svg { width: 23px; height: 23px; }
+
+        .options { grid-template-columns: 1fr; }
+        .result-actions { flex-direction: column; }
+      }
+
+      @media (pointer: coarse) {
+        .back-btn,
+        .option,
+        .next-btn,
+        .play-again,
+        .result-back {
+          min-block-size: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Animal Behaviour Quiz</a>
+
+    <div class="page">
+      <div class="sunrays" aria-hidden="true"></div>
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+      <div class="cloud cloud-three" aria-hidden="true"></div>
+      <div class="hill hill-left" aria-hidden="true"></div>
+      <div class="hill hill-right" aria-hidden="true"></div>
+      <div class="hill hill-front" aria-hidden="true"></div>
+
+      <span class="deco-paw paw-1" aria-hidden="true"></span>
+      <span class="deco-paw paw-2" aria-hidden="true"></span>
+      <span class="deco-paw paw-3" aria-hidden="true"></span>
+      <span class="deco-paw paw-4" aria-hidden="true"></span>
+      <span class="deco-paw paw-5" aria-hidden="true"></span>
+      <span class="deco-paw paw-6" aria-hidden="true"></span>
+      <span class="deco-paw paw-7" aria-hidden="true"></span>
+      <span class="deco-paw paw-8" aria-hidden="true"></span>
+
+      <svg class="bush bush-left" viewBox="0 0 260 150" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0 150V95c14-16 32-24 54-19 10-34 45-48 75-31 19-28 57-29 77-4 22-8 44 5 54 31v78H0Z"
+        />
+      </svg>
+      <svg class="bush bush-right" viewBox="0 0 260 150" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0 150V95c14-16 32-24 54-19 10-34 45-48 75-31 19-28 57-29 77-4 22-8 44 5 54 31v78H0Z"
+        />
+      </svg>
+
+      <header class="topbar">
+        <a class="back-btn" href="pet-knowledge-quiz.html">
+          <span class="back-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 6l-6 6 6 6"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Pet Knowledge Quiz</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <span id="scoreStar" class="star" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <path
+                d="M18 3.2l4.4 9 9.9 1.4-7.2 7 1.7 9.8-8.8-4.7-8.8 4.7 1.7-9.8-7.2-7 9.9-1.4L18 3.2z"
+                fill="#ffcf3f"
+                stroke="#d69214"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <circle cx="15" cy="13.5" r="2.2" fill="#fff7cc" />
+            </svg>
+          </span>
+          <span>Score:</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+      </header>
+
+      <main>
+        <section class="title-block">
+          <span class="title-spark spark-left" aria-hidden="true"></span>
+          <span class="title-spark spark-right" aria-hidden="true"></span>
+          <h1 id="main-content" tabindex="-1">Animal Behaviour Quiz!</h1>
+          <p class="subtitle-ribbon">
+            <span class="paw-mark" aria-hidden="true"></span>
+            <span>Read each pet's body language, sounds, and feelings!</span>
+            <span class="paw-mark" aria-hidden="true"></span>
+          </p>
+        </section>
+
+        <div id="quizView">
+          <div class="hud">
+            <div id="questionCounter" class="question-counter" aria-live="polite">
+              Question 1 of 20
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="photo-panel">
+              <span class="photo-spark" aria-hidden="true"></span>
+              <div id="photoInner" class="photo-inner is-loading">
+                <img id="petPhoto" alt="" />
+                <div id="photoFallback" class="photo-fallback" aria-hidden="true">
+                  <span id="fallbackEmoji">🐾</span>
+                  <span id="fallbackCaption" class="photo-fallback-caption"></span>
+                </div>
+                <span id="photoPet" class="photo-pet">🐶 Dog</span>
+              </div>
+            </div>
+
+            <div class="quiz-content">
+              <div id="categoryBadge" class="category-badge">
+                <span aria-hidden="true">🐾</span>
+                <strong id="categoryText">Dog Body Language</strong>
+              </div>
+
+              <h2 id="questionText" class="question-text" tabindex="-1">Loading question...</h2>
+
+              <div id="options" class="options" role="group" aria-labelledby="questionText"></div>
+
+              <div class="feedback-region" aria-live="polite" aria-atomic="true">
+                <div id="feedback" class="feedback" hidden>
+                  <span id="feedbackIcon" class="feedback-icon" aria-hidden="true">✓</span>
+                  <div>
+                    <p id="feedbackTitle" class="feedback-title">Correct!</p>
+                    <p id="feedbackText" class="feedback-text"></p>
+                  </div>
+                </div>
+              </div>
+
+              <button id="nextBtn" class="next-btn" type="button" hidden>
+                <span id="nextLabel">Next Question</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-label="Quiz progress">
+            <span class="progress-paw" aria-hidden="true"></span>
+            <div class="progress-shell">
+              <progress
+                id="quizProgress"
+                class="quiz-progress"
+                aria-label="Quiz completion"
+                max="100"
+                value="5"
+              ></progress>
+            </div>
+            <span id="progressLabel" class="progress-label">5%</span>
+          </div>
+        </div>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <div class="result-card">
+            <div id="resultEmoji" class="result-badge" aria-hidden="true">🏆</div>
+            <p class="result-kicker">Quiz Complete</p>
+            <h2 id="resultTitle" tabindex="-1">Animal Behaviour Pro!</h2>
+            <p class="result-score"><span id="finalScore">0</span> <small>points</small></p>
+            <div class="result-stats">
+              <div class="stat">
+                <strong id="correctCount">0 / 20</strong>
+                <span>Correct answers</span>
+              </div>
+              <div class="stat">
+                <strong id="accuracyValue">0%</strong>
+                <span>Accuracy</span>
+              </div>
+              <div class="stat">
+                <strong id="bestStreak">0</strong>
+                <span>Best streak</span>
+              </div>
+            </div>
+            <p id="resultMessage" class="result-message"></p>
+            <div class="result-actions">
+              <button id="playAgainBtn" class="play-again" type="button">
+                <span aria-hidden="true">↻</span> Play Again
+              </button>
+              <a class="result-back" href="pet-knowledge-quiz.html">
+                <span aria-hidden="true">←</span> Back to Pet Knowledge Quiz
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi learning game · Different species communicate differently—always respect a pet's body language.
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_QUESTION = 10;
+
+        const QUESTIONS = [
+          {
+            category: "Playful Behaviour",
+            categoryIcon: "🎾",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Two playful dogs running happily outdoors",
+            question: "What does a dog dropping onto its front elbows with hips raised mean?",
+            options: [
+              "A 'play bow' inviting friendly play",
+              "It is exhausted and going straight to sleep",
+              "It is preparing to guard its food bowl",
+              "It means its front paws are injured"
+            ],
+            correct: 0,
+            explanation:
+              "A loose front-down, rear-up 'play bow' signals friendly, non-threatening playfulness. Dogs use it to show chase or wrestling is all in good fun."
+          },
+          {
+            category: "Tail Movements",
+            categoryIcon: "🐾",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-tail.jpg",
+            imageAlt: "Cat holding its tail upright with a gentle curve",
+            question: "A cat approaches with its tail upright and curved softly at the tip. Why?",
+            options: [
+              "It feels cornered and wants to hide",
+              "It is offering a relaxed, friendly greeting",
+              "Like dogs, it means it wants to chase a ball",
+              "Its tail is cold and stiff"
+            ],
+            correct: 1,
+            explanation:
+              "A vertical 'question-mark' tail means your cat feels confident, welcoming, and comfortable—unlike dogs that typically show friendliness with a sweeping tail wag."
+          },
+          {
+            category: "Tail Movements",
+            categoryIcon: "⚡",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-scratching.jpg",
+            imageAlt: "Alert cat displaying focused posture",
+            question: "When a cat rapidly thrashes or lashes its tail side to side, what does it mean?",
+            options: [
+              "It loves being hugged even tighter",
+              "It wants you to clap loudly nearby",
+              "It feels irritated, tense, or overstimulated",
+              "Just like a puppy, it is celebrating dinner"
+            ],
+            correct: 2,
+            explanation:
+              "Pet cues differ by species! While wide dog wags often mean excitement, fast tail thrashing in cats warns of irritation or overstimulation—give the cat space."
+          },
+          {
+            category: "Tail Movements",
+            categoryIcon: "🐕",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Golden retriever standing attentively outdoors",
+            question: "Does a wagging dog tail always mean the dog feels relaxed and friendly?",
+            options: [
+              "Yes, every tail wag means pure happiness",
+              "Only brown or golden dogs wag when happy",
+              "Yes, unless the dog is wearing a harness",
+              "No—a high, stiff, rapid wag can signal tension or alertness"
+            ],
+            correct: 3,
+            explanation:
+              "Watch the whole dog, not just the tail! A loose hip-swinging wag shows friendliness, whereas a rigid high tail twitching quickly warns of arousal or tension."
+          },
+          {
+            category: "Ear Positions",
+            categoryIcon: "👂",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-hiding.jpg",
+            imageAlt: "Cat crouching with flattened ears",
+            question: "What do flattened, sideways 'airplane ears' on a cat usually signal?",
+            options: [
+              "Fear, anxiety, or readiness to defend itself",
+              "Sleepy comfort on a sunny windowsill",
+              "Curiosity toward a gentle feather toy",
+              "Pride after catching a cloth mouse"
+            ],
+            correct: 0,
+            explanation:
+              "Ears pinned flat or angled sideways signal fear, stress, or frustration. Lower your voice, back up gently, and let the cat stay in its safe spot."
+          },
+          {
+            category: "Ear Positions",
+            categoryIcon: "👂",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Dog with alert forward-facing ears",
+            question: "What does it mean when a dog tilts its ears forward with soft, bright eyes?",
+            options: [
+              "It is terrified and trying to vanish",
+              "It is curious, attentive, and listening closely",
+              "It has fallen asleep sitting upright",
+              "It wants everyone to leave the house"
+            ],
+            correct: 1,
+            explanation:
+              "Forward-tilted ears paired with a relaxed mouth and blinking eyes mean the dog is happily interested in a sound, person, or activity nearby."
+          },
+          {
+            category: "Uncomfortable Signs",
+            categoryIcon: "👀",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Dog looking sideways cautiously",
+            question: "What is 'whale eye' when someone leans in to hug a dog?",
+            options: [
+              "Spinning in circles to ask for water",
+              "Closing both eyes tightly while snoring",
+              "Showing the white crescent of the eyes while turning the head away",
+              "Staring at the ceiling looking for birds"
+            ],
+            correct: 2,
+            explanation:
+              "'Whale eye' (visible whites of the eyes) paired with turning the head away means the dog feels uncomfortable or crowded. Always step back calmly."
+          },
+          {
+            category: "Uncomfortable Signs",
+            categoryIcon: "😮",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1561037404-61cd46aa615b?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Dog displaying calm subtle facial expressions",
+            question: "Why might a dog yawn or lick its lips when no food is near and kids crowd close?",
+            options: [
+              "It is politely greeting everyone with kisses",
+              "It forgot whether it ate breakfast",
+              "It wants louder clapping and cheering",
+              "Those are mild stress/calming signals asking for breathing room"
+            ],
+            correct: 3,
+            explanation:
+              "Quick tongue flicks and out-of-context yawns are early canine appeasement signals showing unease. Giving the dog quiet space helps it relax immediately."
+          },
+          {
+            category: "Cat Body Language",
+            categoryIcon: "💚",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-purring.jpg",
+            imageAlt: "Relaxed cat resting calmly with soft eyes",
+            question: "When a relaxed cat gazes at you and closes its eyes slowly, what is that?",
+            options: [
+              "A 'slow blink' showing trust and affection",
+              "A warning that it dislikes your voice",
+              "Trouble focusing during daylight",
+              "A sign that it wants to go swimming"
+            ],
+            correct: 0,
+            explanation:
+              "Cats 'slow blink' only when they feel safe. Returning a gentle slow blink lets your cat know you are calm, friendly, and trustworthy."
+          },
+          {
+            category: "Cat Body Language",
+            categoryIcon: "💛",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-rubbing.jpg",
+            imageAlt: "Cat rubbing its cheek lovingly",
+            question: "Why do cats rub their cheeks or forehead gently against your legs?",
+            options: [
+              "They are trying to trip you cleanly",
+              "They are 'bunting' to share familiar scent and show affection",
+              "They are wiping dry kibble crumbs off",
+              "Cats only do this when extremely angry"
+            ],
+            correct: 1,
+            explanation:
+              "Cats carry calming scent glands on their cheeks and brow. Gentle rubbing ('bunting') marks trusted companions with a shared, friendly home scent."
+          },
+          {
+            category: "Cat Body Language",
+            categoryIcon: "🧶",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-kneading.png",
+            imageAlt: "Cat rhythmically pressing paws on soft fabric",
+            question: "Why do calm cats rhythmically press their front paws ('kneading') on soft blankets?",
+            options: [
+              "They are digging a hole to hide toys",
+              "Their claws are stuck inside the fabric",
+              "It is a soothing kittenhood habit tied to warmth and comfort",
+              "Only male cats knead when chilly"
+            ],
+            correct: 2,
+            explanation:
+              "Kittens knead while nursing, and adult cats keep this rhythmic 'making biscuits' habit when feeling deeply relaxed, comforted, and safe."
+          },
+          {
+            category: "Cat Body Language",
+            categoryIcon: "🐱",
+            pet: "Cat",
+            emoji: "🐱",
+            image:
+              "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Attentive tabby cat showing relaxed body language",
+            question: "If a cat rolls over exposing its belly, does it always want a belly rub?",
+            options: [
+              "Yes, cats crave belly rubs identically to dogs",
+              "Yes, as long as its eyes stay wide open",
+              "Only kittens dislike belly rubs",
+              "No—it often shows relaxed trust rather than an invitation to touch"
+            ],
+            correct: 3,
+            explanation:
+              "Unlike many dogs, cats frequently expose their belly simply to say they feel safe. Touching the tummy can trigger defensive rabbit kicks—pet the head or chin instead!"
+          },
+          {
+            category: "Sounds & Communication",
+            categoryIcon: "🗣️",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-meowing.jpg",
+            imageAlt: "Cat meowing clearly toward its caregiver",
+            question: "Who do adult house cats direct most of their meows toward?",
+            options: [
+              "Primarily humans, to ask for meals, doors, or attention",
+              "Exclusively other adult cats across town",
+              "Mostly passing cars outside windows",
+              "Never—adult cats only communicate by purring"
+            ],
+            correct: 0,
+            explanation:
+              "Adult cats rarely meow at one another! They learn that humans respond quickly to vocal meows, making it their special cat-to-human language."
+          },
+          {
+            category: "Uncomfortable Signs",
+            categoryIcon: "⚠️",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Dog outdoors showing clear body language",
+            question: "If a dog gives a low warning growl over its toy, what is the safest response?",
+            options: [
+              "Scold loudly and pry the toy away fast",
+              "Step back calmly—never punish a warning that alerts you to discomfort",
+              "Laugh and poke the dog's cheek playfully",
+              "Hug the dog tightly around its shoulders"
+            ],
+            correct: 1,
+            explanation:
+              "A warning growl is honest communication saying 'Please give me space.' Punishing growls hides the warning without removing stress, making future snaps more likely."
+          },
+          {
+            category: "Sounds & Communication",
+            categoryIcon: "🦜",
+            pet: "Bird",
+            emoji: "🦜",
+            image: "../../../assets/images/birds/bird-beak-grinding.png",
+            imageAlt: "Parrot resting peacefully while softly grinding its beak",
+            question: "What does soft, quiet beak grinding from a perched pet bird at bedtime mean?",
+            options: [
+              "Sudden panic over a shadow",
+              "An angry warning before biting",
+              "Contentment, comfort, and readiness for sleep",
+              "The bird needs its beak trimmed immediately"
+            ],
+            correct: 2,
+            explanation:
+              "While teeth grinding in mammals often signals pain, soft beak grinding in birds is a cozy sign of security and relaxation right before sleep."
+          },
+          {
+            category: "Fearful Behaviour",
+            categoryIcon: "🐈",
+            pet: "Cat",
+            emoji: "🐱",
+            image:
+              "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Frightened cat showing defensive startled posture",
+            question: "Why does a startled cat arch its back high, puff its tail, and turn sideways?",
+            options: [
+              "To cool down during warm summer afternoons",
+              "It is asking for an energetic wrestling game",
+              "It is celebrating a clean litter box",
+              "To look larger and deter a scary threat when frightened"
+            ],
+            correct: 3,
+            explanation:
+              "Puffing fur and arching sideways makes a small cat appear much bigger to frighten away threats. Keep calm and let the cat retreat safely."
+          },
+          {
+            category: "Playful Behaviour",
+            categoryIcon: "🐰",
+            pet: "Rabbit",
+            emoji: "🐰",
+            image:
+              "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Happy rabbit resting comfortably in safe surroundings",
+            question: "When a rabbit jumps into the air and twists joyfully mid-leap ('binky'), why?",
+            options: [
+              "Pure joy, excitement, and feeling completely safe",
+              "Trying to escape an itchy collar",
+              "Showing territorial anger toward hay",
+              "Stomping a warning of nearby danger"
+            ],
+            correct: 0,
+            explanation:
+              "A 'binky' expresses pure rabbit happiness! Conversely, when rabbits feel danger or fear, they freeze low or thump a loud hind foot on the floor."
+          },
+          {
+            category: "Dog Body Language",
+            categoryIcon: "🐶",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Happy dog with loose face and relaxed mouth",
+            question: "What does a wiggly, curved dog body with a soft open mouth tell you?",
+            options: [
+              "The dog is stiff and ready to run away",
+              "The dog feels relaxed, friendly, and happy to socialize",
+              "The dog is guarding its collar tag",
+              "The dog is dizzy from spinning"
+            ],
+            correct: 1,
+            explanation:
+              "Soft blinking eyes, relaxed ears, a gently open mouth, and loose C-shaped body curves show a genuinely comfortable, happy dog."
+          },
+          {
+            category: "Bird Body Language",
+            categoryIcon: "🦜",
+            pet: "Bird",
+            emoji: "🦜",
+            image: "../../../assets/images/birds/bird-head-tilting.png",
+            imageAlt: "Curious parrot tilting its head sideways to examine something",
+            question: "Why do birds tilt their heads sharply sideways when examining a new toy?",
+            options: [
+              "Birds cannot see straight ahead clearly",
+              "Their feathers feel uneven on one shoulder",
+              "Side-mounted eyes see sharpest when angled directly at an object",
+              "It signals distress that needs instant medicine"
+            ],
+            correct: 2,
+            explanation:
+              "Most pet birds have eyes on the sides of their heads, so turning one eye directly toward a curious toy or sound gives them the clearest view!"
+          },
+          {
+            category: "Uncomfortable Signs",
+            categoryIcon: "🦎",
+            pet: "Reptile",
+            emoji: "🦎",
+            image: "../../../assets/images/reptiles/frilled-lizard-threat.jpg",
+            imageAlt: "Lizard flaring a defensive display when startled",
+            question: "When a bearded dragon darkens its beard, puffs up, and opens its mouth wide, why?",
+            options: [
+              "It wants a gentle hug like a puppy",
+              "It is purring softly to say hello",
+              "It is practicing catching falling snowflakes",
+              "It feels threatened or stressed and warns you to back off"
+            ],
+            correct: 3,
+            explanation:
+              "Reptiles communicate differently from furry pets—puffing up, darkening the beard, or gaping open means 'Leave me alone!' Calmly pause handling."
+          }
+        ];
+
+        const elements = {
+          quizView: document.getElementById("quizView"),
+          questionCounter: document.getElementById("questionCounter"),
+          categoryBadge: document.getElementById("categoryBadge"),
+          categoryText: document.getElementById("categoryText"),
+          photoInner: document.getElementById("photoInner"),
+          petPhoto: document.getElementById("petPhoto"),
+          fallbackEmoji: document.getElementById("fallbackEmoji"),
+          fallbackCaption: document.getElementById("fallbackCaption"),
+          photoPet: document.getElementById("photoPet"),
+          questionText: document.getElementById("questionText"),
+          options: document.getElementById("options"),
+          feedback: document.getElementById("feedback"),
+          feedbackIcon: document.getElementById("feedbackIcon"),
+          feedbackTitle: document.getElementById("feedbackTitle"),
+          feedbackText: document.getElementById("feedbackText"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          scoreStar: document.getElementById("scoreStar"),
+          scoreValue: document.getElementById("scoreValue"),
+          quizProgress: document.getElementById("quizProgress"),
+          progressLabel: document.getElementById("progressLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultEmoji: document.getElementById("resultEmoji"),
+          finalScore: document.getElementById("finalScore"),
+          correctCount: document.getElementById("correctCount"),
+          accuracyValue: document.getElementById("accuracyValue"),
+          bestStreak: document.getElementById("bestStreak"),
+          resultMessage: document.getElementById("resultMessage"),
+          playAgainBtn: document.getElementById("playAgainBtn")
+        };
+
+        let currentIndex = 0;
+        let score = 0;
+        let correctAnswers = 0;
+        let streak = 0;
+        let bestStreak = 0;
+        let answered = false;
+        let activePhotoToken = 0;
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function setPhoto(question) {
+          const token = ++activePhotoToken;
+          elements.photoInner.classList.remove("no-photo");
+          elements.photoInner.classList.add("is-loading");
+          elements.fallbackEmoji.textContent = question.emoji;
+          elements.fallbackCaption.textContent = question.pet + " · " + question.category;
+          elements.photoPet.textContent = question.emoji + " " + question.pet;
+          elements.petPhoto.alt = question.imageAlt;
+
+          if (typeof Image === "function") {
+            const preload = new Image();
+            preload.onload = function () {
+              if (token !== activePhotoToken) return;
+              elements.petPhoto.src = question.image;
+              elements.photoInner.classList.remove("is-loading", "no-photo");
+            };
+            preload.onerror = function () {
+              if (token !== activePhotoToken) return;
+              elements.photoInner.classList.remove("is-loading");
+              elements.photoInner.classList.add("no-photo");
+            };
+            preload.src = question.image;
+
+            if (preload.complete && preload.naturalWidth > 0) {
+              elements.petPhoto.src = question.image;
+              elements.photoInner.classList.remove("is-loading", "no-photo");
+            }
+          } else {
+            elements.petPhoto.src = question.image;
+            elements.photoInner.classList.remove("is-loading");
+          }
+        }
+
+        function prefetchNextPhoto() {
+          if (typeof Image !== "function") return;
+          const nextQ = QUESTIONS[currentIndex + 1];
+          if (!nextQ) return;
+          const img = new Image();
+          img.src = nextQ.image;
+        }
+
+        function updateProgress(fraction) {
+          const percentage = Math.min(100, Math.round(fraction * 100));
+          elements.quizProgress.value = percentage;
+          elements.progressLabel.textContent = percentage + "%";
+        }
+
+        function renderQuestion() {
+          const q = QUESTIONS[currentIndex];
+          answered = false;
+
+          elements.questionCounter.textContent =
+            "Question " + (currentIndex + 1) + " of " + QUESTIONS.length;
+          elements.categoryBadge.querySelector("span").textContent = q.categoryIcon;
+          elements.categoryText.textContent = q.category;
+          elements.questionText.textContent = q.question;
+          elements.scoreValue.textContent = String(score);
+
+          setPhoto(q);
+
+          elements.options.replaceChildren();
+          const letters = ["A", "B", "C", "D"];
+
+          q.options.forEach(function (optionText, index) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "option";
+            button.dataset.index = String(index);
+
+            const letter = document.createElement("span");
+            letter.className = "letter";
+            letter.textContent = letters[index];
+            letter.setAttribute("aria-hidden", "true");
+
+            const text = document.createElement("span");
+            text.className = "option-text";
+            text.textContent = optionText;
+
+            button.appendChild(letter);
+            button.appendChild(text);
+            button.addEventListener("click", function () {
+              selectAnswer(index);
+            });
+
+            elements.options.appendChild(button);
+          });
+
+          elements.feedback.hidden = true;
+          elements.feedback.className = "feedback";
+          elements.nextBtn.hidden = true;
+          elements.nextLabel.textContent =
+            currentIndex === QUESTIONS.length - 1 ? "See My Results" : "Next Question";
+
+          updateProgress((currentIndex + 1) / QUESTIONS.length);
+        }
+
+        function selectAnswer(selectedIndex) {
+          /* Guard: prevent answering the same question multiple times */
+          if (answered) return;
+          answered = true;
+
+          const q = QUESTIONS[currentIndex];
+          const isCorrect = selectedIndex === q.correct;
+          const optionButtons = Array.from(elements.options.querySelectorAll(".option"));
+
+          optionButtons.forEach(function (button) {
+            const idx = Number(button.dataset.index);
+            button.disabled = true;
+            button.setAttribute("aria-disabled", "true");
+
+            if (idx === q.correct) {
+              button.classList.add("correct");
+              const mark = document.createElement("span");
+              mark.className = "mark";
+              mark.textContent = "✓";
+              mark.setAttribute("aria-hidden", "true");
+              button.appendChild(mark);
+            } else if (idx === selectedIndex) {
+              button.classList.add("wrong");
+              const mark = document.createElement("span");
+              mark.className = "mark";
+              mark.textContent = "✕";
+              mark.setAttribute("aria-hidden", "true");
+              button.appendChild(mark);
+            } else {
+              button.classList.add("dim");
+            }
+          });
+
+          if (isCorrect) {
+            score += POINTS_PER_QUESTION;
+            correctAnswers += 1;
+            streak += 1;
+            bestStreak = Math.max(bestStreak, streak);
+            elements.feedback.className = "feedback correct";
+            elements.feedbackIcon.textContent = "✓";
+            elements.feedbackTitle.textContent =
+              "Correct! +" + POINTS_PER_QUESTION + " points";
+            if (!prefersReducedMotion()) {
+              elements.scoreStar.classList.remove("star-pop");
+              void elements.scoreStar.offsetWidth;
+              elements.scoreStar.classList.add("star-pop");
+            }
+          } else {
+            streak = 0;
+            elements.feedback.className = "feedback wrong";
+            elements.feedbackIcon.textContent = "✕";
+            elements.feedbackTitle.textContent = "Not quite!";
+          }
+
+          elements.feedbackText.textContent = q.explanation;
+          elements.feedback.hidden = false;
+          elements.scoreValue.textContent = String(score);
+          elements.nextBtn.hidden = false;
+          elements.nextBtn.focus();
+          updateProgress((currentIndex + 1) / QUESTIONS.length);
+          prefetchNextPhoto();
+        }
+
+        function getResultMessage(percentage) {
+          if (percentage === 100) {
+            return "Perfect score! You read dogs, cats, birds, rabbits, and reptiles with care and know how each pet shows comfort or stress.";
+          }
+          if (percentage >= 85) {
+            return "Excellent job! You notice tail signals, ear positions, vocal cues, and stress signals that help every pet feel safe and understood.";
+          }
+          if (percentage >= 65) {
+            return "Great work! You have a strong grasp of pet body language. Play again to reinforce any subtle cues you missed.";
+          }
+          if (percentage >= 45) {
+            return "Nice try! Reading each behaviour tip will help you tell playful excitement apart from stress signals across different species.";
+          }
+          return "Every caring pet friend starts by learning! Play again and check each explanation to master body language cues.";
+        }
+
+        function showResults() {
+          const percentage = Math.round((correctAnswers / QUESTIONS.length) * 100);
+          elements.quizView.hidden = true;
+          elements.resultScreen.hidden = false;
+          elements.finalScore.textContent = String(score);
+          elements.correctCount.textContent = correctAnswers + " / " + QUESTIONS.length;
+          elements.accuracyValue.textContent = percentage + "%";
+          elements.bestStreak.textContent = String(bestStreak);
+          elements.resultMessage.textContent = getResultMessage(percentage);
+
+          if (percentage >= 85) {
+            elements.resultEmoji.textContent = "🏆";
+            elements.resultTitle.textContent = "Animal Behaviour Champion!";
+          } else if (percentage >= 65) {
+            elements.resultEmoji.textContent = "🎉";
+            elements.resultTitle.textContent = "Great job, observant pet friend!";
+          } else if (percentage >= 45) {
+            elements.resultEmoji.textContent = "🐾";
+            elements.resultTitle.textContent = "Good effort—keep observing!";
+          } else {
+            elements.resultEmoji.textContent = "🌱";
+            elements.resultTitle.textContent = "A bright start—try again!";
+          }
+
+          elements.resultTitle.focus();
+        }
+
+        function goToNextQuestion() {
+          if (!answered) return;
+          if (currentIndex === QUESTIONS.length - 1) {
+            showResults();
+            return;
+          }
+          currentIndex += 1;
+          renderQuestion();
+          elements.questionText.focus();
+        }
+
+        function resetQuiz() {
+          currentIndex = 0;
+          score = 0;
+          correctAnswers = 0;
+          streak = 0;
+          bestStreak = 0;
+          answered = false;
+          elements.resultScreen.hidden = true;
+          elements.quizView.hidden = false;
+          renderQuestion();
+        }
+
+        elements.nextBtn.addEventListener("click", goToNextQuestion);
+        elements.playAgainBtn.addEventListener("click", resetQuiz);
+
+        elements.petPhoto.addEventListener("error", function () {
+          elements.photoInner.classList.remove("is-loading");
+          elements.photoInner.classList.add("no-photo");
+        });
+
+        renderQuestion();
+      })();
+    </script>
+  </body>
+</html>
