@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play Pet Jigsaw Puzzle on PetSathi: drag the pieces into place to finish a picture of a dog, a cat or a rabbit, and beat your best time."
+    />
+    <title>Pet Jigsaw Puzzle | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1d5a2a;
+        --green: #276f2b;
+        --green-bright: #3a9a35;
+        --leaf: #7cc94f;
+        --mint: #dff3c8;
+        --cream: #fff8e4;
+        --cream-edge: #ecdfb4;
+        --yellow: #ffd54a;
+        --ink: #24432b;
+        --muted: #55704e;
+        --good: #1d6b2c;
+        --bad: #a8301c;
+        --shadow: 0 10px 28px rgba(29, 90, 42, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7a2f'%3E%3Cellipse cx='50' cy='66' rx='24' ry='20'/%3E%3Cellipse cx='22' cy='42' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='78' cy='42' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% 108%, #8fd35f 0%, rgba(143, 211, 95, 0) 62%),
+          linear-gradient(180deg, #e6f6d0 0%, #cdeeb0 55%, #b5e38f 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Soft paw-print decoration behind the game */
+      .decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .decor span {
+        position: absolute;
+        width: clamp(34px, 5vw, 58px);
+        aspect-ratio: 1;
+        background: var(--paw) center / contain no-repeat;
+        opacity: 0.16;
+      }
+
+      .decor span:nth-child(1) { top: 16%; left: 6%; transform: rotate(-18deg); }
+      .decor span:nth-child(2) { top: 34%; right: 5%; transform: rotate(16deg); }
+      .decor span:nth-child(3) { top: 62%; left: 4%; transform: rotate(12deg); }
+      .decor span:nth-child(4) { top: 78%; right: 9%; transform: rotate(-12deg); }
+      .decor span:nth-child(5) { top: 8%; right: 22%; transform: rotate(8deg); }
+
+      .game {
+        position: relative;
+        z-index: 1;
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: clamp(14px, 3vw, 28px) clamp(14px, 3vw, 24px) 40px;
+      }
+
+      /* Top bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px 9px 10px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+        text-decoration: none;
+        box-shadow: 0 4px 0 var(--forest);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 var(--forest);
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--green);
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--forest);
+        box-shadow: var(--shadow);
+      }
+
+      .score-pill .paw-icon {
+        width: 24px;
+        height: 24px;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      /* Title */
+      .title-wrap {
+        text-align: center;
+        margin: clamp(14px, 3vw, 26px) 0 clamp(14px, 3vw, 22px);
+      }
+
+      h1 {
+        position: relative;
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3.1rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-shadow: 0 3px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      h1::before,
+      h1::after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        width: 34px;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--yellow);
+      }
+
+      h1::before { left: -48px; transform: rotate(-28deg); }
+      h1::after { right: -48px; transform: rotate(28deg); }
+
+      .subtitle {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 8px auto 0;
+        padding: 7px 24px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-weight: 800;
+        font-size: clamp(0.88rem, 2.4vw, 1rem);
+        color: var(--ink);
+      }
+
+      /* Meta row */
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .pill {
+        padding: 7px 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      .pill-light {
+        background: var(--cream);
+        color: var(--forest);
+        border: 2px solid var(--cream-edge);
+        padding: 5px 20px;
+      }
+
+      /* Board card */
+      .card-wrap {
+        width: min(860px, 100%);
+        margin: 0 auto;
+        padding: clamp(16px, 3.5vw, 28px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .prompt {
+        margin: 0 0 16px;
+        font-weight: 800;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .play {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(14px, 3vw, 28px);
+        align-items: start;
+      }
+
+      /* The puzzle board: 3 x 3 empty spots */
+      .puzzle-board {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 8px;
+        border-radius: 20px;
+        background: var(--mint);
+        border: 3px solid var(--leaf);
+        overflow: hidden;
+        transition: gap 0.3s ease, padding 0.3s ease;
+      }
+
+      .puzzle-board.complete {
+        gap: 0;
+        padding: 0;
+        border-color: var(--green-bright);
+      }
+
+      .slot {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
+        border: 2px dashed var(--leaf);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.65);
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* The picture fills the spot without ever changing the spot's size. */
+      .slot svg {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .slot:focus-visible,
+      .piece:focus-visible {
+        outline: 4px solid rgba(29, 90, 42, 0.45);
+        outline-offset: 2px;
+      }
+
+      .puzzle-board.has-selection .slot:not(.placed) {
+        border-color: #e1a700;
+        background: #fffbe0;
+      }
+
+      .slot.over:not(.placed) {
+        border-style: solid;
+        border-color: #e1a700;
+        background: #fff3b8;
+      }
+
+      .slot.placed {
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        cursor: default;
+        animation: pop 0.35s ease;
+      }
+
+      /* Once the picture is whole, let neighbouring pieces overlap by half a pixel
+         so no hairline shows between them. The board itself clips the outer edge. */
+      .puzzle-board.complete .slot {
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .puzzle-board.complete .slot svg {
+        inset: -0.5px;
+        width: calc(100% + 1px);
+        height: calc(100% + 1px);
+      }
+
+      .slot.wrong {
+        border-style: solid;
+        border-color: var(--bad);
+        background: #ffe9e4;
+        animation: shake 0.4s ease;
+      }
+
+      /* Side column */
+      .preview {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 14px;
+        padding: 8px 12px 8px 8px;
+        border-radius: 18px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        text-align: left;
+      }
+
+      .preview-art {
+        flex: 0 0 auto;
+        width: 68px;
+        height: 68px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--mint);
+      }
+
+      .preview-art svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .preview-text {
+        min-width: 0;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.25;
+      }
+
+      .preview-text strong {
+        display: block;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.15rem;
+        color: var(--forest);
+      }
+
+      .col-title {
+        display: inline-block;
+        margin: 0 0 12px;
+        padding: 5px 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .tray {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .bay {
+        aspect-ratio: 1;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.45);
+        border: 2px dashed var(--cream-edge);
+      }
+
+      .piece {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
+        border: 3px solid var(--leaf);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 4px 0 var(--cream-edge);
+        cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+
+      .piece svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .piece:hover {
+        transform: translateY(-2px);
+        border-color: var(--green-bright);
+      }
+
+      .piece.selected {
+        border-color: #e1a700;
+        box-shadow: 0 0 0 4px rgba(255, 213, 74, 0.6), 0 4px 0 #d1a21a;
+        transform: translateY(-2px);
+      }
+
+      .piece.dragging {
+        opacity: 0.35;
+      }
+
+      .piece.wrong {
+        border-color: var(--bad);
+        animation: shake 0.4s ease;
+      }
+
+      .ghost {
+        position: fixed;
+        z-index: 50;
+        pointer-events: none;
+        overflow: hidden;
+        border: 3px solid #e1a700;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+
+      .ghost svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .feedback {
+        min-height: 1.6em;
+        margin: 18px 0 0;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .feedback.good { color: var(--good); }
+      .feedback.bad { color: var(--bad); }
+
+      /* Completion message */
+      .result {
+        margin: 16px auto 0;
+        padding: 16px 18px;
+        max-width: 520px;
+        border-radius: 22px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+      }
+
+      .result h2 {
+        margin: 0 0 4px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.5rem, 4.5vw, 2rem);
+        color: var(--forest);
+      }
+
+      .result h2:focus {
+        outline: none;
+      }
+
+      .result p {
+        margin: 0;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .result .result-detail {
+        margin-top: 6px;
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .btn {
+        min-width: 150px;
+        padding: 12px 26px;
+        border: 0;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn:focus-visible,
+      .back-btn:focus-visible {
+        outline: 4px solid rgba(29, 90, 42, 0.45);
+        outline-offset: 3px;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .btn-secondary {
+        background: var(--cream);
+        color: var(--forest);
+        border: 3px solid var(--leaf);
+        padding: 9px 26px;
+        box-shadow: 0 5px 0 var(--cream-edge);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn:active {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      noscript p {
+        margin: 24px auto;
+        max-width: 480px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cream);
+        font-weight: 800;
+        text-align: center;
+      }
+
+      @keyframes pop {
+        from { transform: scale(0.9); }
+        to { transform: scale(1); }
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-7px); }
+        40% { transform: translateX(7px); }
+        60% { transform: translateX(-4px); }
+        80% { transform: translateX(4px); }
+      }
+
+      @media (max-width: 720px) {
+        .play {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .puzzle-board {
+          width: min(100%, 420px);
+          margin: 0 auto;
+        }
+
+        .side {
+          order: -1;
+        }
+      }
+
+      @media (max-width: 640px) {
+        h1::before,
+        h1::after {
+          display: none;
+        }
+
+        .back-btn {
+          font-size: 0.85rem;
+          padding-right: 14px;
+        }
+
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+
+        .meta {
+          gap: 6px;
+        }
+
+        .pill {
+          padding: 6px 14px;
+          font-size: 0.88rem;
+        }
+
+        .pill-light {
+          padding: 4px 12px;
+        }
+
+        /* Tighter side column so the pieces and the board fit on one phone screen. */
+        .preview {
+          margin-bottom: 10px;
+          padding: 6px 10px 6px 6px;
+        }
+
+        .preview-art {
+          width: 52px;
+          height: 52px;
+        }
+
+        .col-title {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          margin: -1px;
+          padding: 0;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+
+        .tray {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 6px;
+        }
+
+        .bay {
+          border-radius: 10px;
+        }
+
+        .piece {
+          border-width: 2px;
+          border-radius: 9px;
+        }
+
+        .btn {
+          flex: 1 1 140px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      The three pictures. Each is drawn once on a 300 x 300 canvas and reused by the
+      board pieces, the pieces tray and the preview. A piece is a 100 x 100 window onto
+      its picture, so there are no image files to host.
+    -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9bd8ff" />
+          <stop offset="1" stop-color="#e9f7ff" />
+        </linearGradient>
+        <linearGradient id="gSky2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfe0ff" />
+          <stop offset="1" stop-color="#fde9f4" />
+        </linearGradient>
+        <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe9c7" />
+          <stop offset="1" stop-color="#fff6e3" />
+        </linearGradient>
+        <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8bd75a" />
+          <stop offset="1" stop-color="#5fb43f" />
+        </linearGradient>
+        <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c98f55" />
+          <stop offset="1" stop-color="#b27640" />
+        </linearGradient>
+
+        <!-- Picture 1: a happy dog on the grass -->
+        <g id="scene-dog">
+          <rect width="300" height="300" fill="url(#gSky)" />
+          <g stroke="#ffd54a" stroke-width="5" stroke-linecap="round">
+            <path d="M252 12v10M252 74v10M216 48h10M278 48h10M227 23l7 7M270 66l7 7M277 23l-7 7M227 73l7-7" />
+          </g>
+          <circle cx="252" cy="48" r="24" fill="#ffd54a" />
+          <g fill="#fff">
+            <ellipse cx="62" cy="52" rx="30" ry="13" />
+            <ellipse cx="86" cy="44" rx="22" ry="12" />
+            <ellipse cx="44" cy="46" rx="18" ry="10" />
+            <ellipse cx="160" cy="30" rx="22" ry="9" />
+            <ellipse cx="176" cy="25" rx="14" ry="8" />
+          </g>
+          <g transform="translate(120 62)" fill="none" stroke="#3b4a5a" stroke-width="3" stroke-linecap="round">
+            <path d="M0 6q6-8 12 0q6-8 12 0" />
+          </g>
+          <path d="M0 190Q80 150 160 185T300 175V300H0Z" fill="#6cc04a" />
+          <rect y="205" width="300" height="95" fill="url(#gGrass)" />
+          <rect x="22" y="120" width="14" height="82" fill="#8a5a2b" />
+          <circle cx="30" cy="104" r="34" fill="#3f9b3a" />
+          <circle cx="14" cy="122" r="22" fill="#4aa844" />
+          <circle cx="48" cy="120" r="20" fill="#4aa844" />
+          <g stroke="#3f9b3a" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M70 244l4-14 4 14M80 244l4-12 4 12M244 232l4-14 4 14M254 232l4-12 4 12" />
+          </g>
+          <path d="M200 236Q238 214 232 186" fill="none" stroke="#c98b4a" stroke-width="14" stroke-linecap="round" />
+          <ellipse cx="150" cy="232" rx="52" ry="52" fill="#c98b4a" />
+          <ellipse cx="150" cy="246" rx="30" ry="34" fill="#f6dfb9" />
+          <ellipse cx="124" cy="280" rx="17" ry="11" fill="#f6dfb9" />
+          <ellipse cx="176" cy="280" rx="17" ry="11" fill="#f6dfb9" />
+          <ellipse cx="104" cy="128" rx="17" ry="34" fill="#8a5a2b" transform="rotate(16 104 128)" />
+          <ellipse cx="196" cy="128" rx="17" ry="34" fill="#8a5a2b" transform="rotate(-16 196 128)" />
+          <circle cx="150" cy="136" r="48" fill="#c98b4a" />
+          <ellipse cx="150" cy="156" rx="26" ry="21" fill="#f6dfb9" />
+          <circle cx="132" cy="124" r="6" fill="#2b2b2b" />
+          <circle cx="168" cy="124" r="6" fill="#2b2b2b" />
+          <circle cx="134" cy="122" r="2" fill="#fff" />
+          <circle cx="170" cy="122" r="2" fill="#fff" />
+          <ellipse cx="150" cy="146" rx="10" ry="7" fill="#3b2a20" />
+          <path d="M150 153v8M138 163q12 10 24 0" fill="none" stroke="#3b2a20" stroke-width="3" stroke-linecap="round" />
+          <path d="M144 166q6 16 12 0z" fill="#f08aa0" />
+          <path d="M112 178q38 20 76 0" fill="none" stroke="#e05555" stroke-width="9" stroke-linecap="round" />
+          <circle cx="150" cy="190" r="7" fill="#ffd54a" />
+          <circle cx="248" cy="268" r="20" fill="#e5483c" />
+          <path d="M232 258q16 10 32 0" fill="none" stroke="#fff" stroke-width="4" />
+          <g>
+            <circle cx="44" cy="262" r="6" fill="#ff8fb1" />
+            <circle cx="56" cy="272" r="6" fill="#ffd54a" />
+            <circle cx="36" cy="278" r="6" fill="#ff8fb1" />
+            <circle cx="44" cy="270" r="3" fill="#fff" />
+          </g>
+        </g>
+
+        <!-- Picture 2: a cosy cat on a cushion -->
+        <g id="scene-cat">
+          <rect width="300" height="205" fill="url(#gWall)" />
+          <g stroke="#ffd9a3" stroke-width="6" opacity="0.6">
+            <path d="M40 0v205M110 0v205M190 0v205M260 0v205" />
+          </g>
+          <rect x="26" y="26" width="76" height="76" rx="6" fill="#bfe8ff" stroke="#fff" stroke-width="6" />
+          <path d="M64 26v76M26 64h76" stroke="#fff" stroke-width="5" />
+          <circle cx="83" cy="46" r="9" fill="#fff6a8" />
+          <rect x="208" y="30" width="64" height="52" rx="5" fill="#fff" stroke="#c98f55" stroke-width="6" />
+          <path d="M240 70c-14-10-20-18-20-26a10 10 0 0 1 20-2 10 10 0 0 1 20 2c0 8-6 16-20 26z" fill="#f08aa0" />
+          <rect x="128" y="62" width="60" height="6" fill="#b27640" />
+          <path d="M148 62l4-14h24l4 14z" fill="#d9774c" />
+          <path d="M164 48c-10-18-4-30 0-34 4 4 10 16 0 34z" fill="#4aa844" />
+          <path d="M164 48c-18-6-24-16-24-22 8 0 22 6 24 22z" fill="#5fb43f" />
+          <rect y="205" width="300" height="95" fill="url(#gFloor)" />
+          <path d="M0 235h300M0 268h300M70 205v30M200 205v30M130 235v33M250 235v33M40 268v32M180 268v32" stroke="#a46b38" stroke-width="3" fill="none" />
+          <ellipse cx="150" cy="268" rx="88" ry="20" fill="#e05566" />
+          <ellipse cx="150" cy="262" rx="74" ry="14" fill="#ee7381" />
+          <path d="M196 248q46-6 40-52" fill="none" stroke="#f0a54a" stroke-width="15" stroke-linecap="round" />
+          <path d="M226 226l14-6M231 210l14-4" stroke="#c97a22" stroke-width="4" stroke-linecap="round" />
+          <ellipse cx="150" cy="232" rx="50" ry="46" fill="#f0a54a" />
+          <ellipse cx="150" cy="246" rx="28" ry="30" fill="#fde3bd" />
+          <ellipse cx="126" cy="268" rx="15" ry="9" fill="#fde3bd" />
+          <ellipse cx="174" cy="268" rx="15" ry="9" fill="#fde3bd" />
+          <path d="M104 220l12 4M102 236l13 2M196 220l-12 4M198 236l-13 2" stroke="#c97a22" stroke-width="4" stroke-linecap="round" />
+          <path d="M108 120l-6-40 36 22z" fill="#f0a54a" />
+          <path d="M192 120l6-40-36 22z" fill="#f0a54a" />
+          <path d="M112 108l-2-20 16 10z" fill="#f7b4c0" />
+          <path d="M188 108l2-20-16 10z" fill="#f7b4c0" />
+          <circle cx="150" cy="140" r="46" fill="#f0a54a" />
+          <path d="M150 96v16M136 99l3 14M164 99l-3 14" stroke="#c97a22" stroke-width="4" stroke-linecap="round" fill="none" />
+          <ellipse cx="150" cy="158" rx="20" ry="15" fill="#fde3bd" />
+          <ellipse cx="132" cy="136" rx="8" ry="9" fill="#7bc043" />
+          <ellipse cx="168" cy="136" rx="8" ry="9" fill="#7bc043" />
+          <ellipse cx="132" cy="136" rx="3" ry="7" fill="#222" />
+          <ellipse cx="168" cy="136" rx="3" ry="7" fill="#222" />
+          <circle cx="130" cy="132" r="2" fill="#fff" />
+          <circle cx="166" cy="132" r="2" fill="#fff" />
+          <path d="M144 150h12l-6 7z" fill="#e8798f" />
+          <path d="M150 157q-6 8-14 5M150 157q6 8 14 5" fill="none" stroke="#7a4a1a" stroke-width="3" stroke-linecap="round" />
+          <path d="M122 152l-26-5M122 158l-26 5M178 152l26-5M178 158l26 5" stroke="#7a4a1a" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="52" cy="262" r="22" fill="#8a63d2" />
+          <path d="M36 252q16 10 32-4M32 264q20 8 40-6M38 276q14 4 28-8" fill="none" stroke="#b59af0" stroke-width="3" />
+          <path d="M72 270q24 14 40 4" fill="none" stroke="#8a63d2" stroke-width="3" stroke-linecap="round" />
+          <path d="M232 262h44l-6 24h-32z" fill="#4aa3ff" />
+          <ellipse cx="254" cy="262" rx="22" ry="6" fill="#8bc8ff" />
+          <circle cx="246" cy="258" r="3" fill="#b4743a" />
+          <circle cx="258" cy="257" r="3" fill="#b4743a" />
+        </g>
+
+        <!-- Picture 3: a bunny in the garden -->
+        <g id="scene-rabbit">
+          <rect width="300" height="300" fill="url(#gSky2)" />
+          <g fill="none" stroke-width="7">
+            <path d="M10 110a60 60 0 0 1 120 0" stroke="#ff7b7b" />
+            <path d="M18 110a52 52 0 0 1 104 0" stroke="#ffc861" />
+            <path d="M26 110a44 44 0 0 1 88 0" stroke="#7fd37a" />
+            <path d="M34 110a36 36 0 0 1 72 0" stroke="#6bb6ff" />
+          </g>
+          <g fill="#fff">
+            <ellipse cx="190" cy="40" rx="26" ry="11" />
+            <ellipse cx="208" cy="34" rx="18" ry="10" />
+          </g>
+          <g transform="translate(250 72)">
+            <ellipse cx="-9" cy="-5" rx="10" ry="8" fill="#ff8fb1" />
+            <ellipse cx="9" cy="-5" rx="10" ry="8" fill="#ff8fb1" />
+            <ellipse cx="-7" cy="7" rx="7" ry="6" fill="#ffb3c9" />
+            <ellipse cx="7" cy="7" rx="7" ry="6" fill="#ffb3c9" />
+            <rect x="-1.5" y="-8" width="3" height="20" rx="1.5" fill="#5a3a2a" />
+          </g>
+          <path d="M0 175q70-40 150-8t150-12V300H0z" fill="#7fd37a" />
+          <rect y="215" width="300" height="85" fill="url(#gGrass)" />
+          <g fill="#fff" stroke="#d9c7a3" stroke-width="2">
+            <rect x="4" y="168" width="80" height="8" />
+            <rect x="8" y="150" width="14" height="66" rx="4" />
+            <rect x="34" y="150" width="14" height="66" rx="4" />
+            <rect x="60" y="150" width="14" height="66" rx="4" />
+          </g>
+          <g>
+            <path d="M44 254l-10 30q10 6 20 0z" fill="#f5882b" />
+            <path d="M44 254c-8-12-4-20-1-24 3 4 8 12 1 24zM44 254c-12-4-16-10-16-15 6 0 14 4 16 15z" fill="#4aa844" />
+          </g>
+          <g>
+            <path d="M252 262l-10 30q10 6 20 0z" fill="#f5882b" />
+            <path d="M252 262c-8-12-4-20-1-24 3 4 8 12 1 24zM252 262c12-4 16-10 16-15-6 0-14 4-16 15z" fill="#4aa844" />
+          </g>
+          <ellipse cx="128" cy="62" rx="13" ry="38" fill="#fff" stroke="#d7d0c6" stroke-width="3" transform="rotate(-8 128 62)" />
+          <ellipse cx="172" cy="62" rx="13" ry="38" fill="#fff" stroke="#d7d0c6" stroke-width="3" transform="rotate(8 172 62)" />
+          <ellipse cx="128" cy="64" rx="6" ry="26" fill="#f6b9c6" transform="rotate(-8 128 64)" />
+          <ellipse cx="172" cy="64" rx="6" ry="26" fill="#f6b9c6" transform="rotate(8 172 64)" />
+          <ellipse cx="150" cy="228" rx="52" ry="58" fill="#fff" stroke="#d7d0c6" stroke-width="3" />
+          <ellipse cx="116" cy="284" rx="24" ry="11" fill="#fff" stroke="#d7d0c6" stroke-width="3" />
+          <ellipse cx="184" cy="284" rx="24" ry="11" fill="#fff" stroke="#d7d0c6" stroke-width="3" />
+          <circle cx="150" cy="124" r="42" fill="#fff" stroke="#d7d0c6" stroke-width="3" />
+          <circle cx="124" cy="140" r="9" fill="#f9cdd6" opacity="0.8" />
+          <circle cx="176" cy="140" r="9" fill="#f9cdd6" opacity="0.8" />
+          <circle cx="134" cy="120" r="5" fill="#2b2b2b" />
+          <circle cx="166" cy="120" r="5" fill="#2b2b2b" />
+          <circle cx="135.5" cy="118.5" r="1.6" fill="#fff" />
+          <circle cx="167.5" cy="118.5" r="1.6" fill="#fff" />
+          <ellipse cx="150" cy="134" rx="6" ry="4.5" fill="#f08aa0" />
+          <path d="M150 138v7M141 147q9 7 18 0" fill="none" stroke="#9a8f82" stroke-width="2.5" stroke-linecap="round" />
+          <rect x="145" y="146" width="10" height="9" rx="2" fill="#fff" stroke="#d7d0c6" stroke-width="2" />
+          <path d="M150 204l-13 46q13 8 26 0z" fill="#f5882b" />
+          <path d="M142 222h16M140 236h20" stroke="#d96a12" stroke-width="2.5" />
+          <path d="M150 204c-10-14-6-24-2-28 4 4 8 14 2 28zM150 204c-14-6-20-12-20-18 8 0 18 6 20 18zM150 204c14-6 20-12 20-18-8 0-18 6-20 18z" fill="#4aa844" />
+          <ellipse cx="130" cy="218" rx="12" ry="9" fill="#fff" stroke="#d7d0c6" stroke-width="3" />
+          <ellipse cx="170" cy="218" rx="12" ry="9" fill="#fff" stroke="#d7d0c6" stroke-width="3" />
+          <g>
+            <circle cx="272" cy="236" r="6" fill="#ff8fb1" />
+            <circle cx="284" cy="246" r="6" fill="#ffd54a" />
+            <circle cx="268" cy="250" r="6" fill="#ff8fb1" />
+            <circle cx="276" cy="244" r="3" fill="#fff" />
+          </g>
+          <g>
+            <circle cx="22" cy="288" r="6" fill="#ffd54a" />
+            <circle cx="34" cy="294" r="6" fill="#ff8fb1" />
+            <circle cx="28" cy="291" r="3" fill="#fff" />
+          </g>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="decor" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <main class="game">
+      <div class="topbar">
+        <a class="back-btn" href="puzzle-brain-games.html">
+          <span class="back-arrow" aria-hidden="true">&larr;</span>
+          <span>Back to Puzzle &amp; Brain Games</span>
+        </a>
+        <div class="score-pill">
+          <span class="paw-icon" aria-hidden="true"></span>
+          <span>Puzzle <span id="puzzle-no">1</span> of 3</span>
+        </div>
+      </div>
+
+      <div class="title-wrap">
+        <h1>Pet Jigsaw Puzzle!</h1>
+        <p class="subtitle">Put the pieces together to finish the pet picture!</p>
+      </div>
+
+      <noscript>
+        <p>This game needs JavaScript. Please turn it on to play.</p>
+      </noscript>
+
+      <section id="game-screen" aria-label="Pet jigsaw puzzle game">
+        <div class="meta">
+          <span class="pill">Placed: <span id="placed">0</span> of 9</span>
+          <span class="pill pill-light" role="timer">Time: <span id="time">0:00</span></span>
+          <span class="pill pill-light">Misses: <span id="misses">0</span></span>
+        </div>
+
+        <div class="card-wrap">
+          <p class="prompt" id="prompt">
+            Drag a piece onto the board, or tap a piece and then tap its spot.
+          </p>
+
+          <div class="play">
+            <div class="board-col">
+              <div class="puzzle-board" id="board" role="group" aria-label="Puzzle board"></div>
+            </div>
+
+            <div class="side">
+              <div class="preview">
+                <div class="preview-art" aria-hidden="true">
+                  <svg viewBox="0 0 300 300" focusable="false"><use id="preview-use" href="#scene-dog" /></svg>
+                </div>
+                <div class="preview-text">
+                  <strong id="puzzle-name">Happy Dog</strong>
+                  <span>This is the finished picture.</span>
+                </div>
+              </div>
+              <h2 class="col-title" id="tray-title">Pieces</h2>
+              <div class="tray" id="tray" role="group" aria-labelledby="tray-title"></div>
+            </div>
+          </div>
+
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+
+          <section class="result" id="result" aria-labelledby="result-title" hidden>
+            <h2 id="result-title" tabindex="-1">Puzzle solved!</h2>
+            <p id="result-message"></p>
+            <p class="result-detail" id="result-detail"></p>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="next-btn">Next Puzzle</button>
+            <button type="button" class="btn btn-secondary" id="again-btn">Play Again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var SVG_NS = "http://www.w3.org/2000/svg";
+        var COLS = 3;
+        var TOTAL = COLS * COLS;
+        var DRAG_THRESHOLD = 6;
+
+        var PUZZLES = [
+          { id: "dog", name: "Happy Dog" },
+          { id: "cat", name: "Cosy Cat" },
+          { id: "rabbit", name: "Garden Bunny" }
+        ];
+
+        var els = {
+          puzzleNo: document.getElementById("puzzle-no"),
+          puzzleName: document.getElementById("puzzle-name"),
+          previewUse: document.getElementById("preview-use"),
+          placed: document.getElementById("placed"),
+          time: document.getElementById("time"),
+          misses: document.getElementById("misses"),
+          board: document.getElementById("board"),
+          tray: document.getElementById("tray"),
+          trayTitle: document.getElementById("tray-title"),
+          feedback: document.getElementById("feedback"),
+          result: document.getElementById("result"),
+          resultTitle: document.getElementById("result-title"),
+          resultMessage: document.getElementById("result-message"),
+          resultDetail: document.getElementById("result-detail"),
+          next: document.getElementById("next-btn"),
+          again: document.getElementById("again-btn")
+        };
+
+        var state = {
+          puzzleIndex: 0,
+          placed: {},
+          placedCount: 0,
+          misses: 0,
+          selected: null,
+          startedAt: null,
+          timerId: null,
+          done: false,
+          keyboard: false,
+          suppressClick: false,
+          drag: null
+        };
+
+        var slots = [];
+        var pieces = [];
+
+        function shuffle(list) {
+          var copy = list.slice();
+          for (var i = copy.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = tmp;
+          }
+          return copy;
+        }
+
+        function rowOf(index) {
+          return Math.floor(index / COLS) + 1;
+        }
+
+        function colOf(index) {
+          return (index % COLS) + 1;
+        }
+
+        function formatTime(ms) {
+          var total = Math.floor(ms / 1000);
+          var minutes = Math.floor(total / 60);
+          var seconds = total % 60;
+          return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+        }
+
+        // One piece of the picture: a 100 x 100 window onto the 300 x 300 scene.
+        function makePieceSvg(index) {
+          var svg = document.createElementNS(SVG_NS, "svg");
+          var x = (index % COLS) * 100;
+          var y = Math.floor(index / COLS) * 100;
+          svg.setAttribute("viewBox", x + " " + y + " 100 100");
+          svg.setAttribute("aria-hidden", "true");
+          svg.setAttribute("focusable", "false");
+          var use = document.createElementNS(SVG_NS, "use");
+          use.setAttribute("href", "#scene-" + PUZZLES[state.puzzleIndex].id);
+          svg.appendChild(use);
+          return svg;
+        }
+
+        function setFeedback(message, type) {
+          els.feedback.textContent = message;
+          els.feedback.className = "feedback" + (type ? " " + type : "");
+        }
+
+        function updateStats() {
+          els.placed.textContent = String(state.placedCount);
+          els.misses.textContent = String(state.misses);
+        }
+
+        function stopTimer() {
+          if (state.timerId) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+          }
+        }
+
+        function tick() {
+          els.time.textContent = formatTime(Date.now() - state.startedAt);
+        }
+
+        // The clock starts with the first piece the player touches.
+        function startTimerOnce() {
+          if (state.startedAt !== null || state.done) {
+            return;
+          }
+          state.startedAt = Date.now();
+          state.timerId = setInterval(tick, 250);
+        }
+
+        function flash(node, className) {
+          node.classList.remove(className);
+          void node.offsetWidth;
+          node.classList.add(className);
+          setTimeout(function () {
+            node.classList.remove(className);
+          }, 450);
+        }
+
+        function setSelected(index) {
+          if (state.selected !== null && pieces[state.selected]) {
+            pieces[state.selected].classList.remove("selected");
+            pieces[state.selected].setAttribute("aria-pressed", "false");
+          }
+          state.selected = index;
+          if (index !== null) {
+            pieces[index].classList.add("selected");
+            pieces[index].setAttribute("aria-pressed", "true");
+          }
+          els.board.classList.toggle("has-selection", index !== null);
+        }
+
+        function focusNextPiece() {
+          for (var i = 0; i < pieces.length; i++) {
+            if (pieces[i] && !pieces[i].hidden) {
+              pieces[i].focus();
+              return;
+            }
+          }
+          els.next.focus();
+        }
+
+        function place(index) {
+          var slot = slots[index];
+          var piece = pieces[index];
+          state.placed[index] = true;
+          state.placedCount += 1;
+
+          slot.textContent = "";
+          slot.appendChild(makePieceSvg(index));
+          slot.classList.remove("wrong", "over");
+          slot.classList.add("placed");
+          slot.disabled = true;
+          slot.setAttribute(
+            "aria-label",
+            "Row " + rowOf(index) + ", column " + colOf(index) + ": piece placed"
+          );
+
+          piece.hidden = true;
+          piece.classList.remove("selected", "dragging");
+          if (state.selected === index) {
+            setSelected(null);
+          }
+
+          updateStats();
+
+          if (state.placedCount === TOTAL) {
+            finish();
+            return;
+          }
+
+          setFeedback(
+            "Correct! That piece fits. " + (TOTAL - state.placedCount) + " to go.",
+            "good"
+          );
+          if (state.keyboard) {
+            focusNextPiece();
+          }
+        }
+
+        function miss(pieceIndex, slotIndex) {
+          state.misses += 1;
+          updateStats();
+          flash(pieces[pieceIndex], "wrong");
+          flash(slots[slotIndex], "wrong");
+          setFeedback("Not there. Try another spot!", "bad");
+        }
+
+        function tryPlace(pieceIndex, slotIndex) {
+          if (state.done || state.placed[pieceIndex] || state.placed[slotIndex]) {
+            return;
+          }
+          if (pieceIndex === slotIndex) {
+            place(pieceIndex);
+          } else {
+            miss(pieceIndex, slotIndex);
+          }
+        }
+
+        function finish() {
+          stopTimer();
+          state.done = true;
+          tick();
+          setSelected(null);
+          els.board.classList.add("complete");
+          // Nothing is left to pick up, so the empty tray goes away.
+          els.tray.hidden = true;
+          els.trayTitle.hidden = true;
+
+          var elapsed = formatTime(Date.now() - state.startedAt);
+          var message;
+          if (state.misses === 0) {
+            message = "Perfect! Not a single wrong try.";
+          } else if (state.misses <= 3) {
+            message = "Great job! Every piece found its home.";
+          } else {
+            message = "Well done! Try again to beat your time.";
+          }
+
+          els.resultMessage.textContent = message;
+          els.resultDetail.textContent =
+            PUZZLES[state.puzzleIndex].name +
+            " finished in " + elapsed + " with " +
+            state.misses + (state.misses === 1 ? " miss" : " misses");
+          els.result.hidden = false;
+          setFeedback("", "");
+          els.resultTitle.focus();
+        }
+
+        /* ---------- Click / tap and keyboard: pick a piece, then pick its spot ---------- */
+
+        function onPieceClick(index) {
+          if (state.suppressClick || state.done) {
+            return;
+          }
+          startTimerOnce();
+          if (state.selected === index) {
+            setSelected(null);
+            setFeedback("", "");
+          } else {
+            setSelected(index);
+            setFeedback("Now pick its spot on the board.", "");
+          }
+        }
+
+        function onSlotClick(index) {
+          if (state.done || state.placed[index]) {
+            return;
+          }
+          if (state.selected === null) {
+            setFeedback("Pick a piece first, then pick its spot.", "");
+            return;
+          }
+          tryPlace(state.selected, index);
+        }
+
+        /* ---------- Drag and drop (mouse, pen and touch, through pointer events) ---------- */
+
+        function slotAt(x, y) {
+          var hit = document.elementFromPoint(x, y);
+          return hit && hit.closest ? hit.closest(".slot") : null;
+        }
+
+        function setOver(slot) {
+          var drag = state.drag;
+          if (drag.over && drag.over !== slot) {
+            drag.over.classList.remove("over");
+          }
+          drag.over = slot;
+          if (slot) {
+            slot.classList.add("over");
+          }
+        }
+
+        function beginGhost(drag) {
+          var size = slots[0].getBoundingClientRect().width;
+          var ghost = document.createElement("div");
+          ghost.className = "ghost";
+          ghost.style.width = size + "px";
+          ghost.style.height = size + "px";
+          ghost.appendChild(makePieceSvg(drag.index));
+          document.body.appendChild(ghost);
+          drag.ghost = ghost;
+          drag.piece.classList.add("dragging");
+        }
+
+        function endDrag() {
+          var drag = state.drag;
+          if (!drag) {
+            return;
+          }
+          if (drag.ghost) {
+            drag.ghost.remove();
+          }
+          if (drag.over) {
+            drag.over.classList.remove("over");
+          }
+          drag.piece.classList.remove("dragging");
+          state.drag = null;
+        }
+
+        function onPointerDown(event, index) {
+          var piece = pieces[index];
+          if (state.done || piece.hidden || state.drag) {
+            return;
+          }
+          if (event.pointerType === "mouse" && event.button !== 0) {
+            return;
+          }
+          state.keyboard = false;
+          startTimerOnce();
+          state.drag = {
+            piece: piece,
+            index: index,
+            pointerId: event.pointerId,
+            startX: event.clientX,
+            startY: event.clientY,
+            moved: false,
+            ghost: null,
+            over: null
+          };
+          piece.setPointerCapture(event.pointerId);
+        }
+
+        function onPointerMove(event) {
+          var drag = state.drag;
+          if (!drag || event.pointerId !== drag.pointerId) {
+            return;
+          }
+          if (!drag.moved) {
+            var dx = event.clientX - drag.startX;
+            var dy = event.clientY - drag.startY;
+            if (Math.sqrt(dx * dx + dy * dy) < DRAG_THRESHOLD) {
+              return;
+            }
+            drag.moved = true;
+            beginGhost(drag);
+          }
+          drag.ghost.style.left = event.clientX + "px";
+          drag.ghost.style.top = event.clientY + "px";
+          setOver(slotAt(event.clientX, event.clientY));
+        }
+
+        function onPointerUp(event) {
+          var drag = state.drag;
+          if (!drag || event.pointerId !== drag.pointerId) {
+            return;
+          }
+          var moved = drag.moved;
+          var index = drag.index;
+          var slot = moved ? slotAt(event.clientX, event.clientY) : null;
+          endDrag();
+          if (moved) {
+            // The click that follows a drag must not also select the piece.
+            state.suppressClick = true;
+            setTimeout(function () {
+              state.suppressClick = false;
+            }, 60);
+            if (state.selected === index) {
+              setSelected(null);
+            }
+            if (slot) {
+              tryPlace(index, Number(slot.dataset.index));
+            }
+          }
+        }
+
+        /* ---------- Building a puzzle ---------- */
+
+        function buildBoard() {
+          els.board.textContent = "";
+          slots = [];
+          for (var i = 0; i < TOTAL; i++) {
+            var slot = document.createElement("button");
+            slot.type = "button";
+            slot.className = "slot";
+            slot.dataset.index = String(i);
+            slot.setAttribute(
+              "aria-label",
+              "Empty spot, row " + rowOf(i) + ", column " + colOf(i)
+            );
+            slot.addEventListener("click", onSlotClick.bind(null, i));
+            els.board.appendChild(slot);
+            slots.push(slot);
+          }
+        }
+
+        function buildTray() {
+          els.tray.textContent = "";
+          pieces = [];
+          var order = shuffle(
+            Array.apply(null, { length: TOTAL }).map(function (_, i) {
+              return i;
+            })
+          );
+          var byIndex = [];
+          order.forEach(function (index) {
+            var bay = document.createElement("div");
+            bay.className = "bay";
+            var piece = document.createElement("button");
+            piece.type = "button";
+            piece.className = "piece";
+            piece.dataset.index = String(index);
+            piece.setAttribute("aria-pressed", "false");
+            piece.setAttribute(
+              "aria-label",
+              "Puzzle piece for row " + rowOf(index) + ", column " + colOf(index)
+            );
+            piece.appendChild(makePieceSvg(index));
+            piece.addEventListener("pointerdown", function (event) {
+              onPointerDown(event, index);
+            });
+            piece.addEventListener("pointermove", onPointerMove);
+            piece.addEventListener("pointerup", onPointerUp);
+            piece.addEventListener("pointercancel", function () {
+              endDrag();
+            });
+            piece.addEventListener("click", function () {
+              onPieceClick(index);
+            });
+            bay.appendChild(piece);
+            els.tray.appendChild(bay);
+            byIndex[index] = piece;
+          });
+          pieces = byIndex;
+        }
+
+        function startPuzzle(puzzleIndex) {
+          stopTimer();
+          endDrag();
+          state.puzzleIndex = puzzleIndex;
+          state.placed = {};
+          state.placedCount = 0;
+          state.misses = 0;
+          state.selected = null;
+          state.startedAt = null;
+          state.done = false;
+
+          var puzzle = PUZZLES[puzzleIndex];
+          els.puzzleNo.textContent = String(puzzleIndex + 1);
+          els.puzzleName.textContent = puzzle.name;
+          els.previewUse.setAttribute("href", "#scene-" + puzzle.id);
+          els.time.textContent = "0:00";
+          els.board.classList.remove("complete", "has-selection");
+          els.result.hidden = true;
+          els.tray.hidden = false;
+          els.trayTitle.hidden = false;
+          setFeedback("", "");
+          buildBoard();
+          buildTray();
+          updateStats();
+        }
+
+        els.next.addEventListener("click", function () {
+          startPuzzle((state.puzzleIndex + 1) % PUZZLES.length);
+        });
+
+        els.again.addEventListener("click", function () {
+          startPuzzle(state.puzzleIndex);
+        });
+
+        document.addEventListener("keydown", function () {
+          state.keyboard = true;
+        });
+
+        startPuzzle(0);
+      })();
+    </script>
+  </body>
+</html>
