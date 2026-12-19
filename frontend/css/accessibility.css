@@ -76,7 +76,7 @@ body {
 
 /* Accessible Page Body */
 .accessibility-page {
-  background: var(--access-cream);
+  background: #ffffff;
   color: var(--access-ink);
   font-family: 'DM Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.68;
@@ -92,11 +92,22 @@ body {
   padding-bottom: 16px;
 }
 
-/* Consistent Section Spacing & Anchor Offset */
+/* Consistent Section Spacing, Full-Width Alternating Backgrounds & Anchor Offset */
 .access-section {
-  padding-top: 24px;
-  margin-bottom: 56px;
+  background: #ffffff;
+  padding: 56px 0;
+  margin-bottom: 0;
   scroll-margin-top: 96px;
+}
+
+.access-section-soft {
+  background: #f1f4ed;
+  border-top: 1px solid #e4ece0;
+  border-bottom: 1px solid #e4ece0;
+}
+
+.access-section[hidden] {
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -185,81 +196,39 @@ body {
 }
 
 /* ==========================================================================
-   3. Quick Navigation Section
+   3. Quick Navigation & Filter Strip (Site-Wide .guides-nav-strip)
    ========================================================================== */
-.quick-nav-wrap {
-  margin-bottom: 44px;
+.accessibility-page .guides-nav-strip {
+  width: min(1160px, calc(100% - 48px));
+  margin: 12px auto 48px;
 }
 
-.quick-nav-card {
-  background: var(--access-white);
-  border: 1px solid var(--access-border);
+.access-empty-state {
+  width: min(1160px, calc(100% - 48px));
+  margin: 32px auto;
+  padding: 44px 24px;
+  text-align: center;
+  background: #f7faf5;
+  border: 1px dashed #c2d7c6;
   border-radius: var(--access-radius-md);
-  padding: 20px 24px;
-  box-shadow: var(--access-shadow-sm);
 }
 
-.quick-nav-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
+.access-empty-state i {
+  font-size: 2rem;
+  color: var(--access-primary);
+  margin-bottom: 12px;
 }
 
-.quick-nav-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.access-empty-state h3 {
   font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.35rem;
   color: var(--access-ink-secondary);
-  margin: 0;
+  margin: 0 0 8px;
 }
 
-.quick-nav-title i {
-  color: var(--access-primary);
-}
-
-.quick-nav-subtitle {
-  font-size: 0.85rem;
+.access-empty-state p {
   color: var(--access-muted);
-}
-
-.quick-nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.quick-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 8px 15px;
-  background: var(--access-cream);
-  border: 1px solid var(--access-border-light);
-  border-radius: var(--access-radius-pill);
-  color: var(--access-ink-secondary);
-  font-size: 0.86rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: var(--access-transition);
-}
-
-.quick-nav-link i {
-  color: var(--access-primary);
-  font-size: 0.85rem;
-}
-
-.quick-nav-link:hover {
-  background: var(--access-sage);
-  border-color: var(--access-primary);
-  color: var(--access-primary-dark);
-  transform: translateY(-1px);
+  margin: 0 0 20px;
 }
 
 /* ==========================================================================
@@ -731,6 +700,7 @@ body {
   border: 1px solid var(--access-sand-border);
   border-radius: var(--access-radius-lg);
   padding: 40px 44px;
+  margin-top: 56px;
   margin-bottom: 64px;
   display: flex;
   align-items: center;
@@ -854,8 +824,9 @@ body {
 }
 
 @media (max-width: 768px) {
-  .quick-nav-card {
-    padding: 16px 18px;
+  .accessibility-page .guides-nav-strip {
+    width: calc(100% - 32px);
+    margin: 8px auto 32px;
   }
 
   .access-grid-2 {
@@ -863,10 +834,12 @@ body {
   }
 
   .access-section {
-    margin-bottom: 42px;
+    padding: 40px 0;
+    margin-bottom: 0;
   }
 
   .access-cta {
+    margin-top: 36px;
     margin-bottom: 48px;
   }
 }
@@ -886,12 +859,6 @@ body {
   .guideline-card {
     padding: 18px;
     border-radius: 16px;
-  }
-
-  .quick-nav-link {
-    font-size: 0.82rem;
-    padding: 7px 12px;
-    min-height: 40px;
   }
 
   .access-cta {
