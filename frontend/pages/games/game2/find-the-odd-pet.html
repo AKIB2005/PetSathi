@@ -1,0 +1,2132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find the Odd Pet! | PetSathi</title>
+    <meta
+      name="description"
+      content="Visual observation puzzle game with 12 rounds! Spot the one pet that is different from the other three across species, coat colors, habitats, and animal traits."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #d4f49f;
+        --sky-mid: #b2e873;
+        --sky-low: #8cd84f;
+        --meadow: #68c136;
+        --bush-fill: #327e22;
+        --forest: #1f5b24;
+        --green: #388d31;
+        --green-bright: #5bc043;
+        --green-deep: #266b21;
+        --green-soft: #e6f6da;
+        --cream: #fffbe9;
+        --cream-warm: #fff5d4;
+        --cream-shadow: #d7cba2;
+        --white: #ffffff;
+        --yellow: #ffd43b;
+        --red: #d93829;
+        --red-soft: #fdeceb;
+        --red-deep: #a5271d;
+        --ink: #1e4f20;
+        --ink-muted: #466d42;
+        --focus-ring: #16441f;
+        --card-shadow: 0 16px 30px rgba(32, 86, 22, 0.2);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 75% 55% at 50% 24%, rgba(235, 252, 189, 0.85) 0%, transparent 70%),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 38%,
+            var(--sky-low) 72%,
+            var(--meadow) 100%
+          );
+        position: relative;
+        overflow-x: clip;
+        overflow-wrap: break-word;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      img {
+        display: block;
+        max-inline-size: 100%;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        overflow-wrap: anywhere;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny meadow illustrated backdrop matching Puzzle & Brain Games */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        width: 185vmax;
+        height: 185vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.22) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 22deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+      }
+
+      .cloud-float {
+        position: absolute;
+        top: 6%;
+        width: 190px;
+        height: 54px;
+        border-radius: 999px;
+        background: radial-gradient(ellipse at 45% 45%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.08));
+        filter: blur(4px);
+      }
+
+      .cloud-left { left: 2%; }
+      .cloud-right { right: 3%; top: 8%; width: 210px; }
+
+      .hill {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 44vh;
+        background: radial-gradient(
+          ellipse at 50% 12%,
+          rgba(162, 232, 82, 0.72),
+          rgba(116, 204, 58, 0.9)
+        );
+      }
+
+      .hill-front {
+        bottom: -31vh;
+        height: 42vh;
+        background: linear-gradient(180deg, #8fd93e 0%, #60b833 100%);
+      }
+
+      .paw-float {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        color: rgba(48, 128, 32, 0.24);
+      }
+
+      .paw-1 { top: 15%; left: 6%; width: 44px; height: 44px; transform: rotate(-16deg); }
+      .paw-2 { top: 18%; left: 15%; width: 26px; height: 26px; transform: rotate(14deg); }
+      .paw-3 { top: 17%; right: 6%; width: 42px; height: 42px; transform: rotate(18deg); }
+      .paw-4 { bottom: 26%; left: 3%; width: 32px; height: 32px; transform: rotate(-20deg); }
+      .paw-5 { bottom: 18%; right: 14%; width: 30px; height: 30px; transform: rotate(16deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 115px;
+        color: var(--bush-fill);
+        opacity: 0.72;
+      }
+
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding: 14px clamp(12px, 2.5vw, 24px) 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 20px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #4fa83c 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 18px rgba(32, 81, 24, 0.2);
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--green-deep);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 20px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.15);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.28));
+      }
+
+      .score-star.star-pop {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+        }
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.6ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Main Layout */
+      .game-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: 0 auto 14px;
+        max-width: 820px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 56px;
+        height: 46px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -70px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -70px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 32px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 40px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 26px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.2vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.04;
+        color: #2c7e27;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.24))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        margin: 6px auto 0;
+        padding: 6px 24px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(226, 214, 178, 0.85);
+        background: linear-gradient(180deg, #fffef6 0%, #fcf4d6 100%);
+        color: var(--forest);
+        font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 rgba(196, 185, 146, 0.45),
+          0 10px 18px rgba(32, 81, 24, 0.12);
+      }
+
+      .ribbon-paw {
+        width: 18px;
+        height: 18px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      .counter-row {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .question-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 26px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(255, 255, 255, 0.85);
+        background: linear-gradient(180deg, #4da43b 0%, #2d7d24 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        box-shadow:
+          0 4px 0 #1f6019,
+          0 8px 14px rgba(32, 81, 24, 0.2);
+      }
+
+      /* Odd Pet 4-Card Board Stage */
+      .board-card {
+        width: 100%;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(16px, 2.2vw, 24px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: rgba(255, 251, 238, 0.95);
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .board-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 14px;
+      }
+
+      .puzzle-prompt {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.16rem, 1.8vw, 1.44rem);
+        font-weight: 800;
+        color: var(--forest);
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      .clue-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 13px;
+        border-radius: 999px;
+        background: #eaf5df;
+        border: 2px solid #bddc9f;
+        color: var(--green-deep);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      /* Four Equal-Sized Image Cards Grid */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .pet-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 8px;
+        border-radius: 22px;
+        border: 3px solid #cbe0b8;
+        background: var(--white);
+        text-align: center;
+        cursor: pointer;
+        box-shadow:
+          0 5px 0 #c8ddb7,
+          0 10px 18px rgba(32, 81, 24, 0.12);
+        transition:
+          transform 0.15s ease,
+          border-color 0.15s ease,
+          box-shadow 0.15s ease,
+          background 0.15s ease,
+          opacity 0.2s ease;
+      }
+
+      .pet-card:hover:not(:disabled) {
+        transform: translateY(-4px);
+        border-color: var(--green);
+        background: #fbfff6;
+        box-shadow:
+          0 8px 0 #95cb72,
+          0 14px 24px rgba(32, 81, 24, 0.18);
+      }
+
+      .pet-card:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 3px 0 #95cb72;
+      }
+
+      .pet-card:disabled {
+        cursor: default;
+      }
+
+      .pet-media {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 15px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 35% 30%, #e7f9bf 0 28%, transparent 29%),
+          linear-gradient(145deg, #dff4b8 0%, #a5df79 100%);
+      }
+
+      .pet-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+        transition: transform 0.28s ease, opacity 0.22s ease;
+      }
+
+      .pet-card:hover:not(:disabled) .pet-img {
+        @media (prefers-reduced-motion: no-preference) {
+          transform: scale(1.04);
+        }
+      }
+
+      .pet-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .pet-fallback-emoji {
+        font-size: clamp(3rem, 6vw, 4.2rem);
+        line-height: 1;
+      }
+
+      .pet-media.is-loading .pet-img,
+      .pet-media.is-fallback .pet-img {
+        opacity: 0;
+      }
+
+      .pet-media.is-loading .pet-fallback {
+        opacity: 0.72;
+      }
+
+      .pet-media.is-fallback .pet-fallback {
+        opacity: 1;
+      }
+
+      .card-letter {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 2;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 253, 245, 0.94);
+        border: 2px solid #b9da9b;
+        color: var(--green-deep);
+        font-family: var(--font-display);
+        font-size: 0.88rem;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 3px 8px rgba(31, 88, 22, 0.18);
+      }
+
+      .card-status {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 2;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--white);
+        box-shadow: 0 3px 8px rgba(24, 58, 19, 0.25);
+      }
+
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 6px 2px;
+      }
+
+      .card-caption {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+
+      /* Answered Card States */
+      .pet-card.is-correct {
+        border-color: #26912b;
+        background: linear-gradient(180deg, #effce9 0%, #c6f0b8 100%);
+        box-shadow:
+          0 5px 0 #1f6f23,
+          0 12px 24px rgba(38, 145, 43, 0.24);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: card-pop 0.32s ease;
+        }
+      }
+
+      .pet-card.is-correct .card-letter {
+        background: #26912b;
+        border-color: #1f6f23;
+        color: var(--white);
+      }
+
+      .pet-card.is-correct .card-status {
+        background: #26912b;
+      }
+
+      .pet-card.is-correct .card-caption {
+        color: var(--green-deep);
+      }
+
+      .pet-card.is-wrong {
+        border-color: var(--red);
+        background: linear-gradient(180deg, #fff1ee 0%, #ffd5cd 100%);
+        box-shadow:
+          0 5px 0 var(--red-deep),
+          0 12px 22px rgba(217, 56, 41, 0.2);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: card-shake 0.36s ease;
+        }
+      }
+
+      .pet-card.is-wrong .card-letter {
+        background: var(--red);
+        border-color: var(--red-deep);
+        color: var(--white);
+      }
+
+      .pet-card.is-wrong .card-status {
+        background: var(--red);
+      }
+
+      .pet-card.is-wrong .card-caption {
+        color: var(--red-deep);
+      }
+
+      .pet-card.is-dim {
+        opacity: 0.72;
+      }
+
+      /* Feedback & Next Round Row */
+      .feedback-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 16px;
+        min-height: 48px;
+      }
+
+      .feedback-box {
+        flex: 1 1 320px;
+        padding: 11px 16px;
+        border-radius: 18px;
+        border: 2.5px dashed #cfe2be;
+        background: #f8fcf2;
+        color: var(--ink-muted);
+        font-size: 0.94rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
+      .feedback-box.is-correct {
+        border-style: solid;
+        background: #eaf8e2;
+        border-color: #7cc966;
+        color: var(--green-deep);
+      }
+
+      .feedback-box.is-wrong {
+        border-style: solid;
+        background: var(--red-soft);
+        border-color: #eb8d80;
+        color: var(--red-deep);
+      }
+
+      .feedback-title {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        margin-bottom: 2px;
+      }
+
+      .next-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 10px 26px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 18px rgba(32, 81, 24, 0.22);
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .next-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .next-btn:active,
+      .play-again-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--green-deep);
+      }
+
+      .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition: transform 0.14s ease, background 0.14s ease;
+      }
+
+      .secondary-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 860px;
+        margin: 16px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 26px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw.paw-wiggle {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: paw-wiggle 0.4s ease;
+        }
+      }
+
+      @keyframes paw-wiggle {
+        0%, 100% { transform: translateY(-50%) rotate(0deg); }
+        35% { transform: translateY(-50%) rotate(-10deg) scale(1.06); }
+        70% { transform: translateY(-50%) rotate(8deg); }
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 26px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #e5dac0 0%, #ede3cb 100%);
+        box-shadow: 0 6px 14px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .puzzle-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg:
+          repeating-linear-gradient(
+            -55deg,
+            rgba(255, 255, 255, 0.22) 0 10px,
+            rgba(255, 255, 255, 0) 10px 20px
+          ),
+          linear-gradient(180deg, #83e348 0%, #5ec72f 100%);
+      }
+
+      .puzzle-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .puzzle-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      .puzzle-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Result Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 10px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h1[tabindex="-1"], h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      .puzzle-prompt:focus:not(:focus-visible),
+      .result-title:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      @keyframes card-pop {
+        0% { transform: scale(0.97); }
+        55% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes card-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-3px); }
+      }
+
+      @media (max-width: 1024px) {
+        .sparks { display: none; }
+      }
+
+      @media (max-width: 900px) {
+        .cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .back-btn {
+          font-size: 0.82rem;
+          padding: 5px 12px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .next-btn,
+        .play-again-btn,
+        .secondary-btn {
+          width: 100%;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .back-btn,
+        .pet-card,
+        .next-btn,
+        .play-again-btn,
+        .secondary-btn {
+          min-block-size: 44px;
+          min-inline-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Find the Odd Pet</a>
+
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute; overflow: hidden">
+      <symbol id="paw-icon" viewBox="0 0 64 64">
+        <g fill="currentColor">
+          <ellipse cx="32" cy="42" rx="14" ry="12" />
+          <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+          <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+          <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+          <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud-float cloud-left"></div>
+      <div class="cloud-float cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-2" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-3" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-4" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-5" aria-hidden="true"><use href="#paw-icon" /></svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="puzzle-brain-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Puzzle &amp; Brain Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg id="scoreStar" class="score-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd43b"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1 id="main-content" tabindex="-1">Find the Odd Pet!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" aria-hidden="true"><use href="#paw-icon" /></svg>
+            <span>Three pets belong together — click the one pet that is different!</span>
+            <svg class="ribbon-paw" aria-hidden="true"><use href="#paw-icon" /></svg>
+          </div>
+
+          <div class="counter-row">
+            <div id="roundCounter" class="question-pill">Round 1 of 12</div>
+          </div>
+        </div>
+
+        <section id="gameBoard" class="board-card" aria-label="Find the odd pet puzzle">
+          <div class="board-header">
+            <h2 id="promptHeading" class="puzzle-prompt" tabindex="-1">
+              Which pet does not match the other three?
+            </h2>
+            <span id="cluePill" class="clue-pill">Visual Observation</span>
+          </div>
+
+          <div id="cardsGrid" class="cards-grid" role="group" aria-labelledby="promptHeading"></div>
+
+          <div class="feedback-row">
+            <div id="feedbackBox" class="feedback-box" role="status" aria-live="polite">
+              Compare coat colors, body features, or species — tap one photo card!
+            </div>
+
+            <button id="nextBtn" class="next-btn" type="button" hidden>
+              <span id="nextLabel">Next Round</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 5l7 7-7 7"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span id="resultBadge" class="result-badge">Odd Pet Detective</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">All 12 Rounds Completed!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">0 / 120</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="correctStat" class="stat-value">0 / 12</span>
+              <span class="stat-label">Odd Pets Found</span>
+            </div>
+            <div class="stat-card">
+              <span id="accuracyStat" class="stat-value">0%</span>
+              <span class="stat-label">Accuracy</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="restartBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M3 12a9 9 0 103-6.7L3 8"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M3 3v5h5"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Restart Game</span>
+            </button>
+            <a class="secondary-btn" href="puzzle-brain-games.html">
+              Back to Puzzle &amp; Brain Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div id="progressPaw" class="progress-paw" aria-hidden="true">
+              <svg aria-hidden="true"><use href="#paw-icon" /></svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="puzzleProgress"
+                class="puzzle-progress"
+                aria-label="Odd pet puzzle progress"
+                max="100"
+                value="8"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">8%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi visual puzzle · Spot species, coats, shells, wings, and legs to find every odd pet out!
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_ROUND = 10;
+        const LETTERS = ["A", "B", "C", "D"];
+
+        const ROUNDS = [
+          {
+            theme: "Dogs vs Cat",
+            explanation:
+              "Three dogs and one cat! The Golden Retriever, Beagle, and Pug are canines, while the purring tabby is the odd feline out.",
+            items: [
+              {
+                label: "Golden Retriever",
+                emoji: "🐶",
+                image:
+                  "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80",
+                alt: "Golden retriever dog standing outdoors",
+                pos: "center 28%",
+                odd: false
+              },
+              {
+                label: "Beagle",
+                emoji: "🐶",
+                image: "https://images.dog.ceo/breeds/beagle/n02088364_11147.jpg",
+                alt: "Tricolor beagle puppy looking upward beside a ball",
+                pos: "center 32%",
+                odd: false
+              },
+              {
+                label: "Tabby Cat",
+                emoji: "🐱",
+                image: "../../../assets/images/cats/cat-purring.jpg",
+                alt: "Soft striped cat resting happily indoors",
+                pos: "center 35%",
+                odd: true
+              },
+              {
+                label: "Pug",
+                emoji: "🐶",
+                image:
+                  "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80",
+                alt: "Fawn pug wrapped in a cozy blanket",
+                pos: "center 32%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Birds vs Rabbit",
+            explanation:
+              "Three perched birds and one fluffy rabbit! Unlike birds with feathers and wings, the Holland Lop rabbit hops on furry paws.",
+            items: [
+              {
+                label: "Scarlet Macaw",
+                emoji: "🦜",
+                image:
+                  "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=80",
+                alt: "Bright red, blue, and yellow macaw parrot",
+                pos: "center 28%",
+                odd: false
+              },
+              {
+                label: "Cockatiel",
+                emoji: "🐦",
+                image:
+                  "https://images.unsplash.com/photo-1759384278309-cef132b5db63?auto=format&fit=crop&w=800&q=80",
+                alt: "Crested cockatiel bird with orange cheek patch",
+                pos: "center 30%",
+                odd: false
+              },
+              {
+                label: "Yellow Canary",
+                emoji: "🐤",
+                image:
+                  "https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?auto=format&fit=crop&w=800&q=80",
+                alt: "Small yellow songbird perched on weathered wood",
+                pos: "center 38%",
+                odd: false
+              },
+              {
+                label: "White Rabbit",
+                emoji: "🐰",
+                image:
+                  "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=80",
+                alt: "Fluffy white rabbit sitting quietly in greenery",
+                pos: "center 32%",
+                odd: true
+              }
+            ]
+          },
+          {
+            theme: "Black Cats vs White Cat",
+            explanation:
+              "Three sleek black cats and one snow-white cat! Coat color sets the bright white feline apart from the trio of black cats.",
+            items: [
+              {
+                label: "Bombay Black Cat",
+                emoji: "🐈‍⬛",
+                image: "https://upload.wikimedia.org/wikipedia/commons/1/16/Bombay_cat.jpg",
+                alt: "Jet-black Bombay cat stretching on stone patio tiles",
+                pos: "center 35%",
+                odd: false
+              },
+              {
+                label: "Snow White Cat",
+                emoji: "🐱",
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/A_white_cat_facing.jpg/960px-A_white_cat_facing.jpg",
+                alt: "Pure white cat with light blue eyes looking up",
+                pos: "center 40%",
+                odd: true
+              },
+              {
+                label: "Long-Haired Black Cat",
+                emoji: "🐈‍⬛",
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Black_cat_lying_on_a_blue_bed_quilt.jpg/960px-Black_cat_lying_on_a_blue_bed_quilt.jpg",
+                alt: "Fluffy black cat loafing peacefully on a light quilt",
+                pos: "center 45%",
+                odd: false
+              },
+              {
+                label: "Curled Black Cat",
+                emoji: "🐈‍⬛",
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Black_cat_curled_up_on_a_sofa_in_Newcastle_upon_Tyne%2C_UK.jpg/960px-Black_cat_curled_up_on_a_sofa_in_Newcastle_upon_Tyne%2C_UK.jpg",
+                alt: "Black cat curled up cozily on a sofa cushion",
+                pos: "center 35%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Water vs Land",
+            explanation:
+              "Three aquarium fish that breathe underwater with gills, plus one land-dwelling Russian Tortoise walking across dry sand!",
+            items: [
+              {
+                label: "Goldfish",
+                emoji: "🐠",
+                image:
+                  "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=80",
+                alt: "Orange goldfish swimming in clean aquarium water",
+                pos: "center 45%",
+                odd: false
+              },
+              {
+                label: "Clownfish",
+                emoji: "🐠",
+                image:
+                  "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=800&q=80",
+                alt: "Bright orange and white striped clownfish swimming",
+                pos: "center 48%",
+                odd: false
+              },
+              {
+                label: "Russian Tortoise",
+                emoji: "🐢",
+                image: "../../../assets/images/reptiles/russian-tortoise.jpg",
+                alt: "Domed tortoise standing on dry sandy ground",
+                pos: "center 45%",
+                odd: true
+              },
+              {
+                label: "Yellow Tang",
+                emoji: "🐟",
+                image:
+                  "https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?auto=format&fit=crop&w=800&q=80",
+                alt: "Bright lemon-yellow marine tang fish swimming",
+                pos: "center 48%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Rabbits vs Puppy",
+            explanation:
+              "Three long-eared rabbits and one bouncy golden puppy! Look at the bunny ears vs floppy puppy ears.",
+            items: [
+              {
+                label: "White Bunny",
+                emoji: "🐰",
+                image:
+                  "https://images.unsplash.com/photo-1559214369-a6b1d7919865?auto=format&fit=crop&w=800&q=80",
+                alt: "Small fluffy white rabbit looking straight toward the lens",
+                pos: "center 35%",
+                odd: false
+              },
+              {
+                label: "Tan & White Rabbit",
+                emoji: "🐰",
+                image:
+                  "https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=800&q=80",
+                alt: "Spotted rabbit sitting cleanly in green grass",
+                pos: "center 40%",
+                odd: false
+              },
+              {
+                label: "Golden Puppy",
+                emoji: "🐶",
+                image:
+                  "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=80",
+                alt: "Fluffy golden puppy trotting toward camera outdoors",
+                pos: "center 55%",
+                odd: true
+              },
+              {
+                label: "Grey & White Rabbit",
+                emoji: "🐰",
+                image:
+                  "https://images.unsplash.com/photo-1518796745738-41048802f99a?auto=format&fit=crop&w=800&q=80",
+                alt: "Grey and white rabbit standing tall on green lawn",
+                pos: "center 38%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Scaly Reptiles vs Furry Cat",
+            explanation:
+              "Three scaly pet reptiles (Bearded Dragon, Green Iguana, and Leopard Gecko) and one furry ginger cat!",
+            items: [
+              {
+                label: "Bearded Dragon",
+                emoji: "🦎",
+                image: "../../../assets/images/reptiles/bearded-dragon.jpg",
+                alt: "Spiky scaled bearded dragon basking on warm sand",
+                pos: "center 42%",
+                odd: false
+              },
+              {
+                label: "Green Iguana",
+                emoji: "🦎",
+                image: "../../../assets/images/reptiles/green-iguana.jpg",
+                alt: "Green iguana with dorsal spines and textured scales",
+                pos: "35% 40%",
+                odd: false
+              },
+              {
+                label: "Leopard Gecko",
+                emoji: "🦎",
+                image: "../../../assets/images/reptiles/leopard-gecko.jpg",
+                alt: "Spotted leopard gecko walking across desert sand",
+                pos: "center 45%",
+                odd: false
+              },
+              {
+                label: "Ginger Cat",
+                emoji: "🐱",
+                image:
+                  "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=80",
+                alt: "Fluffy ginger long-haired cat tilting head attentively",
+                pos: "center 34%",
+                odd: true
+              }
+            ]
+          },
+          {
+            theme: "Cats vs Dog",
+            explanation:
+              "Three curious cats and one German Shepherd dog! Notice the three felines vs the larger loyal canine.",
+            items: [
+              {
+                label: "Vocal Tabby Cat",
+                emoji: "🐱",
+                image: "../../../assets/images/cats/cat-meowing.jpg",
+                alt: "House cat meowing softly outdoors",
+                pos: "center 35%",
+                odd: false
+              },
+              {
+                label: "German Shepherd",
+                emoji: "🐶",
+                image:
+                  "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=800&q=80",
+                alt: "German Shepherd dog smiling with upright ears",
+                pos: "center 28%",
+                odd: true
+              },
+              {
+                label: "Cream Shorthair Cat",
+                emoji: "🐱",
+                image:
+                  "https://images.unsplash.com/photo-1513245543132-31f507417b26?auto=format&fit=crop&w=800&q=80",
+                alt: "Cream and ginger shorthair cat sitting by a window",
+                pos: "center 30%",
+                odd: false
+              },
+              {
+                label: "Green-Eyed Tabby",
+                emoji: "🐱",
+                image:
+                  "https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=800&q=80",
+                alt: "Green-eyed tabby cat framed against bright blue sky",
+                pos: "center 35%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Snow White vs Pitch Black",
+            explanation:
+              "Three snow-white companions (cat, cockatoo, and puppy) vs one pitch-black Pug! Spot the sharp black coat contrast.",
+            items: [
+              {
+                label: "White Cat",
+                emoji: "🐱",
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/A_white_cat_facing.jpg/960px-A_white_cat_facing.jpg",
+                alt: "Snowy white cat gazing upwards",
+                pos: "center 40%",
+                odd: false
+              },
+              {
+                label: "White Cockatoo",
+                emoji: "🦜",
+                image:
+                  "https://images.unsplash.com/photo-1611081915537-f2991009d941?auto=format&fit=crop&w=800&q=80",
+                alt: "Pure white cockatoo parrot portrait",
+                pos: "center 30%",
+                odd: false
+              },
+              {
+                label: "Black Pug",
+                emoji: "🐶",
+                image: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Pug_black_600.jpg",
+                alt: "Jet-black pug dog standing on stone pavers",
+                pos: "center 35%",
+                odd: true
+              },
+              {
+                label: "White Pug Puppy",
+                emoji: "🐶",
+                image: "https://upload.wikimedia.org/wikipedia/commons/8/89/Albin_Pug.jpg",
+                alt: "Snow white pug puppy standing on green grass",
+                pos: "center 35%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Four Legs vs No Legs",
+            explanation:
+              "Three four-legged reptiles and one snake with zero legs! Turtles, bearded dragons, and geckos walk on legs, while pythons slither.",
+            items: [
+              {
+                label: "Bearded Dragon",
+                emoji: "🦎",
+                image: "../../../assets/images/reptiles/bearded-dragon.jpg",
+                alt: "Lizard with four strong clawed legs on sand",
+                pos: "center 42%",
+                odd: false
+              },
+              {
+                label: "Russian Tortoise",
+                emoji: "🐢",
+                image: "../../../assets/images/reptiles/russian-tortoise.jpg",
+                alt: "Land tortoise walking on four sturdy legs",
+                pos: "center 45%",
+                odd: false
+              },
+              {
+                label: "Ball Python",
+                emoji: "🐍",
+                image: "../../../assets/images/reptiles/ball-python.jpg",
+                alt: "Smooth coiled ball python snake with no legs",
+                pos: "30% 55%",
+                odd: true
+              },
+              {
+                label: "Leopard Gecko",
+                emoji: "🦎",
+                image: "../../../assets/images/reptiles/leopard-gecko.jpg",
+                alt: "Spotted gecko walking on four slender legs",
+                pos: "center 45%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Fins vs Wings",
+            explanation:
+              "Three colorful underwater fish with swimming fins and one Blue & Gold Macaw parrot built to soar with feathered wings!",
+            items: [
+              {
+                label: "Clownfish",
+                emoji: "🐠",
+                image:
+                  "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=800&q=80",
+                alt: "Orange reef clownfish gliding with fanned fins",
+                pos: "center 48%",
+                odd: false
+              },
+              {
+                label: "Blue & Gold Macaw",
+                emoji: "🦜",
+                image:
+                  "https://images.unsplash.com/photo-1706859686040-35c1fb6bf2dd?auto=format&fit=crop&w=800&q=80",
+                alt: "Blue and yellow macaw parrot perched on a tree branch",
+                pos: "center 32%",
+                odd: true
+              },
+              {
+                label: "Yellow Tang",
+                emoji: "🐟",
+                image:
+                  "https://images.unsplash.com/photo-1571752726703-5e7d1f6a986d?auto=format&fit=crop&w=800&q=80",
+                alt: "Bright yellow saltwater fish swimming effortlessly",
+                pos: "center 48%",
+                odd: false
+              },
+              {
+                label: "Pink Reef Anthias",
+                emoji: "🐟",
+                image:
+                  "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80",
+                alt: "Vibrant pink and orange reef fish gliding through dark water",
+                pos: "center 45%",
+                odd: false
+              }
+            ]
+          },
+          {
+            theme: "Green Pets vs Tabby Cat",
+            explanation:
+              "Three bright leaf-green animals (Green Iguana, Tree Frog, and Lovebird) vs one warm brown-and-white tabby cat!",
+            items: [
+              {
+                label: "Green Iguana",
+                emoji: "🦎",
+                image: "../../../assets/images/reptiles/green-iguana.jpg",
+                alt: "Bright emerald-green iguana in close-up profile",
+                pos: "35% 40%",
+                odd: false
+              },
+              {
+                label: "Red-Eyed Tree Frog",
+                emoji: "🐸",
+                image:
+                  "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Red-eyed_Leaf_Frog_%2849661076226%29.jpg/960px-Red-eyed_Leaf_Frog_%2849661076226%29.jpg",
+                alt: "Bright green leaf frog resting with vivid red eyes",
+                pos: "center 40%",
+                odd: false
+              },
+              {
+                label: "Green Lovebird",
+                emoji: "🦜",
+                image:
+                  "https://images.unsplash.com/photo-1748693783835-12e6d1cddbf1?auto=format&fit=crop&w=800&q=80",
+                alt: "Vibrant green parrot perched on a broad green leaf",
+                pos: "center 42%",
+                odd: false
+              },
+              {
+                label: "Brown Tabby Cat",
+                emoji: "🐱",
+                image:
+                  "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80",
+                alt: "Brown tabby cat with white chest looking forward",
+                pos: "center 32%",
+                odd: true
+              }
+            ]
+          },
+          {
+            theme: "Fur vs Hard Shell",
+            explanation:
+              "Three soft, furry mammals (Husky, Cat, and Rabbit) vs one Red-Eared Slider Turtle protected by a tough hard shell!",
+            items: [
+              {
+                label: "Siberian Husky",
+                emoji: "🐶",
+                image:
+                  "https://images.unsplash.com/photo-1605568427561-40dd23c2acea?auto=format&fit=crop&w=800&q=80",
+                alt: "Smiling grey-and-white Siberian Husky on sunny grass",
+                pos: "center 22%",
+                odd: false
+              },
+              {
+                label: "Tabby Cat",
+                emoji: "🐱",
+                image: "../../../assets/images/cats/cat-hiding.jpg",
+                alt: "Furry house cat peeking out alertly",
+                pos: "center 35%",
+                odd: false
+              },
+              {
+                label: "Red-Eared Slider Turtle",
+                emoji: "🐢",
+                image: "../../../assets/images/reptiles/red-eared-slider.jpg",
+                alt: "Aquatic turtle showing its hard patterned shell",
+                pos: "center 40%",
+                odd: true
+              },
+              {
+                label: "Lop Rabbit",
+                emoji: "🐰",
+                image:
+                  "https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=800&q=80",
+                alt: "Furry white and tan rabbit sitting cleanly outdoors",
+                pos: "center 42%",
+                odd: false
+              }
+            ]
+          }
+        ];
+
+        const els = {
+          roundCounter: document.getElementById("roundCounter"),
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          gameBoard: document.getElementById("gameBoard"),
+          promptHeading: document.getElementById("promptHeading"),
+          cluePill: document.getElementById("cluePill"),
+          cardsGrid: document.getElementById("cardsGrid"),
+          feedbackBox: document.getElementById("feedbackBox"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultBadge: document.getElementById("resultBadge"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalScore: document.getElementById("finalScore"),
+          correctStat: document.getElementById("correctStat"),
+          accuracyStat: document.getElementById("accuracyStat"),
+          restartBtn: document.getElementById("restartBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          progressPaw: document.getElementById("progressPaw"),
+          puzzleProgress: document.getElementById("puzzleProgress"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          deck: [],
+          roundItems: [],
+          roundIndex: 0,
+          score: 0,
+          correctCount: 0,
+          answered: false
+        };
+
+        const prefetchedImages = Object.create(null);
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function shuffleArray(list) {
+          const copy = list.slice();
+          for (let i = copy.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+          }
+          return copy;
+        }
+
+        function prefetchNextRound() {
+          if (typeof Image !== "function") return;
+          const nextRound = state.deck[state.roundIndex + 1];
+          if (!nextRound) return;
+          nextRound.items.forEach(function (item) {
+            if (!item.image || prefetchedImages[item.image]) return;
+            const img = new Image();
+            img.src = item.image;
+            prefetchedImages[item.image] = img;
+          });
+        }
+
+        function updateProgress(fraction) {
+          const pct = Math.min(100, Math.round(fraction * 100));
+          els.puzzleProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+        }
+
+        function createPetCard(item, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pet-card";
+          btn.dataset.index = String(idx);
+
+          const media = document.createElement("div");
+          media.className = "pet-media is-loading";
+
+          const img = document.createElement("img");
+          img.className = "pet-img";
+          img.alt = item.alt;
+          img.style.objectPosition = item.pos || "center 35%";
+          img.addEventListener("load", function () {
+            media.classList.remove("is-loading", "is-fallback");
+          });
+          img.addEventListener("error", function () {
+            media.classList.remove("is-loading");
+            media.classList.add("is-fallback");
+          });
+          img.src = item.image;
+
+          const fallback = document.createElement("div");
+          fallback.className = "pet-fallback";
+          fallback.setAttribute("aria-hidden", "true");
+          const emojiSpan = document.createElement("span");
+          emojiSpan.className = "pet-fallback-emoji";
+          emojiSpan.textContent = item.emoji;
+          fallback.appendChild(emojiSpan);
+
+          const letter = document.createElement("span");
+          letter.className = "card-letter";
+          letter.setAttribute("aria-hidden", "true");
+          letter.textContent = LETTERS[idx];
+
+          const status = document.createElement("span");
+          status.className = "card-status";
+          status.hidden = true;
+          status.setAttribute("aria-hidden", "true");
+
+          media.appendChild(img);
+          media.appendChild(fallback);
+          media.appendChild(letter);
+          media.appendChild(status);
+
+          const footer = document.createElement("div");
+          footer.className = "card-footer";
+
+          const caption = document.createElement("p");
+          caption.className = "card-caption";
+          caption.textContent = "Pet " + LETTERS[idx];
+          footer.appendChild(caption);
+
+          btn.appendChild(media);
+          btn.appendChild(footer);
+
+          btn.addEventListener("click", function () {
+            handleSelection(idx);
+          });
+
+          return btn;
+        }
+
+        function renderRound(shouldMoveFocus) {
+          const round = state.deck[state.roundIndex];
+          const total = state.deck.length;
+          state.answered = false;
+          state.roundItems = shuffleArray(round.items);
+
+          els.roundCounter.textContent = "Round " + (state.roundIndex + 1) + " of " + total;
+          els.cluePill.textContent = "Visual Observation";
+          els.feedbackBox.className = "feedback-box";
+          els.feedbackBox.textContent =
+            "Compare species, coat colors, wings, shells, or legs — tap one photo card!";
+          els.nextBtn.hidden = true;
+          els.nextLabel.textContent =
+            state.roundIndex === total - 1 ? "See Final Score" : "Next Round";
+
+          els.cardsGrid.replaceChildren();
+          state.roundItems.forEach(function (item, idx) {
+            els.cardsGrid.appendChild(createPetCard(item, idx));
+          });
+
+          updateProgress((state.roundIndex + 1) / total);
+          prefetchNextRound();
+
+          if (shouldMoveFocus) {
+            els.promptHeading.focus();
+          }
+        }
+
+        function handleSelection(selectedIndex) {
+          /* Guard: prevent multiple answers in the same round */
+          if (state.answered) return;
+          state.answered = true;
+
+          const round = state.deck[state.roundIndex];
+          const oddIndex = state.roundItems.findIndex(function (item) {
+            return item.odd;
+          });
+          const oddItem = state.roundItems[oddIndex];
+          const isCorrect = selectedIndex === oddIndex;
+
+          const cards = Array.from(els.cardsGrid.querySelectorAll(".pet-card"));
+          cards.forEach(function (card, idx) {
+            const item = state.roundItems[idx];
+            const statusEl = card.querySelector(".card-status");
+            const captionEl = card.querySelector(".card-caption");
+
+            card.disabled = true;
+            card.setAttribute("aria-disabled", "true");
+            if (captionEl) {
+              captionEl.textContent = item.label;
+            }
+
+            if (idx === oddIndex) {
+              card.classList.add("is-correct");
+              if (statusEl) {
+                statusEl.textContent = "✓ Odd Pet";
+                statusEl.hidden = false;
+              }
+            } else if (idx === selectedIndex) {
+              card.classList.add("is-wrong");
+              if (statusEl) {
+                statusEl.textContent = "✕ Same Group";
+                statusEl.hidden = false;
+              }
+            } else {
+              card.classList.add("is-dim");
+            }
+          });
+
+          els.cluePill.textContent = round.theme;
+
+          if (isCorrect) {
+            state.score += POINTS_PER_ROUND;
+            state.correctCount += 1;
+            els.scoreValue.textContent = String(state.score);
+
+            if (!prefersReducedMotion()) {
+              els.scoreStar.classList.remove("star-pop");
+              void els.scoreStar.offsetWidth;
+              els.scoreStar.classList.add("star-pop");
+
+              els.progressPaw.classList.remove("paw-wiggle");
+              void els.progressPaw.offsetWidth;
+              els.progressPaw.classList.add("paw-wiggle");
+            }
+
+            els.feedbackBox.className = "feedback-box is-correct";
+            els.feedbackBox.replaceChildren();
+            const titleEl = document.createElement("span");
+            titleEl.className = "feedback-title";
+            titleEl.textContent =
+              "Correct! +" + POINTS_PER_ROUND + " points — " + oddItem.label + " is the odd pet!";
+            const textEl = document.createElement("span");
+            textEl.textContent = round.explanation;
+            els.feedbackBox.appendChild(titleEl);
+            els.feedbackBox.appendChild(textEl);
+          } else {
+            els.feedbackBox.className = "feedback-box is-wrong";
+            els.feedbackBox.replaceChildren();
+            const titleEl = document.createElement("span");
+            titleEl.className = "feedback-title";
+            titleEl.textContent =
+              "Not quite — Pet " + LETTERS[oddIndex] + " (" + oddItem.label + ") is the odd one out!";
+            const textEl = document.createElement("span");
+            textEl.textContent = round.explanation;
+            els.feedbackBox.appendChild(titleEl);
+            els.feedbackBox.appendChild(textEl);
+          }
+
+          els.nextBtn.hidden = false;
+          els.nextBtn.focus();
+        }
+
+        function getResultSummary(pct) {
+          if (pct === 100) {
+            return "Sharp eyes! You spotted every single odd pet out—from black vs white coats to shells, wings, and legs.";
+          }
+          if (pct >= 80) {
+            return "Awesome observation skills! Hit Restart Game anytime to challenge yourself with newly shuffled cards.";
+          }
+          if (pct >= 55) {
+            return "Great effort! Keep watching coat colors, habitats, and species traits—tap Restart Game to beat your score.";
+          }
+          return "Every round trains your eye! Tap Restart Game and spot the shared group trait on each board.";
+        }
+
+        function showResults() {
+          const total = state.deck.length;
+          const maxScore = total * POINTS_PER_ROUND;
+          const pct = Math.round((state.correctCount / total) * 100);
+
+          els.gameBoard.hidden = true;
+          els.progressWrap.hidden = true;
+          els.roundCounter.hidden = true;
+          els.resultScreen.hidden = false;
+
+          els.finalScore.textContent = state.score + " / " + maxScore;
+          els.correctStat.textContent = state.correctCount + " / " + total;
+          els.accuracyStat.textContent = pct + "%";
+          els.resultMessage.textContent = getResultSummary(pct);
+
+          if (pct >= 80) {
+            els.resultBadge.textContent = "Master Odd Pet Spotter";
+            els.resultTitle.textContent = "Eagle-Eyed Pet Detective!";
+          } else if (pct >= 55) {
+            els.resultBadge.textContent = "Sharp Observer";
+            els.resultTitle.textContent = "Nice Visual Puzzle Run!";
+          } else {
+            els.resultBadge.textContent = "Pet Puzzle Explorer";
+            els.resultTitle.textContent = "All " + total + " Rounds Finished!";
+          }
+
+          els.resultTitle.focus();
+        }
+
+        function nextRound() {
+          if (!state.answered) return;
+          if (state.roundIndex < state.deck.length - 1) {
+            state.roundIndex += 1;
+            renderRound(true);
+          } else {
+            showResults();
+          }
+        }
+
+        function startGame(shuffleRounds, shouldMoveFocus) {
+          state.deck = shuffleRounds ? shuffleArray(ROUNDS) : ROUNDS.slice();
+          state.roundIndex = 0;
+          state.score = 0;
+          state.correctCount = 0;
+          state.answered = false;
+
+          els.scoreValue.textContent = "0";
+          els.resultScreen.hidden = true;
+          els.gameBoard.hidden = false;
+          els.progressWrap.hidden = false;
+          els.roundCounter.hidden = false;
+
+          renderRound(shouldMoveFocus);
+        }
+
+        els.nextBtn.addEventListener("click", nextRound);
+        els.restartBtn.addEventListener("click", function () {
+          startGame(true, true);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (els.gameBoard.hidden) return;
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          const key = event.key.toUpperCase();
+          const numIdx = ["1", "2", "3", "4"].indexOf(key);
+          const letIdx = LETTERS.indexOf(key);
+          const pickIdx = numIdx !== -1 ? numIdx : letIdx;
+
+          if (pickIdx !== -1 && !state.answered) {
+            handleSelection(pickIdx);
+          } else if (event.key === "Enter" && state.answered && !els.nextBtn.hidden) {
+            const activeTag = document.activeElement && document.activeElement.tagName;
+            if (activeTag !== "BUTTON" && activeTag !== "A") {
+              event.preventDefault();
+              nextRound();
+            }
+          }
+        });
+
+        startGame(false, false);
+      })();
+    </script>
+  </body>
+</html>
