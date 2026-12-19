@@ -2,29 +2,30 @@
    PetSathi Accessibility Statement Stylesheet (accessibility.css)
    Colors: Forest Green (#286849), Soft Sage (#edf6df / #dcebc9), Cream (#fafcf7)
    Theme: Inclusive, Readable, High Contrast, Responsive
-   Design Scheme: Harmonized with cats/index.html, sitemap.html & reptiles.html
    ========================================================================== */
 
 :root {
   --access-primary: #286849;
   --access-primary-dark: #1b4b34;
   --access-primary-light: #eaf2e9;
+  --access-sage: #edf6df;
   --access-accent: #246b43;
   --access-cream: #fafcf7;
-  --access-cream-warm: #f2e9dc;
+  --access-sand: #f2e8d9;
+  --access-sand-border: #e6d7c3;
   --access-white: #ffffff;
   --access-border: #dcebc9;
   --access-border-light: #dceade;
   --access-ink: #192b21;
   --access-ink-secondary: #263b30;
   --access-muted: #55665c;
-  --access-shadow-sm: 0 4px 18px rgba(35, 75, 45, 0.05);
-  --access-shadow-md: 0 10px 28px rgba(35, 75, 45, 0.09);
+  --access-shadow-sm: 0 2px 12px rgba(35, 75, 45, 0.04);
+  --access-shadow-md: 0 10px 26px rgba(35, 75, 45, 0.08);
   --access-radius-sm: 10px;
   --access-radius-md: 18px;
   --access-radius-lg: 24px;
   --access-radius-pill: 9999px;
-  --access-transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --access-transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
 }
 
 /* Global Box Sizing & Overflow Protection */
@@ -34,25 +35,15 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
-/* Universal Font Awesome Safeguard */
-body [class*="fa-"],
-body [class*="fa-"]::before,
-body i.fa-solid,
-body i.fa-solid::before,
-.fa-solid,
-.fa-solid::before,
-i[class*="fa-"] {
-  font-family: "Font Awesome 6 Free" !important;
-  font-weight: 900 !important;
-  font-style: normal !important;
-  line-height: 1 !important;
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -60,463 +51,318 @@ i[class*="fa-"] {
    ========================================================================== */
 .skip-link {
   position: absolute;
-  top: -100px;
+  top: -120px;
   left: 20px;
   background: var(--access-primary-dark);
-  color: var(--access-white) !important;
-  padding: 14px 22px;
+  color: var(--access-white);
+  padding: 12px 20px;
   border-radius: var(--access-radius-sm);
   font-family: 'DM Sans', 'Manrope', sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
   z-index: 9999;
   text-decoration: none;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
   transition: top 0.2s ease;
   border: 2px solid var(--access-white);
 }
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  top: 20px;
+  top: 16px;
   outline: 3px solid #f4c79f;
   outline-offset: 3px;
 }
 
 /* Accessible Page Body */
 .accessibility-page {
-  background: var(--access-cream);
+  background: #ffffff;
   color: var(--access-ink);
-  font-family: 'DM Sans', 'Manrope', -apple-system, sans-serif;
-  line-height: 1.7;
+  font-family: 'DM Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.68;
 }
 
-/* Section Wrapper */
+.accessibility-page a:focus-visible,
+.accessibility-page button:focus-visible {
+  outline: 3px solid #286849;
+  outline-offset: 3px;
+}
+
+.access-main {
+  padding-bottom: 16px;
+}
+
+/* Consistent Section Spacing, Full-Width Alternating Backgrounds & Anchor Offset */
 .access-section {
-  margin-bottom: 70px;
+  background: #ffffff;
+  padding: 56px 0;
+  margin-bottom: 0;
+  scroll-margin-top: 96px;
+}
+
+.access-section-soft {
+  background: #f1f4ed;
+  border-top: 1px solid #e4ece0;
+  border-bottom: 1px solid #e4ece0;
+}
+
+.access-section[hidden] {
+  display: none !important;
 }
 
 /* ==========================================================================
-   2. Hero Section - Centered Clean Editorial Layout (Matching sitemap.html)
+   2. Hero Section - Matching PetSathi Site-Wide Split Hero (dogs/index.html)
    ========================================================================== */
-#accessibility-hero.hero,
-#accessibility-hero.sitemap-hero-centered {
-  min-height: auto;
-  padding-block: 64px 44px;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
-  background: #ffffff;
-  max-width: 920px !important;
-  margin: 0 auto !important;
-  width: 100% !important;
+#accessibility-hero {
+  min-height: calc(100vh - 84px);
+  padding-block: 48px 56px;
 }
 
-#accessibility-hero .hero-copy {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  text-align: center !important;
-  width: 100% !important;
-  max-width: 820px !important;
-  margin: 0 auto !important;
-  padding: 0 16px;
-}
-
-.cat-badge-strip,
-.sitemap-badge-strip {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 8px !important;
-  padding: 7px 18px !important;
-  background: #edf6df !important;
-  color: #246b43 !important;
-  border: 1px solid #dcebc9 !important;
-  border-radius: 999px !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 0.8rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 1.2px !important;
-  text-transform: uppercase !important;
-  margin: 0 auto 20px !important;
-  box-shadow: 0 1px 4px rgba(36, 107, 67, 0.06) !important;
-}
-
-.cat-badge-strip i,
-.sitemap-badge-strip i {
-  font-size: 0.85rem !important;
-  color: #246b43 !important;
+.access-badge-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: #eaf2e9;
+  color: var(--green, #286849);
+  border-radius: 999px;
+  font-family: 'DM Sans', 'Manrope', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
 }
 
 #accessibility-hero h1 {
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: clamp(2.4rem, 4.6vw, 3.6rem) !important;
-  font-weight: 700 !important;
-  font-style: normal !important;
-  line-height: 1.18 !important;
-  letter-spacing: -0.5px !important;
-  color: #1f2f26 !important;
-  margin: 0 auto 20px !important;
-  text-align: center !important;
-  max-width: 780px !important;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(2.5rem, 4.6vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+  color: var(--ink, #26372e);
+  margin: 0 0 20px;
 }
 
-#accessibility-hero h1 em,
-#accessibility-hero h1 span,
-#accessibility-hero h1 .highlight {
-  color: var(--access-primary) !important;
-  font-style: normal !important;
-  font-weight: 700 !important;
+#accessibility-hero h1 em {
+  color: var(--green, #286849);
+  font-style: normal;
 }
 
-#accessibility-hero .hero-copy>p {
-  font-family: "Times New Roman", Times, serif !important;
-  max-width: 680px !important;
-  font-size: 1.1rem !important;
-  line-height: 1.75 !important;
-  color: #55665c !important;
-  margin: 0 auto 28px !important;
-  text-align: center !important;
-  font-style: normal !important;
-}
-
-#accessibility-hero .hero-actions {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 14px !important;
-  flex-wrap: wrap !important;
-  margin: 0 auto !important;
+#accessibility-hero .hero-copy > p {
+  color: var(--muted, #55665c);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  margin: 0;
 }
 
 #accessibility-hero .hero-actions .button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 13px 26px !important;
-  background: var(--access-primary) !important;
-  color: #ffffff !important;
-  border-radius: 999px !important;
-  text-decoration: none !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-weight: 700 !important;
-  font-size: 0.95rem !important;
-  border: 1.5px solid var(--access-primary) !important;
-  box-shadow: none !important;
-  transition: all 0.25s ease !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--green, #286849);
+  color: #ffffff;
+  font-family: 'DM Sans', 'Manrope', sans-serif;
+  font-size: 0.94rem;
+  font-weight: 700;
+  border: 1.5px solid var(--green, #286849);
+  transition: var(--access-transition);
 }
 
 #accessibility-hero .hero-actions .button:hover {
-  background: var(--access-primary-dark) !important;
-  border-color: var(--access-primary-dark) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: none !important;
+  background: var(--dark, #1d5039);
+  border-color: var(--dark, #1d5039);
+  transform: translateY(-2px);
 }
 
 #accessibility-hero .hero-actions .button-outline {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 13px 26px !important;
-  background: transparent !important;
-  color: var(--access-primary) !important;
-  border-radius: 999px !important;
-  text-decoration: none !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-weight: 700 !important;
-  font-size: 0.95rem !important;
-  border: 1.5px solid var(--access-primary) !important;
-  box-shadow: none !important;
-  transition: all 0.25s ease !important;
+  background: #ffffff;
+  color: var(--ink, #26372e);
+  border: 1.5px solid #dce5dc;
 }
 
 #accessibility-hero .hero-actions .button-outline:hover {
-  background: var(--access-primary-light) !important;
-  color: var(--access-primary-dark) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: none !important;
+  background: var(--access-primary-light);
+  border-color: var(--green, #286849);
+  color: var(--dark, #1d5039);
 }
 
-#accessibility-hero .hero-note {
-  margin: 22px auto 0 !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 0.88rem !important;
-  color: #718078 !important;
-  text-align: center !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 6px !important;
+#accessibility-hero .floating-card > i,
+#accessibility-hero .floating-card b {
+  color: var(--green, #286849);
 }
 
 /* ==========================================================================
-   3. Signature Section Heading Card (Exact Design from cats/index.html)
+   3. Quick Navigation & Filter Strip (Site-Wide .guides-nav-strip)
    ========================================================================== */
-.cat-topics-heading,
-.dog-topics-heading {
-  position: relative;
-  max-width: 1400px;
-  margin: 45px auto 35px;
-  padding: 44px 35px 38px;
-  overflow: hidden;
+.accessibility-page .guides-nav-strip {
+  width: min(1160px, calc(100% - 48px));
+  margin: 12px auto 48px;
+}
+
+.access-empty-state {
+  width: min(1160px, calc(100% - 48px));
+  margin: 32px auto;
+  padding: 44px 24px;
   text-align: center;
-  border-radius: 35px;
-  border: 1px solid #dcebc9;
-  background: #fafcf7;
-  box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+  background: #f7faf5;
+  border: 1px dashed #c2d7c6;
+  border-radius: var(--access-radius-md);
 }
 
-/* Curvy decorative wave layers matching reference image */
-.corner-wave {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
+.access-empty-state i {
+  font-size: 2rem;
+  color: var(--access-primary);
+  margin-bottom: 12px;
 }
 
-.wave-tl {
-  top: 0;
-  left: 0;
-  width: 220px;
-  height: 130px;
+.access-empty-state h3 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.35rem;
+  color: var(--access-ink-secondary);
+  margin: 0 0 8px;
 }
 
-.wave-br {
-  bottom: 0;
-  right: 0;
-  width: 220px;
-  height: 130px;
+.access-empty-state p {
+  color: var(--access-muted);
+  margin: 0 0 20px;
 }
 
-.heading-content {
-  position: relative;
-  z-index: 2;
+/* ==========================================================================
+   4. Clean, Consistent Section Headers
+   ========================================================================== */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--access-border);
 }
 
 .heading-label {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 20px;
-  margin-bottom: 16px;
-  border-radius: 50px;
-  background: #edf6df;
-  border: 1px solid #dcebc9;
-  color: #246b43;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 13px;
+  gap: 8px;
+  padding: 5px 14px;
+  margin-bottom: 10px;
+  border-radius: var(--access-radius-pill);
+  background: var(--access-sage);
+  border: 1px solid var(--access-border);
+  color: var(--access-accent);
+  font-family: 'DM Sans', 'Manrope', sans-serif;
+  font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.9px;
   text-transform: uppercase;
-  box-shadow: 0 1px 4px rgba(36, 107, 67, 0.06);
 }
 
 .heading-label i {
-  font-size: 14px;
-  color: #246b43;
-  line-height: 1;
+  font-size: 0.82rem;
 }
 
-.cat-topics-heading h2,
-.dog-topics-heading h2 {
-  color: #263b30;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: clamp(24px, 3.2vw, 36px);
+.section-header h2 {
+  color: var(--access-ink-secondary);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
   font-weight: 700;
-  margin: 0 0 12px;
-  line-height: 1.2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  margin: 0 0 8px;
+  line-height: 1.22;
+  letter-spacing: -0.3px;
 }
 
-.cat-topics-heading h2 span,
-.dog-topics-heading h2 span {
-  color: #28764a;
+.section-header h2 span {
+  color: var(--access-primary);
 }
 
-/* Heading Radiating Bursts */
-.heading-burst {
-  display: inline-block;
-  position: relative;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  vertical-align: middle;
-}
-
-.heading-burst span {
-  position: absolute;
-  background: #60a872;
-  border-radius: 9999px;
-  display: block;
-}
-
-.heading-burst.left span {
-  right: 0;
-  transform-origin: right center;
-}
-
-.heading-burst.left span:nth-child(1) {
-  top: 3px;
-  width: 14px;
-  height: 2.8px;
-  transform: rotate(35deg);
-}
-
-.heading-burst.left span:nth-child(2) {
-  top: 11px;
-  width: 18px;
-  height: 2.8px;
-}
-
-.heading-burst.left span:nth-child(3) {
-  bottom: 3px;
-  width: 14px;
-  height: 2.8px;
-  transform: rotate(-35deg);
-}
-
-.heading-burst.right span {
-  left: 0;
-  transform-origin: left center;
-}
-
-.heading-burst.right span:nth-child(1) {
-  top: 3px;
-  width: 14px;
-  height: 2.8px;
-  transform: rotate(-35deg);
-}
-
-.heading-burst.right span:nth-child(2) {
-  top: 11px;
-  width: 18px;
-  height: 2.8px;
-}
-
-.heading-burst.right span:nth-child(3) {
-  bottom: 3px;
-  width: 14px;
-  height: 2.8px;
-  transform: rotate(35deg);
-}
-
-.cat-topics-heading p,
-.dog-topics-heading p {
-  max-width: 720px;
-  margin: 0 auto;
-  color: #64736a;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 15px;
+.section-header p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--access-muted);
+  font-size: 0.98rem;
   line-height: 1.65;
 }
 
-.paw {
-  position: absolute;
-  color: rgba(115, 173, 91, 0.28);
-  z-index: 1;
-  pointer-events: none;
-  display: inline-block;
-  line-height: 1;
-}
-
-.paw-left-1 {
-  top: 66px;
-  left: 108px;
-  font-size: 58px;
-  transform: rotate(20deg);
-}
-
-.paw-left-2 {
-  bottom: 24px;
-  left: 82px;
-  font-size: 38px;
-  transform: rotate(-15deg);
-}
-
-.paw-right-1 {
-  top: 60px;
-  right: 75px;
-  font-size: 56px;
-  transform: rotate(18deg);
-}
-
-.paw-right-2 {
-  bottom: 35px;
-  right: 140px;
-  font-size: 38px;
-  transform: rotate(-15deg);
-}
-
 /* ==========================================================================
-   4. Content Cards & Topic Grid (Matching reptiles.html .rep-topic-grid)
+   5. Unified Card Grids (3-Col, 2-Col, Equal Height)
    ========================================================================== */
-.rep-topic-grid {
+.access-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  max-width: 1400px;
-  margin: 0 auto;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.access-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  align-items: stretch;
 }
 
 .care-tip-card {
-  background: #ffffff;
+  background: var(--access-white);
   border: 1px solid var(--access-border-light);
-  border-radius: 20px;
-  padding: 24px;
+  border-radius: var(--access-radius-md);
+  padding: 22px 22px 24px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
   gap: 14px;
-  align-items: center;
-  text-align: center;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  box-shadow: 0 2px 10px rgba(35, 75, 45, 0.03);
+  height: 100%;
+  transition: var(--access-transition);
+  box-shadow: var(--access-shadow-sm);
 }
 
 .care-tip-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(32, 70, 50, 0.08);
-  border-color: #cbd9ce;
+  transform: translateY(-3px);
+  box-shadow: var(--access-shadow-md);
+  border-color: #b7d2bf;
 }
 
 .tip-icon-wrap {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   background: #edf7f0;
   border: 1px solid #cce4d2;
   display: grid;
   place-items: center;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: var(--access-primary);
   flex-shrink: 0;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .care-tip-card:hover .tip-icon-wrap {
   background: #e1f2e5;
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .tip-content {
+  display: flex;
+  flex-direction: column;
   flex: 1;
+  width: 100%;
 }
 
 .tip-content h3 {
-  font-size: 1.12rem;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.1rem;
   font-weight: 700;
   margin: 0 0 8px;
   color: #173b2a;
   line-height: 1.3;
+  letter-spacing: -0.1px;
 }
 
 .tip-content p {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   line-height: 1.62;
   color: var(--access-muted);
   margin: 0;
@@ -526,63 +372,58 @@ i[class*="fa-"] {
   background: #edf7f0;
   color: #1b4b34;
   padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 0.85em;
+  border-radius: 5px;
+  font-size: 0.84em;
   font-family: SFMono-Regular, Consolas, Monaco, monospace;
 }
 
 /* ==========================================================================
-   5. POUR Bento Grid
+   6. POUR Principles Grid
    ========================================================================== */
-.pour-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
 .pour-card {
-  background: #ffffff;
-  border: 1px solid #dcebc9;
-  border-radius: 20px;
-  padding: 28px 26px;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-  box-shadow: 0 2px 10px rgba(35, 75, 45, 0.03);
+  background: var(--access-white);
+  border: 1px solid var(--access-border);
+  border-radius: var(--access-radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: var(--access-transition);
+  box-shadow: var(--access-shadow-sm);
 }
 
 .pour-card:hover {
-  transform: translateY(-4px);
-  border-color: #286849;
-  box-shadow: 0 10px 24px rgba(35, 75, 45, 0.08);
+  transform: translateY(-3px);
+  border-color: var(--access-primary);
+  box-shadow: var(--access-shadow-md);
 }
 
 .pour-card-head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 14px;
+  gap: 14px;
+  margin-bottom: 12px;
 }
 
 .pour-letter {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   background: #edf7f0;
-  border: 1.5px solid #286849;
-  color: #286849;
-  font-family: Georgia, serif;
-  font-size: 1.45rem;
+  border: 1.5px solid var(--access-primary);
+  color: var(--access-primary);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.35rem;
   font-weight: 700;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: var(--access-transition);
 }
 
 .pour-card:hover .pour-letter {
-  background: #286849;
-  color: #ffffff;
+  background: var(--access-primary);
+  color: var(--access-white);
 }
 
 .pour-head-text {
@@ -591,42 +432,43 @@ i[class*="fa-"] {
 }
 
 .pour-sub {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  color: #64736a;
+  color: var(--access-muted);
 }
 
 .pour-card-head h3 {
-  font-size: 1.25rem;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.2rem;
   font-weight: 700;
   margin: 2px 0 0;
   color: #173b2a;
+  letter-spacing: -0.1px;
 }
 
 .pour-card p {
-  color: #55665c;
+  color: var(--access-muted);
   font-size: 0.92rem;
-  line-height: 1.68;
+  line-height: 1.64;
   margin: 0;
 }
 
 /* ==========================================================================
-   6. Keyboard Interaction Table & Spec Styling
+   7. Keyboard Interaction Table & Spec Styling
    ========================================================================== */
 .keyboard-table-wrap {
-  max-width: 1400px;
-  margin: 0 auto 22px;
+  margin-bottom: 22px;
 }
 
 .table-responsive {
   width: 100%;
   overflow-x: auto;
-  border-radius: 18px;
-  border: 1px solid #dcebc9;
-  background: #ffffff;
-  box-shadow: 0 4px 18px rgba(35, 75, 45, 0.04);
+  border-radius: var(--access-radius-md);
+  border: 1px solid var(--access-border);
+  background: var(--access-white);
+  box-shadow: var(--access-shadow-sm);
 }
 
 .keyboard-spec-table {
@@ -638,19 +480,19 @@ i[class*="fa-"] {
 
 .keyboard-spec-table th {
   background: #f4f9f1;
-  color: #1b4b34;
+  color: var(--access-primary-dark);
   font-weight: 700;
-  padding: 16px 20px;
-  border-bottom: 2px solid #dcebc9;
-  font-size: 0.88rem;
-  letter-spacing: 0.5px;
+  padding: 14px 18px;
+  border-bottom: 2px solid var(--access-border);
+  font-size: 0.82rem;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
 }
 
 .keyboard-spec-table td {
-  padding: 16px 20px;
+  padding: 14px 18px;
   border-bottom: 1px solid #edf4ea;
-  color: #44554b;
+  color: #3f5247;
   vertical-align: middle;
 }
 
@@ -664,131 +506,90 @@ i[class*="fa-"] {
 
 .kbd-badge {
   display: inline-block;
-  padding: 4px 10px;
+  padding: 3px 9px;
   font-family: SFMono-Regular, Consolas, Monaco, monospace;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #1b4b34;
-  background: #edf6df;
+  color: var(--access-primary-dark);
+  background: var(--access-sage);
   border: 1px solid #c9deb4;
   border-radius: 6px;
   box-shadow: 0 2px 0 #b3cc9c;
   margin: 0 2px;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
-   7. Known Limitations 6-Card Grid (3 Cards Per Row Desktop, Matching reptiles.html)
+   8. Known Limitations Cards
    ========================================================================== */
 .limitation-card {
-  background: #ffffff;
-  border: 1px solid #f0dfcb;
-  border-radius: 20px;
-  padding: 24px;
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  border-color: #f0dfcb;
   box-shadow: 0 2px 10px rgba(181, 106, 0, 0.03);
 }
 
 .limitation-card:hover {
-  transform: translateY(-4px);
   border-color: #d97706;
   box-shadow: 0 10px 24px rgba(181, 106, 0, 0.09);
 }
 
 .limitation-icon-wrap {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: #fdf5e8 !important;
-  border: 1px solid #f6dbb6 !important;
-  color: #b45309 !important;
-  display: grid;
-  place-items: center;
-  font-size: 1.25rem;
-  flex-shrink: 0;
-  transition: transform 0.2s ease, background 0.2s ease;
+  background: #fdf5e8;
+  border-color: #f6dbb6;
+  color: #b45309;
 }
 
 .limitation-card:hover .limitation-icon-wrap {
-  background: #faeacc !important;
-  transform: scale(1.05);
+  background: #faeacc;
 }
 
 .limitation-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  align-self: flex-start;
   padding: 3px 10px;
   background: #fdf5e8;
   border: 1px solid #f6dbb6;
-  border-radius: 50px;
+  border-radius: var(--access-radius-pill);
   color: #92400e;
-  font-family: 'DM Sans', 'Manrope', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.limitation-card .tip-content h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
-  margin: 0 0 8px;
-  color: #173b2a;
-  line-height: 1.3;
-}
-
-.limitation-card .tip-content p {
-  font-size: 0.88rem;
-  line-height: 1.62;
-  color: #55665c;
-  margin: 0;
+  margin-bottom: 10px;
 }
 
 .limitation-card .tip-content code {
   background: #fcf1e3;
   color: #8c5b1c;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 0.85em;
-  font-family: SFMono-Regular, Consolas, Monaco, monospace;
 }
 
 /* ==========================================================================
-   8. Feedback & Guidelines Grid (Matching reptiles.html dos-donts-grid)
+   9. Feedback & Guidelines Cards
    ========================================================================== */
-.dos-donts-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
 .guideline-card {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 28px 26px;
-  border: 1px solid #dcebc9;
-  box-shadow: 0 4px 16px rgba(35, 75, 45, 0.04);
-  position: relative;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: var(--access-white);
+  border-radius: var(--access-radius-md);
+  padding: 24px;
+  border: 1px solid var(--access-border);
+  box-shadow: var(--access-shadow-sm);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: var(--access-transition);
 }
 
 .guideline-card:hover {
-  transform: translateY(-4px);
-  border-color: #286849;
-  box-shadow: 0 10px 24px rgba(35, 75, 45, 0.08);
+  transform: translateY(-3px);
+  border-color: var(--access-primary);
+  box-shadow: var(--access-shadow-md);
 }
 
 .guideline-card-header {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   padding-bottom: 14px;
   border-bottom: 1px solid #edf4ea;
 }
@@ -797,17 +598,22 @@ i[class*="fa-"] {
   width: 44px;
   height: 44px;
   border-radius: 12px;
+  background: #edf7f0;
+  border: 1px solid #cce4d2;
+  color: var(--access-primary);
   display: grid;
   place-items: center;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
 .guideline-title {
-  font-size: 1.18rem;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #173b2a;
   margin: 0;
+  letter-spacing: -0.1px;
 }
 
 .guideline-list {
@@ -816,22 +622,22 @@ i[class*="fa-"] {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .guideline-list li {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   font-size: 0.92rem;
-  line-height: 1.62;
+  line-height: 1.6;
   color: #4a5d51;
 }
 
 .guideline-tick {
-  color: #286849;
-  font-size: 0.95rem;
-  margin-top: 3px;
+  color: var(--access-primary);
+  font-size: 0.9rem;
+  margin-top: 4px;
   flex-shrink: 0;
 }
 
@@ -840,15 +646,16 @@ i[class*="fa-"] {
 }
 
 /* ==========================================================================
-   9. Roadmap Cards & Contact Channels
+   10. Roadmap & Contact Cards
    ========================================================================== */
 .roadmap-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
-  border-radius: 50px;
-  font-size: 0.78rem;
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: var(--access-radius-pill);
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   margin-bottom: 10px;
@@ -856,9 +663,9 @@ i[class*="fa-"] {
 }
 
 .roadmap-badge.in-progress {
-  background: #edf6df;
-  color: #246b43;
-  border: 1px solid #dcebc9;
+  background: var(--access-sage);
+  color: var(--access-accent);
+  border: 1px solid var(--access-border);
 }
 
 .roadmap-badge.planned {
@@ -874,7 +681,8 @@ i[class*="fa-"] {
   color: var(--access-primary);
   font-weight: 700;
   font-size: 0.92rem;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 14px;
   text-decoration: none;
   transition: transform 0.2s ease, color 0.2s ease;
 }
@@ -885,251 +693,187 @@ i[class*="fa-"] {
 }
 
 /* ==========================================================================
-   10. Improved CTA Banner (Warm Sand Theme - Left Aligned)
+   11. Final CTA Banner (Warm Sand Theme - Aligned to .section-wrap)
    ========================================================================== */
-#accessibilityCta.cta {
-  background: #f2e8d9 !important;
-  border: 1px solid #e6d7c3 !important;
-  border-radius: 30px !important;
-  padding: 48px 56px !important;
-  margin: 0 auto 75px !important;
-  width: 85% !important;
-  max-width: 1350px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 40px !important;
-  text-align: left !important;
-  box-shadow: none !important;
+.access-cta {
+  background: var(--access-sand);
+  border: 1px solid var(--access-sand-border);
+  border-radius: var(--access-radius-lg);
+  padding: 40px 44px;
+  margin-top: 56px;
+  margin-bottom: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  text-align: left;
 }
 
-#accessibilityCta .cta-content-left {
-  text-align: left !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
+.access-cta .cta-content-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   flex: 1;
 }
 
-#accessibilityCta .eyebrow {
-  display: block !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 0.72rem !important;
-  font-weight: 700 !important;
-  line-height: 1.65 !important;
-  letter-spacing: 1.7px !important;
-  text-transform: uppercase !important;
-  color: #286849 !important;
-  margin: 0 0 12px !important;
-  text-align: left !important;
+.access-cta .eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--access-primary);
+  margin: 0 0 10px;
 }
 
-#accessibilityCta h2 {
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: clamp(24px, 3.2vw, 36px) !important;
-  font-weight: 700 !important;
-  color: #263b30 !important;
-  line-height: 1.2 !important;
-  margin: 0 0 8px !important;
-  text-align: left !important;
+.access-cta h2 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  color: var(--access-ink-secondary);
+  line-height: 1.2;
+  margin: 0 0 10px;
+  letter-spacing: -0.3px;
 }
 
-#accessibilityCta h2 em,
-#accessibilityCta h2 span {
-  color: #28764a !important;
-  font-style: normal !important;
+.access-cta h2 em {
+  color: #28764a;
+  font-style: normal;
 }
 
-#accessibilityCta p {
-  font-family: "Times New Roman", Times, serif !important;
-  font-size: 15px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  color: #26372e !important;
-  margin: 0 !important;
-  text-align: left !important;
+.access-cta p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #2f4238;
+  margin: 0;
+  max-width: 640px;
 }
 
-#accessibilityCta .cta-actions {
-  display: flex !important;
-  align-items: center !important;
-  gap: 14px !important;
-  flex-shrink: 0 !important;
-  flex-wrap: nowrap !important;
+.access-cta .cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
-#accessibilityCta .button-light {
-  background: #ffffff !important;
-  color: #1d5039 !important;
-  border: 1px solid #ffffff !important;
-  padding: 0 22px !important;
-  min-height: 46px !important;
-  border-radius: 999px !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-weight: 700 !important;
-  font-size: 16px !important;
-  line-height: 1.65 !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-  transition: all 0.25s ease !important;
+.access-cta .button-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--access-white);
+  color: var(--access-primary-dark);
+  border: 1.5px solid var(--access-white);
+  padding: 0 22px;
+  min-height: 46px;
+  border-radius: var(--access-radius-pill);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: var(--access-transition);
 }
 
-#accessibilityCta .button-light:hover {
-  background: #edf3ec !important;
-  border-color: #edf3ec !important;
-  color: #1d5039 !important;
-  transform: translateY(-2px) !important;
+.access-cta .button-light:hover {
+  background: #edf3ec;
+  border-color: #edf3ec;
+  transform: translateY(-2px);
 }
 
-#accessibilityCta .button-outline {
-  background: transparent !important;
-  color: #286849 !important;
-  border: 1px solid #286849 !important;
-  padding: 0 22px !important;
-  min-height: 46px !important;
-  border-radius: 999px !important;
-  font-family: "Times New Roman", Times, serif !important;
-  font-weight: 700 !important;
-  font-size: 16px !important;
-  line-height: 1.65 !important;
-  text-decoration: none !important;
-  box-shadow: none !important;
-  transition: all 0.25s ease !important;
+.access-cta .button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--access-primary-dark);
+  border: 1.5px solid var(--access-primary);
+  padding: 0 22px;
+  min-height: 46px;
+  border-radius: var(--access-radius-pill);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+  transition: var(--access-transition);
 }
 
-#accessibilityCta .button-outline:hover {
-  background: #286849 !important;
-  color: #ffffff !important;
-  border-color: #286849 !important;
-  transform: translateY(-2px) !important;
+.access-cta .button-outline:hover {
+  background: var(--access-primary);
+  color: var(--access-white);
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
-   11. Responsive Media Queries
+   12. Responsive Breakpoints (Tablet & Mobile)
    ========================================================================== */
-@media (max-width: 1200px) {
-  .paw-left-1 {
-    left: 40px;
-  }
-
-  .paw-right-1 {
-    right: 40px;
-  }
-}
-
 @media (max-width: 992px) {
-  .rep-topic-grid {
+  .access-grid-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .pour-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dos-donts-grid {
-    grid-template-columns: 1fr;
-  }
-
-  #accessibilityCta.cta {
+  .access-cta {
     flex-direction: column;
-    text-align: left !important;
-    align-items: flex-start !important;
-    padding: 38px 24px !important;
-    gap: 24px !important;
+    align-items: flex-start;
+    padding: 32px 28px;
+    gap: 24px;
   }
 
-  #accessibilityCta .cta-content-left {
-    text-align: left !important;
-    align-items: flex-start !important;
-    width: 100% !important;
-  }
-
-  #accessibilityCta h2,
-  #accessibilityCta p,
-  #accessibilityCta .eyebrow {
-    text-align: left !important;
-    margin-left: 0 !important;
-  }
-
-  #accessibilityCta .cta-actions {
-    justify-content: flex-start !important;
+  .access-cta .cta-actions {
     width: 100%;
-  }
-
-  .paw-left-1,
-  .paw-right-1 {
-    display: none;
+    justify-content: flex-start;
   }
 }
 
 @media (max-width: 768px) {
-
-  .cat-topics-heading,
-  .dog-topics-heading {
-    margin: 25px 0 25px;
-    padding: 35px 16px 30px;
-    border-radius: 24px;
+  .accessibility-page .guides-nav-strip {
+    width: calc(100% - 32px);
+    margin: 8px auto 32px;
   }
 
-  .corner-wave {
-    width: 170px;
-    height: 110px;
+  .access-grid-2 {
+    grid-template-columns: 1fr;
   }
 
-  .cat-topics-heading h2,
-  .dog-topics-heading h2 {
-    font-size: clamp(20px, 5.2vw, 26px);
-    gap: 8px;
+  .access-section {
+    padding: 40px 0;
+    margin-bottom: 0;
   }
 
-  .cat-topics-heading p,
-  .dog-topics-heading p {
-    font-size: 14px;
+  .access-cta {
+    margin-top: 36px;
+    margin-bottom: 48px;
   }
+}
 
-  .heading-label {
-    font-size: 11px;
-    padding: 6px 14px;
-    margin-bottom: 12px;
-  }
-
-  .paw {
-    display: none !important;
-  }
-
-  .rep-topic-grid {
+@media (max-width: 640px) {
+  .access-grid-3 {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
-  .care-tip-card {
-    padding: 20px 18px;
+  .access-grid-2 {
+    gap: 16px;
+  }
+
+  .care-tip-card,
+  .pour-card,
+  .guideline-card {
+    padding: 18px;
     border-radius: 16px;
   }
 
-  .access-section {
-    margin-bottom: 45px;
-  }
-}
-
-@media (max-width: 480px) {
-  #accessibility-hero h1 {
-    font-size: 2.1rem !important;
+  .access-cta {
+    padding: 26px 20px;
+    border-radius: 20px;
   }
 
-  .heading-burst {
-    display: none;
-  }
-
-  #accessibilityCta .cta-actions {
+  .access-cta .cta-actions {
     flex-direction: column;
     width: 100%;
   }
 
-  #accessibilityCta .button-light,
-  #accessibilityCta .button-outline {
+  .access-cta .button-light,
+  .access-cta .button-outline {
     width: 100%;
-    text-align: center;
   }
 
   .keyboard-spec-table th,
