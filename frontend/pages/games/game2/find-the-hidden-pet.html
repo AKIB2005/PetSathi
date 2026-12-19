@@ -1,0 +1,2032 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find the Hidden Pet! | PetSathi</title>
+    <meta
+      name="description"
+      content="Explore 5 detailed illustrated scenes to spot cute pets hiding among objects! Use clues, track found pets, advance through levels, and beat the puzzle."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --sky-top: #d4f49f;
+        --sky-mid: #b2e873;
+        --sky-low: #8cd84f;
+        --meadow: #68c136;
+        --bush-fill: #327e22;
+        --forest: #1f5b24;
+        --green: #388d31;
+        --green-bright: #5bc043;
+        --green-deep: #266b21;
+        --green-soft: #e6f6da;
+        --cream: #fffbe9;
+        --cream-shadow: #d7cba2;
+        --white: #ffffff;
+        --yellow: #ffd43b;
+        --gold: #ffbe26;
+        --gold-deep: #d38d00;
+        --red: #d93829;
+        --red-soft: #fdeceb;
+        --ink: #1e4f20;
+        --ink-muted: #466d42;
+        --focus-ring: #16441f;
+        --card-shadow: 0 16px 30px rgba(32, 86, 22, 0.2);
+        --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+        --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        font-family: var(--font-body);
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 75% 55% at 50% 24%, rgba(235, 252, 189, 0.85) 0%, transparent 70%),
+          linear-gradient(
+            180deg,
+            var(--sky-top) 0%,
+            var(--sky-mid) 38%,
+            var(--sky-low) 72%,
+            var(--meadow) 100%
+          );
+        position: relative;
+        overflow-x: clip;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 14px;
+        top: -60px;
+        z-index: 50;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        transition: top 0.15s ease;
+      }
+
+      .skip-link:focus-visible {
+        top: 12px;
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      /* Sunny meadow backdrop matching #457 UI reference */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .sunburst {
+        position: absolute;
+        top: -40%;
+        left: 50%;
+        width: 185vmax;
+        height: 185vmax;
+        transform: translateX(-50%);
+        background: repeating-conic-gradient(
+          from -6deg,
+          rgba(255, 255, 255, 0.22) 0deg 8deg,
+          rgba(255, 255, 255, 0) 8deg 22deg
+        );
+        mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+        -webkit-mask-image: radial-gradient(
+          circle at 50% 42%,
+          rgba(0, 0, 0, 0.9) 0%,
+          rgba(0, 0, 0, 0.42) 38%,
+          transparent 66%
+        );
+      }
+
+      .hill {
+        position: absolute;
+        left: -12%;
+        right: -12%;
+        border-radius: 50% 50% 0 0;
+      }
+
+      .hill-back {
+        bottom: -24vh;
+        height: 44vh;
+        background: radial-gradient(
+          ellipse at 50% 12%,
+          rgba(162, 232, 82, 0.72),
+          rgba(116, 204, 58, 0.9)
+        );
+      }
+
+      .hill-front {
+        bottom: -31vh;
+        height: 42vh;
+        background: linear-gradient(180deg, #8fd93e 0%, #60b833 100%);
+      }
+
+      .cloud-float {
+        position: absolute;
+        top: 6%;
+        width: 190px;
+        height: 54px;
+        border-radius: 999px;
+        background: radial-gradient(ellipse at 45% 45%, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.08));
+        filter: blur(4px);
+      }
+
+      .cloud-left { left: 2%; }
+      .cloud-right { right: 3%; top: 8%; width: 210px; }
+
+      .paw-float {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        color: rgba(48, 128, 32, 0.24);
+      }
+
+      .paw-1 { top: 15%; left: 6%; width: 44px; height: 44px; transform: rotate(-16deg); }
+      .paw-2 { top: 18%; left: 15%; width: 26px; height: 26px; transform: rotate(14deg); }
+      .paw-3 { top: 16%; right: 6%; width: 42px; height: 42px; transform: rotate(18deg); }
+      .paw-4 { bottom: 26%; left: 3%; width: 32px; height: 32px; transform: rotate(-20deg); }
+      .paw-5 { bottom: 18%; right: 14%; width: 30px; height: 30px; transform: rotate(16deg); }
+
+      .bush-cluster {
+        position: absolute;
+        bottom: -8px;
+        width: 240px;
+        height: 115px;
+        color: var(--bush-fill);
+        opacity: 0.72;
+      }
+
+      .bush-left { left: -24px; }
+      .bush-right { right: -24px; transform: scaleX(-1); }
+
+      /* Page shell */
+      .page-shell {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 1160px;
+        min-height: 100vh;
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 12px clamp(12px, 2.5vw, 24px) 14px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 20px 6px 7px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #4fa83c 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 10px 18px rgba(32, 81, 24, 0.2);
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .back-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--green-deep);
+      }
+
+      .back-badge {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--green-deep);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 20px 7px 14px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 10px 18px rgba(32, 81, 24, 0.15);
+      }
+
+      .score-star {
+        width: 25px;
+        height: 25px;
+        transform: rotate(-10deg);
+        flex-shrink: 0;
+        filter: drop-shadow(0 2px 2px rgba(173, 108, 0, 0.28));
+      }
+
+      .score-star.star-pop {
+        animation: star-pop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+      }
+
+      @keyframes star-pop {
+        0% { transform: rotate(-10deg) scale(1); }
+        50% { transform: rotate(8deg) scale(1.3); }
+        100% { transform: rotate(-10deg) scale(1); }
+      }
+
+      .score-value {
+        min-width: 1.6ch;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Title block */
+      .game-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .title-block {
+        position: relative;
+        text-align: center;
+        margin: -22px auto 0;
+        max-width: 820px;
+      }
+
+      .title-row {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sparks {
+        position: absolute;
+        top: 50%;
+        width: 56px;
+        height: 46px;
+        pointer-events: none;
+      }
+
+      .sparks-left {
+        left: -70px;
+        transform: translateY(-42%) rotate(-12deg);
+      }
+
+      .sparks-right {
+        right: -70px;
+        transform: translateY(-42%) scaleX(-1) rotate(-12deg);
+      }
+
+      .spark {
+        position: absolute;
+        right: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(196, 134, 8, 0.35);
+      }
+
+      .spark-1 { top: 6px; width: 32px; height: 7px; transform: rotate(22deg); }
+      .spark-2 { top: 21px; width: 40px; height: 7px; transform: rotate(-4deg); }
+      .spark-3 { top: 36px; width: 26px; height: 7px; transform: rotate(-28deg); }
+
+      .title-block h1 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.3vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.02;
+        color: #2c7e27;
+        -webkit-text-stroke: 10px var(--white);
+        paint-order: stroke fill;
+        text-wrap: balance;
+        filter: drop-shadow(0 5px 0 rgba(36, 98, 28, 0.24))
+          drop-shadow(0 12px 18px rgba(31, 91, 42, 0.14));
+      }
+
+      .subtitle-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        margin: 6px auto 0;
+        padding: 5px 24px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(226, 214, 178, 0.85);
+        background: linear-gradient(180deg, #fffef6 0%, #fcf4d6 100%);
+        color: var(--forest);
+        font-size: clamp(0.88rem, 1.2vw, 1.02rem);
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 rgba(196, 185, 146, 0.45),
+          0 10px 18px rgba(32, 81, 24, 0.12);
+      }
+
+      .level-pill-row {
+        margin-top: 8px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .ribbon-paw {
+        width: 18px;
+        height: 18px;
+        color: var(--green);
+        flex-shrink: 0;
+      }
+
+      /* HUD Bar */
+      .hud-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+        max-width: 980px;
+        margin: 10px auto;
+      }
+
+      .hud-left-group {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .level-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 24px;
+        border-radius: 999px;
+        border: 2.5px solid rgba(255, 255, 255, 0.85);
+        background: linear-gradient(180deg, #4da43b 0%, #2d7d24 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 #1f6019,
+          0 8px 14px rgba(32, 81, 24, 0.2);
+      }
+
+      .found-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 18px;
+        border-radius: 999px;
+        border: 2.5px solid #9ad37d;
+        background: linear-gradient(180deg, #fffef8 0%, var(--cream) 100%);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        box-shadow: 0 4px 0 rgba(53, 128, 38, 0.16);
+      }
+
+      .hint-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 42px;
+        padding: 7px 22px;
+        border-radius: 999px;
+        border: 3px solid #e6a800;
+        background: linear-gradient(180deg, #ffe77a 0%, var(--gold) 100%);
+        color: #4f2f00;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--gold-deep),
+          0 8px 16px rgba(133, 89, 0, 0.2);
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .hint-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+
+      .hint-btn:disabled {
+        opacity: 0.58;
+        cursor: default;
+      }
+
+      /* Main Play Stage: Targets List + Rich Illustrated Scene */
+      .stage-layout {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 235px minmax(0, 1fr);
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .targets-card {
+        padding: 14px;
+        border-radius: 26px;
+        border: 3px solid var(--white);
+        background: rgba(255, 251, 238, 0.94);
+        box-shadow: var(--card-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .scene-title-tag {
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 1.5px solid #8ad072;
+        color: var(--forest);
+        font-size: 0.8rem;
+        font-weight: 900;
+        text-align: center;
+      }
+
+      .targets-heading {
+        margin: 2px 0 0;
+        font-family: var(--font-display);
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--forest);
+        text-align: center;
+      }
+
+      .targets-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .target-chip {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 11px;
+        border-radius: 16px;
+        border: 2.5px solid #82c86a;
+        background: var(--white);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 0.92rem;
+        box-shadow: 0 3px 0 #cde2c1;
+        transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .target-chip.is-found {
+        background: linear-gradient(180deg, #5ec14b 0%, var(--green) 100%);
+        border-color: var(--white);
+        color: var(--white);
+        box-shadow: 0 3px 0 var(--green-deep);
+      }
+
+      .target-thumb {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--green-soft);
+        border: 2px solid #b8df9e;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .target-thumb svg {
+        width: 32px;
+        height: 32px;
+        display: block;
+      }
+
+      .target-chip.is-found .target-thumb {
+        background: rgba(255, 255, 255, 0.96);
+        border-color: rgba(255, 255, 255, 0.85);
+      }
+
+      .target-name {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .target-chip.is-found .target-name {
+        text-decoration: line-through;
+      }
+
+      .target-status {
+        font-size: 0.85rem;
+        font-weight: 900;
+      }
+
+      .hint-callout {
+        margin-top: auto;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 2px solid #dfefb9;
+        background: #f5fce9;
+        color: var(--forest);
+        font-size: 0.84rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+
+      .hint-callout.is-hint {
+        background: #fff4c6;
+        border-color: #f3c42f;
+        color: #553400;
+      }
+
+      .hint-callout.is-found {
+        background: #e3f8da;
+        border-color: #6bc95a;
+        color: var(--green-deep);
+      }
+
+      .hint-callout.is-miss {
+        background: var(--red-soft);
+        border-color: #eb8d80;
+        color: #a02a1d;
+      }
+
+      /* Interactive Scene Card */
+      .scene-card {
+        position: relative;
+        padding: 8px;
+        border-radius: 28px;
+        background: var(--white);
+        box-shadow:
+          0 8px 0 rgba(53, 128, 38, 0.16),
+          var(--card-shadow);
+      }
+
+      .scene-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 760 / 460;
+        border-radius: 21px;
+        overflow: hidden;
+        cursor: crosshair;
+        touch-action: manipulation;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .scene-svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .found-ring {
+        fill: rgba(91, 192, 67, 0.2);
+        stroke: #20b42d;
+        stroke-width: 7;
+        animation: ring-pop 0.36s cubic-bezier(0.22, 1.45, 0.36, 1);
+      }
+
+      .hint-halo {
+        fill: rgba(255, 212, 59, 0.14);
+        stroke: #ffae00;
+        stroke-width: 6;
+        stroke-dasharray: 12 9;
+        animation: hint-pulse 0.9s ease-in-out infinite;
+      }
+
+      .miss-ring {
+        fill: none;
+        stroke: #df3b2c;
+        stroke-width: 5;
+        animation: miss-fade 0.52s ease-out forwards;
+      }
+
+      @keyframes ring-pop {
+        0% { transform: scale(0.55); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      @keyframes hint-pulse {
+        0%, 100% { opacity: 0.45; }
+        50% { opacity: 1; }
+      }
+
+      @keyframes miss-fade {
+        0% { opacity: 0.95; }
+        100% { opacity: 0; }
+      }
+
+      .found-marker-group {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      /* Level Complete Banner / Overlay inside stage area */
+      .level-complete-bar {
+        width: 100%;
+        max-width: 980px;
+        margin: 12px auto 0;
+        padding: 12px 18px;
+        border-radius: 22px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #fffef6 0%, var(--cream) 100%);
+        box-shadow: 0 8px 20px rgba(32, 81, 24, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .level-complete-copy strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        color: var(--forest);
+      }
+
+      .level-complete-copy span {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink-muted);
+      }
+
+      .action-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .primary-btn,
+      .play-again-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 24px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #52a442 0%, var(--green) 100%);
+        color: var(--white);
+        font-family: var(--font-display);
+        font-size: 1.04rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 18px rgba(32, 81, 24, 0.2);
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .primary-btn:hover,
+      .play-again-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.05);
+      }
+
+      .secondary-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 9px 20px;
+        border-radius: 999px;
+        border: 3px solid var(--green);
+        background: var(--white);
+        color: var(--forest);
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 4px 0 #c8ddb7;
+        transition: transform 0.14s ease, background 0.14s ease;
+      }
+
+      .secondary-btn:hover {
+        transform: translateY(-2px);
+        background: var(--green-soft);
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        width: 100%;
+        max-width: 820px;
+        margin: 12px auto 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .progress-track-wrap {
+        position: relative;
+        flex: 1;
+        height: 26px;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: absolute;
+        left: -4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 3px solid var(--white);
+        background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+        color: var(--green);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 14px rgba(32, 81, 24, 0.18);
+      }
+
+      .progress-paw svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 26px;
+        margin-left: 20px;
+        padding: 3px;
+        border-radius: 999px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #e5dac0 0%, #ede3cb 100%);
+        box-shadow: 0 6px 14px rgba(32, 81, 24, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .find-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg:
+          repeating-linear-gradient(
+            -55deg,
+            rgba(255, 255, 255, 0.22) 0 10px,
+            rgba(255, 255, 255, 0) 10px 20px
+          ),
+          linear-gradient(180deg, #83e348 0%, #5ec72f 100%);
+      }
+
+      .find-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .find-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+        transition: inline-size 0.35s ease;
+      }
+
+      .find-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      }
+
+      .progress-label {
+        min-width: 3.4ch;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--forest);
+      }
+
+      /* Final Completion Screen */
+      .result-screen {
+        width: 100%;
+        max-width: 680px;
+        margin: 14px auto 0;
+        padding: clamp(22px, 3vw, 32px);
+        border-radius: 30px;
+        border: 4px solid var(--white);
+        background: linear-gradient(180deg, #fffdf7 0%, var(--cream) 100%);
+        text-align: center;
+        box-shadow:
+          0 8px 0 var(--cream-shadow),
+          var(--card-shadow);
+      }
+
+      .result-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        border: 2px solid #82c46c;
+        color: var(--forest);
+        font-weight: 900;
+        font-size: 0.95rem;
+      }
+
+      .result-title {
+        margin: 14px 0 6px;
+        font-family: var(--font-display);
+        font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-wrap: balance;
+      }
+
+      .result-message {
+        margin: 0 auto 20px;
+        max-width: 500px;
+        color: var(--ink-muted);
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        padding: 14px 10px;
+        border-radius: 18px;
+        border: 2px solid #d5e6c4;
+        background: var(--white);
+        box-shadow: 0 4px 10px rgba(32, 81, 24, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: var(--green-deep);
+      }
+
+      .stat-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+
+      .page-footer {
+        margin-top: auto;
+        padding-top: 10px;
+        text-align: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      :where(a:any-link, button, h1[tabindex="-1"], h2[tabindex="-1"]):focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 3px;
+      }
+
+      @media (max-width: 1024px) {
+        .title-block {
+          margin-top: 6px;
+        }
+        .sparks {
+          display: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .stage-layout {
+          grid-template-columns: 1fr;
+        }
+        .targets-list {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 8px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .topbar {
+          flex-wrap: wrap;
+        }
+        .back-btn {
+          font-size: 0.82rem;
+          padding: 5px 12px 5px 6px;
+        }
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+        .targets-list,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .level-complete-bar {
+          flex-direction: column;
+          text-align: center;
+        }
+        .action-group {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (pointer: coarse) {
+        .back-btn,
+        .hint-btn,
+        .primary-btn,
+        .play-again-btn,
+        .secondary-btn {
+          min-block-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .score-star.star-pop,
+        .found-ring,
+        .hint-halo,
+        .miss-ring {
+          animation: none;
+        }
+        .back-btn,
+        .hint-btn,
+        .primary-btn,
+        .play-again-btn,
+        .secondary-btn,
+        .target-chip,
+        .find-progress::-webkit-progress-value {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to Find the Hidden Pet</a>
+
+    <!-- Sunny meadow backdrop matching #457 UI reference -->
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute; overflow: hidden">
+      <symbol id="paw-icon" viewBox="0 0 64 64">
+        <g fill="currentColor">
+          <ellipse cx="32" cy="42" rx="14" ry="12" />
+          <ellipse cx="16" cy="26" rx="5.5" ry="7.5" transform="rotate(-16 16 26)" />
+          <ellipse cx="26" cy="18" rx="5.5" ry="7.5" transform="rotate(-5 26 18)" />
+          <ellipse cx="38" cy="18" rx="5.5" ry="7.5" transform="rotate(5 38 18)" />
+          <ellipse cx="48" cy="26" rx="5.5" ry="7.5" transform="rotate(16 48 26)" />
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="backdrop" aria-hidden="true">
+      <div class="sunburst"></div>
+      <div class="cloud-float cloud-left"></div>
+      <div class="cloud-float cloud-right"></div>
+      <div class="hill hill-back"></div>
+      <div class="hill hill-front"></div>
+
+      <svg class="paw-float paw-1" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-2" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-3" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-4" aria-hidden="true"><use href="#paw-icon" /></svg>
+      <svg class="paw-float paw-5" aria-hidden="true"><use href="#paw-icon" /></svg>
+
+      <svg class="bush-cluster bush-left" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+      <svg class="bush-cluster bush-right" viewBox="0 0 260 120" fill="currentColor">
+        <path d="M0 120V60c18-24 46-24 62-4 14-34 56-38 74-8 16-24 52-20 64 10 22-8 46 8 56 36v26H0z" />
+      </svg>
+    </div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="back-btn" href="puzzle-brain-games.html">
+          <span class="back-badge" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M15 5l-7 7 7 7"
+                stroke="currentColor"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span>Back to Puzzle &amp; Brain Games</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <svg id="scoreStar" class="score-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 2.2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17l-5.8 3.1 1.1-6.5L2.6 9l6.5-.9L12 2.2z"
+              fill="#ffd43b"
+              stroke="#e09400"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Score:</span>
+          <span id="scoreValue" class="score-value">0</span>
+        </div>
+      </header>
+
+      <main class="game-main">
+        <div class="title-block">
+          <div class="title-row">
+            <div class="sparks sparks-left" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+            <h1 id="main-content" tabindex="-1">Find the Hidden Pet!</h1>
+            <div class="sparks sparks-right" aria-hidden="true">
+              <span class="spark spark-1"></span>
+              <span class="spark spark-2"></span>
+              <span class="spark spark-3"></span>
+            </div>
+          </div>
+
+          <div class="subtitle-ribbon">
+            <svg class="ribbon-paw" aria-hidden="true"><use href="#paw-icon" /></svg>
+            <span>Search each detailed scene and tap the hiding pets!</span>
+            <svg class="ribbon-paw" aria-hidden="true"><use href="#paw-icon" /></svg>
+          </div>
+
+          <div class="level-pill-row">
+            <div id="levelCounter" class="level-pill">Level 1 of 5</div>
+          </div>
+        </div>
+
+        <section id="gameStage" aria-label="Hidden pet scene">
+          <div class="hud-bar">
+            <div class="hud-left-group">
+              <div id="foundCounter" class="found-pill" aria-live="polite">Found: 0 / 3</div>
+            </div>
+            <button id="hintBtn" class="hint-btn" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.7 1.3 1.7 1.5 2.5h5c.2-.8.7-1.8 1.5-2.5A6 6 0 0012 3z"
+                  fill="#fff7bf"
+                  stroke="#5c3a00"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Hint</span>
+            </button>
+          </div>
+
+          <div class="stage-layout">
+            <aside class="targets-card" aria-label="Pets to find in this scene">
+              <div id="sceneTitleTag" class="scene-title-tag">Sunny Backyard Garden</div>
+              <h2 class="targets-heading">Pets to Find</h2>
+              <ul id="targetsList" class="targets-list"></ul>
+              <div id="hintCallout" class="hint-callout" role="status" aria-live="polite">
+                Click or tap any pet hiding inside the scene!
+              </div>
+            </aside>
+
+            <div class="scene-card">
+              <div
+                id="sceneWrap"
+                class="scene-frame"
+                role="img"
+                aria-label="Interactive hidden pet scene. Tap or click hiding pets."
+              >
+                <svg id="sceneSvg" class="scene-svg" viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg"></svg>
+              </div>
+            </div>
+          </div>
+
+          <div id="levelCompleteBar" class="level-complete-bar" hidden>
+            <div class="level-complete-copy">
+              <strong id="levelCompleteTitle">Level 1 Complete!</strong>
+              <span id="levelCompleteSub">Awesome spotting! Ready for the next scene?</span>
+            </div>
+            <div class="action-group">
+              <button id="nextLevelBtn" class="primary-btn" type="button">
+                <span>Next Level</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button id="restartLevelBtn" class="secondary-btn" type="button">Play Again</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <span class="result-badge">Master Pet Seeker</span>
+          <h2 id="resultTitle" class="result-title" tabindex="-1">All 5 Scenes Cleared!</h2>
+          <p id="resultMessage" class="result-message"></p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span id="finalPets" class="stat-value">15 / 15</span>
+              <span class="stat-label">Pets Found</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalScore" class="stat-value">300</span>
+              <span class="stat-label">Final Score</span>
+            </div>
+            <div class="stat-card">
+              <span id="finalHints" class="stat-value">0</span>
+              <span class="stat-label">Hints Used</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="playAgainBtn" class="play-again-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 12a9 9 0 103-6.7L3 8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 3v5h5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Play Again</span>
+            </button>
+            <a class="secondary-btn" href="puzzle-brain-games.html">
+              Back to Puzzle &amp; Brain Games
+            </a>
+          </div>
+        </section>
+
+        <div id="progressWrap" class="progress-wrap">
+          <div class="progress-track-wrap">
+            <div class="progress-paw" aria-hidden="true">
+              <svg aria-hidden="true"><use href="#paw-icon" /></svg>
+            </div>
+            <div class="progress-shell">
+              <progress
+                id="findProgress"
+                class="find-progress"
+                aria-label="Overall game progress"
+                max="100"
+                value="0"
+              ></progress>
+            </div>
+          </div>
+          <span id="progressLabel" class="progress-label">0%</span>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi puzzle game · Search carefully behind trees, baskets, cushions, and coral reefs!
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+        const POINTS_PER_PET = 20;
+
+        const LEVELS = [
+          {
+            id: "garden",
+            title: "Sunny Backyard Garden",
+            pets: [
+              {
+                id: "puppy",
+                name: "Golden Puppy",
+                emoji: "🐶",
+                x: 618,
+                y: 348,
+                r: 48,
+                clue: "Check the bottom-right garden bush behind the yellow daisies!",
+                type: "dog"
+              },
+              {
+                id: "kitten",
+                name: "Tabby Kitten",
+                emoji: "🐱",
+                x: 150,
+                y: 132,
+                r: 44,
+                clue: "Look up inside the leafy green oak tree on the left!",
+                type: "cat"
+              },
+              {
+                id: "bunny",
+                name: "Garden Bunny",
+                emoji: "🐰",
+                x: 326,
+                y: 368,
+                r: 44,
+                clue: "Peek between the terracotta flowerpots and the red doghouse!",
+                type: "rabbit"
+              }
+            ]
+          },
+          {
+            id: "livingroom",
+            title: "Cozy Living Room",
+            pets: [
+              {
+                id: "corgi",
+                name: "Cardboard Pup",
+                emoji: "🐶",
+                x: 158,
+                y: 344,
+                r: 48,
+                clue: "Look inside the brown cardboard parcel box on the left!",
+                type: "dog"
+              },
+              {
+                id: "calico",
+                name: "Sofa Cat",
+                emoji: "🐱",
+                x: 416,
+                y: 236,
+                r: 46,
+                clue: "Peek right over the green sofa backrest under the sunlit window!",
+                type: "cat"
+              },
+              {
+                id: "hamster",
+                name: "Bookshelf Hamster",
+                emoji: "🐹",
+                x: 644,
+                y: 240,
+                r: 42,
+                clue: "Check the middle bookshelf between the red and blue books!",
+                type: "hamster"
+              }
+            ]
+          },
+          {
+            id: "park",
+            title: "Sunny Park Picnic",
+            pets: [
+              {
+                id: "parrot",
+                name: "Park Parrot",
+                emoji: "🦜",
+                x: 334,
+                y: 170,
+                r: 46,
+                clue: "Look on the right scalloped rim of the striped picnic umbrella!",
+                type: "parrot"
+              },
+              {
+                id: "parkbunny",
+                name: "Picnic Rabbit",
+                emoji: "🐰",
+                x: 536,
+                y: 312,
+                r: 46,
+                clue: "Check right beside the park bench near the leafy fern shrub!",
+                type: "rabbit"
+              },
+              {
+                id: "turtle",
+                name: "Pond Turtle",
+                emoji: "🐢",
+                x: 642,
+                y: 386,
+                r: 46,
+                clue: "Look inside the blue park pond near the green lily pads!",
+                type: "turtle"
+              }
+            ]
+          },
+          {
+            id: "grooming",
+            title: "Cozy Vet & Grooming Studio",
+            pets: [
+              {
+                id: "bathpup",
+                name: "Bubble Bath Pup",
+                emoji: "🐶",
+                x: 236,
+                y: 288,
+                r: 48,
+                clue: "Peek right between the foaming white bubbles in the bathtub!",
+                type: "dog"
+              },
+              {
+                id: "towelcat",
+                name: "Towel Shelf Cat",
+                emoji: "🐱",
+                x: 572,
+                y: 158,
+                r: 46,
+                clue: "Check the upper wall shelf between the folded cream and mint towels!",
+                type: "cat"
+              },
+              {
+                id: "guineapig",
+                name: "Basket Guinea Pig",
+                emoji: "🐹",
+                x: 638,
+                y: 350,
+                r: 46,
+                clue: "Look peeking out of the woven wicker toy basket on the floor!",
+                type: "guineapig"
+              }
+            ]
+          },
+          {
+            id: "aquarium",
+            title: "Sunny Pet Shop Aquarium",
+            pets: [
+              {
+                id: "goldfish",
+                name: "Sunny Goldfish",
+                emoji: "🐠",
+                x: 148,
+                y: 222,
+                r: 46,
+                clue: "Spot bright orange fins darting among swaying green kelp on the left!",
+                type: "fish"
+              },
+              {
+                id: "aquaturtle",
+                name: "Chest Turtle",
+                emoji: "🐢",
+                x: 452,
+                y: 374,
+                r: 46,
+                clue: "Look right beside the sunken wood-and-gold treasure chest!",
+                type: "turtle"
+              },
+              {
+                id: "bluefish",
+                name: "Coral Tang Fish",
+                emoji: "🐟",
+                x: 626,
+                y: 248,
+                r: 44,
+                clue: "Check right underneath the pink coral arch on the right side!",
+                type: "bluefish"
+              }
+            ]
+          }
+        ];
+
+        const els = {
+          scoreValue: document.getElementById("scoreValue"),
+          scoreStar: document.getElementById("scoreStar"),
+          levelCounter: document.getElementById("levelCounter"),
+          foundCounter: document.getElementById("foundCounter"),
+          hintBtn: document.getElementById("hintBtn"),
+          sceneTitleTag: document.getElementById("sceneTitleTag"),
+          targetsList: document.getElementById("targetsList"),
+          hintCallout: document.getElementById("hintCallout"),
+          sceneSvg: document.getElementById("sceneSvg"),
+          levelCompleteBar: document.getElementById("levelCompleteBar"),
+          levelCompleteTitle: document.getElementById("levelCompleteTitle"),
+          levelCompleteSub: document.getElementById("levelCompleteSub"),
+          nextLevelBtn: document.getElementById("nextLevelBtn"),
+          restartLevelBtn: document.getElementById("restartLevelBtn"),
+          gameStage: document.getElementById("gameStage"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultMessage: document.getElementById("resultMessage"),
+          finalPets: document.getElementById("finalPets"),
+          finalScore: document.getElementById("finalScore"),
+          finalHints: document.getElementById("finalHints"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          progressWrap: document.getElementById("progressWrap"),
+          findProgress: document.getElementById("findProgress"),
+          progressLabel: document.getElementById("progressLabel")
+        };
+
+        const state = {
+          levelIndex: 0,
+          foundIds: new Set(),
+          totalPetsFound: 0,
+          score: 0,
+          hintsUsed: 0,
+          activeHintId: null,
+          hintCycleOffset: 0,
+          levelFinished: false
+        };
+
+        const totalPossiblePets = LEVELS.reduce(function (acc, lv) {
+          return acc + lv.pets.length;
+        }, 0);
+
+        function svgEl(tag, attrs, parent) {
+          const node = document.createElementNS(SVG_NS, tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+              node.setAttribute(k, String(attrs[k]));
+            });
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        }
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function setCallout(kind, text) {
+          els.hintCallout.className = "hint-callout" + (kind ? " is-" + kind : "");
+          els.hintCallout.textContent = text;
+        }
+
+        function updateHud() {
+          const level = LEVELS[state.levelIndex];
+          els.levelCounter.textContent = "Level " + (state.levelIndex + 1) + " of " + LEVELS.length;
+          els.foundCounter.textContent =
+            "Found: " + state.foundIds.size + " / " + level.pets.length;
+          els.scoreValue.textContent = String(state.score);
+          els.sceneTitleTag.textContent = level.title;
+
+          const pct = Math.min(100, Math.round((state.totalPetsFound / totalPossiblePets) * 100));
+          els.findProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+        }
+
+        function renderTargetsList() {
+          const level = LEVELS[state.levelIndex];
+          els.targetsList.replaceChildren();
+          level.pets.forEach(function (pet) {
+            const found = state.foundIds.has(pet.id);
+            const li = document.createElement("li");
+            li.className = "target-chip" + (found ? " is-found" : "");
+            li.dataset.petId = pet.id;
+
+            const thumb = document.createElement("span");
+            thumb.className = "target-thumb";
+            thumb.setAttribute("aria-hidden", "true");
+            const thumbSvg = svgEl("svg", { viewBox: "-28 -36 56 60" }, thumb);
+            drawHiddenPetSprite(thumbSvg, {
+              id: pet.id,
+              name: pet.name,
+              type: pet.type,
+              x: 0,
+              y: 0
+            });
+
+            const name = document.createElement("span");
+            name.className = "target-name";
+            name.textContent = pet.name;
+
+            const status = document.createElement("span");
+            status.className = "target-status";
+            status.textContent = found ? "✓" : "?";
+
+            li.appendChild(thumb);
+            li.appendChild(name);
+            li.appendChild(status);
+            els.targetsList.appendChild(li);
+          });
+        }
+
+        /* Draw charming camouflaged hidden pet sprites */
+        function drawHiddenPetSprite(parent, pet) {
+          const g = svgEl("g", { transform: "translate(" + pet.x + "," + pet.y + ")" }, parent);
+          if (pet.type === "dog") {
+            svgEl("ellipse", { cx: -14, cy: -2, rx: 8, ry: 15, fill: "#c68536", transform: "rotate(12 -14 -2)" }, g);
+            svgEl("ellipse", { cx: 14, cy: -2, rx: 8, ry: 15, fill: "#c68536", transform: "rotate(-12 14 -2)" }, g);
+            svgEl("circle", { cx: 0, cy: 0, r: 17, fill: "#e9b366", stroke: "#8f5b1e", "stroke-width": 2 }, g);
+            svgEl("ellipse", { cx: 0, cy: 6, rx: 10, ry: 7, fill: "#fae0a8" }, g);
+            svgEl("circle", { cx: -6, cy: -3, r: 2.5, fill: "#231710" }, g);
+            svgEl("circle", { cx: 6, cy: -3, r: 2.5, fill: "#231710" }, g);
+            svgEl("ellipse", { cx: 0, cy: 3, rx: 4, ry: 3, fill: "#231710" }, g);
+            svgEl("path", { d: "M-4 8q4 4 8 0", fill: "none", stroke: "#231710", "stroke-width": 2, "stroke-linecap": "round" }, g);
+          } else if (pet.type === "cat") {
+            svgEl("polygon", { points: "-15,-4 -18,-22 -4,-13", fill: "#e89242", stroke: "#8d4d14", "stroke-width": 2 }, g);
+            svgEl("polygon", { points: "15,-4 18,-22 4,-13", fill: "#e89242", stroke: "#8d4d14", "stroke-width": 2 }, g);
+            svgEl("circle", { cx: 0, cy: 0, r: 16, fill: "#f4aa5a", stroke: "#8d4d14", "stroke-width": 2 }, g);
+            svgEl("circle", { cx: -6, cy: -2, r: 2.4, fill: "#1f3d1e" }, g);
+            svgEl("circle", { cx: 6, cy: -2, r: 2.4, fill: "#1f3d1e" }, g);
+            svgEl("polygon", { points: "-3,3 3,3 0,6", fill: "#eb6f82" }, g);
+            svgEl("path", { d: "M-16 2h6M-16 6h6M10 2h6M10 6h6", stroke: "#8d4d14", "stroke-width": 1.6 }, g);
+          } else if (pet.type === "rabbit") {
+            svgEl("ellipse", { cx: -6, cy: -20, rx: 4.5, ry: 14, fill: "#f6f2eb", stroke: "#8e8475", "stroke-width": 2 }, g);
+            svgEl("ellipse", { cx: 6, cy: -20, rx: 4.5, ry: 14, fill: "#f6f2eb", stroke: "#8e8475", "stroke-width": 2 }, g);
+            svgEl("ellipse", { cx: -6, cy: -20, rx: 2.2, ry: 9, fill: "#f7b5c0" }, g);
+            svgEl("ellipse", { cx: 6, cy: -20, rx: 2.2, ry: 9, fill: "#f7b5c0" }, g);
+            svgEl("circle", { cx: 0, cy: 2, r: 15, fill: "#ffffff", stroke: "#8e8475", "stroke-width": 2 }, g);
+            svgEl("circle", { cx: -5, cy: 0, r: 2.3, fill: "#231710" }, g);
+            svgEl("circle", { cx: 5, cy: 0, r: 2.3, fill: "#231710" }, g);
+            svgEl("circle", { cx: 0, cy: 4, r: 2.5, fill: "#eb7085" }, g);
+          } else if (pet.type === "hamster" || pet.type === "guineapig") {
+            const bodyCol = pet.type === "guineapig" ? "#b6793b" : "#f0b765";
+            svgEl("circle", { cx: -11, cy: -10, r: 5, fill: bodyCol, stroke: "#7a4c17", "stroke-width": 1.8 }, g);
+            svgEl("circle", { cx: 11, cy: -10, r: 5, fill: bodyCol, stroke: "#7a4c17", "stroke-width": 1.8 }, g);
+            svgEl("ellipse", { cx: 0, cy: 2, rx: 16, ry: 14, fill: bodyCol, stroke: "#7a4c17", "stroke-width": 2 }, g);
+            svgEl("circle", { cx: -8, cy: 4, r: 4.5, fill: "#fce4bd" }, g);
+            svgEl("circle", { cx: 8, cy: 4, r: 4.5, fill: "#fce4bd" }, g);
+            svgEl("circle", { cx: -5, cy: -1, r: 2.3, fill: "#1f150c" }, g);
+            svgEl("circle", { cx: 5, cy: -1, r: 2.3, fill: "#1f150c" }, g);
+            svgEl("ellipse", { cx: 0, cy: 3, rx: 2.6, ry: 1.8, fill: "#eb7085" }, g);
+          } else if (pet.type === "parrot") {
+            svgEl("ellipse", { cx: 0, cy: 4, rx: 13, ry: 17, fill: "#33a348", stroke: "#1c5e27", "stroke-width": 2 }, g);
+            svgEl("circle", { cx: 0, cy: -10, r: 10, fill: "#e63b2e", stroke: "#8f1c13", "stroke-width": 2 }, g);
+            svgEl("ellipse", { cx: 11, cy: 4, rx: 5, ry: 10, fill: "#368ce8" }, g);
+            svgEl("path", { d: "M-2-10l-9 3 9 4z", fill: "#ffc83b", stroke: "#9c7000", "stroke-width": 1.5 }, g);
+            svgEl("circle", { cx: 3, cy: -12, r: 2, fill: "#111" }, g);
+          } else if (pet.type === "turtle") {
+            svgEl("ellipse", { cx: 0, cy: 4, rx: 18, ry: 12, fill: "#4a8c38", stroke: "#26521b", "stroke-width": 2 }, g);
+            svgEl("path", { d: "M-11 4h22M-6-5l4 18M6-5l-4 18", stroke: "#84ba5c", "stroke-width": 2 }, g);
+            svgEl("circle", { cx: -20, cy: 2, r: 6.5, fill: "#69b04f", stroke: "#26521b", "stroke-width": 1.8 }, g);
+            svgEl("circle", { cx: -22, cy: 0, r: 1.8, fill: "#111" }, g);
+            svgEl("ellipse", { cx: -18, cy: 0, rx: 2.2, ry: 1.2, fill: "#d93829" }, g);
+          } else if (pet.type === "fish" || pet.type === "bluefish") {
+            const col = pet.type === "bluefish" ? "#3b8be8" : "#ff8c26";
+            const rim = pet.type === "bluefish" ? "#1d589c" : "#ad4f00";
+            svgEl("polygon", { points: "-12,0 -24,-10 -24,10", fill: col, stroke: rim, "stroke-width": 1.8 }, g);
+            svgEl("ellipse", { cx: 0, cy: 0, rx: 16, ry: 11, fill: col, stroke: rim, "stroke-width": 2 }, g);
+            svgEl("circle", { cx: 8, cy: -3, r: 2.4, fill: "#111" }, g);
+            svgEl("circle", { cx: 9, cy: -3.5, r: 0.9, fill: "#fff" }, g);
+          }
+        }
+
+        function drawScene(levelIndex) {
+          const svg = els.sceneSvg;
+          svg.replaceChildren();
+          const level = LEVELS[levelIndex];
+
+          if (levelIndex === 0) {
+            // Level 1: Sunny Backyard Garden
+            svgEl("rect", { x: 0, y: 0, width: 760, height: 272, fill: "#8ed6ff" }, svg);
+            svgEl("circle", { cx: 650, cy: 68, r: 44, fill: "#ffe26a" }, svg);
+            svgEl("circle", { cx: 650, cy: 68, r: 58, fill: "#ffe26a", opacity: "0.26" }, svg);
+            svgEl("ellipse", { cx: 244, cy: 76, rx: 56, ry: 22, fill: "#ffffff", opacity: "0.9" }, svg);
+            svgEl("ellipse", { cx: 282, cy: 64, rx: 32, ry: 22, fill: "#ffffff", opacity: "0.9" }, svg);
+            svgEl("ellipse", { cx: 472, cy: 96, rx: 46, ry: 18, fill: "#ffffff", opacity: "0.8" }, svg);
+            // Distant hillside & picket fence
+            svgEl("path", { d: "M0 248Q190 212 390 242T760 226V276H0Z", fill: "#95d95f" }, svg);
+            for (let x = 8; x < 760; x += 38) {
+              svgEl("path", { d: "M" + x + " 286V208l14-15 14 15v78z", fill: "#faf7ef", stroke: "#d9d0bb", "stroke-width": 2 }, svg);
+            }
+            svgEl("rect", { x: 0, y: 242, width: 760, height: 10, fill: "#efe9d8" }, svg);
+            // Lawn & stepping stones
+            svgEl("rect", { x: 0, y: 266, width: 760, height: 194, fill: "#72c643" }, svg);
+            [[418,378,28,11],[484,404,32,12],[548,426,34,12]].forEach(function (st) {
+              svgEl("ellipse", { cx: st[0], cy: st[1], rx: st[2], ry: st[3], fill: "#dad4c2", stroke: "#b7b09d", "stroke-width": 2 }, svg);
+            });
+            // Wooden Doghouse + bone plaque + water bowl
+            svgEl("rect", { x: 368, y: 224, width: 146, height: 120, rx: 8, fill: "#dda158", stroke: "#9c6428", "stroke-width": 3 }, svg);
+            svgEl("path", { d: "M348 232L441 156l93 76z", fill: "#d94b3d", stroke: "#962a20", "stroke-width": 3 }, svg);
+            svgEl("path", { d: "M413 344v-52a28 28 0 0156 0v52z", fill: "#5a3418" }, svg);
+            svgEl("rect", { x: 422, y: 192, width: 38, height: 14, rx: 6, fill: "#fff7db", stroke: "#8a5a2b", "stroke-width": 1.8 }, svg);
+            svgEl("ellipse", { cx: 492, cy: 356, rx: 20, ry: 9, fill: "#3891d6", stroke: "#1f5f94", "stroke-width": 2 }, svg);
+            svgEl("ellipse", { cx: 492, cy: 353, rx: 14, ry: 4.5, fill: "#9cd8ff" }, svg);
+            // Big Oak Tree + birdhouse + bark hollow (Tabby Kitten hides in canopy)
+            svgEl("rect", { x: 112, y: 158, width: 46, height: 162, fill: "#8b5629", stroke: "#5c3616", "stroke-width": 3 }, svg);
+            svgEl("ellipse", { cx: 135, cy: 256, rx: 10, ry: 14, fill: "#4d2c11" }, svg);
+            svgEl("rect", { x: 176, y: 192, width: 30, height: 32, rx: 4, fill: "#f7d463", stroke: "#9c7018", "stroke-width": 2 }, svg);
+            svgEl("path", { d: "M171 194l20-16 20 16z", fill: "#d94b3d", stroke: "#8f2419", "stroke-width": 2 }, svg);
+            svgEl("circle", { cx: 191, cy: 208, r: 5, fill: "#5a3418" }, svg);
+            svgEl("circle", { cx: 134, cy: 134, r: 74, fill: "#3f9632" }, svg);
+            svgEl("circle", { cx: 84, cy: 152, r: 46, fill: "#4ea83e" }, svg);
+            svgEl("circle", { cx: 186, cy: 148, r: 48, fill: "#4ea83e" }, svg);
+            drawHiddenPetSprite(svg, level.pets[1]);
+            svgEl("ellipse", { cx: 120, cy: 158, rx: 38, ry: 19, fill: "#4ea83e", opacity: "0.96" }, svg);
+            // Terracotta flowerpots & Garden Bunny between pots and doghouse
+            svgEl("polygon", { points: "242,350 282,350 274,394 250,394", fill: "#c9623b", stroke: "#8a3e21", "stroke-width": 2.5 }, svg);
+            svgEl("rect", { x: 238, y: 342, width: 48, height: 10, rx: 4, fill: "#d97047", stroke: "#8a3e21", "stroke-width": 2 }, svg);
+            svgEl("line", { x1: 262, y1: 342, x2: 262, y2: 312, stroke: "#2d8a32", "stroke-width": 3.5 }, svg);
+            svgEl("circle", { cx: 262, cy: 308, r: 12, fill: "#ff5c7c" }, svg);
+            svgEl("circle", { cx: 262, cy: 308, r: 5, fill: "#ffd43b" }, svg);
+            drawHiddenPetSprite(svg, level.pets[2]);
+            svgEl("ellipse", { cx: 326, cy: 392, rx: 32, ry: 14, fill: "#4ca83c" }, svg);
+            // Blue watering can & red striped ball decoys
+            svgEl("rect", { x: 64, y: 344, width: 54, height: 44, rx: 10, fill: "#4da6e8", stroke: "#256aa3", "stroke-width": 2.5 }, svg);
+            svgEl("path", { d: "M118 364l24-18 6 7-28 22z", fill: "#4da6e8", stroke: "#256aa3", "stroke-width": 2 }, svg);
+            svgEl("circle", { cx: 204, cy: 396, r: 24, fill: "#e64838", stroke: "#a02a1f", "stroke-width": 2.5 }, svg);
+            svgEl("path", { d: "M186 382q18 14 36 0", fill: "none", stroke: "#fff7db", "stroke-width": 5 }, svg);
+            // Flowering Bush & Golden Puppy peeking over
+            svgEl("ellipse", { cx: 618, cy: 382, rx: 82, ry: 42, fill: "#388c2c" }, svg);
+            drawHiddenPetSprite(svg, level.pets[0]);
+            svgEl("ellipse", { cx: 582, cy: 392, rx: 48, ry: 28, fill: "#4ea73d" }, svg);
+            svgEl("ellipse", { cx: 656, cy: 390, rx: 46, ry: 28, fill: "#4ea73d" }, svg);
+            svgEl("ellipse", { cx: 618, cy: 388, rx: 36, ry: 22, fill: "#56b344" }, svg);
+            [[568,384],[618,396],[670,380]].forEach(function (f) {
+              svgEl("circle", { cx: f[0], cy: f[1], r: 10, fill: "#ffffff" }, svg);
+              svgEl("circle", { cx: f[0], cy: f[1], r: 5, fill: "#ffcf33" }, svg);
+            });
+            // Fluttering yellow butterfly decoy
+            svgEl("ellipse", { cx: 518, cy: 132, rx: 8, ry: 5, fill: "#ffd43b", transform: "rotate(-22 518 132)" }, svg);
+            svgEl("ellipse", { cx: 530, cy: 132, rx: 8, ry: 5, fill: "#ffbe26", transform: "rotate(22 530 132)" }, svg);
+          } else if (levelIndex === 1) {
+            // Level 2: Cozy Living Room
+            svgEl("rect", { x: 0, y: 0, width: 760, height: 325, fill: "#f7efdb" }, svg);
+            svgEl("rect", { x: 0, y: 278, width: 760, height: 47, fill: "#e9dec0" }, svg);
+            svgEl("rect", { x: 0, y: 325, width: 760, height: 135, fill: "#cfa16b" }, svg);
+            // Standing warm lamp on far left
+            svgEl("rect", { x: 48, y: 184, width: 8, height: 164, fill: "#80542c" }, svg);
+            svgEl("ellipse", { cx: 52, cy: 348, rx: 22, ry: 7, fill: "#69411f" }, svg);
+            svgEl("polygon", { points: "26,184 78,184 68,140 36,140", fill: "#ffd66b", stroke: "#c49423", "stroke-width": 2.5 }, svg);
+            // Framed paw wall art
+            svgEl("rect", { x: 108, y: 82, width: 86, height: 70, rx: 8, fill: "#ffffff", stroke: "#9c6836", "stroke-width": 5 }, svg);
+            svgEl("circle", { cx: 151, cy: 122, r: 10, fill: "#88c964" }, svg);
+            svgEl("circle", { cx: 138, cy: 107, r: 4.5, fill: "#88c964" }, svg);
+            svgEl("circle", { cx: 151, cy: 103, r: 4.5, fill: "#88c964" }, svg);
+            svgEl("circle", { cx: 164, cy: 107, r: 4.5, fill: "#88c964" }, svg);
+            // Window with bright sky outside
+            svgEl("rect", { x: 275, y: 36, width: 204, height: 152, rx: 10, fill: "#bce6ff", stroke: "#8a5a32", "stroke-width": 6 }, svg);
+            svgEl("ellipse", { cx: 344, cy: 96, rx: 32, ry: 12, fill: "#ffffff", opacity: "0.85" }, svg);
+            svgEl("line", { x1: 377, y1: 36, x2: 377, y2: 188, stroke: "#8a5a32", "stroke-width": 5 }, svg);
+            svgEl("line", { x1: 275, y1: 112, x2: 479, y2: 112, stroke: "#8a5a32", "stroke-width": 5 }, svg);
+            // Tall Bookcase & Bookshelf Hamster
+            svgEl("rect", { x: 560, y: 98, width: 162, height: 236, rx: 8, fill: "#b0723b", stroke: "#75471e", "stroke-width": 3 }, svg);
+            [176, 256].forEach(function (sy) {
+              svgEl("line", { x1: 564, y1: sy, x2: 718, y2: sy, stroke: "#75471e", "stroke-width": 6 }, svg);
+            });
+            svgEl("rect", { x: 580, y: 124, width: 20, height: 48, rx: 3, fill: "#388d31" }, svg);
+            svgEl("rect", { x: 604, y: 130, width: 18, height: 42, rx: 3, fill: "#ffd43b" }, svg);
+            svgEl("circle", { cx: 682, cy: 148, r: 19, fill: "#5ab3e8", stroke: "#75471e", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 676, y: 204, width: 24, height: 48, rx: 3, fill: "#3b8be8" }, svg);
+            svgEl("rect", { x: 702, y: 214, width: 14, height: 38, rx: 3, fill: "#ffb83b" }, svg);
+            drawHiddenPetSprite(svg, level.pets[2]);
+            svgEl("rect", { x: 576, y: 200, width: 34, height: 52, rx: 3, fill: "#e65344" }, svg);
+            svgEl("ellipse", { cx: 642, cy: 306, rx: 28, ry: 12, fill: "#549e40" }, svg);
+            // Sofa & Sofa Cat peeking clearly above backrest
+            drawHiddenPetSprite(svg, level.pets[1]);
+            svgEl("rect", { x: 256, y: 250, width: 256, height: 94, rx: 22, fill: "#4a9c46", stroke: "#286b24", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 274, y: 260, width: 42, height: 32, rx: 8, fill: "#ffd43b", stroke: "#b88a00", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 454, y: 260, width: 42, height: 32, rx: 8, fill: "#fff3c4", stroke: "#c4b07b", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 266, y: 282, width: 116, height: 44, rx: 14, fill: "#60b858", stroke: "#286b24", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 386, y: 282, width: 116, height: 44, rx: 14, fill: "#60b858", stroke: "#286b24", "stroke-width": 2 }, svg);
+            // Woven Round Rug + Yarn Ball Decoy
+            svgEl("ellipse", { cx: 384, cy: 404, rx: 170, ry: 34, fill: "#84c772", stroke: "#589e47", "stroke-width": 3 }, svg);
+            svgEl("ellipse", { cx: 384, cy: 404, rx: 126, ry: 22, fill: "none", stroke: "#fff7db", "stroke-width": 3, "stroke-dasharray": "10 7" }, svg);
+            svgEl("circle", { cx: 526, cy: 384, r: 16, fill: "#e64838", stroke: "#9c281c", "stroke-width": 2 }, svg);
+            // Cardboard box & Cardboard Pup peeking out
+            svgEl("rect", { x: 96, y: 340, width: 124, height: 80, rx: 6, fill: "#c9945b", stroke: "#8a5c2c", "stroke-width": 3 }, svg);
+            drawHiddenPetSprite(svg, level.pets[0]);
+            svgEl("rect", { x: 96, y: 362, width: 124, height: 58, rx: 6, fill: "#dca66d", stroke: "#8a5c2c", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 132, y: 378, width: 52, height: 22, rx: 4, fill: "#fff9e6", stroke: "#b59a6e", "stroke-width": 1.5 }, svg);
+            svgEl("path", { d: "M96 362l-22 18h18zM220 362l22 18h-18z", fill: "#c48a4f", stroke: "#8a5c2c", "stroke-width": 2.5 }, svg);
+          } else if (levelIndex === 2) {
+            // Level 3: Sunny Park Picnic
+            svgEl("rect", { x: 0, y: 0, width: 760, height: 245, fill: "#95dbff" }, svg);
+            svgEl("circle", { cx: 92, cy: 62, r: 34, fill: "#ffe26a" }, svg);
+            svgEl("path", { d: "M0 245Q220 200 440 236T760 218V252H0Z", fill: "#8ed857" }, svg);
+            svgEl("rect", { x: 0, y: 238, width: 760, height: 222, fill: "#7fd049" }, svg);
+            // Duck pond & cattails + lotus + Pond Turtle
+            svgEl("ellipse", { cx: 624, cy: 384, rx: 120, ry: 50, fill: "#4fb4e8", stroke: "#3b8fc2", "stroke-width": 4 }, svg);
+            svgEl("ellipse", { cx: 566, cy: 384, rx: 28, ry: 12, fill: "#48a63e" }, svg);
+            svgEl("ellipse", { cx: 696, cy: 368, rx: 22, ry: 9, fill: "#48a63e" }, svg);
+            svgEl("circle", { cx: 568, cy: 378, r: 7, fill: "#ff8fb1" }, svg);
+            svgEl("line", { x1: 716, y1: 300, x2: 716, y2: 356, stroke: "#2e7d26", "stroke-width": 3.5 }, svg);
+            svgEl("rect", { x: 712, y: 294, width: 8, height: 20, rx: 4, fill: "#75441c" }, svg);
+            drawHiddenPetSprite(svg, level.pets[2]);
+            // Umbrella & Scalloped Rim + Park Parrot perched cleanly on right rim
+            svgEl("rect", { x: 214, y: 158, width: 12, height: 196, fill: "#7c5228" }, svg);
+            svgEl("path", { d: "M96 172a124 88 0 01248 0z", fill: "#e85445", stroke: "#9e291d", "stroke-width": 3 }, svg);
+            svgEl("path", { d: "M158 172a62 88 0 01124 0z", fill: "#fff7db" }, svg);
+            svgEl("circle", { cx: 220, cy: 81, r: 7, fill: "#ffd43b", stroke: "#b38300", "stroke-width": 2 }, svg);
+            drawHiddenPetSprite(svg, level.pets[0]);
+            // Wooden Slatted Park Bench + Fern & Picnic Rabbit peeking beside bench
+            svgEl("rect", { x: 340, y: 246, width: 174, height: 48, rx: 8, fill: "#b06e35", stroke: "#754319", "stroke-width": 3 }, svg);
+            svgEl("line", { x1: 346, y1: 270, x2: 508, y2: 270, stroke: "#8a5222", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 332, y: 294, width: 190, height: 22, rx: 6, fill: "#c98548", stroke: "#754319", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 356, y: 316, width: 14, height: 42, fill: "#5a3418" }, svg);
+            svgEl("rect", { x: 484, y: 316, width: 14, height: 42, fill: "#5a3418" }, svg);
+            drawHiddenPetSprite(svg, level.pets[1]);
+            svgEl("ellipse", { cx: 536, cy: 338, rx: 28, ry: 14, fill: "#48a43b" }, svg);
+            // Picnic blanket + wicker picnic basket + treats decoy
+            svgEl("rect", { x: 112, y: 334, width: 178, height: 82, rx: 14, fill: "#e94b3d", stroke: "#a02a1f", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 132, y: 350, width: 38, height: 24, rx: 4, fill: "#fff7db", opacity: "0.75" }, svg);
+            svgEl("rect", { x: 204, y: 374, width: 38, height: 24, rx: 4, fill: "#fff7db", opacity: "0.75" }, svg);
+            svgEl("rect", { x: 268, y: 318, width: 78, height: 54, rx: 10, fill: "#d4984e", stroke: "#8c5b22", "stroke-width": 3 }, svg);
+            svgEl("circle", { cx: 186, cy: 382, r: 10, fill: "#ff5c5c", stroke: "#a82424", "stroke-width": 1.8 }, svg);
+          } else if (levelIndex === 3) {
+            // Level 4: Cozy Vet & Grooming Studio
+            svgEl("rect", { x: 0, y: 0, width: 760, height: 325, fill: "#eef7e8" }, svg);
+            svgEl("rect", { x: 0, y: 240, width: 760, height: 85, fill: "#e2f0d9" }, svg);
+            svgEl("rect", { x: 0, y: 325, width: 760, height: 135, fill: "#d4eac9" }, svg);
+            // Wall pet-care chart & oval grooming mirror
+            svgEl("rect", { x: 56, y: 74, width: 92, height: 112, rx: 8, fill: "#ffffff", stroke: "#85b970", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 70, y: 92, width: 64, height: 10, rx: 4, fill: "#69bf53" }, svg);
+            svgEl("rect", { x: 70, y: 112, width: 48, height: 8, rx: 4, fill: "#cde5be" }, svg);
+            svgEl("rect", { x: 70, y: 128, width: 54, height: 8, rx: 4, fill: "#cde5be" }, svg);
+            svgEl("circle", { cx: 368, cy: 132, r: 58, fill: "#d6f0ff", stroke: "#9c6d3e", "stroke-width": 6 }, svg);
+            svgEl("line", { x1: 336, y1: 114, x2: 366, y2: 88, stroke: "#ffffff", "stroke-width": 5, "stroke-linecap": "round" }, svg);
+            // Towel Shelf & Towel Shelf Cat peeking right between left & right folded towels
+            svgEl("rect", { x: 480, y: 184, width: 206, height: 16, rx: 6, fill: "#b57a40", stroke: "#7c4f21", "stroke-width": 2.5 }, svg);
+            drawHiddenPetSprite(svg, level.pets[1]);
+            svgEl("rect", { x: 492, y: 146, width: 56, height: 38, rx: 8, fill: "#fff7db", stroke: "#c9b98b", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 596, y: 152, width: 66, height: 32, rx: 8, fill: "#a5e089", stroke: "#5da642", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 550, y: 170, width: 44, height: 14, rx: 5, fill: "#ffd43b", stroke: "#d38d00", "stroke-width": 1.8 }, svg);
+            // Brass tub faucet + Grooming Tub & Bubble Bath Pup peeking between bubbles
+            svgEl("path", { d: "M138 302v-54a18 18 0 0136 0v8", fill: "none", stroke: "#d49c2a", "stroke-width": 8, "stroke-linecap": "round" }, svg);
+            drawHiddenPetSprite(svg, level.pets[0]);
+            svgEl("path", { d: "M126 300h230v54a42 42 0 01-42 42H168a42 42 0 01-42-42z", fill: "#ffffff", stroke: "#7bbf68", "stroke-width": 4 }, svg);
+            [[166,296,20],[202,294,18],[272,294,20],[310,298,18]].forEach(function (b) {
+              svgEl("circle", { cx: b[0], cy: b[1], r: b[2], fill: "#e6f8ff", stroke: "#a8e0f5", "stroke-width": 2 }, svg);
+            });
+            // Rubber duck & shampoo bottle decoys on floor mat
+            svgEl("ellipse", { cx: 242, cy: 422, rx: 140, ry: 20, fill: "#9ed87e", stroke: "#69aa4a", "stroke-width": 2.5 }, svg);
+            svgEl("circle", { cx: 426, cy: 382, r: 14, fill: "#ffd43b", stroke: "#c49400", "stroke-width": 2 }, svg);
+            svgEl("rect", { x: 468, y: 348, width: 30, height: 48, rx: 8, fill: "#62b6ea", stroke: "#2b73a8", "stroke-width": 2 }, svg);
+            // Wicker Toy Basket & Guinea Pig peeking cleanly over rim
+            drawHiddenPetSprite(svg, level.pets[2]);
+            svgEl("path", { d: "M572 376h132l-16 48H588z", fill: "#d79e52", stroke: "#8f5f22", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 564, y: 364, width: 148, height: 18, rx: 8, fill: "#eab56d", stroke: "#8f5f22", "stroke-width": 2.5 }, svg);
+          } else {
+            // Level 5: Sunny Pet Shop Aquarium
+            svgEl("rect", { x: 0, y: 0, width: 760, height: 375, fill: "#59c3f0" }, svg);
+            svgEl("polygon", { points: "120,0 240,0 320,375 180,375", fill: "#ffffff", opacity: "0.14" }, svg);
+            svgEl("polygon", { points: "410,0 530,0 600,375 450,375", fill: "#ffffff", opacity: "0.12" }, svg);
+            svgEl("path", { d: "M0 375Q190 348 380 372T760 364V460H0Z", fill: "#f2d28a" }, svg);
+            // Seashells & pebbles on sand
+            [[220,414],[524,422],[640,404]].forEach(function (sh) {
+              svgEl("ellipse", { cx: sh[0], cy: sh[1], rx: 14, ry: 9, fill: "#ffe2b0", stroke: "#c99b56", "stroke-width": 2 }, svg);
+            });
+            // Swaying Green Kelp & Sunny Goldfish clearly visible between stems
+            svgEl("path", { d: "M108 384Q86 300 118 220T102 100", fill: "none", stroke: "#2d8a32", "stroke-width": 18, "stroke-linecap": "round" }, svg);
+            drawHiddenPetSprite(svg, level.pets[0]);
+            svgEl("path", { d: "M180 388Q202 310 174 235T190 120", fill: "none", stroke: "#40aa45", "stroke-width": 14, "stroke-linecap": "round" }, svg);
+            // Coral Arch on right + Coral Tang Fish swimming cleanly beneath arch
+            svgEl("path", { d: "M548 378Q558 176 656 176T734 378", fill: "none", stroke: "#f07292", "stroke-width": 32, "stroke-linecap": "round" }, svg);
+            svgEl("path", { d: "M586 376Q596 290 618 292T636 376", fill: "none", stroke: "#b784e8", "stroke-width": 20, "stroke-linecap": "round" }, svg);
+            drawHiddenPetSprite(svg, level.pets[2]);
+            // Sunken Treasure Chest + coins + Chest Turtle beside chest
+            svgEl("rect", { x: 312, y: 318, width: 112, height: 74, rx: 10, fill: "#a6682e", stroke: "#693b12", "stroke-width": 3 }, svg);
+            svgEl("rect", { x: 312, y: 342, width: 112, height: 12, fill: "#ffd43b", stroke: "#b38300", "stroke-width": 2 }, svg);
+            svgEl("circle", { cx: 368, cy: 358, r: 6, fill: "#ffd43b", stroke: "#9c7000", "stroke-width": 1.8 }, svg);
+            drawHiddenPetSprite(svg, level.pets[1]);
+            // Pearly bubbles & tiny distant background silhouette minnows
+            [[248,140,10],[262,102,14],[470,158,11],[484,116,7]].forEach(function (bb) {
+              svgEl("circle", { cx: bb[0], cy: bb[1], r: bb[2], fill: "rgba(255,255,255,0.45)", stroke: "#fff", "stroke-width": 1.8 }, svg);
+            });
+          }
+
+          svgEl("g", { id: "hintsLayer" }, svg);
+          svgEl("g", { id: "foundLayer" }, svg);
+          svgEl("g", { id: "missesLayer" }, svg);
+        }
+
+        function drawFoundMarker(pet) {
+          const layer = document.getElementById("foundLayer");
+          if (!layer) return;
+          const grp = svgEl("g", { class: "found-marker-group" }, layer);
+          svgEl("circle", { cx: pet.x, cy: pet.y, r: pet.r * 0.72, class: "found-ring" }, grp);
+        }
+
+        function clearHintLayer() {
+          state.activeHintId = null;
+          const layer = document.getElementById("hintsLayer");
+          if (layer) layer.replaceChildren();
+        }
+
+        function drawMissMarker(x, y) {
+          const layer = document.getElementById("missesLayer");
+          if (!layer) return;
+          const ring = svgEl("circle", { cx: x, cy: y, r: 22, class: "miss-ring" }, layer);
+          setTimeout(function () {
+            if (ring.parentNode) ring.parentNode.removeChild(ring);
+          }, 520);
+        }
+
+        function getSvgCoords(svg, clientX, clientY) {
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return { x: -1, y: -1 };
+          return {
+            x: ((clientX - rect.left) / rect.width) * 760,
+            y: ((clientY - rect.top) / rect.height) * 460
+          };
+        }
+
+        function handleSceneClick(x, y) {
+          if (state.levelFinished) return;
+          const level = LEVELS[state.levelIndex];
+
+          let hitPet = null;
+          for (let i = 0; i < level.pets.length; i++) {
+            const pet = level.pets[i];
+            const dx = x - pet.x;
+            const dy = y - pet.y;
+            if (dx * dx + dy * dy <= pet.r * pet.r) {
+              hitPet = pet;
+              break;
+            }
+          }
+
+          if (!hitPet) {
+            /* Guard: incorrect clicks do not increase score */
+            drawMissMarker(x, y);
+            setCallout("miss", "Not hiding right there — check around objects!");
+            return;
+          }
+
+          /* Guard: correct clicks count only once */
+          if (state.foundIds.has(hitPet.id)) {
+            setCallout("found", "Already spotted " + hitPet.name + "!");
+            return;
+          }
+
+          state.foundIds.add(hitPet.id);
+          state.totalPetsFound += 1;
+          state.score += POINTS_PER_PET;
+
+          if (!prefersReducedMotion()) {
+            els.scoreStar.classList.remove("star-pop");
+            void els.scoreStar.offsetWidth;
+            els.scoreStar.classList.add("star-pop");
+          }
+
+          clearHintLayer();
+          drawFoundMarker(hitPet);
+          renderTargetsList();
+          updateHud();
+          setCallout("found", "Found " + hitPet.name + "! +" + POINTS_PER_PET + " pts");
+
+          if (state.foundIds.size === level.pets.length) {
+            finishLevel();
+          }
+        }
+
+        function showHint() {
+          if (state.levelFinished) return;
+          const level = LEVELS[state.levelIndex];
+          const remaining = level.pets.filter(function (p) {
+            return !state.foundIds.has(p.id);
+          });
+          if (!remaining.length) return;
+
+          /* Guard: hints give clues without automatically finding/counting the pet */
+          const idx = state.hintCycleOffset % remaining.length;
+          const target = remaining[idx];
+          const alreadyShowingThisHint = state.activeHintId === target.id && remaining.length === 1;
+          if (!alreadyShowingThisHint) {
+            state.hintsUsed += 1;
+          }
+          state.hintCycleOffset += 1;
+          clearHintLayer();
+          state.activeHintId = target.id;
+          const layer = document.getElementById("hintsLayer");
+          if (layer) {
+            svgEl("circle", { cx: target.x, cy: target.y, r: target.r * 1.15, class: "hint-halo" }, layer);
+          }
+          setCallout("hint", "Hint (" + target.name + "): " + target.clue);
+        }
+
+        function finishLevel() {
+          state.levelFinished = true;
+          els.hintBtn.disabled = true;
+          clearHintLayer();
+
+          const isLast = state.levelIndex === LEVELS.length - 1;
+          if (isLast) {
+            els.gameStage.hidden = true;
+            els.progressWrap.hidden = true;
+            els.finalPets.textContent = state.totalPetsFound + " / " + totalPossiblePets;
+            els.finalScore.textContent = String(state.score);
+            els.finalHints.textContent = String(state.hintsUsed);
+            els.resultMessage.textContent =
+              "Amazing! You found every single hidden pet across all " +
+              LEVELS.length +
+              " PetSathi scenes with a final score of " +
+              state.score +
+              "!";
+            els.resultScreen.hidden = false;
+            els.resultTitle.focus();
+          } else {
+            els.levelCompleteTitle.textContent = "Level " + (state.levelIndex + 1) + " Complete!";
+            els.levelCompleteSub.textContent =
+              "You found all 3 pets in " + LEVELS[state.levelIndex].title + "!";
+            els.levelCompleteBar.hidden = false;
+          }
+        }
+
+        function loadLevel(index) {
+          state.levelIndex = index;
+          state.foundIds = new Set();
+          state.activeHintId = null;
+          state.hintCycleOffset = 0;
+          state.levelFinished = false;
+
+          els.hintBtn.disabled = false;
+          els.levelCompleteBar.hidden = true;
+          drawScene(index);
+          renderTargetsList();
+          updateHud();
+          setCallout("", "Click or tap any pet hiding inside the scene!");
+        }
+
+        function nextLevel() {
+          if (state.levelIndex < LEVELS.length - 1) {
+            loadLevel(state.levelIndex + 1);
+          }
+        }
+
+        function resetGame() {
+          state.levelIndex = 0;
+          state.foundIds = new Set();
+          state.totalPetsFound = 0;
+          state.score = 0;
+          state.hintsUsed = 0;
+          state.activeHintId = null;
+          state.hintCycleOffset = 0;
+          state.levelFinished = false;
+
+          els.resultScreen.hidden = true;
+          els.gameStage.hidden = false;
+          els.progressWrap.hidden = false;
+          loadLevel(0);
+        }
+
+        els.sceneSvg.addEventListener("click", function (event) {
+          const pt = getSvgCoords(els.sceneSvg, event.clientX, event.clientY);
+          handleSceneClick(pt.x, pt.y);
+        });
+
+        els.hintBtn.addEventListener("click", showHint);
+        els.nextLevelBtn.addEventListener("click", nextLevel);
+        els.restartLevelBtn.addEventListener("click", resetGame);
+        els.playAgainBtn.addEventListener("click", resetGame);
+
+        resetGame();
+      })();
+    </script>
+  </body>
+</html>
