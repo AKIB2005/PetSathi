@@ -1,12 +1,13 @@
 /* ==========================================================================
    PetSathi - Community Guidelines Styles (community-guidelines.css)
-   Consistent green, sage, cream & white PetSathi design language
+   Harmonized with global.css, home.css, and PetSathi informational pages
    ========================================================================== */
 
 :root {
   --cg-green: var(--green, #286849);
   --cg-dark: var(--dark, #1d5039);
   --cg-soft: var(--soft, #eaf5ed);
+  --cg-sage-band: #f3f8f0;
   --cg-surface: #f7faf6;
   --cg-white: #ffffff;
   --cg-ink: var(--ink, #1a2e22);
@@ -32,6 +33,10 @@ body {
 body.cg-page {
   background-color: var(--cg-white);
   color: var(--cg-ink);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 /* Font Awesome icon protection against global.css universal font rules */
@@ -82,54 +87,15 @@ body.cg-page .fa-brands::before {
 }
 
 /* --------------------------------------------------------------------------
-   0. Breadcrumb Navigation
-   -------------------------------------------------------------------------- */
-.cg-breadcrumb {
-  width: min(1160px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 16px 0 4px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-  color: var(--cg-muted);
-}
-
-.cg-breadcrumb a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--cg-green);
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.cg-breadcrumb a:hover,
-.cg-breadcrumb a:focus-visible {
-  color: var(--cg-dark);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.cg-breadcrumb .separator {
-  color: #9eb0a4;
-  font-size: 0.85rem;
-}
-
-.cg-breadcrumb .current {
-  color: var(--cg-ink);
-  font-weight: 600;
-}
-
-/* --------------------------------------------------------------------------
-   1. Hero Section (Matches PetSathi 2-column informational standard)
+   1. Hero Section (Full viewport height, PetSathi 2-column standard)
    -------------------------------------------------------------------------- */
 .cg-hero {
-  padding: 28px 24px 44px;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f8f4 100%);
-  border-bottom: 1px solid #e3ece4;
+  min-height: calc(100vh - 84px);
+  min-height: calc(100svh - 84px);
+  display: flex;
+  align-items: center;
+  padding: 40px 24px 48px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f7ed 100%);
 }
 
 .cg-hero-inner {
@@ -166,9 +132,9 @@ body.cg-page .fa-brands::before {
 
 .cg-hero h1 {
   margin: 0 0 16px;
-  font-size: clamp(2.1rem, 4vw, 3.15rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.02em;
   color: var(--cg-ink);
   text-wrap: balance;
@@ -182,9 +148,9 @@ body.cg-page .fa-brands::before {
 .cg-hero-desc {
   margin: 0;
   max-width: 560px;
-  font-size: 1.04rem;
+  font-size: 1.06rem;
   color: var(--cg-body);
-  line-height: 1.7;
+  line-height: 1.72;
 }
 
 .cg-hero-actions {
@@ -192,7 +158,7 @@ body.cg-page .fa-brands::before {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin-top: 24px;
+  margin-top: 26px;
 }
 
 .cg-hero-actions .button-outline {
@@ -211,19 +177,19 @@ body.cg-page .fa-brands::before {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 
 .cg-meta-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: var(--cg-white);
   border: 1px solid var(--cg-line);
   color: var(--cg-body);
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   font-weight: 700;
 }
 
@@ -235,23 +201,23 @@ body.cg-page .fa-brands::before {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 330px;
+  min-height: 360px;
   padding: 12px;
 }
 
 .cg-hero-blob {
   position: absolute;
-  inset: 4% 4% 4% 4%;
+  inset: 2% 2% 2% 2%;
   border-radius: 46% 54% 44% 56%;
-  background: #e4efe5;
+  background: #e1efe2;
   z-index: 0;
 }
 
 .cg-hero-photo {
   position: relative;
   z-index: 1;
-  width: 88%;
-  height: 320px;
+  width: 90%;
+  height: clamp(340px, 46vh, 420px);
   object-fit: cover;
   border-radius: 44% 44% 24px 24px;
   border: 5px solid var(--cg-white);
@@ -310,155 +276,200 @@ body.cg-page .fa-brands::before {
 }
 
 /* --------------------------------------------------------------------------
-   2. Quick Navigation Band
+   2. Quick Navigation Band (Uses global.css shared .guides-nav-strip component)
    -------------------------------------------------------------------------- */
 body.cg-page .quick-nav-band {
-  padding: 32px 24px 0;
-  background: var(--cg-white);
+  padding: 44px 20px 44px;
+  background: #f5faf2;
 }
 
 body.cg-page .guides-nav-strip {
+  margin: 0 auto !important;
+  max-width: 1160px !important;
+  width: 100% !important;
+}
+
+body.cg-page .guides-nav-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+body.cg-page .guide-nav-item.is-dimmed {
+  opacity: 0.38;
+}
+
+/* --------------------------------------------------------------------------
+   Decorative Section Banner (Exact match to PetSathi cats/index.html)
+   -------------------------------------------------------------------------- */
+.cg-section-banner {
   position: relative;
   overflow: hidden;
   width: min(1160px, 100%);
-  margin: 0 auto;
-  padding: 26px 28px;
-  border-radius: 22px;
-  background: var(--cg-surface);
-  border: 1px solid var(--cg-line);
-  box-shadow: var(--cg-shadow);
+  margin: 0 auto 35px;
+  padding: 44px 35px 38px;
+  text-align: center;
+  border-radius: 35px;
+  border: 1px solid #dcebc9;
+  background: #fafcf7;
+  box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
 }
 
-body.cg-page .quick-nav-decor {
+.corner-wave {
   position: absolute;
   pointer-events: none;
-  color: rgba(40, 104, 73, 0.06);
-  font-size: 2.2rem;
   z-index: 0;
 }
 
-body.cg-page .decor-top-left {
-  top: 10px;
-  left: 14px;
-  display: flex;
-  gap: 8px;
-  transform: rotate(-16deg);
+.wave-tl {
+  top: 0;
+  left: 0;
+  width: 220px;
+  height: 130px;
 }
 
-body.cg-page .decor-bottom-right {
-  bottom: 10px;
-  right: 16px;
-  display: flex;
-  gap: 8px;
-  transform: rotate(14deg);
+.wave-br {
+  bottom: 0;
+  right: 0;
+  width: 220px;
+  height: 130px;
 }
 
-body.cg-page .quick-nav-header {
+.heading-content {
   position: relative;
-  z-index: 1;
-  text-align: center;
-  margin-bottom: 18px;
+  z-index: 2;
 }
 
-body.cg-page .quick-nav-eyebrow-wrap {
+.heading-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 20px;
+  margin-bottom: 16px;
+  border-radius: 50px;
+  background: #edf6df;
+  border: 1px solid #dcebc9;
+  color: #246b43;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  box-shadow: 0 1px 4px rgba(36, 107, 67, 0.06);
+}
+
+.heading-label i {
+  font-size: 14px;
+  color: #246b43;
+  line-height: 1;
+}
+
+.cg-section-banner h2 {
+  color: #263b30;
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700;
+  margin: 0 0 12px;
+  line-height: 1.2;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-bottom: 6px;
+  flex-wrap: wrap;
 }
 
-body.cg-page .quick-nav-line {
-  height: 1px;
-  width: 48px;
-  background: #c7d9cb;
+.cg-section-banner h2 span {
+  color: #28764a;
 }
 
-body.cg-page .quick-nav-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--cg-green);
-}
-
-body.cg-page .quick-nav-title {
-  margin: 0;
-  font-size: clamp(1.25rem, 2vw, 1.55rem);
-  font-weight: 800;
-  color: var(--cg-ink);
-}
-
-body.cg-page .quick-nav-title span {
-  color: var(--cg-green);
-}
-
-body.cg-page .guides-nav-grid {
+.heading-burst {
+  display: inline-block;
   position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-}
-
-body.cg-page .guide-nav-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--cg-radius-sm);
-  background: var(--cg-white);
-  border: 1px solid var(--cg-line);
-  color: var(--cg-ink);
-  font-size: 0.86rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-body.cg-page .guide-nav-icon {
-  color: var(--cg-green);
-  font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
-  transition: color 0.2s ease;
+  vertical-align: middle;
 }
 
-body.cg-page .guide-nav-label {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.heading-burst span {
+  position: absolute;
+  background: #60a872;
+  border-radius: 9999px;
 }
 
-body.cg-page .guide-nav-item:hover,
-body.cg-page .guide-nav-item:focus-visible {
-  background: var(--cg-green);
-  border-color: var(--cg-green);
-  color: var(--cg-white);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(40, 104, 73, 0.18);
+.heading-burst.left span {
+  right: 0;
+  transform-origin: right center;
 }
 
-body.cg-page .guide-nav-item:hover .guide-nav-icon,
-body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
-  color: var(--cg-white);
+.heading-burst.left span:nth-child(1) {
+  top: 3px;
+  width: 14px;
+  height: 2.8px;
+  transform: rotate(35deg);
 }
+
+.heading-burst.left span:nth-child(2) {
+  top: 11px;
+  width: 18px;
+  height: 2.8px;
+}
+
+.heading-burst.left span:nth-child(3) {
+  bottom: 3px;
+  width: 14px;
+  height: 2.8px;
+  transform: rotate(-35deg);
+}
+
+.heading-burst.right span {
+  left: 0;
+  transform-origin: left center;
+}
+
+.heading-burst.right span:nth-child(1) {
+  top: 3px;
+  width: 14px;
+  height: 2.8px;
+  transform: rotate(-35deg);
+}
+
+.heading-burst.right span:nth-child(2) {
+  top: 11px;
+  width: 18px;
+  height: 2.8px;
+}
+
+.heading-burst.right span:nth-child(3) {
+  bottom: 3px;
+  width: 14px;
+  height: 2.8px;
+  transform: rotate(35deg);
+}
+
+.cg-section-banner p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #64736a;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.cg-section-banner .paw {
+  position: absolute;
+  color: rgba(115, 173, 91, 0.28);
+  z-index: 1;
+  pointer-events: none;
+  display: inline-block;
+  line-height: 1;
+}
+
+.cg-section-banner .paw-left-1 { top: 60px; left: 96px; font-size: 56px; transform: rotate(20deg); }
+.cg-section-banner .paw-left-2 { bottom: 24px; left: 72px; font-size: 36px; transform: rotate(-15deg); }
+.cg-section-banner .paw-right-1 { top: 56px; right: 72px; font-size: 54px; transform: rotate(18deg); }
+.cg-section-banner .paw-right-2 { bottom: 32px; right: 128px; font-size: 36px; transform: rotate(-15deg); }
 
 /* --------------------------------------------------------------------------
-   3. Core Community Pillars
+   3. Core Community Pillars Section
    -------------------------------------------------------------------------- */
 .cg-core-values {
-  padding: 36px 24px 0;
+  padding: 52px 24px 56px;
   background: var(--cg-white);
 }
 
@@ -471,10 +482,10 @@ body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
 }
 
 .cg-value-box {
-  background: var(--cg-white);
+  background: var(--cg-surface);
   border: 1px solid var(--cg-line);
   border-radius: var(--cg-radius);
-  padding: 20px 22px;
+  padding: 22px 22px;
   display: flex;
   align-items: flex-start;
   gap: 14px;
@@ -483,11 +494,13 @@ body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
   transition:
     transform 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .cg-value-box:hover {
   transform: translateY(-3px);
+  background: var(--cg-white);
   border-color: #b7d2be;
   box-shadow: var(--cg-shadow-hover);
 }
@@ -507,7 +520,7 @@ body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
 
 .cg-value-info h4 {
   margin: 0 0 4px;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 800;
   color: var(--cg-ink);
   line-height: 1.3;
@@ -515,38 +528,17 @@ body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
 
 .cg-value-info p {
   margin: 0;
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   color: var(--cg-body);
-  line-height: 1.55;
+  line-height: 1.56;
 }
 
 /* --------------------------------------------------------------------------
    4. All 10 Guideline Cards Section
    -------------------------------------------------------------------------- */
 .cg-main-section {
-  padding: 44px 24px 52px;
-  background: var(--cg-white);
-}
-
-.cg-section-header {
-  text-align: center;
-  width: min(680px, 100%);
-  margin: 0 auto 30px;
-}
-
-.cg-section-header h2 {
-  margin: 0 0 8px;
-  font-size: clamp(1.65rem, 2.8vw, 2.1rem);
-  font-weight: 800;
-  color: var(--cg-ink);
-  line-height: 1.22;
-}
-
-.cg-section-header p {
-  margin: 0;
-  color: var(--cg-body);
-  font-size: 0.98rem;
-  line-height: 1.62;
+  padding: 56px 24px 60px;
+  background: var(--cg-sage-band);
 }
 
 .cg-grid {
@@ -732,8 +724,7 @@ body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
 /* Card Footer Action (Section 07) */
 .cg-card-action {
   margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--cg-line);
+  padding-top: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -820,13 +811,48 @@ body.cg-page .guide-nav-item:focus-visible .guide-nav-icon {
   box-shadow: 0 6px 14px rgba(40, 104, 73, 0.12);
 }
 
+/* Empty search state */
+.cg-empty-state {
+  width: min(560px, 100%);
+  margin: 12px auto 0;
+  padding: 36px 24px;
+  border-radius: 22px;
+  background: var(--cg-white);
+  border: 1px solid var(--cg-line);
+  text-align: center;
+  box-shadow: var(--cg-shadow);
+}
+
+.cg-empty-state > i {
+  font-size: 2rem;
+  color: var(--cg-green);
+  margin-bottom: 10px;
+}
+
+.cg-empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: var(--cg-ink);
+}
+
+.cg-empty-state p {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  color: var(--cg-body);
+}
+
 /* --------------------------------------------------------------------------
-   5. Final CTA Alignment (Harmonizes with sitewide home.css .cta)
+   5. Final CTA Section Band (Harmonizes with sitewide home.css .cta)
    -------------------------------------------------------------------------- */
+.cg-cta-band {
+  padding: 56px 0 68px;
+  background: var(--cg-white);
+}
+
 html body.cg-page main section.cta {
   width: min(1160px, calc(100% - 48px)) !important;
   max-width: 1160px !important;
-  margin: 0 auto 64px !important;
+  margin: 0 auto !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -838,6 +864,11 @@ body.cg-page :where(a, button):focus-visible {
 }
 
 @media (max-width: 980px) {
+  .cg-hero {
+    min-height: auto;
+    padding: 36px 24px 40px;
+  }
+
   .cg-hero-inner {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -859,11 +890,7 @@ body.cg-page :where(a, button):focus-visible {
 
   .cg-hero-photo {
     width: min(440px, 92%);
-    height: 290px;
-  }
-
-  body.cg-page .guides-nav-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    height: 300px;
   }
 
   .cg-values-grid {
@@ -878,12 +905,15 @@ body.cg-page :where(a, button):focus-visible {
 }
 
 @media (max-width: 720px) {
+  .cg-cta-band {
+    padding: 40px 0 48px;
+  }
+
   html body.cg-page main section.cta {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 20px !important;
     padding: 28px 22px !important;
-    margin-bottom: 48px !important;
   }
 
   html body.cg-page main section.cta .cta-actions {
@@ -899,12 +929,8 @@ body.cg-page :where(a, button):focus-visible {
 }
 
 @media (max-width: 600px) {
-  .cg-breadcrumb {
-    width: calc(100% - 32px);
-  }
-
   .cg-hero {
-    padding: 22px 16px 32px;
+    padding: 26px 16px 32px;
   }
 
   .cg-hero-actions {
@@ -938,21 +964,51 @@ body.cg-page :where(a, button):focus-visible {
   .cg-core-values,
   .cg-main-section {
     padding-inline: 16px;
+    padding-block: 36px;
   }
 
-  body.cg-page .guides-nav-strip {
-    padding: 20px 14px;
-    border-radius: 16px;
+  .cg-section-banner {
+    padding: 35px 16px 30px;
+    border-radius: 24px;
   }
 
-  body.cg-page .guides-nav-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .corner-wave {
+    width: 170px;
+    height: 110px;
+  }
+
+  .cg-section-banner h2 {
+    font-size: clamp(20px, 5vw, 26px);
     gap: 8px;
   }
 
-  body.cg-page .guide-nav-item {
-    padding: 9px 10px;
-    font-size: 0.82rem;
+  .cg-section-banner p {
+    font-size: 14px;
+  }
+
+  .heading-label {
+    font-size: 11px;
+    padding: 6px 14px;
+    margin-bottom: 12px;
+  }
+
+  .cg-section-banner .paw-left-1 { left: 28px; top: 24px; font-size: 32px; }
+  .cg-section-banner .paw-left-2 { left: 16px; bottom: 14px; font-size: 22px; }
+  .cg-section-banner .paw-right-1 { right: 24px; top: 24px; font-size: 32px; }
+  .cg-section-banner .paw-right-2 { right: 56px; bottom: 14px; font-size: 22px; }
+
+  .heading-burst {
+    width: 16px;
+    height: 18px;
+  }
+
+  .heading-burst span:nth-child(1),
+  .heading-burst span:nth-child(3) {
+    width: 10px;
+  }
+
+  .heading-burst span:nth-child(2) {
+    width: 13px;
   }
 
   .cg-card {
@@ -969,7 +1025,6 @@ body.cg-page :where(a, button):focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.cg-page .guide-nav-item,
   .cg-value-box,
   .cg-card,
   .cg-card-icon,
