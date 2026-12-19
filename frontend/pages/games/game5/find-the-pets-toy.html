@@ -1,0 +1,1841 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Help adorable pets find their missing favourite toys across 6 interactive hidden-object scenes in PetSathi's Find the Pet's Toy adventure!"
+    />
+    <title>Find the Pet's Toy | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-deep: #2f7529;
+        --green-light: #79c64e;
+        --lime: #b7e96b;
+        --cream: #fff9e9;
+        --cream-deep: #f6edcf;
+        --cream-shadow: #d9cba5;
+        --yellow: #ffd447;
+        --yellow-deep: #e7b91f;
+        --coral: #d84a36;
+        --coral-deep: #a93628;
+        --ink: #2b4a31;
+        --muted: #6d8563;
+        --white: #ffffff;
+        --shadow-soft: 0 18px 45px rgba(29, 80, 57, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7529'%3E%3Cellipse cx='50' cy='65' rx='23' ry='19'/%3E%3Cellipse cx='20' cy='42' rx='10' ry='13' transform='rotate(-22 20 42)'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='13' transform='rotate(-8 40 26)'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='13' transform='rotate(8 60 26)'/%3E%3Cellipse cx='80' cy='42' rx='10' ry='13' transform='rotate(22 80 42)'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "Nunito", "Segoe UI", sans-serif;
+        background: #78ca50;
+        overflow-wrap: break-word;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        padding-bottom: 36px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% -14%, rgba(255, 255, 255, 0.95) 0 10%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(180deg, #c4ee83 0%, #9adf62 28%, #7bce51 62%, #56b844 100%);
+        isolation: isolate;
+      }
+
+      .sunrays {
+        position: absolute;
+        top: -42vmax;
+        left: 50%;
+        z-index: -2;
+        width: 118vmax;
+        height: 118vmax;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        opacity: 0.55;
+        pointer-events: none;
+        background: repeating-conic-gradient(
+          from 4deg,
+          rgba(255, 255, 255, 0.34) 0deg 7deg,
+          rgba(255, 255, 255, 0) 7deg 18deg
+        );
+        -webkit-mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+      }
+
+      .cloud {
+        position: absolute;
+        z-index: -2;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.32);
+        filter: blur(3px);
+        pointer-events: none;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .cloud-one {
+        top: 12%;
+        left: 4%;
+        width: 170px;
+        height: 58px;
+      }
+
+      .cloud-one::before {
+        width: 78px;
+        height: 78px;
+        left: 26px;
+        bottom: 8px;
+      }
+
+      .cloud-one::after {
+        width: 58px;
+        height: 58px;
+        right: 22px;
+        bottom: 4px;
+      }
+
+      .cloud-two {
+        top: 7%;
+        right: 2%;
+        width: 220px;
+        height: 68px;
+        opacity: 0.75;
+      }
+
+      .cloud-two::before {
+        width: 94px;
+        height: 94px;
+        left: 34px;
+        bottom: 8px;
+      }
+
+      .cloud-two::after {
+        width: 70px;
+        height: 70px;
+        right: 28px;
+        bottom: 5px;
+      }
+
+      .cloud-three {
+        top: 38%;
+        left: -70px;
+        width: 200px;
+        height: 60px;
+        opacity: 0.5;
+      }
+
+      .cloud-three::before {
+        width: 88px;
+        height: 88px;
+        left: 30px;
+        bottom: 4px;
+      }
+
+      .hill {
+        position: absolute;
+        z-index: -1;
+        border-radius: 50% 50% 0 0;
+        pointer-events: none;
+      }
+
+      .hill-left {
+        left: -20vw;
+        bottom: -23vh;
+        width: 75vw;
+        height: 56vh;
+        background: rgba(45, 125, 48, 0.28);
+        transform: rotate(4deg);
+      }
+
+      .hill-right {
+        right: -24vw;
+        bottom: -29vh;
+        width: 82vw;
+        height: 66vh;
+        background: rgba(34, 109, 43, 0.2);
+        transform: rotate(-5deg);
+      }
+
+      .hill-front {
+        left: 16vw;
+        bottom: -35vh;
+        width: 90vw;
+        height: 57vh;
+        background: rgba(120, 200, 74, 0.45);
+      }
+
+      .deco-paw {
+        position: absolute;
+        z-index: -1;
+        width: 46px;
+        height: 46px;
+        opacity: 0.17;
+        pointer-events: none;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .paw-1 { top: 20%; left: 8%; transform: rotate(-18deg); width: 54px; height: 54px; }
+      .paw-2 { top: 29%; left: 20%; transform: rotate(24deg) scale(0.7); }
+      .paw-3 { top: 17%; right: 9%; transform: rotate(14deg) scale(1.1); }
+      .paw-4 { top: 35%; right: 20%; transform: rotate(-20deg) scale(0.7); }
+      .paw-5 { top: 56%; left: 3%; transform: rotate(12deg) scale(0.85); }
+      .paw-6 { top: 64%; right: 3%; transform: rotate(-14deg); }
+      .paw-7 { top: 78%; left: 11%; transform: rotate(20deg) scale(0.65); }
+      .paw-8 { top: 82%; right: 13%; transform: rotate(-8deg) scale(0.8); }
+
+      .bush {
+        position: absolute;
+        bottom: -8px;
+        z-index: -1;
+        width: clamp(130px, 16vw, 230px);
+        height: auto;
+        color: rgba(36, 114, 43, 0.34);
+        pointer-events: none;
+      }
+
+      .bush-left { left: -12px; }
+      .bush-right { right: -12px; transform: scaleX(-1); }
+
+      .topbar {
+        position: relative;
+        z-index: 2;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-top: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .back-btn,
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .back-btn {
+        padding: 11px 22px;
+        color: var(--white);
+        font-size: 1.02rem;
+        line-height: 1.2;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 12px 22px rgba(31, 91, 42, 0.22);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 16px 26px rgba(31, 91, 42, 0.25);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 6px 12px rgba(31, 91, 42, 0.2);
+      }
+
+      .back-btn:focus-visible,
+      .hint-btn:focus-visible,
+      .next-btn:focus-visible,
+      .play-again:focus-visible,
+      .result-back:focus-visible,
+      .scene-item:focus-visible {
+        outline: 4px solid var(--yellow);
+        outline-offset: 3px;
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: var(--green-deep);
+        background: var(--white);
+        box-shadow: 0 2px 0 rgba(31, 91, 42, 0.22);
+      }
+
+      .back-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .score-pill {
+        padding: 8px 20px;
+        color: var(--forest);
+        font-size: 1.08rem;
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        border: 4px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.16);
+      }
+
+      .score-pill .star {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        font-size: 1.35rem;
+        line-height: 1;
+      }
+
+      .score-pill strong {
+        color: var(--green-deep);
+        font-size: 1.2rem;
+      }
+
+      .title-block {
+        position: relative;
+        z-index: 1;
+        width: min(1000px, calc(100% - 32px));
+        margin: 4px auto 0;
+        text-align: center;
+      }
+
+      .title-block h1 {
+        margin: 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+        -webkit-text-stroke: 7px var(--white);
+        paint-order: stroke fill;
+        filter: drop-shadow(0 6px 0 rgba(47, 117, 41, 0.95))
+          drop-shadow(0 12px 12px rgba(31, 91, 42, 0.16));
+      }
+
+      .title-spark {
+        position: absolute;
+        top: 46%;
+        width: 54px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.45),
+          0 4px 0 rgba(231, 185, 31, 0.55);
+        pointer-events: none;
+      }
+
+      .title-spark::before,
+      .title-spark::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        width: 30px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 3px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .title-spark::before { top: -18px; transform: rotate(30deg); }
+      .title-spark::after { top: 20px; transform: rotate(-30deg); }
+      .spark-left { left: 3%; transform: rotate(-12deg); }
+      .spark-right { right: 3%; transform: rotate(12deg) scaleX(-1); }
+
+      .subtitle-ribbon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: 100%;
+        margin: 8px auto 0;
+        padding: 6px 28px;
+        color: #2d6b31;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(0.92rem, 1.55vw, 1.12rem);
+        font-weight: 700;
+        line-height: 1.25;
+        background: linear-gradient(180deg, #fffdf7 0%, #f8efd8 100%);
+        border: 2px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.14);
+      }
+
+      .subtitle-ribbon .paw-mark {
+        flex: 0 0 auto;
+        width: 26px;
+        height: 26px;
+        background: var(--paw) center / contain no-repeat;
+        transform: rotate(-12deg);
+      }
+
+      .subtitle-ribbon .paw-mark:last-child {
+        transform: rotate(12deg) scaleX(-1);
+      }
+
+      .hud {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 12px auto 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .level-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 5px 24px;
+        color: var(--white);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.06rem;
+        font-weight: 700;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 20px rgba(31, 91, 42, 0.18);
+      }
+
+      .game-board {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(270px, 0.42fr) minmax(0, 1fr);
+        gap: clamp(16px, 2.4vw, 28px);
+        align-items: stretch;
+      }
+
+      .pet-sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px;
+        background: rgba(255, 251, 238, 0.94);
+        border: 4px solid var(--white);
+        border-radius: 30px;
+        box-shadow:
+          var(--shadow-soft),
+          inset 0 0 0 1px rgba(217, 203, 165, 0.4);
+      }
+
+      .pet-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 16px 14px;
+        background: linear-gradient(180deg, #f3fae6 0%, #e4f4ca 100%);
+        border: 3px solid #cce3b0;
+        border-radius: 22px;
+      }
+
+      .pet-avatar {
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        font-size: 3.1rem;
+        line-height: 1;
+        background: var(--white);
+        border: 4px solid #b9da9b;
+        border-radius: 50%;
+        box-shadow: 0 6px 0 #cce3b0;
+        margin-bottom: 10px;
+        animation: bob 2.6s ease-in-out infinite;
+      }
+
+      .pet-name {
+        margin: 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .pet-dialogue {
+        margin: 6px 0 12px;
+        color: #3a5c38;
+        font-size: 0.92rem;
+        font-weight: 700;
+        line-height: 1.45;
+      }
+
+      .target-toy-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        background: var(--white);
+        border: 2px solid var(--green);
+        border-radius: 999px;
+        color: var(--forest);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 0.96rem;
+        font-weight: 800;
+        box-shadow: 0 3px 0 #cce3b0;
+      }
+
+      .target-toy-badge .toy-emoji {
+        font-size: 1.25rem;
+      }
+
+      .sidebar-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hint-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 11px 18px;
+        color: var(--forest);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        background: linear-gradient(180deg, #ffe787 0%, var(--yellow) 100%);
+        border: 3px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 #d5a718,
+          0 10px 18px rgba(31, 91, 42, 0.14);
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+      }
+
+      .hint-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow:
+          0 7px 0 #d5a718,
+          0 14px 22px rgba(31, 91, 42, 0.18);
+      }
+
+      .hint-btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #d5a718;
+      }
+
+      .hint-btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .feedback-box {
+        padding: 11px 13px;
+        border: 3px dashed #cce3b0;
+        border-radius: 16px;
+        background: #f5fae9;
+        color: #2c5c2d;
+        font-size: 0.89rem;
+        font-weight: 700;
+        line-height: 1.45;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .feedback-box.hint {
+        background: #fff9dc;
+        border-color: #eab938;
+        color: #704f07;
+      }
+
+      .feedback-box.wrong {
+        background: #fff0e8;
+        border-color: #f0a58f;
+        color: #8f2b1e;
+      }
+
+      .feedback-box.found {
+        background: #e6f8d2;
+        border-color: #67b83c;
+        color: #1f5b2a;
+        animation: pop 0.3s ease;
+      }
+
+      .feedback-emoji {
+        font-size: 1.35rem;
+        flex: 0 0 auto;
+      }
+
+      .next-btn,
+      .play-again,
+      .result-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 24px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .next-btn {
+        width: 100%;
+        color: #ffffff;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.75);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.18);
+      }
+
+      .next-btn[hidden] {
+        display: none;
+      }
+
+      .next-btn:hover,
+      .play-again:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 14px 22px rgba(31, 91, 42, 0.22);
+      }
+
+      .next-btn:active,
+      .play-again:active,
+      .result-back:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 5px 10px rgba(31, 91, 42, 0.16);
+      }
+
+      /* Search Scene Canvas */
+      .scene-shell {
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        background: var(--white);
+        border-radius: 30px;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .scene-stage {
+        position: relative;
+        width: 100%;
+        min-height: 430px;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 3px solid #dcecc9;
+        user-select: none;
+      }
+
+      .scene-stage.theme-room {
+        background:
+          linear-gradient(180deg, #fff4d6 0 64%, #e9c99b 64% 100%);
+      }
+
+      .scene-stage.theme-garden {
+        background:
+          linear-gradient(180deg, #d7f5ff 0 54%, #95dc63 54% 100%);
+      }
+
+      .scene-stage.theme-kitchen {
+        background:
+          linear-gradient(180deg, #eef9e4 0 62%, #d8b88a 62% 100%);
+      }
+
+      .scene-stage.theme-bedroom {
+        background:
+          linear-gradient(180deg, #eaf0ff 0 64%, #d5b48c 64% 100%);
+      }
+
+      .scene-stage.theme-park {
+        background:
+          linear-gradient(180deg, #cdefff 0 48%, #77cf52 48% 100%);
+      }
+
+      .scene-stage.theme-patio {
+        background:
+          linear-gradient(180deg, #ffe7c7 0 58%, #c9a77d 58% 100%);
+      }
+
+      /* Subtle decorative horizon / window inside scenes */
+      .scene-window {
+        position: absolute;
+        top: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 130px;
+        height: 88px;
+        background: linear-gradient(180deg, #bfe9ff 0%, #e7f8ff 100%);
+        border: 5px solid #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 6px 14px rgba(31, 91, 42, 0.12);
+        pointer-events: none;
+      }
+
+      .scene-window::before,
+      .scene-window::after {
+        content: "";
+        position: absolute;
+        background: #ffffff;
+      }
+
+      .scene-window::before {
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 4px;
+        transform: translateX(-50%);
+      }
+
+      .scene-window::after {
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 4px;
+        transform: translateY(-50%);
+      }
+
+      .scene-banner {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 13px;
+        background: rgba(255, 253, 245, 0.94);
+        border: 2px solid #ffffff;
+        border-radius: 999px;
+        color: var(--green-deep);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        box-shadow: 0 4px 10px rgba(31, 91, 42, 0.14);
+        pointer-events: none;
+      }
+
+      .scene-item {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        min-width: 72px;
+        min-height: 72px;
+        padding: 8px 10px;
+        background: rgba(255, 253, 246, 0.88);
+        border: 3px solid rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow:
+          0 6px 0 rgba(31, 91, 42, 0.14),
+          0 12px 20px rgba(31, 91, 42, 0.14);
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+        z-index: 2;
+      }
+
+      .scene-item:hover:not(:disabled) {
+        transform: translate(-50%, -54%) scale(1.06);
+        background: #ffffff;
+        border-color: var(--green);
+        box-shadow:
+          0 8px 0 rgba(47, 117, 41, 0.25),
+          0 14px 24px rgba(31, 91, 42, 0.2);
+        z-index: 4;
+      }
+
+      .scene-item:active:not(:disabled) {
+        transform: translate(-50%, -48%) scale(0.98);
+      }
+
+      .scene-item .item-icon {
+        font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+        line-height: 1;
+      }
+
+      .scene-item .item-label {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 0.74rem;
+        font-weight: 800;
+        color: var(--forest);
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+
+      .scene-item.is-toy .item-icon {
+        font-size: clamp(1.65rem, 2.7vw, 2.15rem);
+      }
+
+      .scene-item.checked {
+        opacity: 0.52;
+        background: rgba(255, 240, 234, 0.85);
+        border-color: #f0a58f;
+        box-shadow: 0 3px 0 rgba(169, 54, 40, 0.2);
+        cursor: default;
+      }
+
+      .scene-item.miss-shake {
+        animation: miss-shake 0.36s ease;
+      }
+
+      .scene-item.hint-pulse {
+        border-color: var(--yellow-deep);
+        box-shadow:
+          0 0 0 5px rgba(255, 212, 71, 0.55),
+          0 8px 20px rgba(31, 91, 42, 0.2);
+        animation: hint-pulse 1.1s ease-in-out infinite;
+      }
+
+      .scene-item.found-win {
+        background: linear-gradient(180deg, #f0fce0 0%, #c6f09f 100%);
+        border-color: #2f8f39;
+        box-shadow:
+          0 0 0 6px rgba(121, 198, 78, 0.45),
+          0 8px 0 #23702b,
+          0 16px 28px rgba(47, 143, 57, 0.3);
+        transform: translate(-50%, -54%) scale(1.14);
+        z-index: 6;
+        animation: pop 0.35s ease;
+      }
+
+      .progress-wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 16px auto 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 54px;
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        margin-right: -18px;
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 4px solid var(--white);
+        border-radius: 50%;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .progress-paw::before {
+        content: "";
+        width: 27px;
+        height: 27px;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .progress-track {
+        position: relative;
+        flex: 1;
+        height: 28px;
+        padding-left: 18px;
+        overflow: hidden;
+        background: #dfd1ad;
+        border: 4px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 4px 0 rgba(31, 91, 42, 0.14),
+          inset 0 3px 6px rgba(31, 91, 42, 0.14);
+      }
+
+      .progress-fill {
+        position: relative;
+        width: 0%;
+        min-width: 18px;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #3d8f36 0%, #75c84a 60%, #9adb5d 100%);
+        transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.2) 0 8px,
+          rgba(255, 255, 255, 0) 8px 16px
+        );
+      }
+
+      .progress-label {
+        flex: 0 0 auto;
+        min-width: 48px;
+        margin-left: 12px;
+        color: #2b6b30;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        text-align: right;
+      }
+
+      .result-screen {
+        position: relative;
+        z-index: 1;
+        width: min(760px, calc(100% - 40px));
+        margin: 14px auto 0;
+      }
+
+      .result-screen[hidden] {
+        display: none;
+      }
+
+      .result-card {
+        padding: clamp(24px, 5vw, 44px);
+        text-align: center;
+        background: rgba(255, 251, 238, 0.95);
+        border: 5px solid var(--white);
+        border-radius: 36px;
+        box-shadow:
+          0 24px 60px rgba(31, 91, 42, 0.22),
+          inset 0 0 0 2px rgba(217, 203, 165, 0.45);
+        animation: pop 0.45s ease;
+      }
+
+      .result-badge {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 12px;
+        font-size: 3.2rem;
+        line-height: 1;
+        background: radial-gradient(circle at 35% 30%, #fff6c9 0 18%, var(--yellow) 60%, var(--yellow-deep) 100%);
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        box-shadow:
+          0 7px 0 #c99b14,
+          0 16px 26px rgba(31, 91, 42, 0.2);
+        animation: bob 2.4s ease-in-out infinite;
+      }
+
+      .result-kicker {
+        margin: 0;
+        color: #6b8a5e;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .result-card h2 {
+        margin: 5px 0 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+      }
+
+      .result-score {
+        margin: 8px 0 0;
+        color: var(--green);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(3rem, 8vw, 4.5rem);
+        font-weight: 800;
+        line-height: 1;
+        text-shadow: 0 5px 0 #dcecc7;
+      }
+
+      .result-score small {
+        color: #6d8a5e;
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-shadow: none;
+      }
+
+      .result-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 11px;
+        margin: 20px 0 16px;
+      }
+
+      .stat {
+        min-width: 132px;
+        padding: 9px 16px;
+        background: #f4f9ea;
+        border: 2px solid #dbe9c8;
+        border-radius: 16px;
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.3rem;
+        line-height: 1.2;
+      }
+
+      .stat span {
+        color: #78906a;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .result-message {
+        max-width: 530px;
+        margin: 0 auto 22px;
+        color: #4b664a;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.65;
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .play-again {
+        color: #ffffff;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.18);
+      }
+
+      .result-back {
+        color: var(--green-deep);
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 3px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .result-back:hover {
+        transform: translateY(-2px);
+        background: #fffef8;
+        box-shadow:
+          0 7px 0 var(--cream-shadow),
+          0 14px 22px rgba(31, 91, 42, 0.18);
+      }
+
+      .confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .confetti span {
+        position: absolute;
+        top: -24px;
+        width: 9px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--piece-color, var(--yellow));
+        animation: confetti-fall var(--fall-time, 2.8s) linear forwards;
+        animation-delay: var(--fall-delay, 0s);
+      }
+
+      .page-footer {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 20px auto 0;
+        color: rgba(31, 91, 42, 0.78);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-align: center;
+      }
+
+      @keyframes pop {
+        0% { transform: scale(0.96); }
+        60% { transform: scale(1.03); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes miss-shake {
+        0%, 100% { transform: translate(-50%, -50%); }
+        25% { transform: translate(calc(-50% - 6px), -50%); }
+        50% { transform: translate(calc(-50% + 6px), -50%); }
+        75% { transform: translate(calc(-50% - 4px), -50%); }
+      }
+
+      @keyframes hint-pulse {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.08); }
+      }
+
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-6px) rotate(3deg); }
+      }
+
+      @keyframes confetti-fall {
+        0% { opacity: 1; transform: translate3d(0, -20px, 0) rotate(0deg); }
+        100% { opacity: 0.9; transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg); }
+      }
+
+      @media (max-width: 920px) {
+        .game-board {
+          grid-template-columns: 1fr;
+        }
+
+        .scene-stage {
+          min-height: 390px;
+        }
+
+        .title-spark {
+          display: none;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .topbar,
+        .hud,
+        .game-board,
+        .progress-wrap,
+        .page-footer {
+          width: calc(100% - 30px);
+        }
+
+        .topbar {
+          padding-top: 16px;
+          gap: 10px;
+        }
+
+        .back-btn {
+          gap: 7px;
+          min-height: 44px;
+          padding: 9px 13px;
+          font-size: 0.85rem;
+          border-width: 2px;
+        }
+
+        .back-arrow {
+          width: 24px;
+          height: 24px;
+        }
+
+        .back-arrow svg {
+          width: 13px;
+          height: 13px;
+        }
+
+        .score-pill {
+          gap: 5px;
+          padding: 6px 12px;
+          font-size: 0.9rem;
+          border-width: 3px;
+        }
+
+        .scene-stage {
+          min-height: 360px;
+        }
+
+        .scene-item {
+          min-width: 60px;
+          min-height: 60px;
+          padding: 6px 7px;
+          border-radius: 16px;
+        }
+
+        .scene-item .item-label {
+          font-size: 0.66rem;
+        }
+
+        .result-actions {
+          flex-direction: column;
+        }
+
+        .play-again,
+        .result-back {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .pet-avatar, .result-badge { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="sunrays" aria-hidden="true"></div>
+      <span class="cloud cloud-one" aria-hidden="true"></span>
+      <span class="cloud cloud-two" aria-hidden="true"></span>
+      <span class="cloud cloud-three" aria-hidden="true"></span>
+      <span class="hill hill-left" aria-hidden="true"></span>
+      <span class="hill hill-right" aria-hidden="true"></span>
+      <span class="hill hill-front" aria-hidden="true"></span>
+
+      <span class="deco-paw paw-1" aria-hidden="true"></span>
+      <span class="deco-paw paw-2" aria-hidden="true"></span>
+      <span class="deco-paw paw-3" aria-hidden="true"></span>
+      <span class="deco-paw paw-4" aria-hidden="true"></span>
+      <span class="deco-paw paw-5" aria-hidden="true"></span>
+      <span class="deco-paw paw-6" aria-hidden="true"></span>
+      <span class="deco-paw paw-7" aria-hidden="true"></span>
+      <span class="deco-paw paw-8" aria-hidden="true"></span>
+
+      <svg class="bush bush-left" viewBox="0 0 220 200" fill="currentColor" aria-hidden="true">
+        <path d="M0 200V72c18 2 32 15 38 33 12-10 30-8 42 5 11-21 38-27 56-12 10-8 26-7 35 4 15-4 32 6 36 22 9 2 13 10 13 21v55H0Z" />
+        <path d="M46 112c-18-24-22-56-6-80 18 18 26 48 16 78l-10 2Zm46 10c-6-26 2-56 22-74 10 24 6 54-12 74h-10Zm42 18c8-20 25-36 46-40-2 21-16 40-37 46l-9-6Z" />
+      </svg>
+      <svg class="bush bush-right" viewBox="0 0 220 200" fill="currentColor" aria-hidden="true">
+        <path d="M0 200V72c18 2 32 15 38 33 12-10 30-8 42 5 11-21 38-27 56-12 10-8 26-7 35 4 15-4 32 6 36 22 9 2 13 10 13 21v55H0Z" />
+        <path d="M46 112c-18-24-22-56-6-80 18 18 26 48 16 78l-10 2Zm46 10c-6-26 2-56 22-74 10 24 6 54-12 74h-10Zm42 18c8-20 25-36 46-40-2 21-16 40-37 46l-9-6Z" />
+      </svg>
+
+      <header class="topbar">
+        <a class="back-btn" href="adventure-training.html">
+          <span class="back-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </span>
+          <span class="back-label">Back to Adventure &amp; Training</span>
+        </a>
+        <div class="score-pill" aria-live="polite" aria-label="Toys found">
+          <span class="star" aria-hidden="true">🧸</span>
+          <span>Toys Found:</span>
+          <strong id="toysFoundValue">0 / 6</strong>
+        </div>
+      </header>
+
+      <main id="main-content">
+        <div class="title-block">
+          <span class="title-spark spark-left" aria-hidden="true"></span>
+          <span class="title-spark spark-right" aria-hidden="true"></span>
+          <h1>Find the Pet&apos;s Toy!</h1>
+          <p class="subtitle-ribbon">
+            <span class="paw-mark" aria-hidden="true"></span>
+            Search each room and outdoor spot to reunite pets with their favourite toys!
+            <span class="paw-mark" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <div id="gameView">
+          <div class="hud">
+            <div class="level-pill" id="levelPill">Level 1 of 6 · Cozy Living Room</div>
+          </div>
+
+          <div class="game-board">
+            <aside class="pet-sidebar">
+              <div class="pet-card">
+                <div class="pet-avatar" id="petAvatar" aria-hidden="true">🐶</div>
+                <h2 class="pet-name" id="petName">Milo the Puppy</h2>
+                <p class="pet-dialogue" id="petDialogue">
+                  &ldquo;I was playing in the living room and lost my favourite red ball! Can you spot it?&rdquo;
+                </p>
+                <div class="target-toy-badge">
+                  <span class="toy-emoji" id="targetToyEmoji" aria-hidden="true">🔴</span>
+                  <span id="targetToyName">Red Squeaky Ball</span>
+                </div>
+              </div>
+
+              <div class="sidebar-actions">
+                <button class="hint-btn" id="hintBtn" type="button">
+                  <span aria-hidden="true">💡</span> Show Hint
+                </button>
+
+                <div class="feedback-box" id="feedbackBox" aria-live="polite">
+                  <span class="feedback-emoji" id="feedbackEmoji" aria-hidden="true">🔎</span>
+                  <span id="feedbackText">Click or tap objects in the scene to search for the missing toy.</span>
+                </div>
+
+                <button class="next-btn" id="nextBtn" type="button" hidden>
+                  Next Level <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </aside>
+
+            <section class="scene-shell" aria-label="Search scene">
+              <div class="scene-stage theme-room" id="sceneStage">
+                <span class="scene-banner" id="sceneBanner">🏠 Cozy Living Room</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="progress-wrap" aria-label="Toy search progress">
+            <span class="progress-paw" aria-hidden="true"></span>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Toys found progress"
+              id="progressTrack"
+            >
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-label" id="progressLabel">0%</span>
+          </div>
+        </div>
+
+        <section class="result-screen" id="resultScreen" hidden aria-labelledby="resultTitle">
+          <div class="result-card">
+            <div class="result-badge" id="resultEmoji" aria-hidden="true">🏆</div>
+            <p class="result-kicker">Adventure Complete</p>
+            <h2 id="resultTitle" tabindex="-1">All Favourite Toys Found!</h2>
+            <p class="result-score"><span id="finalToys">6 / 6</span> <small>toys</small></p>
+            <div class="result-stats">
+              <div class="stat">
+                <strong id="statScenes">6</strong>
+                <span>Scenes cleared</span>
+              </div>
+              <div class="stat">
+                <strong id="statClicks">0</strong>
+                <span>Total searches</span>
+              </div>
+              <div class="stat">
+                <strong id="statHints">0</strong>
+                <span>Hints used</span>
+              </div>
+            </div>
+            <p class="result-message" id="resultMessage"></p>
+            <div class="result-actions">
+              <button class="play-again" id="playAgainBtn" type="button">
+                <span aria-hidden="true">↻</span> Play Again
+              </button>
+              <a class="result-back" href="adventure-training.html">
+                <span aria-hidden="true">←</span> Back to Adventure &amp; Training
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi Adventure &amp; Training game · Keep small toys safe and check them for wear regularly.
+      </footer>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+    <script>
+      const LEVELS = [
+        {
+          title: "Cozy Living Room",
+          badge: "🏠 Cozy Living Room",
+          themeClass: "theme-room",
+          hasWindow: true,
+          petName: "Milo the Puppy",
+          petEmoji: "🐶",
+          dialogue:
+            "\"I was zooming around the living room and lost my bouncy red ball! Can you spot it?\"",
+          toyName: "Red Squeaky Ball",
+          toyEmoji: "🔴",
+          hint: "Check down low near the leafy potted plant on the left side of the room!",
+          foundMessage:
+            "Woof! You found Milo's Red Squeaky Ball tucked beside the cozy houseplant!",
+          items: [
+            { label: "Sofa", icon: "🛋️", x: 30, y: 52, isToy: false },
+            { label: "Houseplant", icon: "🪴", x: 13, y: 66, isToy: false },
+            { label: "Bookshelf", icon: "📚", x: 82, y: 34, isToy: false },
+            { label: "Floor Lamp", icon: "🛋️", x: 16, y: 30, iconOverride: "🪔", isToy: false },
+            { label: "Tea Mug", icon: "☕", x: 54, y: 60, isToy: false },
+            { label: "Cardboard Box", icon: "📦", x: 76, y: 74, isToy: false },
+            { label: "Armchair", icon: "🪑", x: 64, y: 46, isToy: false },
+            { label: "Toy Basket", icon: "🧺", x: 42, y: 78, isToy: false },
+            { label: "Red Ball", icon: "🔴", x: 21, y: 79, isToy: true },
+          ],
+        },
+        {
+          title: "Sunny Backyard Garden",
+          badge: "🌿 Sunny Backyard Garden",
+          themeClass: "theme-garden",
+          hasWindow: false,
+          petName: "Luna the Kitten",
+          petEmoji: "🐱",
+          dialogue:
+            "\"I chased a butterfly into the garden and dropped my feather wand! Help me find it!\"",
+          toyName: "Feather Wand",
+          toyEmoji: "🪶",
+          hint: "Look near the sunny flowerbeds and watering can on the right side!",
+          foundMessage:
+            "Purr-fect! Luna's Feather Wand was hiding right by the garden flowerbeds!",
+          items: [
+            { label: "Garden Tree", icon: "🌳", x: 18, y: 36, isToy: false },
+            { label: "Flowerbed", icon: "🌷", x: 77, y: 66, isToy: false },
+            { label: "Watering Can", icon: "🚿", x: 64, y: 76, isToy: false },
+            { label: "Wooden Bench", icon: "🪑", x: 46, y: 54, isToy: false },
+            { label: "Sunflower", icon: "🌻", x: 87, y: 40, isToy: false },
+            { label: "Wheelbarrow", icon: "🛒", x: 24, y: 74, isToy: false },
+            { label: "Birdhouse", icon: "🏡", x: 60, y: 28, isToy: false },
+            { label: "Mushroom", icon: "🍄", x: 38, y: 80, isToy: false },
+            { label: "Feather Wand", icon: "🪶", x: 85, y: 78, isToy: true },
+          ],
+        },
+        {
+          title: "Warm Kitchen & Pantry",
+          badge: "🍯 Warm Kitchen & Pantry",
+          themeClass: "theme-kitchen",
+          hasWindow: true,
+          petName: "Pip the Bunny",
+          petEmoji: "🐰",
+          dialogue:
+            "\"I hopped through the kitchen looking for snacks and misplaced my carrot plushie!\"",
+          toyName: "Carrot Plushie",
+          toyEmoji: "🥕",
+          hint: "Peek near the pantry basket and wooden broom on the upper right!",
+          foundMessage:
+            "Hop-ooray! Pip's Carrot Plushie was nestled beside the kitchen pantry basket!",
+          items: [
+            { label: "Teapot", icon: "🫖", x: 24, y: 50, isToy: false },
+            { label: "Fruit Bowl", icon: "🍎", x: 48, y: 56, isToy: false },
+            { label: "Bread Loaf", icon: "🥖", x: 34, y: 34, isToy: false },
+            { label: "Pantry Basket", icon: "🧺", x: 82, y: 52, isToy: false },
+            { label: "Broom", icon: "🧹", x: 88, y: 74, isToy: false },
+            { label: "Herb Pot", icon: "🌿", x: 14, y: 74, isToy: false },
+            { label: "Cooking Pot", icon: "🍲", x: 64, y: 38, isToy: false },
+            { label: "Cookie Jar", icon: "🍪", x: 38, y: 78, isToy: false },
+            { label: "Carrot Plushie", icon: "🥕", x: 73, y: 66, isToy: true },
+          ],
+        },
+        {
+          title: "Playful Bedroom",
+          badge: "🛏️ Playful Bedroom",
+          themeClass: "theme-bedroom",
+          hasWindow: true,
+          petName: "Coco the Corgi",
+          petEmoji: "🐕",
+          dialogue:
+            "\"I buried my favourite blue bone somewhere in the bedroom before naptime!\"",
+          toyName: "Blue Chew Bone",
+          toyEmoji: "🦴",
+          hint: "Search around the cozy slippers and backpack near the bottom center!",
+          foundMessage:
+            "Tail wags! Coco's Chew Bone was peeking out next to the bedroom backpack!",
+          items: [
+            { label: "Cozy Bed", icon: "🛏️", x: 26, y: 54, isToy: false },
+            { label: "Teddy Bear", icon: "🧸", x: 16, y: 34, isToy: false },
+            { label: "Alarm Clock", icon: "⏰", x: 72, y: 30, isToy: false },
+            { label: "Backpack", icon: "🎒", x: 52, y: 72, isToy: false },
+            { label: "Slippers", icon: "🥿", x: 36, y: 80, isToy: false },
+            { label: "Laundry Basket", icon: "🧺", x: 83, y: 68, isToy: false },
+            { label: "Guitar", icon: "🎸", x: 85, y: 42, isToy: false },
+            { label: "Gift Box", icon: "🎁", x: 64, y: 52, isToy: false },
+            { label: "Chew Bone", icon: "🦴", x: 60, y: 81, isToy: true },
+          ],
+        },
+        {
+          title: "Leafy Park Picnic",
+          badge: "🧺 Leafy Park Picnic",
+          themeClass: "theme-park",
+          hasWindow: false,
+          petName: "Sunny the Parakeet",
+          petEmoji: "🦜",
+          dialogue:
+            "\"My shiny golden bell rolled off the picnic table! Can you spot it in the park?\"",
+          toyName: "Golden Jingle Bell",
+          toyEmoji: "🔔",
+          hint: "Look high up near the leafy oak tree and kite on the left!",
+          foundMessage:
+            "Chirp-chirp! Sunny's Golden Jingle Bell was resting on the branch near the kite!",
+          items: [
+            { label: "Oak Tree", icon: "🌲", x: 16, y: 34, isToy: false },
+            { label: "Kite", icon: "🪁", x: 30, y: 24, isToy: false },
+            { label: "Picnic Basket", icon: "🧺", x: 52, y: 68, isToy: false },
+            { label: "Sun Hat", icon: "👒", x: 74, y: 56, isToy: false },
+            { label: "Soccer Ball", icon: "⚽", x: 32, y: 78, isToy: false },
+            { label: "Camping Tent", icon: "⛺", x: 82, y: 36, isToy: false },
+            { label: "Water Bottle", icon: "🧴", x: 66, y: 78, isToy: false },
+            { label: "Butterfly", icon: "🦋", x: 58, y: 28, isToy: false },
+            { label: "Jingle Bell", icon: "🔔", x: 24, y: 46, isToy: true },
+          ],
+        },
+        {
+          title: "Evening Porch & Patio",
+          badge: "🏮 Evening Porch & Patio",
+          themeClass: "theme-patio",
+          hasWindow: true,
+          petName: "Whiskers the Tabby",
+          petEmoji: "🐈",
+          dialogue:
+            "\"Last one! My yarn ball rolled onto the patio while I was watching the sunset!\"",
+          toyName: "Cozy Yarn Ball",
+          toyEmoji: "🧶",
+          hint: "Check near the warm porch lantern and potted cactus on the right!",
+          foundMessage:
+            "Meow-velous! Whiskers' Cozy Yarn Ball was tucked right beside the patio lantern!",
+          items: [
+            { label: "Porch Lantern", icon: "🏮", x: 82, y: 32, isToy: false },
+            { label: "Potted Cactus", icon: "🌵", x: 86, y: 70, isToy: false },
+            { label: "Bicycle", icon: "🚲", x: 24, y: 66, isToy: false },
+            { label: "Umbrella", icon: "☂️", x: 16, y: 34, isToy: false },
+            { label: "Doormat", icon: "🟫", x: 50, y: 78, isToy: false },
+            { label: "Firewood", icon: "🪵", x: 66, y: 74, isToy: false },
+            { label: "Mailboxes", icon: "📬", x: 40, y: 48, isToy: false },
+            { label: "Boots", icon: "🥾", x: 15, y: 80, isToy: false },
+            { label: "Yarn Ball", icon: "🧶", x: 76, y: 54, isToy: true },
+          ],
+        },
+      ];
+
+      const elements = {
+        gameView: document.getElementById("gameView"),
+        toysFoundValue: document.getElementById("toysFoundValue"),
+        levelPill: document.getElementById("levelPill"),
+        petAvatar: document.getElementById("petAvatar"),
+        petName: document.getElementById("petName"),
+        petDialogue: document.getElementById("petDialogue"),
+        targetToyEmoji: document.getElementById("targetToyEmoji"),
+        targetToyName: document.getElementById("targetToyName"),
+        hintBtn: document.getElementById("hintBtn"),
+        feedbackBox: document.getElementById("feedbackBox"),
+        feedbackEmoji: document.getElementById("feedbackEmoji"),
+        feedbackText: document.getElementById("feedbackText"),
+        nextBtn: document.getElementById("nextBtn"),
+        sceneStage: document.getElementById("sceneStage"),
+        progressTrack: document.getElementById("progressTrack"),
+        progressFill: document.getElementById("progressFill"),
+        progressLabel: document.getElementById("progressLabel"),
+        resultScreen: document.getElementById("resultScreen"),
+        resultTitle: document.getElementById("resultTitle"),
+        finalToys: document.getElementById("finalToys"),
+        statScenes: document.getElementById("statScenes"),
+        statClicks: document.getElementById("statClicks"),
+        statHints: document.getElementById("statHints"),
+        resultMessage: document.getElementById("resultMessage"),
+        playAgainBtn: document.getElementById("playAgainBtn"),
+        confetti: document.getElementById("confetti"),
+      };
+
+      let currentLevelIndex = 0;
+      let toysFound = 0;
+      let totalSearches = 0;
+      let hintsUsed = 0;
+      let levelFound = false;
+      let hintShownThisLevel = false;
+
+      function prefersReducedMotion() {
+        return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      }
+
+      function updateProgress() {
+        const percentage = Math.round((toysFound / LEVELS.length) * 100);
+        elements.toysFoundValue.textContent = toysFound + " / " + LEVELS.length;
+        elements.progressFill.style.width = percentage + "%";
+        elements.progressLabel.textContent = percentage + "%";
+        elements.progressTrack.setAttribute("aria-valuenow", String(percentage));
+      }
+
+      function setFeedback(type, emoji, text) {
+        elements.feedbackBox.className = "feedback-box" + (type ? " " + type : "");
+        elements.feedbackEmoji.textContent = emoji;
+        elements.feedbackText.textContent = text;
+      }
+
+      function renderLevel() {
+        const level = LEVELS[currentLevelIndex];
+        levelFound = false;
+        hintShownThisLevel = false;
+
+        elements.levelPill.textContent =
+          "Level " + (currentLevelIndex + 1) + " of " + LEVELS.length + " · " + level.title;
+        elements.petAvatar.textContent = level.petEmoji;
+        elements.petName.textContent = level.petName;
+        elements.petDialogue.textContent = level.dialogue;
+        elements.targetToyEmoji.textContent = level.toyEmoji;
+        elements.targetToyName.textContent = level.toyName;
+
+        elements.hintBtn.disabled = false;
+        elements.nextBtn.hidden = true;
+        elements.nextBtn.innerHTML =
+          currentLevelIndex === LEVELS.length - 1
+            ? 'See Adventure Results <span aria-hidden="true">→</span>'
+            : 'Next Level <span aria-hidden="true">→</span>';
+
+        setFeedback(
+          "",
+          "🔎",
+          "Click or tap objects in the " + level.title + " to search for the " + level.toyName + "."
+        );
+
+        elements.sceneStage.className = "scene-stage " + level.themeClass;
+        elements.sceneStage.innerHTML = "";
+
+        const banner = document.createElement("span");
+        banner.className = "scene-banner";
+        banner.textContent = level.badge;
+        elements.sceneStage.appendChild(banner);
+
+        if (level.hasWindow) {
+          const win = document.createElement("div");
+          win.className = "scene-window";
+          win.setAttribute("aria-hidden", "true");
+          elements.sceneStage.appendChild(win);
+        }
+
+        level.items.forEach(function (item) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scene-item" + (item.isToy ? " is-toy" : "");
+          btn.style.left = item.x + "%";
+          btn.style.top = item.y + "%";
+          btn.setAttribute("aria-label", "Search " + item.label);
+
+          const iconSpan = document.createElement("span");
+          iconSpan.className = "item-icon";
+          iconSpan.textContent = item.iconOverride || item.icon;
+          iconSpan.setAttribute("aria-hidden", "true");
+
+          const labelSpan = document.createElement("span");
+          labelSpan.className = "item-label";
+          labelSpan.textContent = item.label;
+
+          btn.appendChild(iconSpan);
+          btn.appendChild(labelSpan);
+
+          btn.addEventListener("click", function () {
+            handleItemClick(btn, item, level);
+          });
+
+          elements.sceneStage.appendChild(btn);
+        });
+
+        updateProgress();
+      }
+
+      function handleItemClick(button, item, level) {
+        if (levelFound || button.disabled) {
+          return;
+        }
+
+        totalSearches += 1;
+
+        if (item.isToy) {
+          levelFound = true;
+          toysFound += 1;
+
+          const allButtons = Array.from(elements.sceneStage.querySelectorAll(".scene-item"));
+          allButtons.forEach(function (btn) {
+            btn.classList.remove("hint-pulse");
+            btn.disabled = true;
+          });
+
+          button.classList.add("found-win");
+          elements.hintBtn.disabled = true;
+          setFeedback("found", "🎉", level.foundMessage);
+          updateProgress();
+
+          elements.nextBtn.hidden = false;
+          elements.nextBtn.focus({ preventScroll: true });
+          return;
+        }
+
+        button.disabled = true;
+        button.classList.add("checked", "miss-shake");
+        setFeedback(
+          "wrong",
+          "🐾",
+          "Not behind the " + item.label + "! Keep searching for the " + level.toyName + "."
+        );
+      }
+
+      function showHint() {
+        if (levelFound) {
+          return;
+        }
+
+        const level = LEVELS[currentLevelIndex];
+        if (!hintShownThisLevel) {
+          hintsUsed += 1;
+          hintShownThisLevel = true;
+        }
+
+        setFeedback("hint", "💡", "Hint: " + level.hint);
+        elements.hintBtn.disabled = true;
+
+        // Highlight a nearby decoy object or area cue without auto-finding the toy
+        const items = Array.from(elements.sceneStage.querySelectorAll(".scene-item:not(.is-toy)"));
+        const toyBtn = elements.sceneStage.querySelector(".scene-item.is-toy");
+        if (toyBtn && items.length > 0) {
+          const tx = parseFloat(toyBtn.style.left);
+          const ty = parseFloat(toyBtn.style.top);
+          let nearest = null;
+          let bestDist = Infinity;
+          items.forEach(function (btn) {
+            if (btn.disabled) return;
+            const dx = parseFloat(btn.style.left) - tx;
+            const dy = parseFloat(btn.style.top) - ty;
+            const d = Math.hypot(dx, dy);
+            if (d < bestDist) {
+              bestDist = d;
+              nearest = btn;
+            }
+          });
+          if (nearest) {
+            nearest.classList.add("hint-pulse");
+          }
+        }
+      }
+
+      function goToNextLevel() {
+        if (!levelFound) {
+          return;
+        }
+
+        if (currentLevelIndex === LEVELS.length - 1) {
+          showResults();
+          return;
+        }
+
+        currentLevelIndex += 1;
+        renderLevel();
+      }
+
+      function showResults() {
+        elements.gameView.hidden = true;
+        elements.resultScreen.hidden = false;
+        elements.finalToys.textContent = toysFound + " / " + LEVELS.length;
+        elements.statScenes.textContent = String(LEVELS.length);
+        elements.statClicks.textContent = String(totalSearches);
+        elements.statHints.textContent = String(hintsUsed);
+        elements.resultMessage.textContent =
+          hintsUsed === 0
+            ? "Eagle-eyed explorer! You reunited every pet with their favourite toy without needing a single hint!"
+            : "Wonderful teamwork! Every pet has their favourite toy back safe and sound. Play again anytime to beat your search count!";
+
+        elements.resultTitle.focus({ preventScroll: true });
+        launchConfetti();
+      }
+
+      function launchConfetti() {
+        elements.confetti.innerHTML = "";
+        if (prefersReducedMotion()) {
+          return;
+        }
+
+        const colors = ["#ffd447", "#3f8f3a", "#8bd455", "#ffffff", "#e5533d", "#b7e96b"];
+        for (let i = 0; i < 46; i += 1) {
+          const piece = document.createElement("span");
+          piece.style.left = Math.random() * 100 + "%";
+          piece.style.setProperty("--piece-color", colors[i % colors.length]);
+          piece.style.setProperty("--fall-time", 2.3 + Math.random() * 2.1 + "s");
+          piece.style.setProperty("--fall-delay", Math.random() * 0.7 + "s");
+          piece.style.setProperty("--drift", Math.random() * 140 - 70 + "px");
+          piece.style.width = 6 + Math.random() * 7 + "px";
+          piece.style.height = 10 + Math.random() * 10 + "px";
+          elements.confetti.appendChild(piece);
+        }
+
+        window.setTimeout(function () {
+          elements.confetti.innerHTML = "";
+        }, 5200);
+      }
+
+      function resetGame() {
+        currentLevelIndex = 0;
+        toysFound = 0;
+        totalSearches = 0;
+        hintsUsed = 0;
+        levelFound = false;
+        hintShownThisLevel = false;
+        elements.confetti.innerHTML = "";
+        elements.resultScreen.hidden = true;
+        elements.gameView.hidden = false;
+        renderLevel();
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+
+      elements.hintBtn.addEventListener("click", showHint);
+      elements.nextBtn.addEventListener("click", goToNextLevel);
+      elements.playAgainBtn.addEventListener("click", resetGame);
+
+      renderLevel();
+    </script>
+  </body>
+</html>
