@@ -45,8 +45,16 @@
     }
 
     /* ========================================================
-       1. HERO SECTION (PetSathi Standard Typography & Visual)
+       1. HERO SECTION (100vh PetSathi Typography & Visual)
        ======================================================== */
+    .feeding-hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-block: clamp(36px, 5vh, 68px);
+      align-items: center;
+      align-content: center;
+    }
+
     .feeding-badge-strip {
       display: inline-flex;
       align-items: center;
@@ -64,12 +72,14 @@
 
     .feeding-hero .hero-copy h1 {
       font-family: "Times New Roman", Times, serif !important;
-      font-size: clamp(2.5rem, 4.4vw, 3.8rem) !important;
+      font-size: clamp(3rem, 5.2vw, 4.8rem) !important;
       font-weight: 700 !important;
-      line-height: 1.14 !important;
+      line-height: 1.15 !important;
       color: #1a2e22 !important;
       margin: 0 0 20px !important;
-      letter-spacing: -0.6px !important;
+      letter-spacing: -2.4px !important;
+      max-width: 600px;
+      text-wrap: balance;
     }
 
     .feeding-hero .hero-copy h1 em {
@@ -78,11 +88,21 @@
     }
 
     .feeding-hero .hero-copy > p {
-      max-width: 540px;
-      font-size: 1.12rem;
-      line-height: 1.8;
-      color: #506256;
+      max-width: 560px;
+      font-size: clamp(1.06rem, 1.38vw, 1.24rem);
+      line-height: 1.85;
+      color: #425449;
       margin: 0 0 28px;
+    }
+
+    .feeding-hero .hero-visual {
+      min-height: clamp(380px, 52vh, 480px);
+    }
+
+    .feeding-hero .hero-photo {
+      height: clamp(340px, 48vh, 440px);
+      object-fit: cover;
+      object-position: center center;
     }
 
     .feeding-hero .hero-actions {
@@ -271,19 +291,22 @@
     }
 
     .feeding-game-media img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 35%;
+      object-position: center center;
       transition: transform 0.35s ease;
     }
 
     .feeding-game-card:hover .feeding-game-media img {
-      transform: scale(1.05);
+      transform: scale(1.04);
     }
 
     .feeding-game-badge {
       position: absolute;
+      z-index: 2;
+      pointer-events: none;
       top: 14px;
       left: 14px;
       background: rgba(255, 255, 255, 0.94);
@@ -485,6 +508,31 @@
     }
 
     @media (max-width: 960px) {
+      .feeding-hero {
+        min-height: 100vh;
+        min-height: 100dvh;
+        gap: 28px;
+        padding-block: 36px 52px;
+      }
+
+      .feeding-hero .hero-copy h1 {
+        font-size: clamp(2.55rem, 4.8vw, 3.6rem) !important;
+        letter-spacing: -1.6px !important;
+      }
+
+      .feeding-hero .hero-copy > p {
+        font-size: clamp(1.02rem, 1.7vw, 1.14rem);
+        line-height: 1.78;
+      }
+
+      .feeding-hero .hero-visual {
+        min-height: clamp(320px, 44vh, 400px);
+      }
+
+      .feeding-hero .hero-photo {
+        height: clamp(290px, 40vh, 360px);
+      }
+
       .feeding-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -540,6 +588,32 @@
     }
 
     @media (max-width: 640px) {
+      .feeding-hero {
+        min-height: 100vh;
+        min-height: 100dvh;
+        grid-template-columns: 1fr;
+        padding-block: 36px 52px;
+        gap: 30px;
+      }
+
+      .feeding-hero .hero-copy h1 {
+        font-size: clamp(2.4rem, 8.2vw, 3rem) !important;
+        letter-spacing: -1.2px !important;
+      }
+
+      .feeding-hero .hero-copy > p {
+        font-size: 1.04rem;
+        line-height: 1.75;
+      }
+
+      .feeding-hero .hero-visual {
+        min-height: 320px;
+      }
+
+      .feeding-hero .hero-photo {
+        height: 300px;
+      }
+
       .feeding-grid {
         grid-template-columns: 1fr;
       }
@@ -721,8 +795,8 @@
             data-future-route="feed-the-puppy.html">
             <div class="feeding-game-media">
               <span class="feeding-game-badge"><i class="fa-solid fa-bone" aria-hidden="true"></i> Meal Service</span>
-              <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=85"
-                alt="Healthy prepared dog meal in a feeding bowl" loading="eager" />
+              <img src="../../../assets/images/games/feed-the-puppy.jpg" width="960" height="640"
+                alt="Happy golden retriever puppy eating kibble and carrot bites from a mint-green bowl" loading="eager" />
             </div>
             <div class="feeding-game-body">
               <h3>Feed the Puppy</h3>
@@ -741,8 +815,8 @@
             data-future-route="choose-the-right-food.html">
             <div class="feeding-game-media">
               <span class="feeding-game-badge"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Species Match</span>
-              <img src="https://images.unsplash.com/photo-1568640347023-a616a30bc3bd?auto=format&fit=crop&w=900&q=85"
-                alt="Bowl filled with crunchy dry kibble pet food" loading="eager" />
+              <img src="../../../assets/images/games/choose-the-right-food.jpg" width="960" height="640"
+                alt="Four ceramic bowls holding kibble, birdseed, fresh leafy greens with carrots, and fish flakes for different pets" loading="eager" />
             </div>
             <div class="feeding-game-body">
               <h3>Choose the Right Food</h3>
@@ -761,8 +835,8 @@
             data-future-route="food-sorting-challenge.html">
             <div class="feeding-game-media">
               <span class="feeding-game-badge"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Category Sort</span>
-              <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=900&q=85"
-                alt="Fresh crunchy orange carrots for sorting pet ingredients" loading="eager" />
+              <img src="../../../assets/images/games/food-sorting-challenge.jpg" width="960" height="640"
+                alt="Four-compartment bamboo sorting tray organized into vegetables, fruits, pet kibble, and dog biscuits" loading="eager" />
             </div>
             <div class="feeding-game-body">
               <h3>Food Sorting Challenge</h3>
@@ -781,8 +855,8 @@
             data-future-route="healthy-vs-unhealthy-treats.html">
             <div class="feeding-game-media">
               <span class="feeding-game-badge"><i class="fa-solid fa-apple-whole" aria-hidden="true"></i> Safety Check</span>
-              <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=85"
-                alt="Crisp sliced red apples representing pet-safe treats" loading="eager" />
+              <img src="../../../assets/images/games/healthy-vs-unhealthy-treats.jpg" width="960" height="640"
+                alt="Comparison of healthy pet snacks like blueberries, carrots, and oat biscuits alongside unsafe chocolate, donut, and grapes" loading="eager" />
             </div>
             <div class="feeding-game-body">
               <h3>Healthy vs Unhealthy Treats</h3>
@@ -802,8 +876,8 @@
             data-future-route="prepare-a-pet-meal.html">
             <div class="feeding-game-media">
               <span class="feeding-game-badge"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Balanced Bowl</span>
-              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=85"
-                alt="Fresh whole food nutrition bowl prepared with balanced ingredients" loading="eager" />
+              <img src="../../../assets/images/games/prepare-a-pet-meal.jpg" width="960" height="640"
+                alt="Balanced pet food bowl prepared with kibble, plain shredded chicken, steamed sweet potato, and green beans" loading="eager" />
             </div>
             <div class="feeding-game-body">
               <h3>Prepare a Pet Meal</h3>
