@@ -1,0 +1,2266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Guide lost pets safely through 6 progressive garden maze levels back home using arrow keys or mobile directional controls in PetSathi's Adventure & Training zone."
+    />
+    <title>Help the Pet Find Home! | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-deep: #2f7529;
+        --green-light: #79c64e;
+        --lime: #b7e96b;
+        --cream: #fff9e9;
+        --cream-deep: #f6edcf;
+        --cream-shadow: #d9cba5;
+        --yellow: #ffd447;
+        --yellow-deep: #e7b91f;
+        --amber-dark: #4f3500;
+        --coral: #d84a36;
+        --coral-deep: #a93628;
+        --ink: #2b4a31;
+        --muted: #56734d;
+        --white: #ffffff;
+        --shadow-soft: 0 18px 45px rgba(29, 80, 57, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7529'%3E%3Cellipse cx='50' cy='65' rx='23' ry='19'/%3E%3Cellipse cx='20' cy='42' rx='10' ry='13' transform='rotate(-22 20 42)'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='13' transform='rotate(-8 40 26)'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='13' transform='rotate(8 60 26)'/%3E%3Cellipse cx='80' cy='42' rx='10' ry='13' transform='rotate(22 80 42)'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        color: var(--ink);
+        font-family: "Nunito", "Segoe UI", sans-serif;
+        background: #78ca50;
+        overflow-wrap: break-word;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 14px;
+        z-index: 60;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .skip-link:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+
+      :where(a:any-link, button, [tabindex="0"], h1[tabindex="-1"], h2[tabindex="-1"]):focus-visible {
+        outline: 4px solid var(--yellow);
+        outline-offset: 3px;
+      }
+
+      .result-card h2:focus:not(:focus-visible),
+      .title-block h1:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 34px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% -14%, rgba(255, 255, 255, 0.95) 0 10%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(180deg, #c4ee83 0%, #9adf62 28%, #7bce51 62%, #56b844 100%);
+        isolation: isolate;
+      }
+
+      .sunrays {
+        position: absolute;
+        top: -42vmax;
+        left: 50%;
+        z-index: -2;
+        width: 118vmax;
+        height: 118vmax;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        opacity: 0.55;
+        pointer-events: none;
+        background: repeating-conic-gradient(
+          from 4deg,
+          rgba(255, 255, 255, 0.34) 0deg 7deg,
+          rgba(255, 255, 255, 0) 7deg 18deg
+        );
+        -webkit-mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+      }
+
+      .cloud {
+        position: absolute;
+        z-index: -2;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.32);
+        filter: blur(3px);
+        pointer-events: none;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .cloud-one { top: 12%; left: 4%; width: 170px; height: 58px; }
+      .cloud-one::before { width: 78px; height: 78px; left: 26px; bottom: 8px; }
+      .cloud-one::after { width: 58px; height: 58px; right: 22px; bottom: 4px; }
+
+      .cloud-two { top: 7%; right: 2%; width: 220px; height: 68px; opacity: 0.75; }
+      .cloud-two::before { width: 94px; height: 94px; left: 34px; bottom: 8px; }
+      .cloud-two::after { width: 70px; height: 70px; right: 28px; bottom: 5px; }
+
+      .cloud-three { top: 38%; left: -70px; width: 200px; height: 60px; opacity: 0.5; }
+      .cloud-three::before { width: 88px; height: 88px; left: 30px; bottom: 4px; }
+
+      .hill {
+        position: absolute;
+        z-index: -1;
+        border-radius: 50% 50% 0 0;
+        pointer-events: none;
+      }
+
+      .hill-left { left: -20vw; bottom: -23vh; width: 75vw; height: 56vh; background: rgba(45, 125, 48, 0.28); transform: rotate(4deg); }
+      .hill-right { right: -24vw; bottom: -29vh; width: 82vw; height: 66vh; background: rgba(34, 109, 43, 0.2); transform: rotate(-5deg); }
+      .hill-front { left: 16vw; bottom: -35vh; width: 90vw; height: 57vh; background: rgba(120, 200, 74, 0.45); }
+
+      .deco-paw {
+        position: absolute;
+        z-index: -1;
+        width: 46px;
+        height: 46px;
+        opacity: 0.17;
+        pointer-events: none;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .paw-1 { top: 20%; left: 8%; transform: rotate(-18deg); width: 54px; height: 54px; }
+      .paw-2 { top: 29%; left: 20%; transform: rotate(24deg) scale(0.7); }
+      .paw-3 { top: 17%; right: 9%; transform: rotate(14deg) scale(1.1); }
+      .paw-4 { top: 35%; right: 20%; transform: rotate(-20deg) scale(0.7); }
+      .paw-5 { top: 56%; left: 3%; transform: rotate(12deg) scale(0.85); }
+      .paw-6 { top: 64%; right: 3%; transform: rotate(-14deg); }
+      .paw-7 { top: 78%; left: 11%; transform: rotate(20deg) scale(0.65); }
+      .paw-8 { top: 82%; right: 13%; transform: rotate(-8deg) scale(0.8); }
+
+      .bush {
+        position: absolute;
+        bottom: -8px;
+        z-index: -1;
+        width: clamp(130px, 16vw, 230px);
+        height: auto;
+        color: rgba(36, 114, 43, 0.34);
+        pointer-events: none;
+      }
+
+      .bush-left { left: -12px; }
+      .bush-right { right: -12px; transform: scaleX(-1); }
+
+      /* Header */
+      .topbar {
+        position: relative;
+        z-index: 2;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 16px;
+      }
+
+      .back-btn,
+      .moves-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        max-width: 100%;
+      }
+
+      .back-btn {
+        padding: 10px 22px 10px 14px;
+        color: var(--white);
+        font-size: 1.02rem;
+        line-height: 1.2;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 12px 22px rgba(31, 91, 42, 0.22);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 16px 26px rgba(31, 91, 42, 0.25);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 6px 12px rgba(31, 91, 42, 0.2);
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: var(--green-deep);
+        background: var(--white);
+        box-shadow: 0 2px 0 rgba(31, 91, 42, 0.22);
+      }
+
+      .back-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .moves-pill {
+        padding: 8px 20px;
+        color: var(--forest);
+        font-size: 1.1rem;
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        border: 4px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.16);
+      }
+
+      .moves-pill strong {
+        min-width: 1.6ch;
+        color: var(--green-deep);
+        font-size: 1.24rem;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+
+      /* Title Section */
+      .title-block {
+        position: relative;
+        z-index: 1;
+        width: min(1000px, calc(100% - 32px));
+        margin: 8px auto 0;
+        text-align: center;
+      }
+
+      .title-block h1 {
+        margin: 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+        -webkit-text-stroke: 7px var(--white);
+        paint-order: stroke fill;
+        filter: drop-shadow(0 6px 0 rgba(47, 117, 41, 0.95))
+          drop-shadow(0 12px 12px rgba(31, 91, 42, 0.16));
+      }
+
+      .title-spark {
+        position: absolute;
+        top: 46%;
+        width: 54px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.45),
+          0 4px 0 rgba(231, 185, 31, 0.55);
+        pointer-events: none;
+      }
+
+      .title-spark::before,
+      .title-spark::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        width: 30px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 3px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .title-spark::before { top: -18px; transform: rotate(30deg); }
+      .title-spark::after { top: 20px; transform: rotate(-30deg); }
+
+      .spark-left { left: 2%; transform: rotate(-12deg); }
+      .spark-right { right: 2%; transform: rotate(12deg) scaleX(-1); }
+
+      .subtitle-ribbon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        max-width: 100%;
+        margin: 10px auto 0;
+        padding: 8px 30px;
+        color: #2d6b31;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(0.94rem, 1.65vw, 1.18rem);
+        font-weight: 700;
+        line-height: 1.25;
+        text-wrap: pretty;
+        background: linear-gradient(180deg, #fffdf7 0%, #f8efd8 100%);
+        border: 2px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.14);
+      }
+
+      .subtitle-ribbon .paw-mark {
+        flex: 0 0 auto;
+        width: 26px;
+        height: 26px;
+        background: var(--paw) center / contain no-repeat;
+        transform: rotate(-12deg);
+      }
+
+      .subtitle-ribbon .paw-mark:last-child {
+        transform: rotate(12deg) scaleX(-1);
+      }
+
+      /* HUD Row */
+      .hud {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 12px auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px 14px;
+      }
+
+      .level-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 6px 24px;
+        color: var(--white);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 20px rgba(31, 91, 42, 0.18);
+      }
+
+      .companion-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 5px 18px;
+        border-radius: 999px;
+        border: 3px solid var(--white);
+        background: rgba(255, 253, 245, 0.94);
+        color: var(--forest);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 800;
+        box-shadow:
+          0 4px 0 var(--cream-shadow),
+          0 8px 16px rgba(31, 91, 42, 0.12);
+      }
+
+      /* 2-Column Game Stage */
+      .game-board {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: clamp(18px, 2.7vw, 32px);
+        align-items: stretch;
+      }
+
+      /* Left Panel: HTML/CSS Grid Maze */
+      .maze-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        padding: 10px;
+        background: var(--white);
+        border-radius: 28px;
+        box-shadow: 0 16px 34px rgba(31, 91, 42, 0.2);
+      }
+
+      .maze-spark {
+        position: absolute;
+        top: 14px;
+        left: -46px;
+        width: 38px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 2px rgba(255, 255, 255, 0.5),
+          0 3px 0 rgba(231, 185, 31, 0.5);
+        transform: rotate(-16deg);
+        pointer-events: none;
+      }
+
+      .maze-spark::before,
+      .maze-spark::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        width: 24px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .maze-spark::before { top: -15px; transform: rotate(28deg); }
+      .maze-spark::after { top: 16px; transform: rotate(-28deg); }
+
+      .maze-stage {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        border-radius: 22px;
+        background: linear-gradient(155deg, #dff5b0 0%, #9fdb67 65%, #75c648 100%);
+      }
+
+      .maze-grid-wrap {
+        width: 100%;
+        max-width: 470px;
+        aspect-ratio: 1 / 1;
+        padding: 8px;
+        border-radius: 20px;
+        background: #d7ecbd;
+        border: 3px solid rgba(255, 255, 255, 0.9);
+        box-shadow:
+          inset 0 3px 8px rgba(31, 91, 42, 0.14),
+          0 10px 22px rgba(31, 91, 42, 0.18);
+      }
+
+      .maze-grid {
+        display: grid;
+        width: 100%;
+        height: 100%;
+        grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows, 6), minmax(0, 1fr));
+        gap: 4px;
+        outline: none;
+        touch-action: manipulation;
+      }
+
+      .maze-cell {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        user-select: none;
+        overflow: hidden;
+        transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .maze-cell.is-path {
+        background: #fffcf0;
+        border: 1.5px solid #e4dcb8;
+        box-shadow: inset 0 -2px 0 rgba(217, 203, 165, 0.45);
+      }
+
+      .maze-cell.is-wall {
+        background: linear-gradient(180deg, #3c8f36 0%, #266a22 100%);
+        border: 1.5px solid #59ad50;
+        box-shadow:
+          inset 0 3px 0 rgba(169, 232, 128, 0.32),
+          inset 0 -3px 0 rgba(22, 70, 20, 0.35);
+      }
+
+      .maze-cell.is-wall::after {
+        content: "";
+        width: 58%;
+        height: 58%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 35%, rgba(160, 229, 121, 0.38), rgba(33, 99, 32, 0.2));
+      }
+
+      .maze-cell.is-start {
+        background: #eaf8dc;
+        border-color: #9ed47b;
+      }
+
+      .maze-cell.is-home {
+        background: linear-gradient(180deg, #fff5c8 0%, #ffe694 100%);
+        border: 2px solid #f0b624;
+        box-shadow:
+          0 0 0 2px rgba(255, 255, 255, 0.8),
+          inset 0 -2px 0 rgba(214, 152, 12, 0.4);
+      }
+
+      .maze-cell.is-visited::before {
+        content: "";
+        position: absolute;
+        width: 30%;
+        height: 30%;
+        border-radius: 50%;
+        background: rgba(63, 143, 58, 0.24);
+        pointer-events: none;
+      }
+
+      .maze-cell.is-clickable-step {
+        cursor: pointer;
+        border-color: #7cc966;
+        box-shadow: 0 0 0 2px rgba(63, 143, 58, 0.24);
+      }
+
+      .maze-cell.is-clickable-step:hover {
+        background: #f2fbe7;
+        transform: scale(0.97);
+      }
+
+      .cell-sprite {
+        position: relative;
+        z-index: 2;
+        width: 82%;
+        height: 82%;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+
+      .cell-sprite svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .cell-sprite.is-pet {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pet-pop 0.18s ease;
+        }
+      }
+
+      .cell-sprite.is-bumped {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: wall-bump 0.3s ease;
+        }
+      }
+
+      .maze-legend {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: rgba(255, 253, 245, 0.92);
+        border: 2px solid var(--white);
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .legend-swatch {
+        width: 13px;
+        height: 13px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      .swatch-wall {
+        background: #2f7529;
+        border: 1.5px solid #59ad50;
+      }
+
+      .swatch-path {
+        background: #fffcf0;
+        border: 1.5px solid #d4caaa;
+      }
+
+      .swatch-home {
+        background: #ffe694;
+        border: 1.5px solid #e0a512;
+      }
+
+      /* Right Panel: Controls, Start Card & Level Status */
+      .control-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 14px;
+        min-inline-size: 0;
+        padding: clamp(20px, 2.5vw, 28px);
+        background: rgba(255, 251, 238, 0.93);
+        border: 4px solid var(--white);
+        border-radius: 31px;
+        box-shadow:
+          var(--shadow-soft),
+          inset 0 0 0 1px rgba(217, 203, 165, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .mission-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 7px;
+        min-height: 32px;
+        padding: 4px 13px;
+        color: #2f6c2e;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        background: #eef7df;
+        border: 2px solid #cce3b0;
+        border-radius: 999px;
+      }
+
+      .panel-heading {
+        margin: 0;
+        color: #225a2b;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.24rem, 1.9vw, 1.56rem);
+        font-weight: 800;
+        line-height: 1.2;
+        text-wrap: balance;
+      }
+
+      .mission-story {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      /* Welcome / Start Game Card */
+      .start-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 16px;
+        border-radius: 22px;
+        background: #f5fae9;
+        border: 2.5px solid #cde4b8;
+        text-align: center;
+      }
+
+      .preview-pair {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .preview-medallion {
+        width: 72px;
+        height: 72px;
+        padding: 10px;
+        border-radius: 50%;
+        background: var(--white);
+        border: 3px solid #b9da9b;
+        box-shadow: 0 5px 12px rgba(31, 91, 42, 0.14);
+        display: grid;
+        place-items: center;
+      }
+
+      .preview-medallion svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .preview-trail {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        color: var(--green-deep);
+        font-size: 1.2rem;
+      }
+
+      .start-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-block-size: 52px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        border: 3px solid #fff7cf;
+        background: linear-gradient(180deg, #ffe26b 0%, var(--yellow) 100%);
+        color: var(--amber-dark);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow:
+          0 5px 0 #c99708,
+          0 12px 22px rgba(105, 68, 0, 0.2);
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+
+      .start-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.04);
+      }
+
+      .start-btn:active {
+        transform: translateY(2px);
+      }
+
+      /* Active Controls: D-Pad + Status + Restart */
+      .active-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .status-banner {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 16px;
+        border: 2.5px solid #cde4b8;
+        background: #ffffff;
+        color: var(--forest);
+        font-size: 0.92rem;
+        font-weight: 800;
+        text-align: center;
+        line-height: 1.38;
+        box-shadow: 0 4px 10px rgba(31, 91, 42, 0.08);
+      }
+
+      .status-banner.is-bump {
+        background: #fff0ea;
+        border-color: #f0a58f;
+        color: var(--coral-deep);
+      }
+
+      .status-banner.is-win {
+        background: #eaf8d8;
+        border-color: #7cc966;
+        color: #1f5b2a;
+      }
+
+      /* Directional Keypad */
+      .dpad-wrap {
+        display: grid;
+        grid-template-columns: repeat(3, 62px);
+        grid-template-rows: repeat(3, 56px);
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+        border-radius: 24px;
+        background: #eef7df;
+        border: 2.5px solid #cde4b8;
+      }
+
+      .dir-btn {
+        width: 100%;
+        height: 100%;
+        min-block-size: 48px;
+        min-inline-size: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        border: 3px solid var(--green);
+        background: linear-gradient(180deg, #fffef8 0%, #f8eed6 100%);
+        color: var(--green-deep);
+        cursor: pointer;
+        touch-action: manipulation;
+        box-shadow:
+          0 4px 0 var(--green-deep),
+          0 8px 14px rgba(31, 91, 42, 0.14);
+        transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+      }
+
+      .dir-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        background: #ffffff;
+      }
+
+      .dir-btn:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 var(--green-deep);
+      }
+
+      .dir-btn:disabled {
+        opacity: 0.52;
+        cursor: default;
+      }
+
+      .dir-up { grid-column: 2; grid-row: 1; }
+      .dir-left { grid-column: 1; grid-row: 2; }
+      .dir-center {
+        grid-column: 2;
+        grid-row: 2;
+        width: 48px;
+        height: 48px;
+        margin: 0 auto;
+        padding: 7px;
+        border-radius: 50%;
+        background: var(--white);
+        border: 2px solid #b9da9b;
+        display: grid;
+        place-items: center;
+      }
+      .dir-center svg { width: 100%; height: 100%; }
+      .dir-right { grid-column: 3; grid-row: 2; }
+      .dir-down { grid-column: 2; grid-row: 3; }
+
+      .keyboard-hint {
+        margin: 0;
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .panel-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+      }
+
+      .restart-level-btn,
+      .next-btn,
+      .play-again,
+      .result-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-block-size: 46px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.15;
+        cursor: pointer;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      }
+
+      .restart-level-btn {
+        color: var(--forest);
+        background: var(--white);
+        border: 3px solid var(--green);
+        box-shadow: 0 4px 0 #c6ddb4;
+      }
+
+      .restart-level-btn:hover {
+        transform: translateY(-2px);
+        background: #f4faec;
+      }
+
+      .next-btn,
+      .play-again {
+        color: var(--white);
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.72);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.2);
+      }
+
+      .next-btn:hover,
+      .play-again:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+      }
+
+      .level-complete-card {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 20px;
+        border: 3px dashed #7cc966;
+        background: #eaf8d8;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.3s ease;
+        }
+      }
+
+      .level-complete-card strong {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.18rem;
+        color: #1f5b2a;
+      }
+
+      .level-complete-card span {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #2f6c2e;
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 16px auto 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 54px;
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        margin-right: -18px;
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 4px solid var(--white);
+        border-radius: 50%;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .progress-paw::before {
+        content: "";
+        width: 27px;
+        height: 27px;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .progress-shell {
+        flex: 1;
+        min-inline-size: 0;
+        height: 28px;
+        padding: 3px 3px 3px 20px;
+        background: #dfd1ad;
+        border: 4px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 4px 0 rgba(31, 91, 42, 0.14),
+          inset 0 3px 6px rgba(31, 91, 42, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .maze-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg:
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.2) 0 8px,
+            rgba(255, 255, 255, 0) 8px 16px
+          ),
+          linear-gradient(90deg, #3d8f36 0%, #75c84a 60%, #9adb5d 100%);
+      }
+
+      .maze-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .maze-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        transition: inline-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      .maze-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+      }
+
+      .progress-label {
+        flex: 0 0 auto;
+        min-width: 45px;
+        margin-left: 12px;
+        color: #2b6b30;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      /* Overall Completion Screen */
+      .result-screen {
+        position: relative;
+        z-index: 1;
+        width: min(760px, calc(100% - 40px));
+        margin: 14px auto 0;
+      }
+
+      .result-card {
+        padding: clamp(24px, 5vw, 44px);
+        text-align: center;
+        background: rgba(255, 251, 238, 0.95);
+        border: 5px solid var(--white);
+        border-radius: 36px;
+        box-shadow:
+          0 24px 60px rgba(31, 91, 42, 0.22),
+          inset 0 0 0 2px rgba(217, 203, 165, 0.45);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.45s ease;
+        }
+      }
+
+      .result-badge {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 12px;
+        font-size: 3.1rem;
+        line-height: 1;
+        background: radial-gradient(circle at 35% 30%, #fff6c9 0 18%, var(--yellow) 60%, var(--yellow-deep) 100%);
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        box-shadow:
+          0 7px 0 #c99b14,
+          0 16px 26px rgba(31, 91, 42, 0.2);
+      }
+
+      .result-kicker {
+        margin: 0;
+        color: #5b7850;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .result-card h2 {
+        margin: 5px 0 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+
+      .result-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 20px 0 18px;
+      }
+
+      .stat {
+        min-width: 132px;
+        padding: 10px 16px;
+        background: #f4f9ea;
+        border: 2px solid #dbe9c8;
+        border-radius: 16px;
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.4rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .result-message {
+        max-width: 480px;
+        margin: 0 auto 24px;
+        color: var(--muted);
+        font-size: 0.98rem;
+        font-weight: 700;
+        line-height: 1.55;
+        text-wrap: pretty;
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .result-back {
+        color: var(--green-deep);
+        background: linear-gradient(180deg, #fffdf7 0%, #f6edd3 100%);
+        border: 3px solid var(--green);
+        box-shadow:
+          0 5px 0 var(--green-deep),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .result-back:hover {
+        transform: translateY(-2px);
+        background: #ffffff;
+      }
+
+      .page-footer {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 20px auto 0;
+        color: rgba(24, 72, 31, 0.88);
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 25;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .confetti span {
+        position: absolute;
+        top: -12px;
+        width: 11px;
+        height: 15px;
+        border-radius: 3px;
+        background: var(--piece-color, #ffd447);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: confetti-fall var(--fall-time, 2.8s) linear var(--fall-delay, 0s) forwards;
+        }
+      }
+
+      @keyframes pop {
+        0% { transform: scale(0.96); }
+        60% { transform: scale(1.02); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes pet-pop {
+        0% { transform: scale(0.84); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes wall-bump {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        60% { transform: translateX(5px); }
+      }
+
+      @keyframes confetti-fall {
+        to {
+          transform: translateY(105vh) translateX(var(--drift, 32px)) rotate(540deg);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 920px) {
+        .game-board {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .title-spark,
+        .maze-spark {
+          display: none;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .topbar,
+        .hud,
+        .game-board,
+        .progress-wrap,
+        .page-footer {
+          width: calc(100% - 28px);
+        }
+
+        .topbar {
+          padding-top: 14px;
+          gap: 10px;
+        }
+
+        .back-btn {
+          gap: 8px;
+          min-height: 44px;
+          padding: 8px 14px 8px 10px;
+          font-size: 0.86rem;
+          border-width: 2.5px;
+        }
+
+        .back-arrow {
+          width: 24px;
+          height: 24px;
+        }
+
+        .moves-pill {
+          gap: 6px;
+          padding: 6px 13px;
+          font-size: 0.94rem;
+          border-width: 3px;
+        }
+
+        .title-block h1 {
+          font-size: clamp(1.7rem, 7.4vw, 2.3rem);
+          -webkit-text-stroke: 6px var(--white);
+        }
+
+        .subtitle-ribbon {
+          gap: 8px;
+          padding: 7px 16px;
+          font-size: 0.88rem;
+        }
+
+        .subtitle-ribbon .paw-mark {
+          width: 20px;
+          height: 20px;
+        }
+
+        .maze-grid {
+          gap: 3px;
+        }
+
+        .maze-cell {
+          border-radius: 7px;
+        }
+
+        .dpad-wrap {
+          grid-template-columns: repeat(3, 56px);
+          grid-template-rows: repeat(3, 52px);
+          gap: 7px;
+        }
+
+        .progress-paw {
+          flex-basis: 44px;
+          width: 44px;
+          height: 44px;
+          margin-right: -14px;
+          border-width: 3px;
+        }
+
+        .progress-paw::before {
+          width: 22px;
+          height: 22px;
+        }
+
+        .progress-shell {
+          height: 22px;
+          padding: 2px 2px 2px 14px;
+          border-width: 3px;
+        }
+
+        .progress-label {
+          min-width: 38px;
+          margin-left: 8px;
+          font-size: 0.86rem;
+        }
+
+        .next-btn,
+        .restart-level-btn,
+        .play-again,
+        .result-back {
+          width: 100%;
+        }
+
+        .result-actions {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-content">Skip to Help the Pet Find Home game</a>
+
+    <div class="page">
+      <div class="sunrays" aria-hidden="true"></div>
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+      <div class="cloud cloud-three" aria-hidden="true"></div>
+      <div class="hill hill-left" aria-hidden="true"></div>
+      <div class="hill hill-right" aria-hidden="true"></div>
+      <div class="hill hill-front" aria-hidden="true"></div>
+
+      <span class="deco-paw paw-1" aria-hidden="true"></span>
+      <span class="deco-paw paw-2" aria-hidden="true"></span>
+      <span class="deco-paw paw-3" aria-hidden="true"></span>
+      <span class="deco-paw paw-4" aria-hidden="true"></span>
+      <span class="deco-paw paw-5" aria-hidden="true"></span>
+      <span class="deco-paw paw-6" aria-hidden="true"></span>
+      <span class="deco-paw paw-7" aria-hidden="true"></span>
+      <span class="deco-paw paw-8" aria-hidden="true"></span>
+
+      <svg class="bush bush-left" viewBox="0 0 220 200" fill="currentColor" aria-hidden="true">
+        <path d="M0 200V72c18 2 32 15 38 33 12-10 30-8 42 5 11-21 38-27 56-12 10-8 26-7 35 4 15-4 32 6 36 22 9 2 13 10 13 21v55H0Z" />
+        <path d="M46 112c-18-24-22-56-6-80 18 18 26 48 16 78l-10 2Zm46 10c-6-26 2-56 22-74 10 24 6 54-12 74h-10Zm42 18c8-20 25-36 46-40-2 21-16 40-37 46l-9-6Z" />
+      </svg>
+      <svg class="bush bush-right" viewBox="0 0 220 200" fill="currentColor" aria-hidden="true">
+        <path d="M0 200V72c18 2 32 15 38 33 12-10 30-8 42 5 11-21 38-27 56-12 10-8 26-7 35 4 15-4 32 6 36 22 9 2 13 10 13 21v55H0Z" />
+        <path d="M46 112c-18-24-22-56-6-80 18 18 26 48 16 78l-10 2Zm46 10c-6-26 2-56 22-74 10 24 6 54-12 74h-10Zm42 18c8-20 25-36 46-40-2 21-16 40-37 46l-9-6Z" />
+      </svg>
+
+      <header class="topbar">
+        <a class="back-btn" href="adventure-training.html">
+          <span class="back-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </span>
+          <span class="back-label">Back to Adventure &amp; Training</span>
+        </a>
+
+        <div class="moves-pill" aria-live="polite" aria-label="Move counter">
+          <span aria-hidden="true">🐾</span>
+          <span>Moves:</span>
+          <strong id="movesValue">0</strong>
+        </div>
+      </header>
+
+      <main>
+        <section class="title-block">
+          <span class="title-spark spark-left" aria-hidden="true"></span>
+          <span class="title-spark spark-right" aria-hidden="true"></span>
+          <h1 id="main-content" tabindex="-1">Help the Pet Find Home!</h1>
+          <p class="subtitle-ribbon">
+            <span class="paw-mark" aria-hidden="true"></span>
+            <span>Steer around garden hedges to guide each lost pet safely home!</span>
+            <span class="paw-mark" aria-hidden="true"></span>
+          </p>
+        </section>
+
+        <div id="gameView">
+          <div class="hud">
+            <div id="levelCounter" class="level-pill" aria-live="polite">Level 1 of 6</div>
+            <div id="companionPill" class="companion-pill">Sunny Garden Path · 6×6</div>
+          </div>
+
+          <div class="game-board">
+            <div class="maze-panel">
+              <span class="maze-spark" aria-hidden="true"></span>
+              <div class="maze-stage">
+                <div class="maze-grid-wrap">
+                  <div
+                    id="mazeGrid"
+                    class="maze-grid"
+                    role="grid"
+                    aria-label="Garden maze board"
+                    tabindex="0"
+                  ></div>
+                </div>
+
+                <div class="maze-legend" aria-label="Maze map legend">
+                  <span class="legend-item">
+                    <span class="legend-swatch swatch-path" aria-hidden="true"></span>
+                    <span>Open Path</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-swatch swatch-wall" aria-hidden="true"></span>
+                    <span>Hedge Wall</span>
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-swatch swatch-home" aria-hidden="true"></span>
+                    <span>Cozy Home</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-panel">
+              <div class="mission-badge">
+                <span aria-hidden="true">🏡</span>
+                <span id="missionTag">Adventure Level 1</span>
+              </div>
+
+              <h2 id="levelTitle" class="panel-heading">Sunny the Puppy &rarr; Cozy Doghouse</h2>
+              <p id="levelStory" class="mission-story">
+                Sunny wandered into the sunny flower garden! Help guide him past the green hedges back to his cozy red doghouse.
+              </p>
+
+              <!-- Start Game Prompt (shown before first Start Game click) -->
+              <div id="startCard" class="start-card">
+                <div class="preview-pair" aria-hidden="true">
+                  <div id="previewPetIcon" class="preview-medallion"></div>
+                  <span class="preview-trail">&bull; &bull; &rarr;</span>
+                  <div id="previewHomeIcon" class="preview-medallion"></div>
+                </div>
+                <button id="startGameBtn" class="start-btn" type="button">
+                  <span aria-hidden="true">▶</span>
+                  <span>Start Game</span>
+                </button>
+              </div>
+
+              <!-- Active Gameplay Controls -->
+              <div id="activeControls" class="active-controls" hidden>
+                <div id="statusBanner" class="status-banner" role="status" aria-live="polite">
+                  Use arrow keys, tap the buttons below, or tap adjacent path tiles!
+                </div>
+
+                <div class="dpad-wrap" role="group" aria-label="Directional movement controls">
+                  <button
+                    id="moveUpBtn"
+                    class="dir-btn dir-up"
+                    type="button"
+                    aria-label="Move pet up"
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 19V5" />
+                      <path d="m5 12 7-7 7 7" />
+                    </svg>
+                  </button>
+
+                  <button
+                    id="moveLeftBtn"
+                    class="dir-btn dir-left"
+                    type="button"
+                    aria-label="Move pet left"
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5" />
+                      <path d="m12 19-7-7 7-7" />
+                    </svg>
+                  </button>
+
+                  <div id="dpadCenterPet" class="dir-center" aria-hidden="true"></div>
+
+                  <button
+                    id="moveRightBtn"
+                    class="dir-btn dir-right"
+                    type="button"
+                    aria-label="Move pet right"
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" />
+                      <path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+
+                  <button
+                    id="moveDownBtn"
+                    class="dir-btn dir-down"
+                    type="button"
+                    aria-label="Move pet down"
+                  >
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" />
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="keyboard-hint">
+                  Tip: Use keyboard Arrow Keys or swipe/tap adjacent open tiles!
+                </p>
+
+                <div class="panel-actions">
+                  <button id="restartLevelBtn" class="restart-level-btn" type="button">
+                    <span aria-hidden="true">↺</span>
+                    <span>Restart Level</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Per-Level Success Banner -->
+              <div id="levelCompleteCard" class="level-complete-card" hidden>
+                <strong id="winTitle">Hooray! Home Safe!</strong>
+                <span id="winSummary">Reached home safely in 10 moves!</span>
+                <button id="nextLevelBtn" class="next-btn" type="button">
+                  <span id="nextLevelLabel">Next Level</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-label="Adventure maze progress">
+            <span class="progress-paw" aria-hidden="true"></span>
+            <div class="progress-shell">
+              <progress
+                id="mazeProgress"
+                class="maze-progress"
+                aria-label="Levels completed"
+                max="100"
+                value="17"
+              ></progress>
+            </div>
+            <span id="progressLabel" class="progress-label">17%</span>
+          </div>
+        </div>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <div class="result-card">
+            <div class="result-badge" aria-hidden="true">🏡</div>
+            <p class="result-kicker">All 6 Mazes Completed</p>
+            <h2 id="resultTitle" tabindex="-1">Every Pet Found Home!</h2>
+
+            <div class="result-stats">
+              <div class="stat">
+                <strong id="levelsSolvedStat">6 / 6</strong>
+                <span>Mazes Solved</span>
+              </div>
+              <div class="stat">
+                <strong id="totalMovesStat">0</strong>
+                <span>Total Moves</span>
+              </div>
+              <div class="stat">
+                <strong id="efficiencyStat">Hero Guide</strong>
+                <span>Guide Rank</span>
+              </div>
+            </div>
+
+            <p id="resultMessage" class="result-message"></p>
+            <div class="result-actions">
+              <button id="playAgainBtn" class="play-again" type="button">
+                <span aria-hidden="true">↻</span> Play Again
+              </button>
+              <a class="result-back" href="adventure-training.html">
+                <span aria-hidden="true">←</span> Back to Adventure &amp; Training
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi Adventure &amp; Training maze · Guide every curious pet safely past garden walls back home.
+      </footer>
+
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const SVG_NS = "http://www.w3.org/2000/svg";
+
+        const LEVELS = [
+          {
+            id: 1,
+            name: "Sunny Garden Path",
+            petType: "puppy",
+            petName: "Sunny the Puppy",
+            homeType: "doghouse",
+            homeName: "Cozy Doghouse",
+            story:
+              "Sunny wandered behind the flower hedges! Help guide him around the garden walls back to his warm red doghouse.",
+            grid: [
+              "S.#...",
+              "#.#.#.",
+              "....#.",
+              ".##.#.",
+              ".#....",
+              "...#.H"
+            ]
+          },
+          {
+            id: 2,
+            name: "Clover Cottage Trail",
+            petType: "kitty",
+            petName: "Mochi the Kitty",
+            homeType: "cottage",
+            homeName: "Cream Cat Cottage",
+            story:
+              "Mochi followed a fluttering butterfly through the hedge yard! Steer around dead ends to reach her warm cottage.",
+            grid: [
+              "S..#...",
+              "##.#.#.",
+              ".....#.",
+              ".###.#.",
+              ".#.....",
+              ".#.###.",
+              "...#..H"
+            ]
+          },
+          {
+            id: 3,
+            name: "Carrot Meadow Maze",
+            petType: "bunny",
+            petName: "Clover the Bunny",
+            homeType: "burrow",
+            homeName: "Leafy Clover Burrow",
+            story:
+              "Clover hopped across the hillside hedges! Find the open meadow path leading up to the sunny burrow doorway.",
+            grid: [
+              "#...#.H",
+              "#.#.#..",
+              "S.#..#.",
+              "####.#.",
+              ".......",
+              ".##.##.",
+              "..#...."
+            ]
+          },
+          {
+            id: 4,
+            name: "Pondside Hedge Maze",
+            petType: "duckling",
+            petName: "Pip the Duckling",
+            homeType: "pondcabin",
+            homeName: "Duck Pond Cabin",
+            story:
+              "Pip waddled past the long garden hedge wall! Follow the sunny stepping stones down to the pondside nest cabin.",
+            grid: [
+              "S.#...#.",
+              "#.#.#.#.",
+              "....#...",
+              ".#####.#",
+              "....#...",
+              "###.#.##",
+              "......#.",
+              ".####..H"
+            ]
+          },
+          {
+            id: 5,
+            name: "Woodland Trail Maze",
+            petType: "corgi",
+            petName: "Biscuit the Corgi",
+            homeType: "barn",
+            homeName: "Garden Barn Home",
+            story:
+              "Biscuit explored the lower woodland hedge loops! Wind carefully up toward the sunlit barn at the top corner.",
+            grid: [
+              "...#...H",
+              ".#.#.###",
+              ".#......",
+              ".####.#.",
+              "S...#...",
+              "###.#.#.",
+              "......#.",
+              ".##.#..."
+            ]
+          },
+          {
+            id: 6,
+            name: "Meadow Star Labyrinth",
+            petType: "calico",
+            petName: "Luna the Calico",
+            homeType: "porch",
+            homeName: "Cozy Sun Porch",
+            story:
+              "Final challenge! Guide Luna around the grand 9×9 meadow labyrinth to curl up safely on her sunny porch cushion.",
+            grid: [
+              "S.#...#..",
+              ".##.#.#.#",
+              "....#...#",
+              "###.###.#",
+              "....#...#",
+              ".####.#.#",
+              ".#....#..",
+              ".#.####.#",
+              "......#.H"
+            ]
+          }
+        ];
+
+        function svgNode(tag, attrs, parent) {
+          const node = document.createElementNS(SVG_NS, tag);
+          if (attrs) {
+            Object.keys(attrs).forEach(function (k) {
+              node.setAttribute(k, String(attrs[k]));
+            });
+          }
+          if (parent) parent.appendChild(node);
+          return node;
+        }
+
+        function createPetSvg(petType, label) {
+          const svg = svgNode("svg", { viewBox: "0 0 64 64" });
+          if (label) {
+            svg.setAttribute("role", "img");
+            svg.setAttribute("aria-label", label);
+          } else {
+            svg.setAttribute("aria-hidden", "true");
+          }
+
+          if (petType === "puppy") {
+            svgNode("ellipse", { cx: 14, cy: 35, rx: 7, ry: 13, fill: "#b57435", transform: "rotate(12 14 35)" }, svg);
+            svgNode("ellipse", { cx: 50, cy: 35, rx: 7, ry: 13, fill: "#b57435", transform: "rotate(-12 50 35)" }, svg);
+            svgNode("circle", { cx: 32, cy: 34, r: 19, fill: "#eab26b" }, svg);
+            svgNode("ellipse", { cx: 32, cy: 42, rx: 10, ry: 8, fill: "#fff2dc" }, svg);
+            svgNode("circle", { cx: 25, cy: 30, r: 2.8, fill: "#2b1d12" }, svg);
+            svgNode("circle", { cx: 39, cy: 30, r: 2.8, fill: "#2b1d12" }, svg);
+            svgNode("ellipse", { cx: 32, cy: 38, rx: 4.5, ry: 3.2, fill: "#2b1d12" }, svg);
+            svgNode("path", { d: "M29 45q3 4 6 0", fill: "#eb6f6a", stroke: "#8a312d", "stroke-width": 1.6 }, svg);
+          } else if (petType === "kitty") {
+            svgNode("polygon", { points: "14,32 18,12 29,24", fill: "#f29d4b" }, svg);
+            svgNode("polygon", { points: "50,32 46,12 35,24", fill: "#f29d4b" }, svg);
+            svgNode("polygon", { points: "17,28 19.5,16.5 26,24", fill: "#ffc4cb" }, svg);
+            svgNode("polygon", { points: "47,28 44.5,16.5 38,24", fill: "#ffc4cb" }, svg);
+            svgNode("circle", { cx: 32, cy: 37, r: 18, fill: "#f9bc76" }, svg);
+            svgNode("circle", { cx: 25, cy: 34, r: 2.6, fill: "#23361f" }, svg);
+            svgNode("circle", { cx: 39, cy: 34, r: 2.6, fill: "#23361f" }, svg);
+            svgNode("polygon", { points: "32,42 29,39 35,39", fill: "#e86e82" }, svg);
+            svgNode("path", { d: "M27 45q2.5 2.5 5 0q2.5 2.5 5 0", fill: "none", stroke: "#4f321e", "stroke-width": 2, "stroke-linecap": "round" }, svg);
+          } else if (petType === "bunny") {
+            svgNode("ellipse", { cx: 23, cy: 17, rx: 5.5, ry: 14, fill: "#fffaf2", stroke: "#d9cdb9", "stroke-width": 1.8 }, svg);
+            svgNode("ellipse", { cx: 41, cy: 17, rx: 5.5, ry: 14, fill: "#fffaf2", stroke: "#d9cdb9", "stroke-width": 1.8 }, svg);
+            svgNode("ellipse", { cx: 23, cy: 18, rx: 2.6, ry: 9, fill: "#ffc2ce" }, svg);
+            svgNode("ellipse", { cx: 41, cy: 18, rx: 2.6, ry: 9, fill: "#ffc2ce" }, svg);
+            svgNode("circle", { cx: 32, cy: 39, r: 17, fill: "#fffaf2", stroke: "#d9cdb9", "stroke-width": 2 }, svg);
+            svgNode("circle", { cx: 26, cy: 35, r: 2.4, fill: "#2e2420" }, svg);
+            svgNode("circle", { cx: 38, cy: 35, r: 2.4, fill: "#2e2420" }, svg);
+            svgNode("ellipse", { cx: 32, cy: 41, rx: 3.4, ry: 2.4, fill: "#f28aa0" }, svg);
+          } else if (petType === "duckling") {
+            svgNode("circle", { cx: 32, cy: 34, r: 18, fill: "#ffe258" }, svg);
+            svgNode("path", { d: "M28 16q4-7 8 0", fill: "none", stroke: "#eeb200", "stroke-width": 3.2, "stroke-linecap": "round" }, svg);
+            svgNode("circle", { cx: 25, cy: 30, r: 2.7, fill: "#233219" }, svg);
+            svgNode("circle", { cx: 39, cy: 30, r: 2.7, fill: "#233219" }, svg);
+            svgNode("ellipse", { cx: 32, cy: 41, rx: 10, ry: 5.8, fill: "#ff8c2e" }, svg);
+          } else if (petType === "corgi") {
+            svgNode("polygon", { points: "13,30 16,10 29,22", fill: "#d97d32" }, svg);
+            svgNode("polygon", { points: "51,30 48,10 35,22", fill: "#d97d32" }, svg);
+            svgNode("circle", { cx: 32, cy: 36, r: 18, fill: "#eb9444" }, svg);
+            svgNode("path", { d: "M16 40c4-8 12-9 16-2c4-7 12-6 16 2c-3 10-10 14-16 14s-13-4-16-14z", fill: "#fff9ee" }, svg);
+            svgNode("circle", { cx: 25, cy: 32, r: 2.6, fill: "#231a12" }, svg);
+            svgNode("circle", { cx: 39, cy: 32, r: 2.6, fill: "#231a12" }, svg);
+            svgNode("ellipse", { cx: 32, cy: 40, rx: 4, ry: 3, fill: "#231a12" }, svg);
+          } else {
+            svgNode("polygon", { points: "14,32 18,12 29,24", fill: "#3c3b40" }, svg);
+            svgNode("polygon", { points: "50,32 46,12 35,24", fill: "#ed9145" }, svg);
+            svgNode("circle", { cx: 32, cy: 37, r: 18, fill: "#fff8ec", stroke: "#d9cdb8", "stroke-width": 1.6 }, svg);
+            svgNode("path", { d: "M16 32c3-8 11-12 15-8c-4 6-7 10-15 8z", fill: "#3c3b40" }, svg);
+            svgNode("path", { d: "M48 32c-3-8-11-12-15-8c4 6 7 10 15 8z", fill: "#ed9145" }, svg);
+            svgNode("circle", { cx: 25, cy: 35, r: 2.6, fill: "#23361f" }, svg);
+            svgNode("circle", { cx: 39, cy: 35, r: 2.6, fill: "#23361f" }, svg);
+            svgNode("polygon", { points: "32,42 29,39 35,39", fill: "#e86e82" }, svg);
+          }
+          return svg;
+        }
+
+        function createHomeSvg(homeType, label) {
+          const svg = svgNode("svg", { viewBox: "0 0 64 64" });
+          if (label) {
+            svg.setAttribute("role", "img");
+            svg.setAttribute("aria-label", label);
+          } else {
+            svg.setAttribute("aria-hidden", "true");
+          }
+
+          const roofColors = {
+            doghouse: "#d84a36",
+            cottage: "#4f86d4",
+            burrow: "#3f8f3a",
+            pondcabin: "#329689",
+            barn: "#c94935",
+            porch: "#8e62c7"
+          };
+          const wallColors = {
+            doghouse: "#f3c98b",
+            cottage: "#fff4d9",
+            burrow: "#c59867",
+            pondcabin: "#f5dfac",
+            barn: "#ffe8dc",
+            porch: "#fff7e2"
+          };
+          const roof = roofColors[homeType] || "#d84a36";
+          const wall = wallColors[homeType] || "#f3c98b";
+
+          svgNode("rect", { x: 14, y: 29, width: 36, height: 26, rx: 4, fill: wall, stroke: "#694c29", "stroke-width": 2 }, svg);
+          svgNode("polygon", { points: "8,31 32,10 56,31", fill: roof, stroke: "#4f2c1a", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+          svgNode("path", { d: "M25 55V41a7 7 0 0 1 14 0v14z", fill: "#5a341b" }, svg);
+          svgNode("circle", { cx: 32, cy: 23, r: 3.4, fill: "#fff7cc" }, svg);
+          return svg;
+        }
+
+        const els = {
+          movesValue: document.getElementById("movesValue"),
+          gameView: document.getElementById("gameView"),
+          levelCounter: document.getElementById("levelCounter"),
+          companionPill: document.getElementById("companionPill"),
+          mazeGrid: document.getElementById("mazeGrid"),
+          missionTag: document.getElementById("missionTag"),
+          levelTitle: document.getElementById("levelTitle"),
+          levelStory: document.getElementById("levelStory"),
+          startCard: document.getElementById("startCard"),
+          previewPetIcon: document.getElementById("previewPetIcon"),
+          previewHomeIcon: document.getElementById("previewHomeIcon"),
+          startGameBtn: document.getElementById("startGameBtn"),
+          activeControls: document.getElementById("activeControls"),
+          statusBanner: document.getElementById("statusBanner"),
+          dpadCenterPet: document.getElementById("dpadCenterPet"),
+          moveUpBtn: document.getElementById("moveUpBtn"),
+          moveLeftBtn: document.getElementById("moveLeftBtn"),
+          moveRightBtn: document.getElementById("moveRightBtn"),
+          moveDownBtn: document.getElementById("moveDownBtn"),
+          restartLevelBtn: document.getElementById("restartLevelBtn"),
+          levelCompleteCard: document.getElementById("levelCompleteCard"),
+          winTitle: document.getElementById("winTitle"),
+          winSummary: document.getElementById("winSummary"),
+          nextLevelBtn: document.getElementById("nextLevelBtn"),
+          nextLevelLabel: document.getElementById("nextLevelLabel"),
+          mazeProgress: document.getElementById("mazeProgress"),
+          progressLabel: document.getElementById("progressLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          levelsSolvedStat: document.getElementById("levelsSolvedStat"),
+          totalMovesStat: document.getElementById("totalMovesStat"),
+          efficiencyStat: document.getElementById("efficiencyStat"),
+          resultMessage: document.getElementById("resultMessage"),
+          playAgainBtn: document.getElementById("playAgainBtn"),
+          confetti: document.getElementById("confetti")
+        };
+
+        const state = {
+          started: false,
+          levelIndex: 0,
+          petRow: 0,
+          petCol: 0,
+          homeRow: 0,
+          homeCol: 0,
+          moves: 0,
+          totalMoves: 0,
+          visited: new Set(),
+          levelComplete: false,
+          lastBumped: false
+        };
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function setStatusBanner(kind, message) {
+          els.statusBanner.className = "status-banner" + (kind ? " is-" + kind : "");
+          els.statusBanner.textContent = message;
+        }
+
+        function findMarkers(grid) {
+          let start = { r: 0, c: 0 };
+          let home = { r: grid.length - 1, c: grid[0].length - 1 };
+          for (let r = 0; r < grid.length; r += 1) {
+            for (let c = 0; c < grid[r].length; c += 1) {
+              if (grid[r][c] === "S") start = { r, c };
+              if (grid[r][c] === "H") home = { r, c };
+            }
+          }
+          return { start, home };
+        }
+
+        function setDirectionButtonsDisabled(disabled) {
+          [els.moveUpBtn, els.moveLeftBtn, els.moveRightBtn, els.moveDownBtn].forEach(function (btn) {
+            btn.disabled = disabled;
+          });
+        }
+
+        function renderMaze() {
+          const level = LEVELS[state.levelIndex];
+          const grid = level.grid;
+          const rows = grid.length;
+          const cols = grid[0].length;
+
+          els.mazeGrid.style.setProperty("--rows", String(rows));
+          els.mazeGrid.style.setProperty("--cols", String(cols));
+          els.mazeGrid.replaceChildren();
+
+          for (let r = 0; r < rows; r += 1) {
+            for (let c = 0; c < cols; c += 1) {
+              const ch = grid[r][c];
+              const isWall = ch === "#";
+              const isStart = ch === "S";
+              const isHome = r === state.homeRow && c === state.homeCol;
+              const isPet = r === state.petRow && c === state.petCol;
+              const isAdjacentOpen =
+                state.started &&
+                !state.levelComplete &&
+                !isWall &&
+                Math.abs(r - state.petRow) + Math.abs(c - state.petCol) === 1;
+
+              const cell = document.createElement("div");
+              cell.setAttribute("role", "gridcell");
+              cell.className = "maze-cell " + (isWall ? "is-wall" : "is-path");
+              if (isStart) cell.classList.add("is-start");
+              if (isHome) cell.classList.add("is-home");
+              if (!isWall && state.visited.has(r + "," + c) && !isPet && !isHome) {
+                cell.classList.add("is-visited");
+              }
+
+              if (isPet) {
+                const sprite = document.createElement("span");
+                sprite.className = "cell-sprite is-pet" + (state.lastBumped ? " is-bumped" : "");
+                sprite.appendChild(createPetSvg(level.petType, level.petName));
+                cell.appendChild(sprite);
+              } else if (isHome) {
+                const homeSprite = document.createElement("span");
+                homeSprite.className = "cell-sprite";
+                homeSprite.appendChild(createHomeSvg(level.homeType, level.homeName));
+                cell.appendChild(homeSprite);
+              }
+
+              if (isAdjacentOpen) {
+                cell.classList.add("is-clickable-step");
+                cell.setAttribute("aria-label", "Move to row " + (r + 1) + " column " + (c + 1));
+                cell.addEventListener("click", function () {
+                  attemptMove(r - state.petRow, c - state.petCol);
+                });
+              }
+
+              els.mazeGrid.appendChild(cell);
+            }
+          }
+          state.lastBumped = false;
+        }
+
+        function updateProgressBar() {
+          const total = LEVELS.length;
+          const completed = state.levelComplete ? state.levelIndex + 1 : state.levelIndex;
+          const pct = Math.max(17, Math.min(100, Math.round((completed / total) * 100)));
+          els.mazeProgress.value = pct;
+          els.progressLabel.textContent = pct + "%";
+        }
+
+        function loadLevel(idx, keepStarted) {
+          state.levelIndex = idx;
+          state.started = Boolean(keepStarted);
+          state.moves = 0;
+          state.levelComplete = false;
+          state.lastBumped = false;
+
+          const level = LEVELS[idx];
+          const markers = findMarkers(level.grid);
+          state.petRow = markers.start.r;
+          state.petCol = markers.start.c;
+          state.homeRow = markers.home.r;
+          state.homeCol = markers.home.c;
+          state.visited = new Set([state.petRow + "," + state.petCol]);
+
+          els.movesValue.textContent = "0";
+          els.levelCounter.textContent = "Level " + (idx + 1) + " of " + LEVELS.length;
+          els.companionPill.textContent =
+            level.name + " · " + level.grid.length + "×" + level.grid[0].length;
+          els.missionTag.textContent = "Adventure Level " + (idx + 1);
+          els.levelTitle.textContent = level.petName + " → " + level.homeName;
+          els.levelStory.textContent = level.story;
+
+          els.previewPetIcon.replaceChildren(createPetSvg(level.petType));
+          els.previewHomeIcon.replaceChildren(createHomeSvg(level.homeType));
+          els.dpadCenterPet.replaceChildren(createPetSvg(level.petType));
+
+          els.startCard.hidden = state.started;
+          els.activeControls.hidden = !state.started;
+          els.levelCompleteCard.hidden = true;
+          els.nextLevelLabel.textContent =
+            idx === LEVELS.length - 1 ? "See Final Summary" : "Next Level";
+
+          setDirectionButtonsDisabled(!state.started);
+          setStatusBanner(
+            "",
+            "Guide " + level.petName + " safely to " + level.homeName + "!"
+          );
+
+          updateProgressBar();
+          renderMaze();
+        }
+
+        function startCurrentGame() {
+          state.started = true;
+          els.startCard.hidden = true;
+          els.activeControls.hidden = false;
+          setDirectionButtonsDisabled(false);
+          const level = LEVELS[state.levelIndex];
+          setStatusBanner(
+            "",
+            "Use arrow keys, directional buttons, or tap an adjacent open tile to reach " + level.homeName + "!"
+          );
+          renderMaze();
+          els.mazeGrid.focus();
+        }
+
+        function attemptMove(dr, dc) {
+          if (!state.started || state.levelComplete) return;
+          if (Math.abs(dr) + Math.abs(dc) !== 1) return;
+
+          const level = LEVELS[state.levelIndex];
+          const grid = level.grid;
+          const nextR = state.petRow + dr;
+          const nextC = state.petCol + dc;
+
+          if (
+            nextR < 0 ||
+            nextR >= grid.length ||
+            nextC < 0 ||
+            nextC >= grid[0].length
+          ) {
+            state.lastBumped = true;
+            setStatusBanner("bump", "Garden fence edge! Try another open path.");
+            renderMaze();
+            return;
+          }
+
+          if (grid[nextR][nextC] === "#") {
+            state.lastBumped = true;
+            setStatusBanner("bump", "Oops — bushy green hedge wall! Pick an open path.");
+            renderMaze();
+            return;
+          }
+
+          state.petRow = nextR;
+          state.petCol = nextC;
+          state.moves += 1;
+          state.visited.add(nextR + "," + nextC);
+          els.movesValue.textContent = String(state.moves);
+
+          if (nextR === state.homeRow && nextC === state.homeCol) {
+            state.levelComplete = true;
+            state.totalMoves += state.moves;
+            setDirectionButtonsDisabled(true);
+            setStatusBanner(
+              "win",
+              "Hooray! " + level.petName + " reached " + level.homeName + " in " + state.moves + " moves!"
+            );
+            els.winTitle.textContent = level.petName + " Reached Home!";
+            els.winSummary.textContent =
+              "Completed " + level.name + " safely in " + state.moves + " moves.";
+            els.levelCompleteCard.hidden = false;
+            updateProgressBar();
+            renderMaze();
+            els.nextLevelBtn.focus();
+            return;
+          }
+
+          setStatusBanner(
+            "",
+            "Keep going! (" + state.moves + (state.moves === 1 ? " move)" : " moves)")
+          );
+          renderMaze();
+        }
+
+        function launchConfetti() {
+          if (prefersReducedMotion()) return;
+          els.confetti.replaceChildren();
+          const colors = ["#ffd447", "#3f8f3a", "#79c64e", "#ffffff", "#ff8a65"];
+          for (let i = 0; i < 28; i += 1) {
+            const piece = document.createElement("span");
+            piece.style.left = Math.round((i / 28) * 100) + "%";
+            piece.style.setProperty("--piece-color", colors[i % colors.length]);
+            piece.style.setProperty("--fall-time", (2.2 + (i % 5) * 0.25) + "s");
+            piece.style.setProperty("--fall-delay", ((i % 7) * 0.08) + "s");
+            piece.style.setProperty("--drift", ((i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 14)) + "px");
+            els.confetti.appendChild(piece);
+          }
+        }
+
+        function showResults() {
+          els.gameView.hidden = true;
+          els.resultScreen.hidden = false;
+          els.levelsSolvedStat.textContent = LEVELS.length + " / " + LEVELS.length;
+          els.totalMovesStat.textContent = String(state.totalMoves);
+          els.efficiencyStat.textContent = state.totalMoves <= 105 ? "Master Navigator" : "Path Finder";
+          els.resultMessage.textContent =
+            "Every single companion—from Sunny the Puppy to Luna the Calico—made it home safely in " +
+            state.totalMoves +
+            " total steps!";
+          launchConfetti();
+          els.resultTitle.focus();
+        }
+
+        function goToNextLevel() {
+          if (!state.levelComplete) return;
+          if (state.levelIndex < LEVELS.length - 1) {
+            loadLevel(state.levelIndex + 1, true);
+            els.mazeGrid.focus();
+          } else {
+            showResults();
+          }
+        }
+
+        function restartLevel() {
+          if (state.levelComplete) {
+            state.totalMoves = Math.max(0, state.totalMoves - state.moves);
+          }
+          loadLevel(state.levelIndex, true);
+          els.mazeGrid.focus();
+        }
+
+        function restartWholeGame() {
+          state.totalMoves = 0;
+          els.confetti.replaceChildren();
+          els.resultScreen.hidden = true;
+          els.gameView.hidden = false;
+          loadLevel(0, true);
+          els.mazeGrid.focus();
+        }
+
+        els.startGameBtn.addEventListener("click", startCurrentGame);
+        els.moveUpBtn.addEventListener("click", function () { attemptMove(-1, 0); });
+        els.moveLeftBtn.addEventListener("click", function () { attemptMove(0, -1); });
+        els.moveRightBtn.addEventListener("click", function () { attemptMove(0, 1); });
+        els.moveDownBtn.addEventListener("click", function () { attemptMove(1, 0); });
+        els.restartLevelBtn.addEventListener("click", restartLevel);
+        els.nextLevelBtn.addEventListener("click", goToNextLevel);
+        els.playAgainBtn.addEventListener("click", restartWholeGame);
+
+        /* Keyboard Arrow Key Support during active maze play */
+        document.addEventListener("keydown", function (ev) {
+          if (!state.started || state.levelComplete || els.gameView.hidden) return;
+          if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+          const t = ev.target;
+          if (t && typeof t.closest === "function" && t.closest("a, input, select, textarea")) {
+            return;
+          }
+          const dirMap = {
+            ArrowUp: [-1, 0],
+            ArrowDown: [1, 0],
+            ArrowLeft: [0, -1],
+            ArrowRight: [0, 1]
+          };
+          const move = dirMap[ev.key];
+          if (!move) return;
+          ev.preventDefault();
+          attemptMove(move[0], move[1]);
+        });
+
+        /* Touch swipe support directly on the maze board */
+        let touchStart = null;
+        els.mazeGrid.addEventListener(
+          "touchstart",
+          function (ev) {
+            if (!state.started || state.levelComplete || !ev.touches || !ev.touches[0]) return;
+            touchStart = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+          },
+          { passive: true }
+        );
+        els.mazeGrid.addEventListener("touchend", function (ev) {
+          if (!touchStart || !ev.changedTouches || !ev.changedTouches[0]) return;
+          const dx = ev.changedTouches[0].clientX - touchStart.x;
+          const dy = ev.changedTouches[0].clientY - touchStart.y;
+          touchStart = null;
+          if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            attemptMove(0, dx > 0 ? 1 : -1);
+          } else {
+            attemptMove(dy > 0 ? 1 : -1, 0);
+          }
+        });
+
+        loadLevel(0, false);
+      })();
+    </script>
+  </body>
+</html>
