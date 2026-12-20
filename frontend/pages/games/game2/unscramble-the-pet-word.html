@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Unscramble animal names in a quick, friendly PetSathi brain game.">
+  <title>Unscramble the Pet Word | PetSathi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+      :root {
+        --forest: #1d5a2a;
+        --green: #276f2b;
+        --green-bright: #3a9a35;
+        --leaf: #7cc94f;
+        --mint: #dff3c8;
+        --cream: #fff8e4;
+        --cream-edge: #ecdfb4;
+        --yellow: #ffd54a;
+        --ink: #24432b;
+        --muted: #55704e;
+        --good: #1d6b2c;
+        --bad: #a8301c;
+        --shadow: 0 10px 28px rgba(29, 90, 42, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7a2f'%3E%3Cellipse cx='50' cy='66' rx='24' ry='20'/%3E%3Cellipse cx='22' cy='42' rx='10' ry='13'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='14'/%3E%3Cellipse cx='78' cy='42' rx='10' ry='13'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(120% 60% at 50% 108%, #8fd35f 0%, rgba(143, 211, 95, 0) 62%),
+          linear-gradient(180deg, #e6f6d0 0%, #cdeeb0 55%, #b5e38f 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Soft paw-print decoration behind the game */
+      .decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .decor span {
+        position: absolute;
+        width: clamp(34px, 5vw, 58px);
+        aspect-ratio: 1;
+        background: var(--paw) center / contain no-repeat;
+        opacity: 0.16;
+      }
+
+      .decor span:nth-child(1) { top: 16%; left: 6%; transform: rotate(-18deg); }
+      .decor span:nth-child(2) { top: 34%; right: 5%; transform: rotate(16deg); }
+      .decor span:nth-child(3) { top: 62%; left: 4%; transform: rotate(12deg); }
+      .decor span:nth-child(4) { top: 78%; right: 9%; transform: rotate(-12deg); }
+      .decor span:nth-child(5) { top: 8%; right: 22%; transform: rotate(8deg); }
+
+      .game {
+        position: relative;
+        z-index: 1;
+        width: min(960px, 100%);
+        margin: 0 auto;
+        padding: clamp(14px, 3vw, 28px) clamp(14px, 3vw, 24px) 40px;
+      }
+
+      /* Top bar */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px 9px 10px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+        text-decoration: none;
+        box-shadow: 0 4px 0 var(--forest);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 var(--forest);
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #fff;
+        color: var(--green);
+        font-size: 1rem;
+        line-height: 1;
+      }
+
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--forest);
+        box-shadow: var(--shadow);
+      }
+
+      .score-pill svg {
+        width: 24px;
+        height: 24px;
+        fill: var(--yellow);
+        stroke: #e1a700;
+        stroke-width: 1.5;
+        stroke-linejoin: round;
+      }
+
+      .score-pill.bump {
+        animation: bump 0.45s ease;
+      }
+
+      /* Title */
+      .title-wrap {
+        text-align: center;
+        margin: clamp(14px, 3vw, 26px) 0 clamp(14px, 3vw, 22px);
+      }
+
+      h1 {
+        position: relative;
+        display: block;
+        width: fit-content;
+        margin: 0 auto;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(2rem, 6vw, 3.1rem);
+        line-height: 1.1;
+        color: var(--forest);
+        text-shadow: 0 3px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      h1::before,
+      h1::after {
+        content: "";
+        position: absolute;
+        top: 12%;
+        width: 34px;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--yellow);
+      }
+
+      h1::before { left: -48px; transform: rotate(-28deg); }
+      h1::after { right: -48px; transform: rotate(28deg); }
+
+      .subtitle {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin: 8px auto 0;
+        padding: 7px 24px;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 2px solid var(--cream-edge);
+        font-weight: 800;
+        font-size: clamp(0.88rem, 2.4vw, 1rem);
+        color: var(--ink);
+      }
+
+      /* Meta row */
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .pill {
+        padding: 7px 22px;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+
+      .pill-light {
+        background: var(--cream);
+        color: var(--forest);
+        border: 2px solid var(--cream-edge);
+        padding: 5px 20px;
+      }
+
+      /* Board */
+      .board {
+        width: min(640px, 100%);
+        margin: 0 auto;
+        padding: clamp(18px, 4vw, 30px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .prompt {
+        margin: 0 0 14px;
+        font-weight: 800;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .tiles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(6px, 1.6vw, 10px);
+        margin-bottom: 18px;
+      }
+
+      .tile {
+        display: grid;
+        place-items: center;
+        width: clamp(38px, 10.5vw, 56px);
+        height: clamp(46px, 12.5vw, 66px);
+        border-radius: 14px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        box-shadow: 0 4px 0 var(--cream-edge);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.4rem, 5.5vw, 2rem);
+        color: var(--forest);
+        animation: pop 0.35s ease both;
+        user-select: none;
+      }
+
+      .clue {
+        margin: 0 0 16px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #fff3b8;
+        border: 2px solid #f0d56a;
+        font-weight: 700;
+        color: #5a4710;
+      }
+
+      .clue[hidden],
+      .btn[hidden],
+      [hidden] {
+        display: none !important;
+      }
+
+      .answer-row {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      #answer {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 3px solid var(--leaf);
+        background: #fff;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: 0.12em;
+        text-align: center;
+        text-transform: uppercase;
+        color: var(--forest);
+      }
+
+      #answer::placeholder {
+        letter-spacing: 0.02em;
+        text-transform: none;
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #7b9274;
+      }
+
+      #answer:focus-visible {
+        outline: 4px solid rgba(58, 154, 53, 0.35);
+        border-color: var(--green-bright);
+      }
+
+      #answer:disabled {
+        background: #f1f1e6;
+        color: var(--muted);
+      }
+
+      #answer.shake {
+        animation: shake 0.4s ease;
+        border-color: var(--bad);
+      }
+
+      .actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn {
+        min-width: 130px;
+        padding: 12px 26px;
+        border: 0;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      }
+
+      .btn:focus-visible,
+      .back-btn:focus-visible {
+        outline: 4px solid rgba(29, 90, 42, 0.45);
+        outline-offset: 3px;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+        box-shadow: 0 5px 0 var(--forest);
+      }
+
+      .btn-hint {
+        background: var(--yellow);
+        color: #4d3b00;
+        box-shadow: 0 5px 0 #d1a21a;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .btn:active:not(:disabled) {
+        transform: translateY(4px);
+        box-shadow: none;
+      }
+
+      .btn:disabled {
+        cursor: not-allowed;
+        filter: grayscale(0.6);
+        opacity: 0.6;
+      }
+
+      .feedback {
+        min-height: 1.6em;
+        margin: 16px 0 0;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+
+      .feedback.good { color: var(--good); }
+      .feedback.bad { color: var(--bad); }
+
+      #next-btn {
+        margin-top: 12px;
+      }
+
+      /* Progress bar */
+      .progress {
+        position: relative;
+        width: min(760px, 100%);
+        height: 26px;
+        margin: 26px auto 0;
+        border-radius: 999px;
+        background: var(--cream);
+        border: 3px solid var(--cream-edge);
+        box-shadow: var(--shadow);
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        min-width: 26px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--leaf), var(--green-bright));
+        transition: width 0.4s ease;
+      }
+
+      .progress-paw {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        margin-top: -20px;
+        border-radius: 50%;
+        background: #fff var(--paw) center / 62% no-repeat;
+        border: 3px solid var(--leaf);
+        box-shadow: 0 3px 8px rgba(29, 90, 42, 0.25);
+        transition: left 0.4s ease;
+      }
+
+      /* Result screen */
+      .result {
+        width: min(560px, 100%);
+        margin: 0 auto;
+        padding: clamp(22px, 5vw, 36px);
+        border-radius: 28px;
+        background: var(--cream);
+        border: 4px solid var(--leaf);
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .result h2 {
+        margin: 0 0 6px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
+        color: var(--forest);
+      }
+
+      .result h2:focus {
+        outline: none;
+      }
+
+      .result-message {
+        margin: 0 0 18px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .result-score {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding: 10px 28px;
+        border-radius: 22px;
+        background: #fff;
+        border: 3px solid var(--leaf);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 800;
+        color: var(--forest);
+      }
+
+      .result-score strong {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      .result-detail {
+        margin: 0 0 22px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .result .actions {
+        gap: 14px;
+      }
+
+      .link-btn {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        background: var(--cream);
+        color: var(--forest);
+        border: 3px solid var(--leaf);
+        box-shadow: 0 5px 0 var(--cream-edge);
+      }
+
+      noscript p {
+        margin: 24px auto;
+        max-width: 480px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cream);
+        font-weight: 800;
+        text-align: center;
+      }
+
+      @keyframes pop {
+        from { transform: scale(0.6); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-8px); }
+        40% { transform: translateX(8px); }
+        60% { transform: translateX(-5px); }
+        80% { transform: translateX(5px); }
+      }
+
+      @keyframes bump {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+      }
+
+      @media (max-width: 560px) {
+        h1::before,
+        h1::after {
+          display: none;
+        }
+
+        .back-btn {
+          font-size: 0.85rem;
+          padding-right: 14px;
+        }
+
+        .score-pill {
+          font-size: 1rem;
+          padding: 6px 14px;
+        }
+
+        .btn {
+          flex: 1 1 130px;
+        }
+
+        .result .actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .result .actions .btn {
+          flex: 0 0 auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+    /* Reuse the neighboring game's local design without changing shared files. */
+    .game-shell { border:0; }
+    .game-hero { text-align:center; margin:24px 0; }
+    .game-hero h1 { max-width:100%; width:auto; font-size:clamp(1.8rem,5vw,3rem); }
+    .game-hero h1::before,.game-hero h1::after { display:none; }
+    .game-hero p { max-width:55ch; margin:12px auto; font-weight:700; }
+    .game-topline { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; max-width:640px; margin:0 auto 16px; }
+    .game-progress { margin:0; font-weight:800; }
+    .scramble { margin:0 0 18px; overflow-wrap:anywhere; font:800 clamp(2rem,8vw,3.5rem)/1.3 'Baloo 2',sans-serif; color:var(--forest); letter-spacing:.12em; text-transform:uppercase; }
+    .hint { color:#5a4710; font-weight:700; }
+    .hint:not(:empty) { padding:10px 14px; background:#fff3b8; border:2px solid #f0d56a; border-radius:14px; }
+    .answer-form { display:flex; flex-direction:column; gap:14px; }
+    .game-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:14px; margin-top:16px; }
+    .game-note { text-align:center; color:var(--muted); font-weight:700; margin:24px auto; max-width:55ch; }
+    .feedback[data-state='success'] { color:var(--good); }
+    .feedback[data-state='error'] { color:var(--bad); }
+    .result { display:none; }
+    .result.is-visible { display:block; }
+    .result-score { display:block; font-size:1.6rem; }
+    .result .back-btn { margin-top:22px; }
+    .btn { min-height:48px; }
+    .game-topline .score-pill { white-space:nowrap; }
+    .game-content { min-width:0; }
+    .topbar .back-btn { max-width:100%; }
+    .scramble { word-spacing:.2em; }
+    #result:focus { outline:3px solid var(--green); outline-offset:4px; }
+    @media(max-width:560px) { .game-actions .btn { min-width:0; } }
+  </style>
+</head>
+<body>
+  <main class="game">
+    <nav class="topbar" aria-label="Game navigation"><a class="back-btn" href="puzzle-brain-games.html"><span class="back-arrow" aria-hidden="true">&larr;</span>Back to Puzzle &amp; Brain Games</a></nav>
+    <noscript><p>Turn on JavaScript to play this game.</p></noscript>
+    <section class="game-shell" aria-labelledby="game-title">
+      <header class="game-hero"><h1 id="game-title">Unscramble the Pet Word</h1><p>Put the mixed-up letters back together and see how many animal names you can spot.</p></header>
+      <div class="game-content">
+        <div id="play-area">
+          <div class="game-topline"><p class="game-progress" id="progress" aria-live="polite"></p><div class="score-pill" aria-live="polite">Score <span id="score">0</span></div></div>
+          <section class="board" aria-labelledby="puzzle-label"><p class="prompt" id="puzzle-label">Unscramble this animal</p><p class="scramble" id="scramble" aria-label="Scrambled word"></p><p class="hint" id="hint" aria-live="polite"></p>
+            <form class="answer-form" id="answer-form"><label class="sr-only" for="answer">Your animal name</label><input class="answer-input" id="answer" name="answer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Type your answer"><button class="btn btn-primary" id="submit" type="submit">Submit Answer</button></form>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+            <div class="game-actions"><button class="btn btn-hint" id="hint-button" type="button">Hint</button><button class="btn btn-primary" id="next-button" type="button">Next Word</button></div>
+          </section>
+          <p class="game-note">A little hint is okay—your score only grows when you solve the word.</p>
+        </div>
+        <section class="result" id="result" aria-labelledby="result-title" tabindex="-1"><h2 id="result-title">Lovely work!</h2><p id="result-message"></p><p class="result-score" id="final-score"></p><button class="btn btn-primary" id="restart-button" type="button">Restart Game</button><br><a class="back-btn" href="puzzle-brain-games.html">Back to Puzzle &amp; Brain Games</a></section>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      "use strict";
+      const animals = [
+        { word:"dog", hint:"A loyal companion known for a keen sense of smell and a wagging tail." },
+        { word:"cat", hint:"A whiskered companion that often purrs and loves a sunny nap." },
+        { word:"rabbit", hint:"A long-eared hopper that enjoys leafy greens." },
+        { word:"parrot", hint:"A colourful, clever bird that can mimic sounds." },
+        { word:"hamster", hint:"A tiny pet that stores snacks in its cheek pouches." },
+        { word:"turtle", hint:"A reptile that carries a protective shell on its back." },
+        { word:"goldfish", hint:"A bright freshwater fish often kept in an aquarium." },
+        { word:"puppy", hint:"A young dog with lots of playful energy." },
+        { word:"kitten", hint:"A young cat that loves to pounce and play." },
+        { word:"guinea pig", hint:"A sociable small pet that may greet you with a wheek." },
+        { word:"hedgehog", hint:"A small nocturnal mammal covered in protective spines." },
+        { word:"ferret", hint:"A curious, long-bodied pet that loves to explore tunnels." },
+        { word:"gecko", hint:"A small lizard, many species of which use sticky toe pads to climb." },
+        { word:"budgie", hint:"A small Australian parakeet often seen in green or blue." },
+        { word:"canary", hint:"A little yellow songbird known for its cheerful voice." },
+        { word:"pony", hint:"A small horse often loved for riding and companionship." },
+        { word:"donkey", hint:"A sturdy relative of the horse with long ears and a bray." },
+        { word:"chinchilla", hint:"A soft-furred South American rodent that takes dust baths." },
+        { word:"salamander", hint:"An amphibian with a long body and tail that likes damp places." },
+        { word:"axolotl", hint:"A Mexican amphibian with feathery external gills and a smiling face." }
+      ];
+      const $ = (id) => document.getElementById(id);
+      const state = { deck:[], index:0, score:0, solved:false, hintShown:false };
+      function shuffle(list) { const copy = [...list]; for (let i = copy.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
+      function scramble(word) {
+        const letters = [...word];
+        let mixed = word;
+        for (let attempt = 0; attempt < 30 && mixed.toLocaleLowerCase() === word.toLocaleLowerCase(); attempt += 1) mixed = shuffle(letters).join("");
+        if (mixed.toLocaleLowerCase() === word.toLocaleLowerCase()) {
+          const chars = [...letters];
+          for (let i = 1; i < chars.length; i += 1) { const candidate = [...chars]; [candidate[0], candidate[i]] = [candidate[i], candidate[0]]; const value = candidate.join(""); if (value.toLocaleLowerCase() !== word.toLocaleLowerCase()) return value; }
+        }
+        return mixed;
+      }
+      function current() { return state.deck[state.index]; }
+      function showWord() {
+        if (state.index >= state.deck.length) { finish(); return; }
+        const animal = current(); state.solved = false; state.hintShown = false;
+        $("progress").innerHTML = `Word <strong>${state.index + 1}</strong> of <strong>${state.deck.length}</strong>`;
+        $("score").textContent = String(state.score); $("scramble").textContent = scramble(animal.word); $("hint").textContent = "";
+        $("feedback").textContent = ""; $("feedback").dataset.state = ""; $("answer").value = ""; $("answer").disabled = false; $("submit").disabled = false;
+        $("answer").focus();
+      }
+      function submit(event) {
+        event.preventDefault(); if (state.solved || state.index >= state.deck.length) return;
+        const guess = $("answer").value.trim().toLocaleLowerCase();
+        if (!guess) { $("feedback").textContent = "Type an animal name before submitting."; $("feedback").dataset.state = "error"; $("answer").focus(); return; }
+        if (guess === current().word.toLocaleLowerCase()) { state.solved = true; state.score += 1; $("score").textContent = String(state.score); $("feedback").textContent = "Correct! Great animal-spotting."; $("feedback").dataset.state = "success"; $("answer").disabled = true; $("submit").disabled = true; $("next-button").focus(); }
+        else { $("feedback").textContent = "Not quite—try another arrangement of the letters."; $("feedback").dataset.state = "error"; $("answer").select(); }
+      }
+      function next(event) { if (event && event.detail > 1) return; if (state.index < state.deck.length) { state.index += 1; showWord(); } }
+      function showHint() { if (state.index >= state.deck.length) return; state.hintShown = true; $("hint").innerHTML = `<strong>Hint:</strong> ${current().hint}`; }
+      function finish() { $("play-area").hidden = true; $("result").classList.add("is-visible"); $("result-message").textContent = `You reached the end of all ${state.deck.length} words.`; $("final-score").textContent = `Final score: ${state.score} / ${state.deck.length}`; $("result").focus(); }
+      function restart() { const previous = state.deck.map(entry => entry.word).join("|"); state.deck = shuffle(animals); if (state.deck.map(entry => entry.word).join("|") === previous) state.deck.push(state.deck.shift()); state.index = 0; state.score = 0; state.solved = false; state.hintShown = false; $("play-area").hidden = false; $("result").classList.remove("is-visible"); showWord(); }
+      $("answer-form").addEventListener("submit", submit); $("hint-button").addEventListener("click", showHint); $("next-button").addEventListener("click", next); $("restart-button").addEventListener("click", restart); restart();
+    })();
+  </script>
+</body>
+</html>
