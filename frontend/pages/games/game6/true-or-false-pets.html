@@ -1,0 +1,2086 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play PetSathi's True or False – Pets game — test 18 pet facts across dogs, cats, rabbits, birds, fish, and reptiles with instant explanations and score tracking."
+    />
+    <title>True or False – Pets! | PetSathi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&amp;family=Nunito:wght@500;600;700;800;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest: #1f5b2a;
+        --green: #3f8f3a;
+        --green-deep: #2f7529;
+        --green-light: #79c64e;
+        --lime: #b7e96b;
+        --cream: #fff9e9;
+        --cream-deep: #f6edcf;
+        --cream-shadow: #d9cba5;
+        --yellow: #ffd447;
+        --yellow-deep: #e7b91f;
+        --coral: #d84a36;
+        --coral-deep: #a93628;
+        --ink: #2b4a31;
+        --muted: #6d8563;
+        --white: #ffffff;
+        --shadow-soft: 0 18px 45px rgba(29, 80, 57, 0.18);
+        --paw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%232f7529'%3E%3Cellipse cx='50' cy='65' rx='23' ry='19'/%3E%3Cellipse cx='20' cy='42' rx='10' ry='13' transform='rotate(-22 20 42)'/%3E%3Cellipse cx='40' cy='26' rx='10' ry='13' transform='rotate(-8 40 26)'/%3E%3Cellipse cx='60' cy='26' rx='10' ry='13' transform='rotate(8 60 26)'/%3E%3Cellipse cx='80' cy='42' rx='10' ry='13' transform='rotate(22 80 42)'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        color: var(--ink);
+        font-family: "Nunito", "Segoe UI", sans-serif;
+        background: #78ca50;
+        overflow-wrap: break-word;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .visually-hidden:where(:not(:focus-within, :active)) {
+        position: absolute !important;
+        clip-path: inset(50%) !important;
+        overflow: hidden !important;
+        width: 1px !important;
+        height: 1px !important;
+        margin: -1px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        white-space: nowrap !important;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 14px;
+        z-index: 60;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--white);
+        font-weight: 800;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .skip-link:focus-visible {
+        outline: 3px solid var(--yellow);
+        outline-offset: 2px;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+      }
+
+      img {
+        display: block;
+        max-inline-size: 100%;
+      }
+
+      :where(a:any-link, button, h1[tabindex="-1"], h2[tabindex="-1"]):focus-visible {
+        outline: 4px solid var(--yellow);
+        outline-offset: 3px;
+      }
+
+      .question-text:focus:not(:focus-visible),
+      .result-card h2:focus:not(:focus-visible),
+      .title-block h1:focus:not(:focus-visible) {
+        outline: none;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-bottom: 36px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% -14%, rgba(255, 255, 255, 0.95) 0 10%, rgba(255, 255, 255, 0) 48%),
+          linear-gradient(180deg, #c4ee83 0%, #9adf62 28%, #7bce51 62%, #56b844 100%);
+        isolation: isolate;
+      }
+
+      .sunrays {
+        position: absolute;
+        top: -42vmax;
+        left: 50%;
+        z-index: -2;
+        width: 118vmax;
+        height: 118vmax;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        opacity: 0.55;
+        pointer-events: none;
+        background: repeating-conic-gradient(
+          from 4deg,
+          rgba(255, 255, 255, 0.34) 0deg 7deg,
+          rgba(255, 255, 255, 0) 7deg 18deg
+        );
+        -webkit-mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+        mask-image: radial-gradient(circle, #000 0 37%, transparent 68%);
+      }
+
+      .cloud {
+        position: absolute;
+        z-index: -2;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.32);
+        filter: blur(3px);
+        pointer-events: none;
+      }
+
+      .cloud::before,
+      .cloud::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: inherit;
+      }
+
+      .cloud-one { top: 12%; left: 4%; width: 170px; height: 58px; }
+      .cloud-one::before { width: 78px; height: 78px; left: 26px; bottom: 8px; }
+      .cloud-one::after { width: 58px; height: 58px; right: 22px; bottom: 4px; }
+
+      .cloud-two { top: 7%; right: 2%; width: 220px; height: 68px; opacity: 0.75; }
+      .cloud-two::before { width: 94px; height: 94px; left: 34px; bottom: 8px; }
+      .cloud-two::after { width: 70px; height: 70px; right: 28px; bottom: 5px; }
+
+      .cloud-three { top: 38%; left: -70px; width: 200px; height: 60px; opacity: 0.5; }
+      .cloud-three::before { width: 88px; height: 88px; left: 30px; bottom: 4px; }
+
+      .hill {
+        position: absolute;
+        z-index: -1;
+        border-radius: 50% 50% 0 0;
+        pointer-events: none;
+      }
+
+      .hill-left { left: -20vw; bottom: -23vh; width: 75vw; height: 56vh; background: rgba(45, 125, 48, 0.28); transform: rotate(4deg); }
+      .hill-right { right: -24vw; bottom: -29vh; width: 82vw; height: 66vh; background: rgba(34, 109, 43, 0.2); transform: rotate(-5deg); }
+      .hill-front { left: 16vw; bottom: -35vh; width: 90vw; height: 57vh; background: rgba(120, 200, 74, 0.45); }
+
+      .deco-paw {
+        position: absolute;
+        z-index: -1;
+        width: 46px;
+        height: 46px;
+        opacity: 0.17;
+        pointer-events: none;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .paw-1 { top: 20%; left: 8%; transform: rotate(-18deg); width: 54px; height: 54px; }
+      .paw-2 { top: 29%; left: 20%; transform: rotate(24deg) scale(0.7); }
+      .paw-3 { top: 17%; right: 9%; transform: rotate(14deg) scale(1.1); }
+      .paw-4 { top: 35%; right: 20%; transform: rotate(-20deg) scale(0.7); }
+      .paw-5 { top: 56%; left: 3%; transform: rotate(12deg) scale(0.85); }
+      .paw-6 { top: 64%; right: 3%; transform: rotate(-14deg); }
+      .paw-7 { top: 78%; left: 11%; transform: rotate(20deg) scale(0.65); }
+      .paw-8 { top: 82%; right: 13%; transform: rotate(-8deg) scale(0.8); }
+
+      .bush {
+        position: absolute;
+        bottom: -8px;
+        z-index: -1;
+        width: clamp(130px, 16vw, 230px);
+        height: auto;
+        color: rgba(36, 114, 43, 0.34);
+        pointer-events: none;
+      }
+
+      .bush-left { left: -12px; }
+      .bush-right { right: -12px; transform: scaleX(-1); }
+
+      /* Header */
+      .topbar {
+        position: relative;
+        z-index: 2;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        padding-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 18px;
+      }
+
+      .back-btn,
+      .score-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border-radius: 999px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .back-btn {
+        padding: 11px 22px;
+        color: var(--white);
+        font-size: 1.02rem;
+        line-height: 1.2;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 12px 22px rgba(31, 91, 42, 0.22);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 16px 26px rgba(31, 91, 42, 0.25);
+      }
+
+      .back-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 6px 12px rgba(31, 91, 42, 0.2);
+      }
+
+      .back-arrow {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        color: var(--green-deep);
+        background: var(--white);
+        box-shadow: 0 2px 0 rgba(31, 91, 42, 0.22);
+      }
+
+      .back-arrow svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .score-pill {
+        padding: 8px 20px;
+        color: var(--forest);
+        font-size: 1.1rem;
+        background: linear-gradient(180deg, #fffdf6 0%, var(--cream) 100%);
+        border: 4px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.16);
+      }
+
+      .score-pill .star {
+        display: grid;
+        place-items: center;
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        filter: drop-shadow(0 2px 0 #d59d14);
+        transform: rotate(-6deg);
+      }
+
+      .score-pill .star.star-pop {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.4s ease;
+        }
+      }
+
+      .score-pill .star svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      .score-pill strong {
+        min-width: 1.5ch;
+        color: var(--green-deep);
+        font-size: 1.28rem;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+
+      /* Title Section */
+      .title-block {
+        position: relative;
+        z-index: 1;
+        width: min(1000px, calc(100% - 32px));
+        margin: 8px auto 0;
+        text-align: center;
+      }
+
+      .title-block h1 {
+        margin: 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(2.35rem, 5.1vw, 4rem);
+        font-weight: 800;
+        line-height: 0.96;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+        -webkit-text-stroke: 7px var(--white);
+        paint-order: stroke fill;
+        filter: drop-shadow(0 6px 0 rgba(47, 117, 41, 0.95))
+          drop-shadow(0 12px 12px rgba(31, 91, 42, 0.16));
+      }
+
+      .title-spark {
+        position: absolute;
+        top: 46%;
+        width: 54px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.45),
+          0 4px 0 rgba(231, 185, 31, 0.55);
+        pointer-events: none;
+      }
+
+      .title-spark::before,
+      .title-spark::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        width: 30px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 3px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .title-spark::before { top: -18px; transform: rotate(30deg); }
+      .title-spark::after { top: 20px; transform: rotate(-30deg); }
+
+      .spark-left { left: 3%; transform: rotate(-12deg); }
+      .spark-right { right: 3%; transform: rotate(12deg) scaleX(-1); }
+
+      .subtitle-ribbon {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        max-width: 100%;
+        margin: 10px auto 0;
+        padding: 8px 34px;
+        color: #2d6b31;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(0.96rem, 1.75vw, 1.2rem);
+        font-weight: 700;
+        line-height: 1.25;
+        text-wrap: pretty;
+        background: linear-gradient(180deg, #fffdf7 0%, #f8efd8 100%);
+        border: 2px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 12px 24px rgba(31, 91, 42, 0.14);
+      }
+
+      .subtitle-ribbon .paw-mark {
+        flex: 0 0 auto;
+        width: 28px;
+        height: 28px;
+        background: var(--paw) center / contain no-repeat;
+        transform: rotate(-12deg);
+      }
+
+      .subtitle-ribbon .paw-mark:last-child {
+        transform: rotate(12deg) scaleX(-1);
+      }
+
+      /* Statement HUD */
+      .hud {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 12px auto 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .question-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 6px 26px;
+        color: var(--white);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.14rem;
+        font-weight: 700;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.68);
+        border-radius: 999px;
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 20px rgba(31, 91, 42, 0.18);
+      }
+
+      /* Main 2-Column Quiz Card */
+      .quiz-card {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+        gap: clamp(18px, 2.7vw, 34px);
+        align-items: stretch;
+      }
+
+      .photo-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 340px;
+        padding: 8px;
+        background: var(--white);
+        border-radius: 28px;
+        box-shadow: 0 16px 34px rgba(31, 91, 42, 0.2);
+      }
+
+      .photo-spark {
+        position: absolute;
+        top: 12px;
+        left: -48px;
+        width: 38px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow:
+          0 0 0 2px rgba(255, 255, 255, 0.5),
+          0 3px 0 rgba(231, 185, 31, 0.5);
+        transform: rotate(-16deg);
+        pointer-events: none;
+      }
+
+      .photo-spark::before,
+      .photo-spark::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        width: 24px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--yellow);
+        box-shadow: 0 2px 0 rgba(231, 185, 31, 0.45);
+      }
+
+      .photo-spark::before { top: -15px; transform: rotate(28deg); }
+      .photo-spark::after { top: 16px; transform: rotate(-28deg); }
+
+      .photo-inner {
+        position: relative;
+        flex: 1;
+        min-height: 324px;
+        overflow: hidden;
+        border-radius: 23px;
+        background:
+          radial-gradient(circle at 35% 30%, #e7f9bf 0 28%, transparent 29%),
+          linear-gradient(145deg, #d7f1a2 0%, #8fd35e 100%);
+      }
+
+      .photo-inner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+        opacity: 1;
+        transition: opacity 0.24s ease;
+      }
+
+      .photo-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 18px;
+        text-align: center;
+        font-size: clamp(4.5rem, 11vw, 7rem);
+        line-height: 1;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .photo-fallback-caption {
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--forest);
+      }
+
+      .photo-inner.no-photo img,
+      .photo-inner.is-loading img {
+        opacity: 0;
+      }
+
+      .photo-inner.is-loading .photo-fallback {
+        opacity: 0.75;
+      }
+
+      .photo-inner.no-photo .photo-fallback {
+        opacity: 1;
+      }
+
+      .photo-pet {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: calc(100% - 30px);
+        padding: 5px 13px;
+        color: var(--green-deep);
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: rgba(255, 253, 245, 0.95);
+        border: 2px solid rgba(255, 255, 255, 0.92);
+        border-radius: 999px;
+        box-shadow: 0 4px 10px rgba(31, 91, 42, 0.16);
+      }
+
+      .quiz-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-inline-size: 0;
+        padding: clamp(20px, 2.5vw, 30px);
+        background: rgba(255, 251, 238, 0.9);
+        border: 4px solid var(--white);
+        border-radius: 31px;
+        box-shadow:
+          var(--shadow-soft),
+          inset 0 0 0 1px rgba(217, 203, 165, 0.4);
+        backdrop-filter: blur(6px);
+      }
+
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 7px;
+        min-height: 32px;
+        margin-bottom: 12px;
+        padding: 4px 13px;
+        color: #2f6c2e;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        background: #eef7df;
+        border: 2px solid #cce3b0;
+        border-radius: 999px;
+      }
+
+      .category-badge span {
+        font-size: 1rem;
+      }
+
+      .question-text {
+        margin: 0 0 20px;
+        color: #225a2b;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.18rem, 1.85vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.28;
+        letter-spacing: -0.015em;
+        text-wrap: balance;
+      }
+
+      /* True / False Option Cards matching UI Reference */
+      .tf-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .option {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-block-size: 68px;
+        min-inline-size: 44px;
+        padding: 12px 16px;
+        color: #245d2b;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.06rem, 1.5vw, 1.22rem);
+        font-weight: 700;
+        line-height: 1.2;
+        text-align: left;
+        background: linear-gradient(180deg, #fffef8 0%, #f8eed6 100%);
+        border: 3px solid var(--green);
+        border-radius: 18px;
+        box-shadow:
+          0 5px 0 var(--green-deep),
+          0 9px 16px rgba(31, 91, 42, 0.1);
+        cursor: pointer;
+        transition:
+          transform 0.16s ease,
+          box-shadow 0.16s ease,
+          background 0.16s ease,
+          border-color 0.16s ease,
+          opacity 0.16s ease;
+      }
+
+      .option:hover:not(:disabled) {
+        transform: translateY(-3px);
+        background: #fffef9;
+        border-color: var(--green-deep);
+        box-shadow:
+          0 8px 0 var(--green-deep),
+          0 14px 22px rgba(31, 91, 42, 0.14);
+      }
+
+      .option:active:not(:disabled) {
+        transform: translateY(2px);
+        box-shadow:
+          0 3px 0 var(--green-deep),
+          0 5px 10px rgba(31, 91, 42, 0.12);
+      }
+
+      .option:disabled {
+        cursor: default;
+      }
+
+      .option .letter {
+        flex: 0 0 32px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        color: var(--green-deep);
+        font-size: 0.84rem;
+        font-weight: 800;
+        background: #eaf5d9;
+        border: 2px solid #b9da9b;
+        border-radius: 50%;
+      }
+
+      .option .option-text {
+        flex: 1;
+        min-inline-size: 0;
+      }
+
+      .option .mark {
+        flex: 0 0 auto;
+        margin-left: auto;
+        font-size: 1.15rem;
+        font-weight: 900;
+      }
+
+      .option.correct {
+        color: #1d5a27;
+        background: linear-gradient(180deg, #eefbdd 0%, #ccefa9 100%);
+        border-color: #2f8f39;
+        box-shadow:
+          0 5px 0 #23702b,
+          0 12px 20px rgba(47, 143, 57, 0.18);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.3s ease;
+        }
+      }
+
+      .option.correct .letter {
+        color: #ffffff;
+        background: #2f8f39;
+        border-color: #23702b;
+      }
+
+      .option.wrong {
+        color: #8f2b1e;
+        background: linear-gradient(180deg, #fff0ea 0%, #ffc9bc 100%);
+        border-color: var(--coral);
+        box-shadow:
+          0 5px 0 var(--coral-deep),
+          0 12px 20px rgba(168, 54, 40, 0.16);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: shake 0.38s ease;
+        }
+      }
+
+      .option.wrong .letter {
+        color: #ffffff;
+        background: var(--coral);
+        border-color: var(--coral-deep);
+      }
+
+      .option.dim {
+        opacity: 0.55;
+      }
+
+      .feedback-region {
+        margin-top: 14px;
+      }
+
+      .feedback-region:has(> .feedback[hidden]) {
+        margin-top: 0;
+      }
+
+      .feedback {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 11px 14px;
+        border: 3px dashed;
+        border-radius: 16px;
+        @media (prefers-reduced-motion: no-preference) {
+          animation: slide-up 0.28s ease;
+        }
+      }
+
+      .feedback.correct {
+        color: #245d2b;
+        background: #eaf8d8;
+        border-color: #8bc34a;
+      }
+
+      .feedback.wrong {
+        color: #8f2b1e;
+        background: #fff0e8;
+        border-color: #f0a58f;
+      }
+
+      .feedback-icon {
+        flex: 0 0 32px;
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        color: #ffffff;
+        font-size: 1rem;
+        font-weight: 900;
+        border-radius: 50%;
+      }
+
+      .feedback.correct .feedback-icon { background: #3f9b3e; }
+      .feedback.wrong .feedback-icon { background: var(--coral); }
+
+      .feedback-title {
+        margin: 0;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.04rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      .feedback-text {
+        margin: 4px 0 0;
+        color: inherit;
+        font-size: 0.91rem;
+        font-weight: 600;
+        line-height: 1.5;
+        text-wrap: pretty;
+      }
+
+      .next-btn,
+      .play-again,
+      .result-back {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 24px;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .next-btn {
+        align-self: flex-end;
+        margin-top: 12px;
+        padding: 10px 22px;
+        color: #ffffff;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.18);
+      }
+
+      .next-btn:hover,
+      .play-again:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(180deg, #4ba943 0%, #347d2c 100%);
+        box-shadow:
+          0 7px 0 #1f5b2a,
+          0 14px 22px rgba(31, 91, 42, 0.22);
+      }
+
+      .next-btn:active,
+      .play-again:active,
+      .result-back:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 2px 0 #1f5b2a,
+          0 5px 10px rgba(31, 91, 42, 0.16);
+      }
+
+      /* Bottom Native <progress> Bar */
+      .progress-wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 16px auto 0;
+        display: flex;
+        align-items: center;
+      }
+
+      .progress-paw {
+        position: relative;
+        z-index: 2;
+        flex: 0 0 54px;
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        margin-right: -18px;
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 4px solid var(--white);
+        border-radius: 50%;
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .progress-paw::before {
+        content: "";
+        width: 27px;
+        height: 27px;
+        background: var(--paw) center / contain no-repeat;
+      }
+
+      .progress-shell {
+        flex: 1;
+        height: 28px;
+        padding: 3px 3px 3px 20px;
+        background: #dfd1ad;
+        border: 4px solid var(--white);
+        border-radius: 999px;
+        box-shadow:
+          0 4px 0 rgba(31, 91, 42, 0.14),
+          inset 0 3px 6px rgba(31, 91, 42, 0.14);
+        display: flex;
+        align-items: stretch;
+      }
+
+      .quiz-progress {
+        appearance: none;
+        width: 100%;
+        height: 100%;
+        border: 0 solid;
+        border-radius: 999px;
+        background: transparent;
+        overflow: clip;
+        --progress-fill-bg:
+          repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.2) 0 8px,
+            rgba(255, 255, 255, 0) 8px 16px
+          ),
+          linear-gradient(90deg, #3d8f36 0%, #75c84a 60%, #9adb5d 100%);
+      }
+
+      .quiz-progress::-webkit-progress-bar {
+        background: transparent;
+        border-radius: 999px;
+      }
+
+      .quiz-progress::-webkit-progress-value {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+        transition: inline-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
+      }
+
+      .quiz-progress::-moz-progress-bar {
+        border-radius: 999px;
+        background: var(--progress-fill-bg);
+      }
+
+      .progress-label {
+        flex: 0 0 auto;
+        min-width: 45px;
+        margin-left: 12px;
+        color: #2b6b30;
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+
+      /* Result Screen */
+      .result-screen {
+        position: relative;
+        z-index: 1;
+        width: min(760px, calc(100% - 40px));
+        margin: 14px auto 0;
+      }
+
+      .result-card {
+        padding: clamp(24px, 5vw, 44px);
+        text-align: center;
+        background: rgba(255, 251, 238, 0.95);
+        border: 5px solid var(--white);
+        border-radius: 36px;
+        box-shadow:
+          0 24px 60px rgba(31, 91, 42, 0.22),
+          inset 0 0 0 2px rgba(217, 203, 165, 0.45);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: pop 0.45s ease;
+        }
+      }
+
+      .result-badge {
+        display: grid;
+        place-items: center;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto 12px;
+        font-size: 3.2rem;
+        line-height: 1;
+        background: radial-gradient(circle at 35% 30%, #fff6c9 0 18%, var(--yellow) 60%, var(--yellow-deep) 100%);
+        border: 4px solid #ffffff;
+        border-radius: 50%;
+        box-shadow:
+          0 7px 0 #c99b14,
+          0 16px 26px rgba(31, 91, 42, 0.2);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: bob 2.4s ease-in-out infinite;
+        }
+      }
+
+      .result-kicker {
+        margin: 0;
+        color: #6b8a5e;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .result-card h2 {
+        margin: 5px 0 0;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+
+      .result-score {
+        margin: 8px 0 0;
+        color: var(--green);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: clamp(3.1rem, 8vw, 4.8rem);
+        font-weight: 800;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 5px 0 #dcecc7;
+      }
+
+      .result-score small {
+        color: #6d8a5e;
+        font-size: 1.05rem;
+        font-weight: 800;
+        text-shadow: none;
+      }
+
+      .result-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 11px;
+        margin: 20px 0 16px;
+      }
+
+      .stat {
+        min-width: 122px;
+        padding: 9px 16px;
+        background: #f4f9ea;
+        border: 2px solid #dbe9c8;
+        border-radius: 16px;
+      }
+
+      .stat strong {
+        display: block;
+        color: var(--green-deep);
+        font-family: "Baloo 2", "Nunito", sans-serif;
+        font-size: 1.3rem;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+      }
+
+      .stat span {
+        color: #78906a;
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      .result-message {
+        max-width: 530px;
+        margin: 0 auto 22px;
+        color: #4b664a;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.65;
+        text-wrap: pretty;
+      }
+
+      .result-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .play-again {
+        color: #ffffff;
+        background: linear-gradient(180deg, #469c3e 0%, #2f7529 100%);
+        border: 3px solid rgba(255, 255, 255, 0.7);
+        box-shadow:
+          0 5px 0 #1f5b2a,
+          0 10px 18px rgba(31, 91, 42, 0.18);
+      }
+
+      .result-back {
+        color: var(--green-deep);
+        background: linear-gradient(180deg, #fffdf6 0%, #f6edcf 100%);
+        border: 3px solid var(--white);
+        box-shadow:
+          0 5px 0 var(--cream-shadow),
+          0 10px 18px rgba(31, 91, 42, 0.14);
+      }
+
+      .result-back:hover {
+        transform: translateY(-2px);
+        background: #fffef8;
+        box-shadow:
+          0 7px 0 var(--cream-shadow),
+          0 14px 22px rgba(31, 91, 42, 0.18);
+      }
+
+      .confetti {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .confetti span {
+        position: absolute;
+        top: -24px;
+        width: 9px;
+        height: 16px;
+        border-radius: 2px;
+        background: var(--piece-color, var(--yellow));
+        animation: confetti-fall var(--fall-time, 2.8s) linear forwards;
+        animation-delay: var(--fall-delay, 0s);
+      }
+
+      .page-footer {
+        position: relative;
+        z-index: 1;
+        width: min(1180px, calc(100% - 48px));
+        margin: 20px auto 0;
+        color: rgba(31, 91, 42, 0.72);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-wrap: pretty;
+      }
+
+      @keyframes confetti-fall {
+        0% {
+          opacity: 1;
+          transform: translate3d(0, -20px, 0) rotate(0deg);
+        }
+        100% {
+          opacity: 0.9;
+          transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg);
+        }
+      }
+
+      @keyframes pop {
+        0% { transform: scale(0.96); }
+        60% { transform: scale(1.015); }
+        100% { transform: scale(1); }
+      }
+
+      @keyframes slide-up {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        50% { transform: translateX(5px); }
+        75% { transform: translateX(-3px); }
+      }
+
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) rotate(-3deg); }
+        50% { transform: translateY(-6px) rotate(3deg); }
+      }
+
+      @media (max-width: 920px) {
+        .quiz-card { grid-template-columns: 1fr; }
+        .photo-panel { min-height: 265px; }
+        .photo-inner { height: 247px; min-height: 247px; }
+        .title-spark, .photo-spark { display: none; }
+      }
+
+      @media (max-width: 680px) {
+        .topbar,
+        .hud,
+        .quiz-card,
+        .progress-wrap,
+        .page-footer { width: calc(100% - 30px); }
+
+        .topbar { padding-top: 16px; gap: 10px; }
+
+        .back-btn {
+          gap: 7px;
+          min-height: 44px;
+          padding: 9px 13px;
+          font-size: 0.86rem;
+          border-width: 2px;
+        }
+
+        .back-arrow { width: 24px; height: 24px; }
+        .back-arrow svg { width: 13px; height: 13px; }
+
+        .score-pill { gap: 5px; padding: 6px 12px; font-size: 0.9rem; border-width: 3px; }
+        .score-pill .star { width: 24px; height: 24px; }
+        .score-pill .star svg { width: 23px; height: 23px; }
+        .score-pill strong { font-size: 1.05rem; }
+
+        .title-block { margin-top: 10px; }
+        .title-block h1 {
+          -webkit-text-stroke-width: 5px;
+          filter: drop-shadow(0 4px 0 rgba(47, 117, 41, 0.95))
+            drop-shadow(0 9px 9px rgba(31, 91, 42, 0.14));
+        }
+        .subtitle-ribbon {
+          gap: 8px;
+          margin-top: 12px;
+          padding: 8px 16px;
+          border-radius: 20px;
+        }
+        .subtitle-ribbon .paw-mark { width: 20px; height: 20px; }
+        .hud { margin-top: 14px; }
+        .question-counter { min-height: 42px; padding: 7px 20px; font-size: 1rem; }
+        .category-badge { margin-bottom: 8px; padding: 4px 11px; font-size: 0.7rem; }
+
+        .quiz-content { padding: 16px; border-radius: 24px; }
+        .photo-panel { min-height: 215px; border-radius: 25px; }
+        .photo-inner { height: 197px; min-height: 197px; }
+
+        .progress-paw {
+          flex-basis: 44px;
+          width: 44px;
+          height: 44px;
+          margin-right: -14px;
+          border-width: 3px;
+        }
+        .progress-paw::before { width: 22px; height: 22px; }
+        .progress-shell { height: 22px; padding: 2px 2px 2px 14px; border-width: 3px; }
+        .progress-label { min-width: 38px; margin-left: 8px; font-size: 0.86rem; }
+
+        .tf-options { grid-template-columns: 1fr; }
+        .next-btn,
+        .play-again,
+        .result-back { width: 100%; }
+        .result-actions { flex-direction: column; }
+      }
+
+      @media (max-width: 390px) {
+        .back-btn .back-label {
+          max-width: 120px;
+          white-space: normal;
+          text-align: left;
+          line-height: 1.05;
+        }
+        .question-counter { font-size: 0.9rem; }
+        .category-badge { font-size: 0.64rem; }
+      }
+
+      @media (pointer: coarse) {
+        .back-btn,
+        .option,
+        .next-btn,
+        .play-again,
+        .result-back {
+          min-block-size: 44px;
+          min-inline-size: 44px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .result-badge {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-content">Skip to True or False – Pets game</a>
+
+    <div class="page">
+      <div class="sunrays" aria-hidden="true"></div>
+      <div class="cloud cloud-one" aria-hidden="true"></div>
+      <div class="cloud cloud-two" aria-hidden="true"></div>
+      <div class="cloud cloud-three" aria-hidden="true"></div>
+      <div class="hill hill-left" aria-hidden="true"></div>
+      <div class="hill hill-right" aria-hidden="true"></div>
+      <div class="hill hill-front" aria-hidden="true"></div>
+
+      <span class="deco-paw paw-1" aria-hidden="true"></span>
+      <span class="deco-paw paw-2" aria-hidden="true"></span>
+      <span class="deco-paw paw-3" aria-hidden="true"></span>
+      <span class="deco-paw paw-4" aria-hidden="true"></span>
+      <span class="deco-paw paw-5" aria-hidden="true"></span>
+      <span class="deco-paw paw-6" aria-hidden="true"></span>
+      <span class="deco-paw paw-7" aria-hidden="true"></span>
+      <span class="deco-paw paw-8" aria-hidden="true"></span>
+
+      <svg class="bush bush-left" viewBox="0 0 220 200" fill="currentColor" aria-hidden="true">
+        <path d="M0 200V72c18 2 32 15 38 33 12-10 30-8 42 5 11-21 38-27 56-12 10-8 26-7 35 4 15-4 32 6 36 22 9 2 13 10 13 21v55H0Z" />
+        <path d="M46 112c-18-24-22-56-6-80 18 18 26 48 16 78l-10 2Zm46 10c-6-26 2-56 22-74 10 24 6 54-12 74h-10Zm42 18c8-20 25-36 46-40-2 21-16 40-37 46l-9-6Z" />
+      </svg>
+      <svg class="bush bush-right" viewBox="0 0 220 200" fill="currentColor" aria-hidden="true">
+        <path d="M0 200V72c18 2 32 15 38 33 12-10 30-8 42 5 11-21 38-27 56-12 10-8 26-7 35 4 15-4 32 6 36 22 9 2 13 10 13 21v55H0Z" />
+        <path d="M46 112c-18-24-22-56-6-80 18 18 26 48 16 78l-10 2Zm46 10c-6-26 2-56 22-74 10 24 6 54-12 74h-10Zm42 18c8-20 25-36 46-40-2 21-16 40-37 46l-9-6Z" />
+      </svg>
+
+      <header class="topbar">
+        <a class="back-btn" href="pet-knowledge-quiz.html">
+          <span class="back-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12H5" />
+              <path d="m12 19-7-7 7-7" />
+            </svg>
+          </span>
+          <span class="back-label">Back to Pet Knowledge Quiz</span>
+        </a>
+
+        <div class="score-pill" aria-label="Current score">
+          <span id="scoreStar" class="star" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                fill="#ffd447"
+                stroke="#e2a814"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+                d="M12 2.4l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 16.96l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.4z"
+              />
+              <path fill="#fff3b0" opacity=".75" d="M12 4.3l1.75 3.6-2.85 2.4-2.1-2.55L12 4.3z" />
+            </svg>
+          </span>
+          <span>Score:</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+      </header>
+
+      <main>
+        <section class="title-block">
+          <span class="title-spark spark-left" aria-hidden="true"></span>
+          <span class="title-spark spark-right" aria-hidden="true"></span>
+          <h1 id="main-content" tabindex="-1">True or False – Pets!</h1>
+          <p class="subtitle-ribbon">
+            <span class="paw-mark" aria-hidden="true"></span>
+            <span>Decide whether each pet fact is True or False!</span>
+            <span class="paw-mark" aria-hidden="true"></span>
+          </p>
+        </section>
+
+        <div id="quizView">
+          <div class="hud">
+            <div id="questionCounter" class="question-counter" aria-live="polite">
+              Question 1 of 18
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="photo-panel">
+              <span class="photo-spark" aria-hidden="true"></span>
+              <div id="photoInner" class="photo-inner is-loading">
+                <img id="petPhoto" alt="" />
+                <div id="photoFallback" class="photo-fallback" aria-hidden="true">
+                  <span id="fallbackEmoji">🐶</span>
+                  <span id="fallbackCaption" class="photo-fallback-caption">Dog · Dog Basics</span>
+                </div>
+                <span id="photoPet" class="photo-pet">🐶 Dog</span>
+              </div>
+            </div>
+
+            <div class="quiz-content">
+              <div id="categoryBadge" class="category-badge">
+                <span aria-hidden="true">🐶</span>
+                <strong id="categoryText">Dog Basics</strong>
+              </div>
+
+              <h2 id="statementText" class="question-text" tabindex="-1">Dogs have four legs.</h2>
+
+              <div class="tf-options" role="group" aria-labelledby="statementText">
+                <button
+                  id="trueBtn"
+                  class="option"
+                  type="button"
+                  data-choice="true"
+                >
+                  <span class="letter" aria-hidden="true">T</span>
+                  <span class="option-text">True</span>
+                  <span id="trueMark" class="mark" aria-hidden="true"></span>
+                </button>
+
+                <button
+                  id="falseBtn"
+                  class="option"
+                  type="button"
+                  data-choice="false"
+                >
+                  <span class="letter" aria-hidden="true">F</span>
+                  <span class="option-text">False</span>
+                  <span id="falseMark" class="mark" aria-hidden="true"></span>
+                </button>
+              </div>
+
+              <div class="feedback-region" aria-live="polite" aria-atomic="true">
+                <div id="feedback" class="feedback" hidden>
+                  <span id="feedbackIcon" class="feedback-icon" aria-hidden="true">✓</span>
+                  <div>
+                    <p id="feedbackTitle" class="feedback-title">Correct!</p>
+                    <p id="feedbackText" class="feedback-text"></p>
+                  </div>
+                </div>
+              </div>
+
+              <button id="nextBtn" class="next-btn" type="button" hidden>
+                <span id="nextLabel">Next Question</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-wrap" aria-label="Quiz progress">
+            <span class="progress-paw" aria-hidden="true"></span>
+            <div class="progress-shell">
+              <progress
+                id="quizProgress"
+                class="quiz-progress"
+                aria-label="True or False completion"
+                max="100"
+                value="6"
+              ></progress>
+            </div>
+            <span id="progressLabel" class="progress-label">6%</span>
+          </div>
+        </div>
+
+        <section id="resultScreen" class="result-screen" hidden aria-labelledby="resultTitle">
+          <div class="result-card">
+            <div id="resultEmoji" class="result-badge" aria-hidden="true">🏆</div>
+            <p class="result-kicker">True or False Complete</p>
+            <h2 id="resultTitle" tabindex="-1">Pet Fact Champion!</h2>
+            <p class="result-score"><span id="finalScore">0</span> <small>points</small></p>
+            <div class="result-stats">
+              <div class="stat">
+                <strong id="correctCount">0 / 18</strong>
+                <span>Correct statements</span>
+              </div>
+              <div class="stat">
+                <strong id="accuracyValue">0%</strong>
+                <span>Accuracy</span>
+              </div>
+              <div class="stat">
+                <strong id="bestStreak">0</strong>
+                <span>Best streak</span>
+              </div>
+            </div>
+            <p id="resultMessage" class="result-message"></p>
+            <div class="result-actions">
+              <button id="restartBtn" class="play-again" type="button">
+                <span aria-hidden="true">↻</span> Restart Game
+              </button>
+              <a class="result-back" href="pet-knowledge-quiz.html">
+                <span aria-hidden="true">←</span> Back to Pet Knowledge Quiz
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        A PetSathi learning game · Learn fun, accurate facts about dogs, cats, rabbits, birds, fish, and reptiles!
+      </footer>
+
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        const POINTS_PER_CORRECT = 10;
+
+        const STATEMENTS = [
+          {
+            statement: "Dogs have four legs.",
+            answer: true,
+            category: "Dog Basics",
+            categoryIcon: "🐶",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Golden retriever standing attentively outdoors",
+            objectPosition: "center 30%",
+            explanation:
+              "Dogs are four-legged mammals built for steady walking, trotting, running, and playful leaps."
+          },
+          {
+            statement: "Cats are herbivores.",
+            answer: false,
+            category: "Cat Nutrition",
+            categoryIcon: "🐱",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-purring.jpg",
+            imageAlt: "Relaxed cat resting comfortably at home",
+            objectPosition: "center 35%",
+            explanation:
+              "Cats are obligate carnivores, meaning their bodies depend on meat-based proteins and nutrients like taurine found in animal foods—not plants alone."
+          },
+          {
+            statement: "Rabbits have long ears.",
+            answer: true,
+            category: "Rabbit Traits",
+            categoryIcon: "🐰",
+            pet: "Rabbit",
+            emoji: "🐰",
+            image:
+              "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Fluffy rabbit with upright long ears",
+            objectPosition: "center 30%",
+            explanation:
+              "A rabbit's long ears detect quiet sounds from wide angles and help release extra body heat to stay cool."
+          },
+          {
+            statement: "All birds can fly.",
+            answer: false,
+            category: "Bird Biology",
+            categoryIcon: "🦜",
+            pet: "Bird",
+            emoji: "🦜",
+            image: "../../../assets/images/birds/bird-perching.png",
+            imageAlt: "Small bird perched quietly on a mossy branch",
+            objectPosition: "center 35%",
+            explanation:
+              "While most birds fly, flightless birds such as penguins, ostriches, emus, and kiwis evolved for swimming or running instead of flight."
+          },
+          {
+            statement: "Chocolate is a safe everyday treat for dogs.",
+            answer: false,
+            category: "Dog Safety",
+            categoryIcon: "⚠️",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Smiling dog outdoors in bright sunlight",
+            objectPosition: "center 28%",
+            explanation:
+              "Chocolate contains theobromine and caffeine, which dogs process very slowly—even small bites can be toxic for dogs."
+          },
+          {
+            statement: "Cats use their whiskers to sense nearby spaces and objects.",
+            answer: true,
+            category: "Cat Senses",
+            categoryIcon: "🐱",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-hiding.jpg",
+            imageAlt: "Cat peeking out alertly with visible long whiskers",
+            objectPosition: "center 35%",
+            explanation:
+              "Whiskers are deeply rooted touch sensors that detect air movements and help cats judge whether a narrow space is wide enough to walk through."
+          },
+          {
+            statement: "Fish breathe oxygen dissolved in water using gills.",
+            answer: true,
+            category: "Aquatic Pets",
+            categoryIcon: "🐠",
+            pet: "Goldfish",
+            emoji: "🐠",
+            image:
+              "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Bright orange goldfish swimming clearly underwater",
+            objectPosition: "center 45%",
+            explanation:
+              "As water flows across thin, feathery gill filaments, fish absorb dissolved oxygen directly into their blood and release carbon dioxide."
+          },
+          {
+            statement: "Dogs cool down mostly by sweating through their fur.",
+            answer: false,
+            category: "Dog Biology",
+            categoryIcon: "🐶",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Happy dog panting gently with mouth open",
+            objectPosition: "center 28%",
+            explanation:
+              "Dogs only have a few sweat glands (mostly in their paw pads), so they cool down mainly by panting to evaporate moisture from their tongue and mouth."
+          },
+          {
+            statement: "A turtle's shell is attached to its skeleton.",
+            answer: true,
+            category: "Reptile Anatomy",
+            categoryIcon: "🐢",
+            pet: "Turtle",
+            emoji: "🐢",
+            image: "../../../assets/images/reptiles/red-eared-slider.jpg",
+            imageAlt: "Red-eared slider turtle resting with patterned shell",
+            objectPosition: "center 38%",
+            explanation:
+              "Unlike hermit crabs, turtles cannot crawl out of their shells—their spine and ribs are fused directly into the hard shell."
+          },
+          {
+            statement: "Rabbits belong to the rodent family, just like mice.",
+            answer: false,
+            category: "Rabbit Science",
+            categoryIcon: "🐰",
+            pet: "Rabbit",
+            emoji: "🐰",
+            image:
+              "https://images.unsplash.com/photo-1535241749838-299277b6305f?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Gentle rabbit looking alertly toward the camera",
+            objectPosition: "center 30%",
+            explanation:
+              "Rabbits are lagomorphs, not rodents! Unlike rodents, rabbits grow a second small pair of peg teeth right behind their upper front incisors."
+          },
+          {
+            statement: "Most adult cats are lactose intolerant and can get upset stomachs from cow's milk.",
+            answer: true,
+            category: "Cat Nutrition",
+            categoryIcon: "🥛",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-meowing.jpg",
+            imageAlt: "Attentive cat meowing gently indoors",
+            objectPosition: "center 34%",
+            explanation:
+              "Once weaned, most adult cats lose the enzyme lactase needed to digest dairy cleanly, so fresh clean water is always a much better drink."
+          },
+          {
+            statement: "Snakes have eyelids so they blink whenever dust blows near their eyes.",
+            answer: false,
+            category: "Reptile Facts",
+            categoryIcon: "🐍",
+            pet: "Ball Python",
+            emoji: "🐍",
+            image: "../../../assets/images/reptiles/ball-python.jpg",
+            imageAlt: "Coiled ball python showing sleek eye scale",
+            objectPosition: "25% 58%",
+            explanation:
+              "Snakes have no movable eyelids and never blink! Each eye is shielded by a clear protective scale called a brille that renews when they shed."
+          },
+          {
+            statement: "Parrots can mimic human words and household sounds.",
+            answer: true,
+            category: "Bird Behaviour",
+            categoryIcon: "🦜",
+            pet: "Parrot",
+            emoji: "🦜",
+            image:
+              "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Colorful parrot perched gracefully",
+            objectPosition: "center 25%",
+            explanation:
+              "Parrots use a specialized vocal organ called the syrinx and flexible tongue movements to imitate words, whistles, and everyday sounds."
+          },
+          {
+            statement: "Dogs can only see the world in black and white.",
+            answer: false,
+            category: "Dog Senses",
+            categoryIcon: "👀",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Dog splashing joyfully along water's edge",
+            objectPosition: "center 35%",
+            explanation:
+              "Dogs are not color-blind to black and white alone—they see shades of blue and yellow clearly, though they cannot distinguish red from green."
+          },
+          {
+            statement: "Kittens are born with their eyes closed and cannot hear at first.",
+            answer: true,
+            category: "Kitten Care",
+            categoryIcon: "🐱",
+            pet: "Cat",
+            emoji: "🐱",
+            image: "../../../assets/images/cats/cat-kneading.png",
+            imageAlt: "Cozy cat pressing paws gently onto soft blanket",
+            objectPosition: "center 35%",
+            explanation:
+              "Newborn kittens enter the world blind and deaf to protect delicate developing organs; their eyes usually open between 7 and 14 days old."
+          },
+          {
+            statement: "Tortoises and aquatic turtles can both live happily underwater full-time.",
+            answer: false,
+            category: "Reptile Care",
+            categoryIcon: "🐢",
+            pet: "Tortoise",
+            emoji: "🐢",
+            image: "../../../assets/images/reptiles/russian-tortoise.jpg",
+            imageAlt: "Russian tortoise walking across dry sandy ground",
+            objectPosition: "center 45%",
+            explanation:
+              "Tortoises are land-dwelling reptiles with sturdy domed shells and flat feet—unlike aquatic turtles, deep water can put tortoises in danger."
+          },
+          {
+            statement: "Puppies grow all their adult teeth by replacing tiny baby teeth.",
+            answer: true,
+            category: "Puppy Growth",
+            categoryIcon: "🐶",
+            pet: "Dog",
+            emoji: "🐶",
+            image:
+              "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=1000&q=80",
+            imageAlt: "Young pug looking curiously at the camera",
+            objectPosition: "center 30%",
+            explanation:
+              "Puppies start with 28 small deciduous ('milk') teeth and shed them gradually between 3 and 7 months as their 42 adult teeth grow in."
+          },
+          {
+            statement: "Birds preen their feathers only when their cage is dirty.",
+            answer: false,
+            category: "Bird Habits",
+            categoryIcon: "🦜",
+            pet: "Bird",
+            emoji: "🦜",
+            image: "../../../assets/images/birds/bird-preening.png",
+            imageAlt: "Blue budgerigar preening its wing feathers cleanly",
+            objectPosition: "center 32%",
+            explanation:
+              "Preening is daily healthy grooming—birds realign delicate feather barbs and spread conditioning oils to stay clean, insulated, and flight-ready."
+          }
+        ];
+
+        const elements = {
+          quizView: document.getElementById("quizView"),
+          questionCounter: document.getElementById("questionCounter"),
+          categoryBadge: document.getElementById("categoryBadge"),
+          categoryText: document.getElementById("categoryText"),
+          photoInner: document.getElementById("photoInner"),
+          petPhoto: document.getElementById("petPhoto"),
+          fallbackEmoji: document.getElementById("fallbackEmoji"),
+          fallbackCaption: document.getElementById("fallbackCaption"),
+          photoPet: document.getElementById("photoPet"),
+          statementText: document.getElementById("statementText"),
+          trueBtn: document.getElementById("trueBtn"),
+          falseBtn: document.getElementById("falseBtn"),
+          trueMark: document.getElementById("trueMark"),
+          falseMark: document.getElementById("falseMark"),
+          feedback: document.getElementById("feedback"),
+          feedbackIcon: document.getElementById("feedbackIcon"),
+          feedbackTitle: document.getElementById("feedbackTitle"),
+          feedbackText: document.getElementById("feedbackText"),
+          nextBtn: document.getElementById("nextBtn"),
+          nextLabel: document.getElementById("nextLabel"),
+          scoreStar: document.getElementById("scoreStar"),
+          scoreValue: document.getElementById("scoreValue"),
+          quizProgress: document.getElementById("quizProgress"),
+          progressLabel: document.getElementById("progressLabel"),
+          resultScreen: document.getElementById("resultScreen"),
+          resultTitle: document.getElementById("resultTitle"),
+          resultEmoji: document.getElementById("resultEmoji"),
+          finalScore: document.getElementById("finalScore"),
+          correctCount: document.getElementById("correctCount"),
+          accuracyValue: document.getElementById("accuracyValue"),
+          bestStreak: document.getElementById("bestStreak"),
+          resultMessage: document.getElementById("resultMessage"),
+          restartBtn: document.getElementById("restartBtn"),
+          confetti: document.getElementById("confetti")
+        };
+
+        const state = {
+          deck: [],
+          currentIndex: 0,
+          score: 0,
+          correctAnswers: 0,
+          streak: 0,
+          bestStreak: 0,
+          answered: false,
+          activePhotoToken: 0
+        };
+
+        const prefetchedImages = Object.create(null);
+
+        function prefersReducedMotion() {
+          return (
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          );
+        }
+
+        function shuffleArray(items) {
+          const copy = items.slice();
+          for (let i = copy.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+          }
+          return copy;
+        }
+
+        function setPhoto(item) {
+          const token = ++state.activePhotoToken;
+          elements.photoInner.classList.remove("no-photo");
+          elements.photoInner.classList.add("is-loading");
+          elements.fallbackEmoji.textContent = item.emoji;
+          elements.fallbackCaption.textContent = item.pet + " · " + item.category;
+          elements.photoPet.textContent = item.emoji + " " + item.pet;
+          elements.petPhoto.alt = item.imageAlt;
+          elements.petPhoto.style.objectPosition = item.objectPosition || "center 35%";
+
+          if (typeof Image === "function") {
+            const loader = new Image();
+            loader.onload = function () {
+              if (token !== state.activePhotoToken) return;
+              elements.petPhoto.src = item.image;
+              elements.photoInner.classList.remove("is-loading", "no-photo");
+            };
+            loader.onerror = function () {
+              if (token !== state.activePhotoToken) return;
+              elements.photoInner.classList.remove("is-loading");
+              elements.photoInner.classList.add("no-photo");
+            };
+            loader.src = item.image;
+
+            if (loader.complete && loader.naturalWidth > 0) {
+              elements.petPhoto.src = item.image;
+              elements.photoInner.classList.remove("is-loading", "no-photo");
+            }
+          } else {
+            elements.petPhoto.src = item.image;
+            elements.photoInner.classList.remove("is-loading");
+          }
+        }
+
+        function prefetchNextPhoto() {
+          if (typeof Image !== "function") return;
+          const nextItem = state.deck[state.currentIndex + 1];
+          if (!nextItem || prefetchedImages[nextItem.image]) return;
+          const img = new Image();
+          img.src = nextItem.image;
+          prefetchedImages[nextItem.image] = img;
+        }
+
+        function updateProgress(fraction) {
+          const percentage = Math.min(100, Math.round(fraction * 100));
+          elements.quizProgress.value = percentage;
+          elements.progressLabel.textContent = percentage + "%";
+        }
+
+        function resetButtons() {
+          [
+            { btn: elements.trueBtn, mark: elements.trueMark },
+            { btn: elements.falseBtn, mark: elements.falseMark }
+          ].forEach(function (pair) {
+            pair.btn.disabled = false;
+            pair.btn.removeAttribute("aria-disabled");
+            pair.btn.classList.remove("correct", "wrong", "dim");
+            pair.mark.textContent = "";
+          });
+        }
+
+        function renderQuestion(shouldMoveFocus) {
+          const item = state.deck[state.currentIndex];
+          const total = state.deck.length;
+          state.answered = false;
+
+          elements.questionCounter.textContent =
+            "Question " + (state.currentIndex + 1) + " of " + total;
+          elements.categoryBadge.querySelector("span").textContent = item.categoryIcon;
+          elements.categoryText.textContent = item.category;
+          elements.statementText.textContent = item.statement;
+          elements.scoreValue.textContent = String(state.score);
+
+          setPhoto(item);
+          prefetchNextPhoto();
+          resetButtons();
+
+          elements.feedback.hidden = true;
+          elements.feedback.className = "feedback";
+          elements.nextBtn.hidden = true;
+          elements.nextLabel.textContent =
+            state.currentIndex === total - 1 ? "See Final Score" : "Next Question";
+
+          updateProgress((state.currentIndex + 1) / total);
+
+          if (shouldMoveFocus) {
+            elements.statementText.focus();
+          }
+        }
+
+        function selectChoice(playerChoice) {
+          /* Guard: prevent answering the same statement more than once */
+          if (state.answered) return;
+          state.answered = true;
+
+          const item = state.deck[state.currentIndex];
+          const isCorrect = playerChoice === item.answer;
+          const correctLabel = item.answer ? "True" : "False";
+
+          const controls = [
+            { value: true, btn: elements.trueBtn, mark: elements.trueMark },
+            { value: false, btn: elements.falseBtn, mark: elements.falseMark }
+          ];
+
+          controls.forEach(function (control) {
+            control.btn.disabled = true;
+            control.btn.setAttribute("aria-disabled", "true");
+
+            if (control.value === item.answer) {
+              control.btn.classList.add("correct");
+              control.mark.textContent = "✓";
+            } else if (control.value === playerChoice) {
+              control.btn.classList.add("wrong");
+              control.mark.textContent = "✕";
+            } else {
+              control.btn.classList.add("dim");
+            }
+          });
+
+          if (isCorrect) {
+            state.score += POINTS_PER_CORRECT;
+            state.correctAnswers += 1;
+            state.streak += 1;
+            state.bestStreak = Math.max(state.bestStreak, state.streak);
+
+            elements.feedback.className = "feedback correct";
+            elements.feedbackIcon.textContent = "✓";
+            elements.feedbackTitle.textContent =
+              "Correct! The statement is " + correctLabel + ". (+" + POINTS_PER_CORRECT + " pts)";
+
+            if (!prefersReducedMotion()) {
+              elements.scoreStar.classList.remove("star-pop");
+              void elements.scoreStar.offsetWidth;
+              elements.scoreStar.classList.add("star-pop");
+            }
+          } else {
+            state.streak = 0;
+            elements.feedback.className = "feedback wrong";
+            elements.feedbackIcon.textContent = "✕";
+            elements.feedbackTitle.textContent =
+              "Incorrect — Correct Answer: " + correctLabel;
+          }
+
+          elements.feedbackText.textContent = item.explanation;
+          elements.feedback.hidden = false;
+          elements.scoreValue.textContent = String(state.score);
+          elements.nextBtn.hidden = false;
+          elements.nextBtn.focus();
+        }
+
+        function getResultSummary(percentage) {
+          if (percentage === 100) {
+            return "Perfect score! You spotted every pet myth and true fact from dogs and cats to birds, fish, and reptiles.";
+          }
+          if (percentage >= 80) {
+            return "Fantastic job! You know your pet facts very well. Hit Restart Game anytime to test your reflexes on a fresh order.";
+          }
+          if (percentage >= 55) {
+            return "Nice effort! Those explanations already covered any tricky pet myths—play another round to aim for 100%.";
+          }
+          return "Every round builds sharper pet knowledge! Tap Restart Game to try again and beat your high score.";
+        }
+
+        function launchConfetti() {
+          if (prefersReducedMotion()) return;
+          elements.confetti.replaceChildren();
+          const colors = ["#ffd447", "#3f8f3a", "#79c64e", "#ffffff", "#ff8a65"];
+          for (let i = 0; i < 28; i += 1) {
+            const piece = document.createElement("span");
+            piece.style.left = Math.round((i / 28) * 100) + "%";
+            piece.style.setProperty("--piece-color", colors[i % colors.length]);
+            piece.style.setProperty("--fall-time", (2.2 + (i % 5) * 0.25) + "s");
+            piece.style.setProperty("--fall-delay", ((i % 7) * 0.08) + "s");
+            piece.style.setProperty("--drift", ((i % 2 === 0 ? 1 : -1) * (24 + (i % 4) * 14)) + "px");
+            elements.confetti.appendChild(piece);
+          }
+        }
+
+        function showResults() {
+          const total = state.deck.length;
+          const percentage = Math.round((state.correctAnswers / total) * 100);
+
+          elements.quizView.hidden = true;
+          elements.resultScreen.hidden = false;
+          elements.finalScore.textContent = String(state.score);
+          elements.correctCount.textContent = state.correctAnswers + " / " + total;
+          elements.accuracyValue.textContent = percentage + "%";
+          elements.bestStreak.textContent = String(state.bestStreak);
+          elements.resultMessage.textContent = getResultSummary(percentage);
+
+          if (percentage >= 80) {
+            elements.resultEmoji.textContent = "🏆";
+            elements.resultTitle.textContent = "Pet Fact Champion!";
+          } else if (percentage >= 55) {
+            elements.resultEmoji.textContent = "🌟";
+            elements.resultTitle.textContent = "Great Fact Checking!";
+          } else {
+            elements.resultEmoji.textContent = "🐾";
+            elements.resultTitle.textContent = "Good Effort, Pet Explorer!";
+          }
+
+          if (percentage >= 70) launchConfetti();
+          elements.resultTitle.focus();
+        }
+
+        function goToNextQuestion() {
+          if (!state.answered) return;
+          if (state.currentIndex < state.deck.length - 1) {
+            state.currentIndex += 1;
+            renderQuestion(true);
+          } else {
+            showResults();
+          }
+        }
+
+        function startGame(shouldShuffle, shouldMoveFocus) {
+          state.deck = shouldShuffle ? shuffleArray(STATEMENTS) : STATEMENTS.slice();
+          state.currentIndex = 0;
+          state.score = 0;
+          state.correctAnswers = 0;
+          state.streak = 0;
+          state.bestStreak = 0;
+          state.answered = false;
+
+          elements.confetti.replaceChildren();
+          elements.resultScreen.hidden = true;
+          elements.quizView.hidden = false;
+          renderQuestion(shouldMoveFocus);
+        }
+
+        elements.trueBtn.addEventListener("click", function () {
+          selectChoice(true);
+        });
+        elements.falseBtn.addEventListener("click", function () {
+          selectChoice(false);
+        });
+        elements.nextBtn.addEventListener("click", goToNextQuestion);
+        elements.restartBtn.addEventListener("click", function () {
+          startGame(true, true);
+        });
+
+        elements.petPhoto.addEventListener("error", function () {
+          elements.photoInner.classList.remove("is-loading");
+          elements.photoInner.classList.add("no-photo");
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (elements.quizView.hidden) return;
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+          const key = event.key.toUpperCase();
+          if (!state.answered) {
+            if (key === "T" || key === "1") {
+              selectChoice(true);
+            } else if (key === "F" || key === "2") {
+              selectChoice(false);
+            }
+          } else if (event.key === "Enter" && !elements.nextBtn.hidden) {
+            const activeTag = document.activeElement && document.activeElement.tagName;
+            if (activeTag !== "BUTTON" && activeTag !== "A") {
+              event.preventDefault();
+              goToNextQuestion();
+            }
+          }
+        });
+
+        startGame(false, false);
+      })();
+    </script>
+  </body>
+</html>
