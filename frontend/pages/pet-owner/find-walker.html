@@ -198,6 +198,45 @@
     }
 
     /* 2. Quick Navigation & Filters */
+    .owner-portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .owner-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1a2e22;
+      background: #f4faf5;
+      border: 1px solid #cde4d3;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .owner-portal-link:hover {
+      background: #eaf5ed;
+      border-color: var(--fw-green);
+      color: var(--fw-green);
+    }
+
+    .owner-portal-link.is-active {
+      background: var(--fw-green);
+      border-color: var(--fw-green);
+      color: #ffffff;
+    }
+
     body.find-walker-page .guides-nav-strip {
       max-width: 1200px;
       width: calc(100% - 40px);
@@ -776,8 +815,8 @@
           <a class="button" href="#walker-directory">
             Browse Walkers <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
           </a>
-          <a class="button button-outline" href="profile-notifications.html">
-            Pet Owner Profile
+          <a class="button button-outline" href="index.html">
+            Owner Dashboard
           </a>
         </div>
       </div>
@@ -906,14 +945,27 @@
           <span class="guide-nav-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></span>
           <span class="guide-nav-label">Why PetSathi Walkers</span>
         </a>
-        <a href="../services/booking.html" class="guide-nav-item">
+        <a href="book-walker.html" class="guide-nav-item">
           <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Book a Walk</span>
+          <span class="guide-nav-label">Book a Walker</span>
         </a>
-        <a href="profile-notifications.html" class="guide-nav-item">
-          <span class="guide-nav-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
-          <span class="guide-nav-label">Owner Profile</span>
+        <a href="my-bookings.html" class="guide-nav-item">
+          <span class="guide-nav-icon"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">My Bookings</span>
         </a>
+      </nav>
+
+      <nav class="owner-portal-links" aria-label="Pet Owner Portal Navigation">
+        <a class="owner-portal-link" href="index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
+        <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
+        <a class="owner-portal-link" href="pet-details.html"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Pet Details</a>
+        <a class="owner-portal-link" href="health-records.html"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i> Health Records</a>
+        <a class="owner-portal-link is-active" href="find-walker.html" aria-current="page"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Find a Walker</a>
+        <a class="owner-portal-link" href="walker-profile.html"><i class="fa-solid fa-user-check" aria-hidden="true"></i> Walker Profile</a>
+        <a class="owner-portal-link" href="book-walker.html"><i class="fa-solid fa-calendar-plus" aria-hidden="true"></i> Book a Walker</a>
+        <a class="owner-portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings</a>
+        <a class="owner-portal-link" href="my-reviews.html"><i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews</a>
+        <a class="owner-portal-link" href="profile-notifications.html"><i class="fa-solid fa-user-gear" aria-hidden="true"></i> Profile &amp; Notifications</a>
       </nav>
     </nav>
 
@@ -1097,11 +1149,11 @@
         </p>
       </div>
       <div class="cta-actions">
-        <a class="button button-light" href="../services/booking.html">
-          Book a Walk <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <a class="button button-light" href="book-walker.html">
+          Book a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
-        <a class="button button-outline" href="../services/walker-profile.html">
-          Explore Walker Profiles
+        <a class="button button-outline" href="index.html">
+          Back to Dashboard
         </a>
       </div>
     </section>
@@ -1252,8 +1304,8 @@
               })
               .join("");
 
-            const profileHref = "../services/walker-profile.html?walker=" + encodeURIComponent(w.id);
-            const bookHref = "../services/booking.html?walker=" + encodeURIComponent(w.id);
+            const profileHref = "walker-profile.html?walker=" + encodeURIComponent(w.id);
+            const bookHref = "book-walker.html?walker=" + encodeURIComponent(w.id);
 
             return (
               '<article class="fw-walker-card">' +
