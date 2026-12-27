@@ -126,13 +126,29 @@
       outline: none;
     }
 
-    /* 1. Main / Hero Section */
+    /* 1. Main / Hero Section (Full 100vh minus 84px sticky header) */
+    html body.pet-nutrition-blog-page main section.pn-hero,
     .pn-hero {
-      min-height: clamp(500px, 68svh, 640px);
+      min-height: calc(100vh - 84px);
+      min-height: calc(100svh - 84px);
+      box-sizing: border-box;
       display: flex;
       align-items: center;
-      padding: 44px 24px 48px;
-      background: #ffffff !important;
+      padding: 40px 24px;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      scroll-margin-top: 84px;
+    }
+
+    html body.pet-nutrition-blog-page main .pn-hero-inner,
+    html body.pet-nutrition-blog-page main .pn-hero-copy,
+    html body.pet-nutrition-blog-page main .pn-hero-visual,
+    html body.pet-nutrition-blog-page main .pn-hero-desc,
+    html body.pet-nutrition-blog-page main .pn-hero h1,
+    html body.pet-nutrition-blog-page main .pn-hero-actions,
+    html body.pet-nutrition-blog-page main .pn-hero-note {
+      background-color: transparent !important;
+      background-image: none !important;
     }
 
     .pn-hero-inner {
@@ -150,26 +166,6 @@
       align-items: flex-start;
       min-inline-size: 0;
       text-align: left;
-    }
-
-    .pn-breadcrumbs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--pn-muted);
-      margin-bottom: 12px;
-    }
-
-    .pn-breadcrumbs a {
-      color: var(--pn-green);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .pn-breadcrumbs a:hover {
-      text-decoration: underline;
     }
 
     .pn-eyebrow {
@@ -344,30 +340,34 @@
       }
     }
 
-    /* 3. Sections & Two-Paw Corner-Wave Heading Banners */
+    /* 3. Sections & PetSathi Signature Heading Banners */
     .pn-section {
       padding: 58px 0;
-      background: #ffffff !important;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      border-top: none !important;
+      border-bottom: none !important;
     }
 
     .pn-topics-heading {
       position: relative;
-      background: #ffffff;
-      border: 1px solid var(--pn-line);
-      border-radius: 26px;
-      padding: 36px 28px;
+      max-width: 1160px;
       margin: 0 auto 38px;
-      text-align: center;
+      padding: 44px 35px 38px;
       overflow: hidden;
-      box-shadow: 0 8px 26px rgba(29, 80, 57, 0.04);
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
     }
 
     .corner-wave {
       position: absolute;
       z-index: 0;
       pointer-events: none;
-      width: 210px;
-      height: 120px;
+      width: 220px;
+      height: 130px;
     }
 
     .wave-tl {
@@ -382,79 +382,142 @@
 
     .heading-paw {
       position: absolute;
-      z-index: 0;
-      color: #dcebc9;
+      z-index: 1;
+      color: rgba(115, 173, 91, 0.28);
       pointer-events: none;
     }
 
-    .paw-left-1 { left: 32px; top: 34px; font-size: 38px; transform: rotate(-16deg); }
-    .paw-left-2 { left: 74px; bottom: 26px; font-size: 26px; transform: rotate(12deg); }
-    .paw-right-1 { right: 32px; top: 32px; font-size: 38px; transform: rotate(18deg); }
-    .paw-right-2 { right: 78px; bottom: 28px; font-size: 26px; transform: rotate(-12deg); }
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
 
     .heading-content {
       position: relative;
-      z-index: 1;
-      max-width: 680px;
+      z-index: 2;
+      max-width: 760px;
       margin: 0 auto;
     }
 
     .heading-label {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 6px 16px;
-      border-radius: 999px;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
       background: #edf6df;
-      border: 1px solid #d5e8bf;
-      color: var(--pn-green);
-      font-size: 0.78rem;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .pn-topics-heading h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
       font-weight: 700;
-      letter-spacing: -0.4px;
-      color: var(--pn-ink);
-      text-wrap: balance;
+      color: #263b30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .pn-topics-heading h2 span {
-      color: var(--pn-green);
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
+    }
+
+    .heading-burst.left span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.left span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) {
+      top: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(-35deg);
+    }
+
+    .heading-burst.right span:nth-child(2) {
+      top: 11px;
+      width: 18px;
+      height: 2.8px;
+    }
+
+    .heading-burst.right span:nth-child(3) {
+      bottom: 3px;
+      width: 14px;
+      height: 2.8px;
+      transform: rotate(35deg);
     }
 
     .pn-topics-heading p {
       margin: 0 auto;
-      max-width: 590px;
-      font-size: 1rem;
-      line-height: 1.68;
-      color: var(--pn-body);
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #64736a;
       text-wrap: pretty;
     }
 
-    /* 5 Nutrition Topic Cards (Centered symmetrical flex grid: 3 top + 2 bottom on desktop) */
+    /* 5 Nutrition Topic Cards (Left-aligned 3-column grid: 3 top + 2 bottom starting left) */
     .pn-topics-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
     }
 
-    .pn-topics-grid .pn-card {
-      flex: 0 1 calc((100% - 44px) / 3);
-      min-inline-size: 0;
-    }
-
-    /* 4 Nutrition Articles Grid (Balanced 2x2 desktop grid) */
+    /* 4 Featured Nutrition Articles (Compact 3-column grid: 3 top + 1 left-aligned) */
     .pn-articles-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 26px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
     }
 
     .pn-card {
@@ -466,6 +529,7 @@
       border: 1px solid var(--pn-border);
       border-radius: 22px;
       overflow: hidden;
+      box-shadow: 0 8px 24px rgba(29, 80, 57, 0.05);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
@@ -500,7 +564,7 @@
     }
 
     .pn-articles-grid .pn-card-media {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 16 / 10;
     }
 
     .pn-card-media img {
@@ -547,7 +611,8 @@
       gap: 10px;
     }
 
-    .pn-topics-grid .pn-card-body {
+    .pn-topics-grid .pn-card-body,
+    .pn-articles-grid .pn-card-body {
       padding: 18px 20px 20px;
       gap: 8px;
     }
@@ -582,13 +647,14 @@
     }
 
     .pn-articles-grid .pn-card-body h3 {
-      font-size: 1.44rem;
+      font-size: 1.18rem;
+      line-height: 1.3;
     }
 
     .pn-card-body p {
       margin: 0;
-      font-size: 0.95rem;
-      line-height: 1.6;
+      font-size: 0.92rem;
+      line-height: 1.56;
       color: var(--pn-body);
       text-wrap: pretty;
     }
@@ -635,25 +701,54 @@
       color: var(--pn-body);
     }
 
-    /* 5. Responsible Feeding Section (Non-card structured guidance layout) */
+    /* 5. Responsible Feeding Section (Polished side-by-side guidance panels) */
     .pn-feeding-split {
       display: grid;
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 36px;
-      align-items: start;
-      margin-bottom: 28px;
+      gap: 26px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    .pn-feeding-copy {
+      padding: 30px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 1px solid #d9e9d4;
+      box-shadow: 0 10px 28px rgba(29, 80, 57, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pn-panel-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eaf4e7;
+      border: 1px solid #cfe3c8;
+      color: var(--pn-green);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
     .pn-feeding-copy h3 {
-      margin: 0 0 12px;
-      font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(1.38rem, 2.2vw, 1.72rem);
       color: var(--pn-dark);
+      line-height: 1.24;
     }
 
     .pn-feeding-copy > p {
-      margin: 0 0 18px;
-      font-size: 1.02rem;
-      line-height: 1.72;
+      margin: 0 0 20px;
+      font-size: 0.97rem;
+      line-height: 1.66;
       color: var(--pn-body);
     }
 
@@ -661,53 +756,70 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      border-top: 1px solid #d5e4cf;
+      border-top: 1px solid #e3eee0;
     }
 
     .pn-feeding-list li {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 15px 0;
-      border-bottom: 1px solid #d5e4cf;
+      padding: 16px 0;
+      border-bottom: 1px solid #e3eee0;
     }
 
-    .pn-feeding-list i {
+    .pn-feeding-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .pn-list-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #edf6ec;
+      border: 1px solid #d5e7d0;
       color: var(--pn-green);
-      font-size: 1.02rem;
-      margin-top: 4px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
     .pn-feeding-list b {
       display: block;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--pn-ink);
       margin-bottom: 3px;
     }
 
     .pn-feeding-list span {
-      font-size: 0.93rem;
-      line-height: 1.58;
+      font-size: 0.91rem;
+      line-height: 1.56;
       color: var(--pn-body);
     }
 
     .pn-proportion-panel {
-      padding: 28px;
+      padding: 30px;
       border-radius: 24px;
       background: #f6faf4;
-      border: 1px solid #d6e7cf;
+      border: 1px solid #cfe3c8;
+      box-shadow: 0 10px 28px rgba(29, 80, 57, 0.06);
+      display: flex;
+      flex-direction: column;
     }
 
     .pn-proportion-panel h3 {
-      margin: 0 0 8px;
-      font-size: 1.28rem;
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(1.32rem, 2vw, 1.55rem);
       color: var(--pn-dark);
+      line-height: 1.24;
     }
 
     .pn-proportion-panel > p {
-      margin: 0 0 18px;
-      font-size: 0.94rem;
+      margin: 0 0 22px;
+      font-size: 0.95rem;
       line-height: 1.62;
       color: var(--pn-body);
     }
@@ -715,21 +827,30 @@
     .pn-meter-row {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 6px 12px;
-      margin-bottom: 14px;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 18px;
       font-size: 0.92rem;
+      font-weight: 600;
       color: var(--pn-ink);
     }
 
     .pn-meter-row strong {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d1e4cb;
       color: var(--pn-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .pn-meter-track {
       grid-column: 1 / -1;
-      height: 10px;
+      height: 11px;
       border-radius: 999px;
-      background: #e1eedc;
+      background: #dfecda;
       overflow: hidden;
     }
 
@@ -737,44 +858,67 @@
       display: block;
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #286849, #3b8d63);
+      background: linear-gradient(90deg, #286849, #459d6d);
+    }
+
+    .pn-panel-tip {
+      margin-top: auto;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #d8e8d3;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: var(--pn-body);
+    }
+
+    .pn-panel-tip i {
+      color: var(--pn-green);
+      margin-top: 3px;
+      flex-shrink: 0;
     }
 
     .nutrition-disclaimer {
       display: flex;
       align-items: flex-start;
       gap: 18px;
-      padding: 24px 26px;
-      border: 1px solid #cfe0cb;
+      padding: 24px 28px;
+      border: 1px solid #cde2c7;
       border-left: 5px solid var(--pn-green);
-      border-radius: 18px;
-      background: #f0f6ed;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f3f9f1 0%, #eaf4e7 100%);
+      box-shadow: 0 10px 26px rgba(29, 80, 57, 0.06);
     }
 
     .nutrition-disclaimer-icon {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
       background: #ffffff;
-      border: 1px solid #dbead6;
+      border: 1px solid #cfe2ca;
+      box-shadow: 0 4px 12px rgba(29, 80, 57, 0.07);
       color: var(--pn-green);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      font-size: 1.24rem;
+      font-size: 1.25rem;
     }
 
     .nutrition-disclaimer h3 {
       margin: 0 0 6px;
+      font-family: Georgia, serif;
       color: var(--pn-dark);
-      font-size: 1.12rem;
+      font-size: 1.16rem;
     }
 
     .nutrition-disclaimer p {
       margin: 0;
       color: #465a4d;
-      font-size: 0.95rem;
-      line-height: 1.68;
+      font-size: 0.94rem;
+      line-height: 1.66;
     }
 
     /* 6. Final CTA (PetSathi Light Pink Closing CTA Theme aligned with 1160px grid) */
@@ -800,8 +944,9 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 1020px) {
-      .pn-topics-grid .pn-card {
-        flex: 0 1 calc((100% - 22px) / 2);
+      .pn-topics-grid,
+      .pn-articles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .pn-feeding-split {
@@ -810,6 +955,7 @@
     }
 
     @media (max-width: 900px) {
+      html body.pet-nutrition-blog-page main section.pn-hero,
       .pn-hero {
         min-height: auto;
         padding: 36px 20px 44px;
@@ -825,7 +971,6 @@
         text-align: center;
       }
 
-      .pn-breadcrumbs,
       .pn-hero-actions,
       .pn-hero-note {
         justify-content: center;
@@ -839,17 +984,13 @@
         display: none;
       }
 
-      .pn-articles-grid {
-        grid-template-columns: 1fr;
-      }
-
       .heading-paw {
         display: none;
       }
 
       .corner-wave {
-        width: 145px;
-        height: 85px;
+        width: 170px;
+        height: 110px;
       }
     }
 
@@ -859,12 +1000,37 @@
       }
 
       .pn-topics-heading {
-        padding: 28px 18px;
-        border-radius: 20px;
+        padding: 30px 18px 26px;
+        border-radius: 22px;
       }
 
-      .pn-topics-grid .pn-card {
-        flex: 0 1 100%;
+      .pn-topics-heading h2 {
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .pn-topics-heading p {
+        font-size: 14px;
+      }
+
+      .pn-topics-grid,
+      .pn-articles-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .pn-feeding-copy,
+      .pn-proportion-panel {
+        padding: 22px 20px;
       }
 
       .pn-hero-actions {
@@ -911,14 +1077,6 @@
     <section class="pn-hero" aria-labelledby="pet-nutrition-hero-heading">
       <div class="pn-hero-inner">
         <div class="pn-hero-copy">
-          <nav class="pn-breadcrumbs" aria-label="Breadcrumb">
-            <a href="../../../index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <span>Blog</span>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Pet Nutrition</span>
-          </nav>
-
           <div class="pn-eyebrow">
             <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
             <span>PetSathi Blog &bull; Pet Nutrition</span>
@@ -1097,7 +1255,11 @@
               <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
               Core Nutrition Pillars
             </span>
-            <h2 id="nutrition-topics-heading">Key <span>Nutrition Topics</span></h2>
+            <h2 id="nutrition-topics-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Key <span>Nutrition Topics</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               Explore five practical pillars of everyday pet nutrition—from balanced proteins and
               steady feeding windows to clean hydration, smart treats, and kitchen safety.
@@ -1228,14 +1390,20 @@
               opacity="0.95" />
           </svg>
           <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
           <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
 
           <div class="heading-content">
             <span class="heading-label">
               <i class="fa-solid fa-book-open" aria-hidden="true"></i>
               Nutrition Articles
             </span>
-            <h2 id="nutrition-articles-heading">Featured <span>Nutrition Articles</span></h2>
+            <h2 id="nutrition-articles-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Featured <span>Nutrition Articles</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               Step-by-step guides on reading ingredient panels accurately, avoiding toxic kitchen foods,
               matching meals to life stages, and shaping healthy daily routines.
@@ -1369,14 +1537,20 @@
               opacity="0.95" />
           </svg>
           <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
           <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
 
           <div class="heading-content">
             <span class="heading-label">
               <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
               Responsible Feeding Habits
             </span>
-            <h2 id="responsible-feeding-heading">Responsible <span>Feeding Reminders</span></h2>
+            <h2 id="responsible-feeding-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Responsible <span>Feeding Reminders</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               Thoughtful portion control, daily bowl hygiene, clean drinking water, and personalized
               veterinary guidance help keep every pet thriving safely.
@@ -1386,6 +1560,7 @@
 
         <div class="pn-feeding-split">
           <div class="pn-feeding-copy">
+            <span class="pn-panel-eyebrow"><i class="fa-solid fa-check-double" aria-hidden="true"></i> Daily Checklist</span>
             <h3>Everyday Bowl &amp; Hydration Standards</h3>
             <p>
               Even high-quality food works best when paired with measured scoops, unhurried feeding
@@ -1393,21 +1568,21 @@
             </p>
             <ul class="pn-feeding-list">
               <li>
-                <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+                <span class="pn-list-icon" aria-hidden="true"><i class="fa-solid fa-droplet"></i></span>
                 <div>
                   <b>Fresh, Clean Water Always Available</b>
                   <span>Wash water bowls daily with warm mild soap to clear saliva film and encourage healthy hydration.</span>
                 </div>
               </li>
               <li>
-                <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
+                <span class="pn-list-icon" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></span>
                 <div>
                   <b>Measure Portions by Ideal Weight</b>
                   <span>Use level measuring cups or a kitchen scale instead of free-pouring so companions stay lean and nimble.</span>
                 </div>
               </li>
               <li>
-                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                <span class="pn-list-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>
                 <div>
                   <b>Transition New Foods Gradually</b>
                   <span>Blend new formulas slowly over 7 days (25%, 50%, 75%, 100%) to prevent sudden stomach upset.</span>
@@ -1417,6 +1592,7 @@
           </div>
 
           <div class="pn-proportion-panel" aria-label="Healthy daily treat and meal balance guide">
+            <span class="pn-panel-eyebrow"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Daily Targets</span>
             <h3>Daily Bowl Balance &amp; Treat Allowance</h3>
             <p>
               Veterinarians generally suggest keeping training snacks and healthy toppers modest so they
@@ -1435,10 +1611,15 @@
               <div class="pn-meter-track"><span class="pn-meter-fill" style="width: 10%"></span></div>
             </div>
 
-            <div class="pn-meter-row" style="margin-bottom:0;">
+            <div class="pn-meter-row">
               <span>Fresh Water Bowls</span>
               <strong>2x Daily Wash</strong>
               <div class="pn-meter-track"><span class="pn-meter-fill" style="width: 100%"></span></div>
+            </div>
+
+            <div class="pn-panel-tip">
+              <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+              <span>Tip: Keep kibble sealed in its original bag inside an airtight container away from heat and moisture.</span>
             </div>
           </div>
         </div>
