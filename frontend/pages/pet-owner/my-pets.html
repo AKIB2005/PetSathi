@@ -125,14 +125,30 @@
     }
 
     /* ========================================================
-       1. MAIN / HERO SECTION
+       1. MAIN / HERO SECTION (Full 100vh minus 84px sticky header)
        ======================================================== */
+    html body.my-pets-page main section.po-hero,
     .po-hero {
-      min-height: clamp(460px, 60svh, 580px);
+      min-height: calc(100vh - 84px);
+      min-height: calc(100svh - 84px);
+      box-sizing: border-box;
       display: flex;
       align-items: center;
-      padding: 44px 24px 36px;
-      background: #ffffff;
+      padding: 40px 24px;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      scroll-margin-top: 84px;
+    }
+
+    html body.my-pets-page main .po-hero-inner,
+    html body.my-pets-page main .po-hero-copy,
+    html body.my-pets-page main .po-hero-visual,
+    html body.my-pets-page main .po-hero-desc,
+    html body.my-pets-page main .po-hero h1,
+    html body.my-pets-page main .po-hero-actions,
+    html body.my-pets-page main .po-hero-note {
+      background-color: transparent !important;
+      background-image: none !important;
     }
 
     .po-hero-inner {
@@ -140,28 +156,8 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 44px;
+      gap: 48px;
       align-items: center;
-    }
-
-    .po-breadcrumbs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--po-muted);
-      margin-bottom: 14px;
-    }
-
-    .po-breadcrumbs a {
-      color: var(--po-green);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .po-breadcrumbs a:hover {
-      text-decoration: underline;
     }
 
     .po-eyebrow {
@@ -241,7 +237,7 @@
     }
 
     .po-hero-arch {
-      width: min(390px, 100%);
+      width: min(420px, 100%);
       aspect-ratio: 1 / 1;
       border-radius: 48% 48% 28px 28px;
       overflow: hidden;
@@ -309,58 +305,12 @@
     }
 
     /* ========================================================
-       PET OWNER MODULE SUB-NAVIGATION
-       ======================================================== */
-    .po-module-nav {
-      width: min(1160px, calc(100% - 48px));
-      margin: 0 auto 24px;
-      padding: 10px 14px;
-      background: #f6faf4;
-      border: 1px solid var(--po-line);
-      border-radius: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 8px;
-    }
-
-    .po-module-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--po-body);
-      text-decoration: none;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .po-module-link:hover {
-      background: #e6f2e2;
-      color: var(--po-dark);
-    }
-
-    .po-module-link[aria-current="page"] {
-      background: var(--po-green);
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(40, 104, 73, 0.22);
-    }
-
-    .po-module-link i {
-      font-size: 0.82rem;
-    }
-
-    /* ========================================================
        2. QUICK NAVIGATION & FILTER STRIP
        ======================================================== */
     body.my-pets-page .guides-nav-strip {
       max-width: 1160px;
       width: min(1160px, calc(100% - 48px));
-      margin: 0 auto 8px;
+      margin: 36px auto 12px;
       background: #ffffff !important;
     }
 
@@ -490,22 +440,23 @@
 
     .po-heading-banner {
       position: relative;
-      background: #ffffff;
-      border: 1px solid var(--po-line);
-      border-radius: 26px;
-      padding: 32px 28px;
-      margin: 0 auto 28px;
-      text-align: center;
+      max-width: 1160px;
+      margin: 0 auto 32px;
+      padding: 44px 35px 38px;
       overflow: hidden;
-      box-shadow: 0 8px 26px rgba(29, 80, 57, 0.04);
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
     }
 
     .corner-wave {
       position: absolute;
       z-index: 0;
       pointer-events: none;
-      width: 210px;
-      height: 120px;
+      width: 220px;
+      height: 130px;
     }
 
     .wave-tl {
@@ -520,53 +471,94 @@
 
     .heading-paw {
       position: absolute;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
-      color: #c5dcc0;
-      opacity: 0.55;
-      font-size: 1.5rem;
+      color: rgba(115, 173, 91, 0.28);
     }
 
-    .paw-left-1 { top: 26px; left: 52px; transform: rotate(-18deg); }
-    .paw-left-2 { top: 62px; left: 108px; font-size: 1.15rem; transform: rotate(12deg); }
-    .paw-right-1 { bottom: 28px; right: 56px; transform: rotate(16deg); }
-    .paw-right-2 { bottom: 64px; right: 112px; font-size: 1.15rem; transform: rotate(-12deg); }
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
 
     .heading-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
     }
 
     .heading-label {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 14px;
-      border-radius: 999px;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
       background: #edf6df;
-      color: var(--po-dark);
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
     }
 
     .po-heading-banner h2 {
-      margin: 0 0 10px;
-      font-size: clamp(1.7rem, 2.8vw, 2.3rem);
-      color: var(--po-ink);
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      color: #263b30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .po-heading-banner h2 span {
-      color: var(--po-green);
+      color: #28764a;
     }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
 
     .po-heading-banner p {
       margin: 0 auto;
-      max-width: 650px;
-      color: var(--po-body);
-      font-size: 0.98rem;
+      max-width: 720px;
+      color: #64736a;
+      font-size: 15px;
       line-height: 1.65;
     }
 
@@ -577,11 +569,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 22px;
-      padding: 14px 18px;
-      border-radius: 18px;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      border-radius: 20px;
       background: #f6faf4;
-      border: 1px solid var(--po-line);
+      border: 1px solid #d7e7d2;
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
     }
 
     .po-toolbar-meta {
@@ -709,10 +702,10 @@
       display: grid;
       grid-template-rows: auto auto 1fr auto;
       background: #ffffff;
-      border: 1px solid var(--po-border);
+      border: 1px solid #dde8d9;
       border-radius: 22px;
       overflow: hidden;
-      box-shadow: var(--po-shadow);
+      box-shadow: 0 10px 26px rgba(29, 80, 57, 0.06);
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
@@ -782,6 +775,7 @@
 
     .po-card-header h3 {
       margin: 0 0 4px;
+      font-family: Georgia, serif;
       font-size: 1.28rem;
       line-height: 1.25;
       color: var(--po-ink);
@@ -1361,7 +1355,6 @@
         gap: 32px;
       }
 
-      .po-breadcrumbs,
       .po-hero-actions,
       .po-hero-note {
         justify-content: center;
@@ -1378,9 +1371,14 @@
       .po-hero-badge {
         display: none;
       }
+
+      .heading-paw {
+        display: none;
+      }
     }
 
     @media (max-width: 640px) {
+      html body.my-pets-page main section.po-hero,
       .po-hero {
         padding: 32px 16px 26px;
         min-height: auto;
@@ -1391,22 +1389,39 @@
         align-items: stretch;
       }
 
-      .po-module-nav,
       body.my-pets-page .guides-nav-strip,
       .po-section .section-wrap,
       body.my-pets-page main > section.cta {
         width: calc(100% - 28px) !important;
       }
 
-      .po-module-nav {
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding: 8px 10px;
+      .po-heading-banner {
+        padding: 30px 18px 26px;
+        border-radius: 22px;
       }
 
-      .po-module-link {
-        white-space: nowrap;
+      .po-heading-banner h2 {
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .po-heading-banner p {
+        font-size: 14px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
       }
 
       .po-pet-grid {
@@ -1439,11 +1454,6 @@
         flex: 1 1 100%;
       }
 
-      .corner-wave,
-      .heading-paw {
-        display: none;
-      }
-
       body.my-pets-page main > section.cta {
         padding: 30px 22px !important;
         margin-bottom: 52px !important;
@@ -1465,14 +1475,6 @@
     <section class="po-hero" aria-labelledby="my-pets-heading">
       <div class="po-hero-inner">
         <div class="po-hero-copy">
-          <nav class="po-breadcrumbs" aria-label="Breadcrumb">
-            <a href="../../../index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="index.html">Pet Owner</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">My Pets</span>
-          </nav>
-
           <div class="po-eyebrow">
             <i class="fa-solid fa-paw" aria-hidden="true"></i>
             <span>Pet Owner Hub &bull; Registered Pets</span>
@@ -1530,31 +1532,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Pet Owner Module Navigation -->
-    <nav class="po-module-nav" aria-label="Pet Owner portal navigation">
-      <a class="po-module-link" href="index.html">
-        <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
-      </a>
-      <a class="po-module-link" href="my-pets.html" aria-current="page">
-        <i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets
-      </a>
-      <a class="po-module-link" href="health-records.html">
-        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health Records
-      </a>
-      <a class="po-module-link" href="find-walker.html">
-        <i class="fa-solid fa-person-walking-with-cane" aria-hidden="true"></i> Find a Walker
-      </a>
-      <a class="po-module-link" href="my-bookings.html">
-        <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings
-      </a>
-      <a class="po-module-link" href="my-reviews.html">
-        <i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews
-      </a>
-      <a class="po-module-link" href="profile-notifications.html">
-        <i class="fa-solid fa-bell" aria-hidden="true"></i> Profile &amp; Notifications
-      </a>
-    </nav>
 
     <!-- ========================================================
          2. QUICK NAVIGATION & FILTER
@@ -1694,7 +1671,11 @@
               <i class="fa-solid fa-address-card" aria-hidden="true"></i>
               Your Pet Directory
             </span>
-            <h2 id="registered-pets-heading">Registered <span>Pet Profiles</span></h2>
+            <h2 id="registered-pets-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Registered <span>Pet Profiles</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               View full details, keep ages and notes current, or register a new companion whenever your family grows.
             </p>
