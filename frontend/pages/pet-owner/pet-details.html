@@ -123,51 +123,11 @@
     }
 
     /* ========================================================
-       PET OWNER MODULE SUB-NAVIGATION & WORKSPACE BAR
+       OWNER / PET CONTEXT SWITCHER BAR (Below Quick Navigation)
        ======================================================== */
     .pd-top-bar {
       width: min(1160px, calc(100% - 48px));
-      margin: 22px auto 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .pd-module-nav {
-      padding: 10px 14px;
-      background: #f6faf4;
-      border: 1px solid var(--pd-line);
-      border-radius: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 6px 8px;
-    }
-
-    .pd-module-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--pd-body);
-      text-decoration: none;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .pd-module-link:hover {
-      background: #e6f2e2;
-      color: var(--pd-dark);
-    }
-
-    .pd-module-link[aria-current="page"] {
-      background: var(--pd-green);
-      color: #ffffff;
-      box-shadow: 0 6px 14px rgba(40, 104, 73, 0.22);
+      margin: 26px auto 0;
     }
 
     .pd-switcher-bar {
@@ -176,10 +136,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 18px;
-      background: #ffffff;
-      border: 1px solid var(--pd-border);
-      border-radius: 16px;
+      padding: 14px 20px;
+      background: #f6faf4;
+      border: 1px solid #d7e7d2;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
     }
 
     .pd-switcher-group {
@@ -275,21 +236,47 @@
     }
 
     /* ========================================================
-       1. MAIN / HERO OVERVIEW SECTION
+       1. MAIN / HERO OVERVIEW SECTION (Full 100vh minus 84px header)
        ======================================================== */
+    html body.pet-details-page main section#overview.pd-hero,
     .pd-hero {
-      padding: 36px 24px 32px;
-      background: #ffffff;
-      scroll-margin-top: 90px;
+      min-height: calc(100vh - 84px);
+      min-height: calc(100svh - 84px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      padding: 40px 24px;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      scroll-margin-top: 84px;
+    }
+
+    html body.pet-details-page main .pd-hero-inner,
+    html body.pet-details-page main .pd-hero-copy,
+    html body.pet-details-page main .pd-hero-visual,
+    html body.pet-details-page main .pd-hero-intro,
+    html body.pet-details-page main .pd-hero h1,
+    html body.pet-details-page main .pd-hero-actions,
+    html body.pet-details-page main .pd-hero-subtitle {
+      background-color: transparent !important;
+      background-image: none !important;
     }
 
     .pd-hero-inner {
       width: min(1160px, 100%);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
       align-items: center;
+    }
+
+    .pd-hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-inline-size: 0;
+      text-align: left;
     }
 
     .pd-hero-visual {
@@ -300,7 +287,7 @@
     }
 
     .pd-hero-arch {
-      width: min(390px, 100%);
+      width: min(420px, 100%);
       aspect-ratio: 1 / 1;
       border-radius: 48% 48% 28px 28px;
       overflow: hidden;
@@ -355,26 +342,6 @@
       color: var(--pd-muted);
     }
 
-    .pd-breadcrumbs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--pd-muted);
-      margin-bottom: 14px;
-    }
-
-    .pd-breadcrumbs a {
-      color: var(--pd-green);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .pd-breadcrumbs a:hover {
-      text-decoration: underline;
-    }
-
     .pd-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -393,7 +360,8 @@
 
     .pd-hero-copy h1 {
       margin: 0 0 12px;
-      font-size: clamp(2.35rem, 4.2vw, 3.4rem);
+      font-family: Georgia, serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
       line-height: 1.08;
       letter-spacing: -0.02em;
       color: var(--pd-ink);
@@ -486,7 +454,7 @@
     body.pet-details-page .guides-nav-strip {
       max-width: 1160px;
       width: min(1160px, calc(100% - 48px));
-      margin: 8px auto 12px;
+      margin: 36px auto 12px;
       background: #ffffff !important;
     }
 
@@ -526,8 +494,11 @@
        3. PROFILE SECTIONS & CARDS
        ======================================================== */
     .pd-section {
-      padding: 36px 0;
-      background: #ffffff;
+      padding: 46px 0;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      border-top: none !important;
+      border-bottom: none !important;
       scroll-margin-top: 90px;
     }
 
@@ -538,22 +509,23 @@
 
     .pd-heading-banner {
       position: relative;
-      background: #ffffff;
-      border: 1px solid var(--pd-line);
-      border-radius: 26px;
-      padding: 28px 26px;
-      margin: 0 auto 24px;
-      text-align: center;
+      max-width: 1160px;
+      margin: 0 auto 32px;
+      padding: 44px 35px 38px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(29, 80, 57, 0.04);
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
     }
 
     .corner-wave {
       position: absolute;
       z-index: 0;
       pointer-events: none;
-      width: 200px;
-      height: 112px;
+      width: 220px;
+      height: 130px;
     }
 
     .wave-tl { top: 0; left: 0; }
@@ -561,52 +533,95 @@
 
     .heading-paw {
       position: absolute;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
-      color: #c5dcc0;
-      opacity: 0.55;
-      font-size: 1.45rem;
+      color: rgba(115, 173, 91, 0.28);
     }
 
-    .paw-left-1 { top: 24px; left: 48px; transform: rotate(-18deg); }
-    .paw-right-1 { bottom: 24px; right: 50px; transform: rotate(16deg); }
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
 
     .heading-content {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
     }
 
     .heading-label {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 14px;
-      border-radius: 999px;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
       background: #edf6df;
-      color: var(--pd-dark);
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 16px;
     }
 
     .pd-heading-banner h2 {
-      margin: 0 0 8px;
-      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
-      color: var(--pd-ink);
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      color: #263b30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .pd-heading-banner h2 span {
-      color: var(--pd-green);
+      color: #28764a;
     }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
 
     .pd-heading-banner p {
       margin: 0 auto;
-      max-width: 620px;
-      color: var(--pd-body);
-      font-size: 0.96rem;
-      line-height: 1.62;
+      max-width: 720px;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
     }
 
     /* Basic Information Grid (<dl>) */
@@ -621,18 +636,26 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 20px 22px;
+      padding: 22px 24px;
       background: #ffffff;
-      border: 1px solid var(--pd-border);
+      border: 1px solid #d9e7d4;
       border-radius: 20px;
-      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pd-fact-card:hover {
+      transform: translateY(-2px);
+      border-color: #b7d2bb;
+      box-shadow: var(--pd-shadow);
     }
 
     .pd-fact-icon {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       background: #eef6ec;
+      border: 1px solid #d5e7d0;
       color: var(--pd-green);
       display: grid;
       place-items: center;
@@ -651,7 +674,8 @@
 
     .pd-fact-card dd {
       margin: 0;
-      font-size: 1.08rem;
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--pd-ink);
       line-height: 1.3;
@@ -670,19 +694,23 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
+      align-items: stretch;
     }
 
     .pd-info-panel {
+      display: flex;
+      flex-direction: column;
       background: #ffffff;
-      border: 1px solid var(--pd-border);
+      border: 1px solid #d9e7d4;
       border-radius: 22px;
-      padding: 24px 26px;
-      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.04);
+      padding: 26px 28px;
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
     }
 
     .pd-info-panel h3 {
       margin: 0 0 12px;
-      font-size: 1.18rem;
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -827,10 +855,10 @@
        ======================================================== */
     .pd-table-card {
       background: #ffffff;
-      border: 1px solid var(--pd-border);
+      border: 1px solid #d9e7d4;
       border-radius: 22px;
       padding: 8px;
-      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.04);
+      box-shadow: 0 10px 26px rgba(29, 80, 57, 0.05);
     }
 
     .pd-table-wrapper {
@@ -1428,7 +1456,11 @@
         gap: 28px;
       }
 
-      .pd-breadcrumbs,
+      .pd-hero-copy {
+        align-items: center;
+        text-align: center;
+      }
+
       .pd-hero-chips,
       .pd-hero-actions {
         justify-content: center;
@@ -1439,6 +1471,10 @@
       }
 
       .pd-hero-badge {
+        display: none;
+      }
+
+      .heading-paw {
         display: none;
       }
 
@@ -1461,17 +1497,6 @@
         width: calc(100% - 28px) !important;
       }
 
-      .pd-module-nav {
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding: 8px 10px;
-      }
-
-      .pd-module-link {
-        white-space: nowrap;
-      }
-
       .pd-switcher-bar {
         flex-direction: column;
         align-items: stretch;
@@ -1487,8 +1512,10 @@
         max-width: 220px;
       }
 
+      html body.pet-details-page main section#overview.pd-hero,
       .pd-hero {
-        padding: 26px 14px 24px;
+        min-height: auto;
+        padding: 32px 16px 26px;
       }
 
       .pd-hero-actions {
@@ -1504,9 +1531,33 @@
         grid-template-columns: 1fr;
       }
 
-      .corner-wave,
-      .heading-paw {
-        display: none;
+      .pd-heading-banner {
+        padding: 30px 18px 26px;
+        border-radius: 22px;
+      }
+
+      .pd-heading-banner h2 {
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .pd-heading-banner p {
+        font-size: 14px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
       }
 
       body.pet-details-page main > section.cta {
@@ -1524,58 +1575,6 @@
   <div id="header" data-root="../../../"></div>
 
   <main id="main-content" tabindex="-1">
-    <!-- Pet Owner Navigation & Account/Pet Switcher -->
-    <div class="pd-top-bar">
-      <nav class="pd-module-nav" aria-label="Pet Owner portal navigation">
-        <a class="pd-module-link" href="index.html">
-          <i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard
-        </a>
-        <a class="pd-module-link" href="my-pets.html">
-          <i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets
-        </a>
-        <a class="pd-module-link" href="pet-details.html" aria-current="page">
-          <i class="fa-solid fa-id-card" aria-hidden="true"></i> Pet Details
-        </a>
-        <a class="pd-module-link" href="health-records.html">
-          <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health Records
-        </a>
-        <a class="pd-module-link" href="find-walker.html">
-          <i class="fa-solid fa-person-walking-with-cane" aria-hidden="true"></i> Find a Walker
-        </a>
-        <a class="pd-module-link" href="my-bookings.html">
-          <i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings
-        </a>
-        <a class="pd-module-link" href="my-reviews.html">
-          <i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews
-        </a>
-        <a class="pd-module-link" href="profile-notifications.html">
-          <i class="fa-solid fa-bell" aria-hidden="true"></i> Profile &amp; Notifications
-        </a>
-      </nav>
-
-      <div class="pd-switcher-bar">
-        <div class="pd-switcher-group">
-          <div class="pd-select-inline">
-            <i class="fa-solid fa-user-check" aria-hidden="true"></i>
-            <label for="ownerAccountSelect">Owner:</label>
-            <select id="ownerAccountSelect">
-              <option value="owner_ananya">Ananya Sharma (Demo)</option>
-              <option value="owner_rohan">Rohan Patel (Demo)</option>
-              <option value="owner_meera">Meera Nair (Empty Demo)</option>
-            </select>
-          </div>
-          <div class="pd-select-inline" id="petSelectorWrap">
-            <i class="fa-solid fa-paw" aria-hidden="true"></i>
-            <label for="petProfileSelect">Pet:</label>
-            <select id="petProfileSelect"></select>
-          </div>
-        </div>
-        <a class="pd-back-link" href="my-pets.html">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to My Pets
-        </a>
-      </div>
-    </div>
-
     <div id="pdToastBanner" class="pd-toast" role="status" aria-live="polite" hidden>
       <i class="fa-solid fa-circle-check" id="pdToastIcon" aria-hidden="true"></i>
       <span id="pdToastText"></span>
@@ -1603,38 +1602,10 @@
 
     <!-- Full Individual Pet Profile Content -->
     <div id="petProfileContainer">
-      <!-- 1. OVERVIEW / HERO SECTION -->
+      <!-- 1. OVERVIEW / HERO SECTION (Copy Left, Photo Right, Full 100vh) -->
       <section class="pd-hero" id="overview" aria-labelledby="petHeroName">
         <div class="pd-hero-inner">
-          <div class="pd-hero-visual">
-            <div class="pd-hero-arch">
-              <img
-                id="petHeroImage"
-                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
-                alt="Registered pet profile photo"
-                width="390"
-                height="390"
-                fetchpriority="high"
-              />
-            </div>
-            <div class="pd-hero-badge">
-              <span class="pd-badge-icon" aria-hidden="true"><i class="fa-solid fa-shield-dog" id="heroSpeciesIcon"></i></span>
-              <div>
-                <b id="heroOwnerBadge">Owner: Ananya Sharma</b>
-                <small id="heroPetIdBadge">Profile ID: pet_bruno_1</small>
-              </div>
-            </div>
-          </div>
-
           <div class="pd-hero-copy">
-            <nav class="pd-breadcrumbs" aria-label="Breadcrumb">
-              <a href="../../../index.html">Home</a>
-              <span aria-hidden="true">/</span>
-              <a href="my-pets.html">My Pets</a>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" id="breadcrumbPetName">Bruno</span>
-            </nav>
-
             <div class="pd-eyebrow">
               <i class="fa-solid fa-paw" aria-hidden="true"></i>
               <span id="heroEyebrow">Registered Dog Profile</span>
@@ -1658,6 +1629,26 @@
                 <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
                 <span>Delete Pet</span>
               </button>
+            </div>
+          </div>
+
+          <div class="pd-hero-visual">
+            <div class="pd-hero-arch">
+              <img
+                id="petHeroImage"
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                alt="Registered pet profile photo"
+                width="420"
+                height="420"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="pd-hero-badge">
+              <span class="pd-badge-icon" aria-hidden="true"><i class="fa-solid fa-shield-dog" id="heroSpeciesIcon"></i></span>
+              <div>
+                <b id="heroOwnerBadge">Owner: Ananya Sharma</b>
+                <small id="heroPetIdBadge">Profile ID: pet_bruno_1</small>
+              </div>
             </div>
           </div>
         </div>
@@ -1716,6 +1707,31 @@
         </div>
       </nav>
 
+      <!-- Active Owner & Pet Switcher Strip -->
+      <div class="pd-top-bar">
+        <div class="pd-switcher-bar">
+          <div class="pd-switcher-group">
+            <div class="pd-select-inline">
+              <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+              <label for="ownerAccountSelect">Owner:</label>
+              <select id="ownerAccountSelect">
+                <option value="owner_ananya">Ananya Sharma (Demo)</option>
+                <option value="owner_rohan">Rohan Patel (Demo)</option>
+                <option value="owner_meera">Meera Nair (Empty Demo)</option>
+              </select>
+            </div>
+            <div class="pd-select-inline" id="petSelectorWrap">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              <label for="petProfileSelect">Pet:</label>
+              <select id="petProfileSelect"></select>
+            </div>
+          </div>
+          <a class="pd-back-link" href="my-pets.html">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to My Pets
+          </a>
+        </div>
+      </div>
+
       <!-- 3. BASIC INFORMATION -->
       <section class="pd-section" id="basic-information" aria-labelledby="basic-info-heading">
         <div class="section-wrap">
@@ -1733,10 +1749,16 @@
                 opacity="0.95" />
             </svg>
             <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <div class="heading-content">
               <span class="heading-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Core Identity</span>
-              <h2 id="basic-info-heading">Basic <span>Information</span></h2>
+              <h2 id="basic-info-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Basic <span>Information</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
               <p>Essential identity details saved on this pet&apos;s owner profile.</p>
             </div>
           </div>
@@ -1762,10 +1784,16 @@
                 opacity="0.95" />
             </svg>
             <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <div class="heading-content">
               <span class="heading-label"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Everyday Traits</span>
-              <h2 id="personality-heading">Personality &amp; <span>Behaviour</span></h2>
+              <h2 id="personality-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Personality &amp; <span>Behaviour</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
               <p>Temperament, activity rhythm, favourite games, and handling tips for caregivers and walkers.</p>
             </div>
           </div>
@@ -1820,10 +1848,16 @@
                 opacity="0.95" />
             </svg>
             <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <div class="heading-content">
               <span class="heading-label"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Daily Care Guide</span>
-              <h2 id="care-heading">Care <span>Information</span></h2>
+              <h2 id="care-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Care <span>Information</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
               <p>Meal preferences, routines, grooming upkeep, and everyday handling guidance.</p>
             </div>
           </div>
@@ -1866,10 +1900,16 @@
                 opacity="0.95" />
             </svg>
             <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <div class="heading-content">
               <span class="heading-label"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Wellness &amp; Safety</span>
-              <h2 id="health-heading">Health <span>Information</span></h2>
+              <h2 id="health-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Health <span>Information</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
               <p>Owner-maintained wellness notes, allergies, and medical reminders for safe care.</p>
             </div>
           </div>
@@ -1922,10 +1962,16 @@
                 opacity="0.95" />
             </svg>
             <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <div class="heading-content">
               <span class="heading-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Walker Schedule</span>
-              <h2 id="booking-history-heading">Booking <span>History</span></h2>
+              <h2 id="booking-history-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Booking <span>History</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
               <p>Upcoming and previous walker bookings associated with this pet.</p>
             </div>
           </div>
@@ -1975,10 +2021,16 @@
                 opacity="0.95" />
             </svg>
             <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
             <div class="heading-content">
               <span class="heading-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Shortcuts</span>
-              <h2 id="quick-actions-heading">Quick <span>Actions</span></h2>
+              <h2 id="quick-actions-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Quick <span>Actions</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
               <p>Jump straight to editing this profile, checking health records, or scheduling a trusted walker.</p>
             </div>
           </div>
@@ -2533,7 +2585,6 @@
       const heroSpeciesIcon = document.getElementById("heroSpeciesIcon");
       const heroOwnerBadge = document.getElementById("heroOwnerBadge");
       const heroPetIdBadge = document.getElementById("heroPetIdBadge");
-      const breadcrumbPetName = document.getElementById("breadcrumbPetName");
       const heroEyebrow = document.getElementById("heroEyebrow");
       const petHeroName = document.getElementById("petHeroName");
       const petHeroSubtitle = document.getElementById("petHeroSubtitle");
@@ -2861,7 +2912,6 @@
         heroSpeciesIcon.className = "fa-solid " + meta.icon;
         heroOwnerBadge.textContent = "Owner: " + ownerName;
         heroPetIdBadge.textContent = "Profile ID: " + pet.id;
-        breadcrumbPetName.textContent = pet.name;
         heroEyebrow.textContent = "Registered " + meta.singular + " Profile";
         petHeroName.textContent = pet.name;
         petHeroSubtitle.textContent = meta.singular + " • " + pet.breed;
