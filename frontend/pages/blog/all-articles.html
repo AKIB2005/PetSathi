@@ -33,14 +33,6 @@
     <section class="blog-hero" id="articles-hero" aria-labelledby="all-articles-heading">
       <div class="blog-hero-inner">
         <div class="blog-hero-copy">
-          <nav class="blog-breadcrumbs" aria-label="Breadcrumb">
-            <a href="../../../index.html">Home</a>
-            <span aria-hidden="true">/</span>
-            <a href="index.html">Blog Home</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">All Articles</span>
-          </nav>
-
           <div class="blog-eyebrow">
             <i class="fa-solid fa-book-open" aria-hidden="true"></i>
             <span>The PetSathi Library &bull; All Articles</span>
@@ -170,9 +162,7 @@
                 <span>Reset Filters</span>
               </button>
             </div>
-            <p id="filterStatus" class="search-feedback-text" role="status" aria-live="polite" style="display:block;">
-              Showing all 8 articles
-            </p>
+            <p id="filterStatus" class="search-feedback-text" role="status" aria-live="polite"></p>
           </form>
         </search>
 
@@ -236,14 +226,20 @@
               opacity="0.95" />
           </svg>
           <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
           <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
 
           <div class="heading-content">
             <span class="heading-label">
               <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
               Library Coverage Snapshot
             </span>
-            <h2 id="snapshot-heading">What&apos;s Inside the <span>Blog Collection</span></h2>
+            <h2 id="snapshot-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              What&apos;s Inside the <span>Blog Collection</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               A balanced library spanning preventive health, nutrition labels, calming training, adoption
               support, and every companion life stage.
@@ -314,14 +310,20 @@
               opacity="0.95" />
           </svg>
           <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
           <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
 
           <div class="heading-content">
             <span class="heading-label">
               <i class="fa-solid fa-book-open" aria-hidden="true"></i>
               Published Articles Directory
             </span>
-            <h2 id="directory-heading">Browse Every <span>Pet Care Article</span></h2>
+            <h2 id="directory-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Browse Every <span>Pet Care Article</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               Select any card below to read full step-by-step checklists, or narrow the list with the
               Quick Navigation filters above.
@@ -556,14 +558,20 @@
               opacity="0.95" />
           </svg>
           <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
           <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
 
           <div class="heading-content">
             <span class="heading-label">
               <i class="fa-solid fa-compass" aria-hidden="true"></i>
               Topic Quick Reference
             </span>
-            <h2 id="index-heading">Editorial <span>Topic Directory</span></h2>
+            <h2 id="index-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Editorial <span>Topic Directory</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
             <p>
               Prefer scanning topics side-by-side? Review our editorial care principles alongside the direct category index.
             </p>
@@ -698,17 +706,20 @@
 
       function updateStatusText(count, q, immediate) {
         if (!statusEl) return;
-        const nextText = count === cards.length && activeCat === "all" && !q
-          ? "Showing all " + cards.length + " articles"
-          : "Showing " + count + " matching article" + (count === 1 ? "" : "s");
+        const isFiltered = activeCat !== "all" || Boolean(q);
+        const nextText = isFiltered
+          ? "Showing " + count + " matching article" + (count === 1 ? "" : "s")
+          : "";
 
         window.clearTimeout(statusTimer);
-        if (immediate) {
+        const apply = function () {
           statusEl.textContent = nextText;
+          statusEl.style.display = isFiltered ? "block" : "none";
+        };
+        if (immediate) {
+          apply();
         } else {
-          statusTimer = window.setTimeout(function () {
-            statusEl.textContent = nextText;
-          }, 220);
+          statusTimer = window.setTimeout(apply, 220);
         }
       }
 
