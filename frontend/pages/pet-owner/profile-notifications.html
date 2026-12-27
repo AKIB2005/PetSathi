@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Manage your PetSathi Pet Owner profile, contact details, registered pets overview, booking summary, notifications, and account preferences."
+  />
+  <title>Profile &amp; Notifications | Pet Owner Portal | PetSathi</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core PetSathi Stylesheets -->
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    @font-face {
+      font-family: "Font Awesome 6 Free";
+      font-style: normal;
+      font-weight: 900;
+      font-display: block;
+      src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2"),
+        url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.ttf") format("truetype");
+    }
+
+    body [class*="fa-"],
+    body [class*="fa-"]::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #ffffff;
+    }
+
+    /* 1. PetSathi Standard Hero (Matching index.html) */
+    .owner-hero {
+      min-height: calc(100vh - 76px) !important;
+      padding-block: 44px !important;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .owner-hero {
+        min-height: auto !important;
+        padding-block: 36px 48px !important;
+      }
+    }
+
+    .owner-badge-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: #eaf2e9;
+      color: var(--green);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .owner-hero .hero-copy h1 {
+      font-family: "Times New Roman", Times, serif !important;
+      font-size: clamp(2.4rem, 4.2vw, 3.6rem) !important;
+      font-weight: 700 !important;
+      line-height: 1.14 !important;
+      color: #1a2e22 !important;
+      margin: 0 0 16px !important;
+    }
+
+    .owner-hero .hero-copy h1 em {
+      color: #286849 !important;
+      font-style: normal !important;
+    }
+
+    .owner-hero .floating-card i {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .owner-hero .floating-card b {
+      color: var(--green);
+    }
+
+    .profile-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 14px;
+      font-size: 0.94rem;
+      color: #465d4d;
+      font-weight: 600;
+    }
+
+    .profile-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-meta-item i {
+      color: var(--green);
+    }
+
+    html body main section.owner-hero .hero-blob {
+      background-color: #e8f0e4 !important;
+    }
+
+    /* Pet Owner Portal Sub-Nav Strip inside Quick Nav */
+    .owner-portal-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #e4efe5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .owner-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1a2e22;
+      background: #f4faf5;
+      border: 1px solid #cde4d3;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .owner-portal-link:hover {
+      background: #eaf5ed;
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .owner-portal-link.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* 2. Quick Navigation (matching global.css .guides-nav-strip) */
+    .quick-nav-band {
+      padding: 0 0 28px;
+    }
+
+    /* 3. Main Content Layout: Symmetrical 2-col cards + full-width Notifications */
+    .owner-content-section {
+      padding: 0 0 56px;
+    }
+
+    .owner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid #dce6dd;
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: 0 8px 24px rgba(26, 46, 34, 0.04);
+      scroll-margin-top: 90px;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .panel-card--full {
+      grid-column: 1 / -1;
+    }
+
+    .panel-card .panel-link {
+      margin-top: auto;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #edf3ed;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    html body main section .panel-title-wrap h2 {
+      margin: 0;
+      font-size: 1.32rem !important;
+      color: #1a2e22 !important;
+      text-align: left !important;
+    }
+
+    .panel-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #26422f;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #ceddce;
+      background: #fbfdfb;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: #1a2e22;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(40, 104, 73, 0.14);
+      background: #ffffff;
+    }
+
+    .avatar-presets {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .avatar-preset-btn {
+      padding: 3px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .avatar-preset-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .avatar-preset-btn.is-selected {
+      border-color: var(--green);
+    }
+
+    .avatar-preset-btn img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Overview Cards (My Pets + Booking Summary) */
+    .summary-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-stat-box {
+      background: #f6faf5;
+      border: 1px solid #dcead9;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .summary-stat-box strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--green);
+      line-height: 1.15;
+    }
+
+    .summary-stat-box span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #506656;
+    }
+
+    .mini-pets-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mini-pet-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f8fbf8;
+      border: 1px solid #e1ece1;
+    }
+
+    .mini-pet-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-pet-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .mini-pet-left strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #1a2e22;
+    }
+
+    .mini-pet-left small {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .panel-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .panel-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Notifications Center */
+    .notif-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .notif-filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .notif-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #d5e5d6;
+      background: #f7faf7;
+      color: #2b4734;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .notif-tab.is-active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .notif-bulk-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #c9decb;
+      background: #ffffff;
+      color: var(--green);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notif-bulk-btn:hover {
+      background: #eaf5ed;
+    }
+
+    .notif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notif-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid #e1ece1;
+      background: #ffffff;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .notif-card.is-unread {
+      background: #f6fbf5;
+      border-color: #b7d9b8;
+      box-shadow: 0 4px 14px rgba(40, 104, 73, 0.06);
+    }
+
+    .notif-card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #eaf5ed;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .notif-card.status-rejected .notif-card-icon,
+    .notif-card.status-cancelled .notif-card-icon {
+      background: #fdeceb;
+      color: #c0392b;
+    }
+
+    .notif-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .notif-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .notif-card-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #1a2e22;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .unread-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #288547;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .notif-time {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .notif-desc {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: #4b6152;
+    }
+
+    .notif-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notif-action-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid #d4e4d5;
+      background: #ffffff;
+      color: #24412d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .notif-action-btn:hover {
+      background: #eaf5ed;
+      border-color: var(--green);
+    }
+
+    .notif-action-btn.delete-btn:hover {
+      background: #fdeceb;
+      border-color: #e6a9a3;
+      color: #a93628;
+    }
+
+    .notif-empty {
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 16px;
+      background: #f8fbf8;
+      border: 1px dashed #cfe0d0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Account Preferences */
+    .pref-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pref-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #f8fbf8;
+      border: 1px solid #e1ece1;
+    }
+
+    .pref-item strong {
+      display: block;
+      font-size: 0.93rem;
+      color: #1a2e22;
+    }
+
+    .pref-item small {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: #c8d6ca;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-switch input:checked + .toggle-slider {
+      background: var(--green);
+    }
+
+    .toggle-switch input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Toast Feedback */
+    .owner-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #1a2e22;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .owner-toast[hidden] {
+      display: none;
+    }
+
+    .owner-toast i {
+      color: #7ee081;
+    }
+
+    @media (max-width: 980px) {
+      .owner-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .form-grid,
+      .summary-stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .panel-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Global PetSathi Header -->
+  <div id="header"></div>
+
+  <main>
+    <!-- 1. PetSathi Standard Hero Section -->
+    <section class="hero section-wrap owner-hero" id="owner-hero">
+      <div class="hero-copy">
+        <div class="owner-badge-strip">
+          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+          <span>PetSathi &bull; Pet Owner Portal</span>
+        </div>
+        <h1>Welcome, <em id="ownerHeroName">Ananya Sharma</em></h1>
+        <p>
+          Manage your personal details, view your registered pets and booking summary, and stay updated on every walk
+          and care notification in one place.
+        </p>
+        <div class="profile-meta-grid">
+          <span class="profile-meta-item">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span id="heroEmail">ananya.sharma@example.com</span>
+          </span>
+          <span class="profile-meta-item">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span id="heroPhone">+91 98765 43210</span>
+          </span>
+          <span class="profile-meta-item">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span id="heroLocation">Indiranagar, Bengaluru</span>
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#personal-info" id="editProfileBtn">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Edit Profile
+          </a>
+          <a class="button button-outline" href="#notifications">
+            View Notifications
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img
+          id="heroAvatarImg"
+          class="hero-photo"
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+          alt="Pet owner profile photo"
+        />
+        <div class="floating-card card-top">
+          <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+          <span><b>Verified Owner</b><small>Account active</small></span>
+        </div>
+        <div class="floating-card card-bottom" id="heroUnreadBadge">
+          <i class="fa-solid fa-bell" aria-hidden="true"></i>
+          <span><b id="heroUnreadText">4 Unread Notifications</b><small>Real-time alerts</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quick Navigation & Portal Links -->
+    <section class="quick-nav-band" id="quick-navigation" aria-label="Profile Quick Navigation">
+      <div class="guides-nav-strip">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to <span>Profile &amp; Notifications</span>
+          </h2>
+        </div>
+
+        <div class="guides-nav-search-wrap">
+          <div class="guides-nav-search-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input type="text" id="guide-search-box" class="guides-nav-search-input"
+                placeholder="Search profile sections, pets, bookings, or notifications..."
+                aria-label="Search Profile and Notification Sections" />
+              <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <button id="reset-search-btn" class="guides-nav-reset-btn" type="button" aria-label="Reset search">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Search</span>
+            </button>
+          </div>
+          <div id="search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </div>
+
+        <nav class="guides-nav-grid" aria-label="Profile sections navigation">
+          <a class="guide-nav-item active" href="#personal-info">
+            <span class="guide-nav-icon"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Personal Information</span>
+          </a>
+          <a class="guide-nav-item" href="#contact-details">
+            <span class="guide-nav-icon"><i class="fa-solid fa-address-book" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Contact Details</span>
+          </a>
+          <a class="guide-nav-item" href="#my-pets">
+            <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">My Pets</span>
+          </a>
+          <a class="guide-nav-item" href="#booking-summary">
+            <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Booking Summary</span>
+          </a>
+          <a class="guide-nav-item" href="#notifications">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Notifications</span>
+          </a>
+          <a class="guide-nav-item" href="#account-preferences">
+            <span class="guide-nav-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Account Preferences</span>
+          </a>
+        </nav>
+
+        <nav class="owner-portal-links" aria-label="Pet Owner Portal Navigation">
+          <a class="owner-portal-link" href="index.html"><i class="fa-solid fa-gauge" aria-hidden="true"></i> Dashboard</a>
+          <a class="owner-portal-link" href="my-pets.html"><i class="fa-solid fa-paw" aria-hidden="true"></i> My Pets</a>
+          <a class="owner-portal-link" href="find-walker.html"><i class="fa-solid fa-person-walking" aria-hidden="true"></i> Find a Walker</a>
+          <a class="owner-portal-link" href="my-bookings.html"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> My Bookings</a>
+          <a class="owner-portal-link" href="my-reviews.html"><i class="fa-solid fa-star" aria-hidden="true"></i> My Reviews</a>
+          <a class="owner-portal-link is-active" href="profile-notifications.html" aria-current="page">
+            <i class="fa-solid fa-user-gear" aria-hidden="true"></i> Profile &amp; Notifications
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3. Main Content -->
+    <section class="owner-content-section section-wrap">
+      <div class="owner-grid">
+        <!-- Row 1 Left: Personal Information & Contact Details -->
+        <article class="panel-card" id="personal-info">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+              <div>
+                <h2>Personal Information</h2>
+                <p>Update your name, profile photo, and contact details synced with your dashboard.</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="profileForm">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="inputFullName">Full Name</label>
+                <input type="text" id="inputFullName" name="fullName" required minlength="2" />
+              </div>
+
+              <div class="form-field">
+                <label for="inputEmail">Email Address</label>
+                <input type="email" id="inputEmail" name="email" readonly title="Account email is tied to your login" />
+              </div>
+
+              <div class="form-field full-width">
+                <label for="inputAvatarUrl">Profile Image URL (or pick a preset)</label>
+                <input type="url" id="inputAvatarUrl" name="avatarUrl" placeholder="https://..." />
+                <div class="avatar-presets" id="avatarPresets" role="group" aria-label="Preset profile photos">
+                  <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=320&amp;q=80" aria-label="Select profile photo 1">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Preset avatar 1" />
+                  </button>
+                  <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=320&amp;q=80" aria-label="Select profile photo 2">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Preset avatar 2" />
+                  </button>
+                  <button type="button" class="avatar-preset-btn" data-url="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=320&amp;q=80" aria-label="Select profile photo 3">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="Preset avatar 3" />
+                  </button>
+                </div>
+              </div>
+
+              <!-- Contact Details Sub-anchor -->
+              <div class="form-field" id="contact-details">
+                <label for="inputPhone">Phone Number</label>
+                <input type="tel" id="inputPhone" name="phone" required />
+              </div>
+
+              <div class="form-field">
+                <label for="inputLocation">Address / Location</label>
+                <input type="text" id="inputLocation" name="location" required />
+              </div>
+
+              <div class="form-field full-width">
+                <label for="inputBio">Care Notes / Emergency Contact</label>
+                <textarea id="inputBio" name="bio" rows="2" placeholder="Preferred walk pickup notes or emergency contact..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="button">
+                <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save Profile Changes
+              </button>
+              <a class="panel-link" href="index.html">
+                View Owner Dashboard <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </form>
+        </article>
+
+        <!-- Row 1 Right: Account Preferences -->
+        <article class="panel-card" id="account-preferences">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+              <div>
+                <h2>Account Preferences</h2>
+                <p>Choose how you receive PetSathi alerts and reminders.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pref-list">
+            <label class="pref-item">
+              <div>
+                <strong>Email Booking Alerts</strong>
+                <small>Receive emails when bookings are accepted, rejected, or completed.</small>
+              </div>
+              <span class="toggle-switch">
+                <input type="checkbox" id="prefEmailBookings" checked />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+
+            <label class="pref-item">
+              <div>
+                <strong>In-App Notifications</strong>
+                <small>Show real-time booking and walker updates in your portal.</small>
+              </div>
+              <span class="toggle-switch">
+                <input type="checkbox" id="prefInApp" checked />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+
+            <label class="pref-item">
+              <div>
+                <strong>Review &amp; Care Reminders</strong>
+                <small>Get helpful reminders to rate completed walks and checkups.</small>
+              </div>
+              <span class="toggle-switch">
+                <input type="checkbox" id="prefReminders" checked />
+                <span class="toggle-slider"></span>
+              </span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="button" id="savePrefsBtn">
+              <i class="fa-solid fa-check" aria-hidden="true"></i> Save Preferences
+            </button>
+          </div>
+        </article>
+
+        <!-- Row 2 Left: My Pets Overview -->
+        <article class="panel-card" id="my-pets">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></div>
+              <div>
+                <h2>My Pets Overview</h2>
+                <p>Registered companions linked to your owner account.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-pets-list" id="myPetsList"></div>
+
+          <a class="panel-link" href="my-pets.html">
+            View All Pets <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <!-- Row 2 Right: Booking Summary -->
+        <article class="panel-card" id="booking-summary">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></div>
+              <div>
+                <h2>Booking Summary</h2>
+                <p>Quick overview of your walking and pet care bookings.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-stats-row">
+            <div class="summary-stat-box">
+              <strong id="statTotalBookings">0</strong>
+              <span>Total Bookings</span>
+            </div>
+            <div class="summary-stat-box">
+              <strong id="statUpcomingBookings">0</strong>
+              <span>Upcoming</span>
+            </div>
+            <div class="summary-stat-box">
+              <strong id="statCompletedBookings">0</strong>
+              <span>Completed</span>
+            </div>
+          </div>
+
+          <a class="panel-link" href="my-bookings.html">
+            Manage My Bookings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <!-- Row 3 Full Width: Notifications Section -->
+        <article class="panel-card panel-card--full" id="notifications">
+          <div class="panel-header">
+            <div class="panel-title-wrap">
+              <div class="panel-icon"><i class="fa-solid fa-bell" aria-hidden="true"></i></div>
+              <div>
+                <h2>Notifications</h2>
+                <p>Stay updated on booking requests, status changes, review reminders, and pet care alerts.</p>
+              </div>
+            </div>
+            <button type="button" class="notif-bulk-btn" id="markAllReadBtn">
+              <i class="fa-solid fa-check-double" aria-hidden="true"></i> Mark All as Read
+            </button>
+          </div>
+
+          <div class="notif-toolbar">
+            <div class="notif-filter-tabs" role="tablist" aria-label="Filter notifications">
+              <button type="button" class="notif-tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="notif-tab" data-filter="unread" role="tab" aria-selected="false">Unread</button>
+              <button type="button" class="notif-tab" data-filter="booking" role="tab" aria-selected="false">Bookings</button>
+              <button type="button" class="notif-tab" data-filter="updates" role="tab" aria-selected="false">Reviews &amp; Updates</button>
+            </div>
+          </div>
+
+          <div class="notif-list" id="notificationsList" aria-live="polite"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final PetSathi Closing CTA (Matching Homepage Theme) -->
+    <section class="cta section-wrap" id="ownerCta">
+      <div>
+        <div class="eyebrow">PETSATHI OWNER PORTAL</div>
+        <h2>Keep Every Walk &amp; Care Moment <em>On Track</em></h2>
+        <p>
+          Browse trusted local walkers, check your upcoming bookings, or update your pet profiles anytime from your
+          PetSathi Owner Dashboard.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button" href="find-walker.html">
+          Find a Trusted Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="index.html">
+          Back to Owner Dashboard
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global PetSathi Footer -->
+  <div id="footer"></div>
+
+  <div class="owner-toast" id="ownerToast" role="status" aria-live="polite" hidden>
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span id="ownerToastText">Saved!</span>
+  </div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      function getActiveOwnerSession() {
+        const sessionKeys = ["petsathi_owner_session", "petsathi_logged_in_user", "petsathi_user"];
+        for (const key of sessionKeys) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.role && parsed.role !== "owner") {
+              continue;
+            }
+            if (parsed && (parsed.id || parsed.email)) {
+              return {
+                ownerId: String(parsed.id || parsed.email).toLowerCase(),
+                fullName: parsed.fullName || parsed.name || "Ananya Sharma",
+                email: parsed.email || "ananya.sharma@example.com",
+                phone: parsed.phone || "+91 98765 43210",
+                location: parsed.location || "Indiranagar, Bengaluru",
+                avatarUrl:
+                  parsed.avatarUrl ||
+                  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=320&q=80",
+              };
+            }
+          } catch {
+            // ignore malformed storage
+          }
+        }
+
+        return {
+          ownerId: "owner_ananya_sharma",
+          fullName: "Ananya Sharma",
+          email: "ananya.sharma@example.com",
+          phone: "+91 98765 43210",
+          location: "Indiranagar, Bengaluru",
+          avatarUrl:
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=320&q=80",
+        };
+      }
+
+      const activeOwner = getActiveOwnerSession();
+      const PROFILE_KEY = "petsathi_owner_profile_" + activeOwner.ownerId;
+      const SHARED_PROFILE_KEY = "petsathi_owner_profile";
+      const NOTIF_KEY = "petsathi_owner_notifications_" + activeOwner.ownerId;
+      const PREFS_KEY = "petsathi_owner_prefs_" + activeOwner.ownerId;
+
+      const DEFAULT_NOTIFICATIONS = [
+        {
+          id: "n1",
+          ownerId: activeOwner.ownerId,
+          type: "booking",
+          status: "accepted",
+          icon: "fa-solid fa-calendar-check",
+          title: "Booking Accepted: Morning Walk with Priya",
+          description: "Walker Priya accepted your morning walk request for Bruno tomorrow at 7:30 AM.",
+          timestamp: "Today, 10:15 AM",
+          read: false,
+        },
+        {
+          id: "n2",
+          ownerId: activeOwner.ownerId,
+          type: "booking",
+          status: "submitted",
+          icon: "fa-solid fa-paper-plane",
+          title: "Booking Request Submitted (#PS-2048)",
+          description: "Your evening walk request for Luna has been sent to verified walker Rahul.",
+          timestamp: "Today, 09:05 AM",
+          read: false,
+        },
+        {
+          id: "n3",
+          ownerId: activeOwner.ownerId,
+          type: "booking",
+          status: "completed",
+          icon: "fa-solid fa-circle-check",
+          title: "Booking Completed: 45-Min Park Walk",
+          description: "Bruno completed his afternoon walk at Cubbon Park with 2.3 km logged and fresh water break.",
+          timestamp: "Yesterday, 06:20 PM",
+          read: false,
+        },
+        {
+          id: "n4",
+          ownerId: activeOwner.ownerId,
+          type: "updates",
+          status: "review",
+          icon: "fa-solid fa-star",
+          title: "Review Reminder: Rate Your Recent Walk",
+          description: "Share feedback for Priya's walk with Bruno to help fellow pet parents in your neighbourhood.",
+          timestamp: "Yesterday, 07:00 PM",
+          read: false,
+        },
+        {
+          id: "n5",
+          ownerId: activeOwner.ownerId,
+          type: "booking",
+          status: "rejected",
+          icon: "fa-solid fa-calendar-xmark",
+          title: "Booking Request Declined (#PS-2039)",
+          description: "Walker Amit is unavailable at 4:00 PM this Sunday. Try selecting another nearby walker.",
+          timestamp: "Dec 18, 2026, 02:40 PM",
+          read: true,
+        },
+        {
+          id: "n6",
+          ownerId: activeOwner.ownerId,
+          type: "booking",
+          status: "cancelled",
+          icon: "fa-solid fa-ban",
+          title: "Booking Cancelled (#PS-2031)",
+          description: "Your weekend sitting booking for Dec 17 was cancelled as requested.",
+          timestamp: "Dec 16, 2026, 11:10 AM",
+          read: true,
+        },
+        {
+          id: "n7",
+          ownerId: activeOwner.ownerId,
+          type: "updates",
+          status: "update",
+          icon: "fa-solid fa-heart-pulse",
+          title: "Pet Care Update: Vaccination Checkup Reminder",
+          description: "Luna's annual wellness checkup is coming up next week. Keep her health record updated.",
+          timestamp: "Dec 15, 2026, 09:30 AM",
+          read: true,
+        },
+      ];
+
+      const DEFAULT_PETS = [
+        { name: "Bruno", species: "Dog · Golden Retriever · 3 yrs", icon: "fa-dog" },
+        { name: "Luna", species: "Cat · Indie Tabby · 2 yrs", icon: "fa-cat" },
+      ];
+
+      const DEFAULT_BOOKINGS = { total: 8, upcoming: 2, completed: 5 };
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJson(key, value) {
+        try {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // ignore quota errors
+        }
+      }
+
+      let profile = loadJson(PROFILE_KEY, {
+        ownerId: activeOwner.ownerId,
+        fullName: activeOwner.fullName,
+        email: activeOwner.email,
+        phone: activeOwner.phone,
+        location: activeOwner.location,
+        avatarUrl: activeOwner.avatarUrl,
+        bio: "Gate code #402 · Please carry fresh water on sunny walks.",
+      });
+
+      let notifications = loadJson(NOTIF_KEY, DEFAULT_NOTIFICATIONS).filter(
+        (n) => !n.ownerId || n.ownerId === activeOwner.ownerId
+      );
+
+      let prefs = loadJson(PREFS_KEY, {
+        emailBookings: true,
+        inApp: true,
+        reminders: true,
+      });
+
+      let currentFilter = "all";
+
+      const el = {
+        heroAvatarImg: document.getElementById("heroAvatarImg"),
+        ownerHeroName: document.getElementById("ownerHeroName"),
+        heroEmail: document.getElementById("heroEmail"),
+        heroPhone: document.getElementById("heroPhone"),
+        heroLocation: document.getElementById("heroLocation"),
+        heroUnreadBadge: document.getElementById("heroUnreadBadge"),
+        heroUnreadText: document.getElementById("heroUnreadText"),
+        profileForm: document.getElementById("profileForm"),
+        inputFullName: document.getElementById("inputFullName"),
+        inputEmail: document.getElementById("inputEmail"),
+        inputAvatarUrl: document.getElementById("inputAvatarUrl"),
+        inputPhone: document.getElementById("inputPhone"),
+        inputLocation: document.getElementById("inputLocation"),
+        inputBio: document.getElementById("inputBio"),
+        avatarPresets: document.getElementById("avatarPresets"),
+        notificationsList: document.getElementById("notificationsList"),
+        markAllReadBtn: document.getElementById("markAllReadBtn"),
+        myPetsList: document.getElementById("myPetsList"),
+        statTotalBookings: document.getElementById("statTotalBookings"),
+        statUpcomingBookings: document.getElementById("statUpcomingBookings"),
+        statCompletedBookings: document.getElementById("statCompletedBookings"),
+        prefEmailBookings: document.getElementById("prefEmailBookings"),
+        prefInApp: document.getElementById("prefInApp"),
+        prefReminders: document.getElementById("prefReminders"),
+        savePrefsBtn: document.getElementById("savePrefsBtn"),
+        toast: document.getElementById("ownerToast"),
+        toastText: document.getElementById("ownerToastText"),
+      };
+
+      let toastTimer = null;
+      function showToast(message) {
+        el.toastText.textContent = message;
+        el.toast.hidden = false;
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          el.toast.hidden = true;
+        }, 3000);
+      }
+
+      function renderProfile() {
+        el.ownerHeroName.textContent = profile.fullName;
+        el.heroEmail.textContent = profile.email;
+        el.heroPhone.textContent = profile.phone;
+        el.heroLocation.textContent = profile.location;
+        el.heroAvatarImg.src = profile.avatarUrl || activeOwner.avatarUrl;
+
+        el.inputFullName.value = profile.fullName;
+        el.inputEmail.value = profile.email;
+        el.inputAvatarUrl.value = profile.avatarUrl;
+        el.inputPhone.value = profile.phone;
+        el.inputLocation.value = profile.location;
+        el.inputBio.value = profile.bio || "";
+
+        Array.from(el.avatarPresets.querySelectorAll(".avatar-preset-btn")).forEach(function (btn) {
+          btn.classList.toggle("is-selected", btn.dataset.url === profile.avatarUrl);
+        });
+      }
+
+      function renderOverview() {
+        const storedPets = loadJson("petsathi_owner_pets_" + activeOwner.ownerId, null) ||
+          loadJson("petsathi_owner_pets", DEFAULT_PETS);
+        el.myPetsList.innerHTML = "";
+        storedPets.slice(0, 3).forEach(function (pet) {
+          const row = document.createElement("div");
+          row.className = "mini-pet-row";
+          row.innerHTML = `
+            <div class="mini-pet-left">
+              <div class="mini-pet-badge"><i class="fa-solid ${pet.icon || "fa-paw"}" aria-hidden="true"></i></div>
+              <div>
+                <strong></strong>
+                <small></small>
+              </div>
+            </div>
+          `;
+          row.querySelector("strong").textContent = pet.name;
+          row.querySelector("small").textContent = pet.species;
+          el.myPetsList.appendChild(row);
+        });
+
+        const bookings = loadJson("petsathi_owner_bookings_" + activeOwner.ownerId, null);
+        const summary = Array.isArray(bookings)
+          ? {
+              total: bookings.length,
+              upcoming: bookings.filter((b) => b.status === "accepted" || b.status === "pending").length,
+              completed: bookings.filter((b) => b.status === "completed").length,
+            }
+          : DEFAULT_BOOKINGS;
+
+        el.statTotalBookings.textContent = String(summary.total);
+        el.statUpcomingBookings.textContent = String(summary.upcoming);
+        el.statCompletedBookings.textContent = String(summary.completed);
+      }
+
+      function updateUnreadCount() {
+        const unreadCount = notifications.filter((n) => !n.read).length;
+        el.heroUnreadText.textContent =
+          unreadCount === 1 ? "1 Unread Notification" : unreadCount + " Unread Notifications";
+        el.heroUnreadBadge.style.opacity = unreadCount > 0 ? "1" : "0.72";
+      }
+
+      function renderNotifications() {
+        updateUnreadCount();
+        const filtered = notifications.filter(function (n) {
+          if (currentFilter === "unread") return !n.read;
+          if (currentFilter === "booking") return n.type === "booking";
+          if (currentFilter === "updates") return n.type === "updates";
+          return true;
+        });
+
+        el.notificationsList.innerHTML = "";
+        if (filtered.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "notif-empty";
+          empty.textContent = "No notifications in this view.";
+          el.notificationsList.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          const card = document.createElement("article");
+          card.className =
+            "notif-card" +
+            (item.read ? "" : " is-unread") +
+            (item.status ? " status-" + item.status : "");
+
+          const iconWrap = document.createElement("div");
+          iconWrap.className = "notif-card-icon";
+          iconWrap.innerHTML = `<i class="${item.icon || "fa-solid fa-bell"}" aria-hidden="true"></i>`;
+
+          const body = document.createElement("div");
+          body.className = "notif-card-body";
+
+          const top = document.createElement("div");
+          top.className = "notif-card-top";
+
+          const title = document.createElement("h3");
+          title.className = "notif-card-title";
+          if (!item.read) {
+            const dot = document.createElement("span");
+            dot.className = "unread-dot";
+            dot.setAttribute("aria-label", "Unread");
+            title.appendChild(dot);
+          }
+          title.appendChild(document.createTextNode(item.title));
+
+          const time = document.createElement("span");
+          time.className = "notif-time";
+          time.textContent = item.timestamp;
+
+          top.appendChild(title);
+          top.appendChild(time);
+
+          const desc = document.createElement("p");
+          desc.className = "notif-desc";
+          desc.textContent = item.description;
+
+          const actions = document.createElement("div");
+          actions.className = "notif-actions-row";
+
+          if (!item.read) {
+            const readBtn = document.createElement("button");
+            readBtn.type = "button";
+            readBtn.className = "notif-action-btn";
+            readBtn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i> Mark as Read';
+            readBtn.addEventListener("click", function () {
+              item.read = true;
+              saveJson(NOTIF_KEY, notifications);
+              renderNotifications();
+            });
+            actions.appendChild(readBtn);
+          }
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "notif-action-btn delete-btn";
+          delBtn.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i> Delete';
+          delBtn.addEventListener("click", function () {
+            notifications = notifications.filter((n) => n.id !== item.id);
+            saveJson(NOTIF_KEY, notifications);
+            renderNotifications();
+            showToast("Notification deleted.");
+          });
+          actions.appendChild(delBtn);
+
+          body.appendChild(top);
+          body.appendChild(desc);
+          body.appendChild(actions);
+
+          card.appendChild(iconWrap);
+          card.appendChild(body);
+          el.notificationsList.appendChild(card);
+        });
+      }
+
+      function renderPrefs() {
+        el.prefEmailBookings.checked = Boolean(prefs.emailBookings);
+        el.prefInApp.checked = Boolean(prefs.inApp);
+        el.prefReminders.checked = Boolean(prefs.reminders);
+      }
+
+      el.avatarPresets.addEventListener("click", function (e) {
+        const btn = e.target.closest(".avatar-preset-btn");
+        if (!btn || !btn.dataset.url) return;
+        el.inputAvatarUrl.value = btn.dataset.url;
+        el.heroAvatarImg.src = btn.dataset.url;
+        Array.from(el.avatarPresets.querySelectorAll(".avatar-preset-btn")).forEach(function (b) {
+          b.classList.toggle("is-selected", b === btn);
+        });
+      });
+
+      el.profileForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        profile = {
+          ...profile,
+          fullName: el.inputFullName.value.trim() || profile.fullName,
+          phone: el.inputPhone.value.trim() || profile.phone,
+          location: el.inputLocation.value.trim() || profile.location,
+          avatarUrl: el.inputAvatarUrl.value.trim() || profile.avatarUrl,
+          bio: el.inputBio.value.trim(),
+        };
+        saveJson(PROFILE_KEY, profile);
+        saveJson(SHARED_PROFILE_KEY, profile);
+        // Quick Navigation Search & Reset Search
+      const quickSearchBox = document.getElementById("guide-search-box");
+      const quickClearBtn = document.getElementById("clear-search-btn");
+      const quickResetBtn = document.getElementById("reset-search-btn");
+      const quickSearchFeedback = document.getElementById("search-feedback");
+      const quickNavItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const panelCards = Array.from(document.querySelectorAll(".owner-grid .panel-card"));
+
+      quickNavItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          quickNavItems.forEach((nav) => nav.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      function applyQuickSearch() {
+        if (!quickSearchBox) return;
+        const raw = quickSearchBox.value.trim();
+        const query = raw.toLowerCase();
+
+        if (quickClearBtn) {
+          quickClearBtn.style.display = query ? "block" : "none";
+        }
+        if (quickResetBtn) {
+          quickResetBtn.classList.toggle("has-filters", Boolean(query));
+        }
+
+        if (!query) {
+          quickNavItems.forEach((item) => { item.style.display = ""; });
+          panelCards.forEach((card) => { card.style.display = ""; });
+          if (quickSearchFeedback) {
+            quickSearchFeedback.style.display = "none";
+            quickSearchFeedback.textContent = "";
+          }
+          return;
+        }
+
+        quickNavItems.forEach((item) => {
+          item.style.display = item.textContent.toLowerCase().includes(query) ? "inline-flex" : "none";
+        });
+
+        let matches = 0;
+        panelCards.forEach((card) => {
+          const isMatch = card.textContent.toLowerCase().includes(query);
+          card.style.display = isMatch ? "" : "none";
+          if (isMatch) matches += 1;
+        });
+
+        if (quickSearchFeedback) {
+          quickSearchFeedback.style.display = "block";
+          quickSearchFeedback.textContent =
+            matches === 0
+              ? `No sections matching "${raw}". Click Reset Search to show all sections.`
+              : `Showing ${matches} matching section${matches === 1 ? "" : "s"}.`;
+        }
+      }
+
+      if (quickSearchBox) {
+        quickSearchBox.addEventListener("input", applyQuickSearch);
+      }
+      if (quickClearBtn && quickSearchBox) {
+        quickClearBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          applyQuickSearch();
+          quickSearchBox.focus();
+        });
+      }
+      if (quickResetBtn && quickSearchBox) {
+        quickResetBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+          applyQuickSearch();
+          quickSearchBox.focus();
+        });
+      }
+
+      renderProfile();
+        showToast("Profile updated and synced with your Owner Dashboard.");
+      });
+
+      el.markAllReadBtn.addEventListener("click", function () {
+        notifications = notifications.map((n) => ({ ...n, read: true }));
+        saveJson(NOTIF_KEY, notifications);
+        renderNotifications();
+        showToast("All notifications marked as read.");
+      });
+
+      document.querySelectorAll(".notif-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".notif-tab").forEach(function (t) {
+            t.classList.remove("is-active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("is-active");
+          tab.setAttribute("aria-selected", "true");
+          currentFilter = tab.dataset.filter || "all";
+          renderNotifications();
+        });
+      });
+
+      el.savePrefsBtn.addEventListener("click", function () {
+        prefs = {
+          emailBookings: el.prefEmailBookings.checked,
+          inApp: el.prefInApp.checked,
+          reminders: el.prefReminders.checked,
+        };
+        saveJson(PREFS_KEY, prefs);
+        showToast("Account preferences saved.");
+      });
+
+      // Quick Navigation Search & Reset Search
+      const quickSearchBox = document.getElementById("guide-search-box");
+      const quickClearBtn = document.getElementById("clear-search-btn");
+      const quickResetBtn = document.getElementById("reset-search-btn");
+      const quickSearchFeedback = document.getElementById("search-feedback");
+      const quickNavItems = Array.from(document.querySelectorAll(".guides-nav-grid .guide-nav-item"));
+      const panelCards = Array.from(document.querySelectorAll(".owner-grid .panel-card"));
+
+      quickNavItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          quickNavItems.forEach((nav) => nav.classList.remove("active"));
+          item.classList.add("active");
+        });
+      });
+
+      function applyQuickSearch() {
+        if (!quickSearchBox) return;
+        const raw = quickSearchBox.value.trim();
+        const query = raw.toLowerCase();
+
+        if (quickClearBtn) {
+          quickClearBtn.style.display = query ? "block" : "none";
+        }
+        if (quickResetBtn) {
+          quickResetBtn.classList.toggle("has-filters", Boolean(query));
+        }
+
+        if (!query) {
+          quickNavItems.forEach((item) => { item.style.display = ""; });
+          panelCards.forEach((card) => { card.style.display = ""; });
+          if (quickSearchFeedback) {
+            quickSearchFeedback.style.display = "none";
+            quickSearchFeedback.textContent = "";
+          }
+          return;
+        }
+
+        quickNavItems.forEach((item) => {
+          item.style.display = item.textContent.toLowerCase().includes(query) ? "inline-flex" : "none";
+        });
+
+        let matches = 0;
+        panelCards.forEach((card) => {
+          const isMatch = card.textContent.toLowerCase().includes(query);
+          card.style.display = isMatch ? "" : "none";
+          if (isMatch) matches += 1;
+        });
+
+        if (quickSearchFeedback) {
+          quickSearchFeedback.style.display = "block";
+          quickSearchFeedback.textContent =
+            matches === 0
+              ? `No sections matching "${raw}". Click Reset Search to show all sections.`
+              : `Showing ${matches} matching section${matches === 1 ? "" : "s"}.`;
+        }
+      }
+
+      if (quickSearchBox) {
+        quickSearchBox.addEventListener("input", applyQuickSearch);
+      }
+      if (quickClearBtn && quickSearchBox) {
+        quickClearBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          applyQuickSearch();
+          quickSearchBox.focus();
+        });
+      }
+      if (quickResetBtn && quickSearchBox) {
+        quickResetBtn.addEventListener("click", () => {
+          quickSearchBox.value = "";
+          quickNavItems.forEach((nav, idx) => nav.classList.toggle("active", idx === 0));
+          applyQuickSearch();
+          quickSearchBox.focus();
+        });
+      }
+
+      renderProfile();
+      renderOverview();
+      renderNotifications();
+      renderPrefs();
+    })();
+  </script>
+</body>
+
+</html>
