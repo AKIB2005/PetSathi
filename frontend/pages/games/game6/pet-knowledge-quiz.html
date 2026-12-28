@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
-    content="Explore Pet Knowledge Quiz games on PetSathi — Pet Breed Quiz, Pet Health Quiz, Pet Food Quiz, Pet Safety Quiz, and Animal Behaviour Quiz." />
+    content="Explore Pet Knowledge Quiz games on PetSathi — Pet Breed Quiz, Pet Health Quiz, Pet Food Quiz, Pet Safety Quiz, Animal Behaviour Quiz, Guess the Animal Sound, and True or False – Pets." />
   <title>Pet Knowledge Quiz | PetSathi Games Zone</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -372,17 +372,17 @@
     .guides-nav-grid {
       position: relative;
       z-index: 1;
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: space-between;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
-      margin: 0;
+      margin: 0 auto;
+      max-width: 860px;
       width: 100%;
     }
 
     .guide-nav-item {
-      flex: 1 0 auto;
+      width: 100%;
+      flex: none;
       display: inline-flex;
       align-items: center;
       justify-content: flex-start;
@@ -579,8 +579,8 @@
         </div>
         <h1>Fun <em>Pet Knowledge</em> Quizzes</h1>
         <p>
-          Put your pet wisdom to the test with five interactive quiz themes covering breeds, everyday wellness,
-          healthy foods, home safety precautions, and animal behaviour cues.
+          Put your pet wisdom to the test with seven interactive quiz challenges covering breeds, everyday wellness,
+          healthy foods, home safety precautions, animal behaviour cues, sound challenges, and fact checks.
         </p>
         <div class="hero-actions">
           <a class="button" href="#pet-knowledge-quiz-cards" id="hero-cta-browse">
@@ -592,7 +592,7 @@
         </div>
         <div class="hero-note">
           <i class="fa-solid fa-paw" style="color: #286849; margin-right: 6px;" aria-hidden="true"></i>
-          Five educational quiz topics designed for curious pet parents and trivia fans.
+          Seven educational quiz challenges designed for curious pet parents and trivia fans.
         </div>
       </div>
 
@@ -602,7 +602,7 @@
           class="hero-photo" loading="eager" />
         <div class="floating-card card-top">
           <i class="fa-solid fa-circle-question" aria-hidden="true"></i>
-          <span><b>5 Quiz Topics</b><small>Breeds, health, food &amp; safety</small></span>
+          <span><b>7 Quiz Topics</b><small>Breeds, sounds, trivia &amp; care</small></span>
         </div>
         <div class="floating-card card-bottom">
           <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
@@ -640,7 +640,7 @@
             <div class="guides-nav-search-bar">
               <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
               <input type="text" id="guide-search-box" class="guides-nav-search-input"
-                placeholder="Search breed quiz, pet health, food safety, animal behaviour..."
+                placeholder="Search breed quiz, health, food, safety, behaviour, animal sound, true or false..."
                 aria-label="Search Pet Knowledge Quizzes">
               <button id="clear-search-btn" class="guides-nav-clear-btn" aria-label="Clear search input" type="button">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
@@ -680,6 +680,14 @@
             <span class="guide-nav-icon"><i class="fa-solid fa-paw" aria-hidden="true"></i></span>
             <span class="guide-nav-label">Behaviour Quiz</span>
           </button>
+          <button type="button" class="guide-nav-item" data-filter="guess-the-animal-sound" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Sound Quiz</span>
+          </button>
+          <button type="button" class="guide-nav-item" data-filter="true-or-false-pets" role="tab" aria-selected="false">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">True or False</span>
+          </button>
         </div>
       </div>
     </section>
@@ -714,8 +722,8 @@
               Choose Your <span>Pet Knowledge Quiz</span>
             </h2>
             <p>
-              Pick any of the five educational quiz challenges below to test what you know about pet breeds, wellness,
-              safe foods, precautions, and behaviour signals.
+              Pick any of the seven educational quiz challenges below to test what you know about pet breeds, wellness,
+              safe foods, precautions, behaviour signals, animal sounds, and pet facts.
             </p>
           </div>
         </div>
@@ -820,9 +828,49 @@
               </div>
             </div>
           </article>
+
+          <!-- 6. Guess the Animal Sound -->
+          <article class="quiz-game-card" id="guess-the-animal-sound" data-game-id="guess-the-animal-sound"
+            data-future-route="guess-the-animal-sound.html">
+            <div class="quiz-game-media">
+              <span class="quiz-game-badge"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Sound Challenge</span>
+              <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=900&q=85"
+                alt="Expressive beagle dog ready for an animal sound quiz" style="object-position: center 22%;" loading="eager" />
+            </div>
+            <div class="quiz-game-body">
+              <h3>Guess the Animal Sound</h3>
+              <p>Listen to different animal sounds and identify the correct animal in a fun and interactive quiz.</p>
+              <div class="quiz-game-actions">
+                <a class="button game-play-btn" href="guess-the-animal-sound.html" data-game-slug="guess-the-animal-sound"
+                  aria-label="Play Guess the Animal Sound">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. True or False – Pets -->
+          <article class="quiz-game-card" id="true-or-false-pets" data-game-id="true-or-false-pets"
+            data-future-route="true-or-false-pets.html">
+            <div class="quiz-game-media">
+              <span class="quiz-game-badge"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Fact Check</span>
+              <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=85"
+                alt="Curious happy dog ready for a True or False pet trivia quiz" style="object-position: center 20%;" loading="eager" />
+            </div>
+            <div class="quiz-game-body">
+              <h3>True or False &ndash; Pets</h3>
+              <p>Test your pet knowledge by identifying whether statements about animals, their habits, and care are true or false.</p>
+              <div class="quiz-game-actions">
+                <a class="button game-play-btn" href="true-or-false-pets.html" data-game-slug="true-or-false-pets"
+                  aria-label="Play True or False – Pets">
+                  Play Now <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
         <div class="quiz-empty-state" id="quiz-empty" hidden>
-          No matching quiz topics found. Click <strong>Reset Filters</strong> to see all five Pet Knowledge quizzes.
+          No matching quiz topics found. Click <strong>Reset Filters</strong> to see all seven Pet Knowledge quizzes.
         </div>
       </div>
     </section>
@@ -885,7 +933,7 @@
             feedbackEl.style.display = "block";
             feedbackEl.textContent = matchCount > 0
               ? 'Showing ' + matchCount + ' matching quiz' + (matchCount === 1 ? '' : 'zes') + ' for "' + raw.trim() + '"'
-              : 'No quizzes match "' + raw.trim() + '". Click Reset Filters to see all five quizzes.';
+              : 'No quizzes match "' + raw.trim() + '". Click Reset Filters to see all seven quizzes.';
           } else {
             const activePill = filterPills.find(function (p) { return p.dataset.filter === activeFilter; });
             const label = activePill ? activePill.textContent.trim() : activeFilter;
