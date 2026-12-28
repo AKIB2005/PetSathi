@@ -1,1 +1,3131 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Manage your registered pets on PetSathi. View profiles, add new pets, edit details, filter by species or breed, and keep care notes organized in one place." />
+  <title>My Pets – Pet Management | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+
+  <style>
+    :root {
+      --po-green: var(--green, #286849);
+      --po-dark: var(--dark, #1d5039);
+      --po-ink: var(--ink, #1a2e22);
+      --po-body: #4c5d52;
+      --po-muted: var(--muted, #5d6e63);
+      --po-soft: #eef6ec;
+      --po-sage: #f6faf4;
+      --po-line: #dcebc9;
+      --po-border: #e1e9de;
+      --po-danger: #b42318;
+      --po-danger-bg: #fef3f2;
+      --po-danger-border: #fecdca;
+      --po-cta-pink: #f2e8d9;
+      --po-cta-border: #e6d7c3;
+      --po-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --po-shadow-hover: 0 18px 36px rgba(29, 80, 57, 0.13);
+    }
+
+    body.my-pets-page {
+      background: #ffffff;
+      color: var(--po-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Protect Font Awesome 6 icons from global serif overrides */
+    body.my-pets-page .fa-solid,
+    body.my-pets-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      font-variant: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.my-pets-page .fa-regular,
+    body.my-pets-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.my-pets-page .fa-brands,
+    body.my-pets-page .fa-brands::before {
+      font-family: "Font Awesome 6 Brands" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 20px;
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--po-dark);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 14px;
+      outline: 3px solid #f4c79f;
+      outline-offset: 2px;
+    }
+
+    :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {
+      outline: 3px solid var(--po-green);
+      outline-offset: 2px;
+    }
+
+    main:focus:not(:focus-visible),
+    h1:focus:not(:focus-visible),
+    h2:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    /* Consistent white section ground */
+    body.my-pets-page main {
+      background: #ffffff;
+    }
+
+    /* ========================================================
+       1. MAIN / HERO SECTION (Full 100vh minus 84px sticky header)
+       ======================================================== */
+    html body.my-pets-page main section.po-hero,
+    .po-hero {
+      min-height: calc(100vh - 84px);
+      min-height: calc(100svh - 84px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      padding: 40px 24px;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      scroll-margin-top: 84px;
+    }
+
+    html body.my-pets-page main .po-hero-inner,
+    html body.my-pets-page main .po-hero-copy,
+    html body.my-pets-page main .po-hero-visual,
+    html body.my-pets-page main .po-hero-desc,
+    html body.my-pets-page main .po-hero h1,
+    html body.my-pets-page main .po-hero-actions,
+    html body.my-pets-page main .po-hero-note {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    .po-hero-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .po-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: #eaf3e8;
+      border: 1px solid #cfe2ca;
+      color: var(--po-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .po-hero-copy h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--po-ink);
+      text-wrap: balance;
+    }
+
+    .po-hero-copy h1 em {
+      font-style: normal;
+      color: var(--po-green);
+    }
+
+    .po-hero-desc {
+      margin: 0 0 26px;
+      max-width: 560px;
+      font-size: 1.04rem;
+      line-height: 1.72;
+      color: var(--po-body);
+    }
+
+    .po-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .po-hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .po-hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      color: var(--po-muted);
+    }
+
+    .po-hero-note i {
+      color: var(--po-green);
+    }
+
+    .po-hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 12px 18px 20px;
+    }
+
+    .po-hero-arch {
+      width: min(420px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 48% 48% 28px 28px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #dff0db 0%, #c8e3c3 100%);
+      border: 6px solid #ffffff;
+      box-shadow: 0 22px 44px rgba(29, 80, 57, 0.14);
+    }
+
+    .po-hero-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+
+    .po-hero-badge {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e1ece0;
+      box-shadow: 0 12px 28px rgba(29, 80, 57, 0.12);
+      z-index: 2;
+      max-width: 224px;
+    }
+
+    .po-hero-badge-top {
+      top: 16px;
+      right: 0;
+    }
+
+    .po-hero-badge-bottom {
+      bottom: 16px;
+      left: 0;
+    }
+
+    .po-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #edf6ec;
+      color: var(--po-green);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.96rem;
+    }
+
+    .po-hero-badge b {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--po-ink);
+      line-height: 1.2;
+    }
+
+    .po-hero-badge small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--po-muted);
+      line-height: 1.3;
+    }
+
+    /* ========================================================
+       2. QUICK NAVIGATION & FILTER STRIP
+       ======================================================== */
+    body.my-pets-page .guides-nav-strip {
+      max-width: 1160px;
+      width: min(1160px, calc(100% - 48px));
+      margin: 36px auto 12px;
+      background: #ffffff !important;
+    }
+
+    .po-filter-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    body.my-pets-page .guides-nav-search-bar {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    body.my-pets-page .guides-nav-search-input {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+    }
+
+    .po-breed-select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 0 1 230px;
+      min-width: 185px;
+    }
+
+    .po-breed-select-wrap i {
+      position: absolute;
+      left: 14px;
+      color: var(--po-green);
+      pointer-events: none;
+      font-size: 0.88rem;
+    }
+
+    .po-breed-select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 36px 10px 38px;
+      border-radius: 999px;
+      border: 1.5px solid #cfe0cb;
+      background: #ffffff;
+      color: var(--po-ink);
+      font: inherit;
+      font-size: max(0.95rem, 1em);
+      font-weight: 600;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--po-green) 50%),
+        linear-gradient(135deg, var(--po-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 19px) 50%,
+        calc(100% - 13px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .po-breed-select:hover {
+      border-color: var(--po-green);
+    }
+
+    body.my-pets-page .guides-nav-reset-btn {
+      min-height: 48px;
+      white-space: nowrap;
+    }
+
+    body.my-pets-page .guides-nav-clear-btn {
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    .po-species-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #e6f2e2;
+      color: var(--po-dark);
+      margin-left: 2px;
+    }
+
+    .guide-nav-item.active .po-species-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .po-species-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    @media (pointer: coarse) {
+      body.my-pets-page .guides-nav-clear-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      body.my-pets-page .guide-nav-item {
+        min-height: 48px;
+      }
+    }
+
+    /* ========================================================
+       3. PET CARDS SECTION & TOOLBAR
+       ======================================================== */
+    .po-section {
+      padding: 46px 0 60px;
+      background: #ffffff;
+    }
+
+    .po-section .section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .po-heading-banner {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto 32px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-tl {
+      top: 0;
+      left: 0;
+    }
+
+    .wave-br {
+      bottom: 0;
+      right: 0;
+    }
+
+    .heading-paw {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      color: rgba(115, 173, 91, 0.28);
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .po-heading-banner h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      color: #263b30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .po-heading-banner h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .po-heading-banner p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Toolbar & Owner Switcher */
+    .po-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: #f6faf4;
+      border: 1px solid #d7e7d2;
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+    }
+
+    .po-toolbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      min-width: 0;
+    }
+
+    .po-owner-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--po-ink);
+    }
+
+    .po-owner-switcher select {
+      min-height: 40px;
+      padding: 6px 32px 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #c5dac0;
+      background: #ffffff;
+      color: var(--po-dark);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--po-green) 50%),
+        linear-gradient(135deg, var(--po-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 16px) 50%,
+        calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .po-pet-count-text {
+      font-size: 0.9rem;
+      color: var(--po-muted);
+      font-weight: 600;
+    }
+
+    .po-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .po-toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: var(--po-green);
+      color: #ffffff;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .po-toolbar-btn:hover {
+      background: var(--po-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Toast / Live Feedback Banner */
+    .po-toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid #b8d8b2;
+      background: #edf7ea;
+      color: var(--po-dark);
+    }
+
+    .po-toast.is-error {
+      border-color: var(--po-danger-border);
+      background: var(--po-danger-bg);
+      color: var(--po-danger);
+    }
+
+    .po-toast-close {
+      margin-inline-start: auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .po-toast-close:hover {
+      background: rgba(29, 80, 57, 0.08);
+    }
+
+    /* 3-Column Pet Cards Grid with Subgrid Alignment */
+    .po-pet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .po-pet-card {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      background: #ffffff;
+      border: 1px solid #dde8d9;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(29, 80, 57, 0.06);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+      .po-pet-card {
+        grid-row: span 4;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+      }
+    }
+
+    .po-pet-card:hover {
+      transform: translateY(-4px);
+      border-color: #b7d2bb;
+      box-shadow: var(--po-shadow-hover);
+    }
+
+    .po-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e7f1e3 0%, #d4e6cf 100%);
+    }
+
+    .po-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .po-pet-card:hover .po-card-media img {
+      transform: scale(1.04);
+    }
+
+    .po-species-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #dfe9dc;
+      color: var(--po-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(29, 80, 57, 0.1);
+    }
+
+    .po-species-badge i {
+      color: var(--po-green);
+      font-size: 0.78rem;
+    }
+
+    .po-card-header {
+      padding: 18px 20px 6px;
+      min-width: 0;
+    }
+
+    .po-card-header h3 {
+      margin: 0 0 4px;
+      font-family: Georgia, serif;
+      font-size: 1.28rem;
+      line-height: 1.25;
+      color: var(--po-ink);
+      overflow-wrap: break-word;
+    }
+
+    .po-card-subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--po-green);
+    }
+
+    .po-card-content {
+      padding: 6px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .po-card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .po-meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f2f7f0;
+      border: 1px solid #e1ece0;
+      color: var(--po-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .po-meta-chip i {
+      color: var(--po-green);
+      font-size: 0.74rem;
+    }
+
+    .po-card-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--po-body);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      line-clamp: 3;
+      overflow: clip;
+    }
+
+    .po-card-footer {
+      padding: 14px 20px 18px;
+      border-top: 1px solid #edf2ea;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .po-card-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .po-btn-view {
+      flex: 1 1 auto;
+      background: var(--po-green);
+      color: #ffffff;
+    }
+
+    .po-btn-view:hover {
+      background: var(--po-dark);
+    }
+
+    .po-btn-edit {
+      background: #f2f7f0;
+      border-color: #cfe0cb;
+      color: var(--po-dark);
+    }
+
+    .po-btn-edit:hover {
+      background: #e3f0df;
+      border-color: var(--po-green);
+    }
+
+    .po-btn-delete {
+      background: #fff8f7;
+      border-color: var(--po-danger-border);
+      color: var(--po-danger);
+    }
+
+    .po-btn-delete:hover {
+      background: var(--po-danger-bg);
+      border-color: #f0928a;
+    }
+
+    /* Empty States */
+    .po-empty-state {
+      max-width: 620px;
+      margin: 18px auto 12px;
+      padding: 48px 28px;
+      text-align: center;
+      border-radius: 26px;
+      background: #ffffff;
+      border: 1.5px dashed #b9d4b4;
+      box-shadow: 0 8px 24px rgba(29, 80, 57, 0.04);
+    }
+
+    .po-empty-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: #eaf3e8;
+      color: var(--po-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+    }
+
+    .po-empty-state h3 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      color: var(--po-ink);
+    }
+
+    .po-empty-state p {
+      margin: 0 auto 24px;
+      max-width: 440px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--po-body);
+    }
+
+    .po-storage-note {
+      margin-top: 26px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #f6faf4;
+      border: 1px solid #d5e4cf;
+      color: var(--po-body);
+      font-size: 0.87rem;
+      line-height: 1.55;
+    }
+
+    .po-storage-note i {
+      color: var(--po-green);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================
+       4. FINAL CTA (PetSathi Blush/Warm-Pink Theme)
+       ======================================================== */
+    body.my-pets-page main > section.cta {
+      width: min(1160px, calc(100% - 48px)) !important;
+      margin: 12px auto 76px !important;
+      padding: 46px 52px !important;
+      background: var(--po-cta-pink) !important;
+      border: 1px solid var(--po-cta-border) !important;
+      border-radius: 30px !important;
+    }
+
+    body.my-pets-page main > section.cta .button {
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       5. NATIVE MODAL DIALOGS (Add/Edit Pet & Delete Confirm)
+       ======================================================== */
+    dialog.po-dialog {
+      width: min(680px, calc(100% - 28px));
+      max-height: calc(100dvh - 36px);
+      padding: 0;
+      margin: auto;
+      border: 1px solid var(--po-line);
+      border-radius: 26px;
+      background: #ffffff;
+      color: var(--po-ink);
+      box-shadow: 0 28px 64px rgba(19, 54, 38, 0.24);
+      overflow: auto;
+    }
+
+    dialog.po-dialog-sm {
+      width: min(460px, calc(100% - 28px));
+    }
+
+    dialog.po-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.po-dialog::backdrop {
+      background: rgba(19, 44, 31, 0.56);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .po-dialog-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e7efe4;
+    }
+
+    .po-dialog-header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      word-spacing: 0.04em;
+      color: var(--po-ink);
+    }
+
+    .po-dialog-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #dce5d9;
+      background: #ffffff;
+      color: var(--po-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .po-dialog-close:hover {
+      background: #edf6ec;
+      border-color: var(--po-green);
+    }
+
+    .po-dialog-body {
+      padding: 20px 24px 24px;
+    }
+
+    .po-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 18px;
+    }
+
+    .po-field {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .po-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .po-field label,
+    .po-field legend {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--po-ink);
+    }
+
+    .po-req {
+      color: var(--po-danger);
+    }
+
+    .po-field input[type="text"],
+    .po-field input[type="url"],
+    .po-field input[type="date"],
+    .po-field input[type="number"],
+    .po-field select,
+    .po-field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #c5d6c0;
+      background: #ffffff;
+      color: var(--po-ink);
+      font: inherit;
+      font-size: max(1rem, 1em);
+      box-sizing: border-box;
+    }
+
+    .po-field select {
+      appearance: none;
+      padding-right: 38px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--po-green) 50%),
+        linear-gradient(135deg, var(--po-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 19px) 50%,
+        calc(100% - 13px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .po-field textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .po-field input:user-invalid,
+    .po-field select:user-invalid,
+    .po-field textarea:user-invalid,
+    .po-field [aria-invalid="true"] {
+      border-color: var(--po-danger);
+      background: #fffafa;
+    }
+
+    .po-field-fieldset {
+      border: 1px solid #e1e9de;
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      margin: 0;
+      background: #fafcf9;
+    }
+
+    .po-field-fieldset legend {
+      padding: 0 6px;
+    }
+
+    .po-radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 6px;
+    }
+
+    .po-radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--po-ink);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .po-radio-opt input[type="radio"] {
+      accent-color: var(--po-green);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .po-weight-row {
+      display: grid;
+      grid-template-columns: 1fr 94px;
+      gap: 8px;
+    }
+
+    .po-hint {
+      font-size: 0.8rem;
+      color: var(--po-muted);
+      line-height: 1.4;
+    }
+
+    .po-field-error {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--po-danger);
+      min-height: 1.1em;
+    }
+
+    /* Image Upload & Preview Area */
+    .po-image-picker {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 16px;
+      background: #f6faf4;
+      border: 1px solid var(--po-line);
+    }
+
+    .po-image-preview {
+      width: 112px;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #cfe0cb;
+      background: #eaf3e8;
+      display: grid;
+      place-items: center;
+      color: var(--po-green);
+      font-size: 1.6rem;
+    }
+
+    .po-image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .po-image-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .po-image-controls input[type="file"] {
+      font: inherit;
+      font-size: 0.88rem;
+      color: var(--po-body);
+    }
+
+    .po-image-controls input[type="file"]::file-selector-button {
+      min-height: 38px;
+      padding: 6px 14px;
+      margin-right: 10px;
+      border-radius: 999px;
+      border: 1px solid #c5dac0;
+      background: #ffffff;
+      color: var(--po-dark);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .po-image-controls input[type="file"]::file-selector-button:hover {
+      background: #edf6ec;
+      border-color: var(--po-green);
+    }
+
+    .po-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .po-preset-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cfe0cb;
+      background: #ffffff;
+      color: var(--po-dark);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .po-preset-btn:hover {
+      background: #e6f2e2;
+      border-color: var(--po-green);
+    }
+
+    /* Unsaved changes bar inside form dialog (reserved space avoids control shifts) */
+    .po-dirty-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fff7e6;
+      border: 1px solid #f2d497;
+      color: #6b4c0d;
+      font-size: 0.86rem;
+      font-weight: 600;
+      visibility: hidden;
+    }
+
+    .po-dirty-bar.is-visible {
+      visibility: visible;
+    }
+
+    .po-dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e7efe4;
+    }
+
+    .po-btn-discard {
+      background: var(--po-danger-bg);
+      color: var(--po-danger);
+      border: 1px solid var(--po-danger-border);
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .po-dialog-footer .button {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .po-btn-danger-solid {
+      background: var(--po-danger);
+      color: #ffffff;
+      border: 1px solid var(--po-danger);
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .po-btn-danger-solid:hover {
+      background: #912018;
+    }
+
+    .po-char-count {
+      margin-inline-start: auto;
+      font-size: 0.78rem;
+      color: var(--po-muted);
+    }
+
+    .po-label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1024px) {
+      .po-hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .po-hero-actions,
+      .po-hero-note {
+        justify-content: center;
+      }
+
+      .po-hero-desc {
+        margin-inline: auto;
+      }
+
+      .po-pet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .po-hero-badge {
+        display: none;
+      }
+
+      .heading-paw {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html body.my-pets-page main section.po-hero,
+      .po-hero {
+        padding: 32px 16px 26px;
+        min-height: auto;
+      }
+
+      .po-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      body.my-pets-page .guides-nav-strip,
+      .po-section .section-wrap,
+      body.my-pets-page main > section.cta {
+        width: calc(100% - 28px) !important;
+      }
+
+      .po-heading-banner {
+        padding: 30px 18px 26px;
+        border-radius: 22px;
+      }
+
+      .po-heading-banner h2 {
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .po-heading-banner p {
+        font-size: 14px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      .po-pet-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .po-toolbar {
+        align-items: stretch;
+      }
+
+      .po-toolbar-actions .po-toolbar-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .po-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .po-image-picker {
+        grid-template-columns: 1fr;
+      }
+
+      .po-image-preview {
+        width: 100%;
+        max-width: 180px;
+      }
+
+      .po-breed-select-wrap {
+        flex: 1 1 100%;
+      }
+
+      body.my-pets-page main > section.cta {
+        padding: 30px 22px !important;
+        margin-bottom: 52px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="my-pets-page">
+  <a class="skip-link" href="#main-content">Skip to My Pets</a>
+
+  <!-- Shared PetSathi Header -->
+  <div id="header" data-root="../../../"></div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ========================================================
+         1. MAIN / HERO SECTION
+         ======================================================== -->
+    <section class="po-hero" aria-labelledby="my-pets-heading">
+      <div class="po-hero-inner">
+        <div class="po-hero-copy">
+          <div class="po-eyebrow">
+            <i class="fa-solid fa-paw" aria-hidden="true"></i>
+            <span>Pet Owner Hub &bull; Registered Pets</span>
+          </div>
+
+          <h1 id="my-pets-heading">My <em>Pets</em></h1>
+
+          <p class="po-hero-desc">
+            Keep every registered companion&apos;s profile, photo, age, breed, weight, and care notes
+            organized in one place—so booking walkers and tracking health records takes seconds.
+          </p>
+
+          <div class="po-hero-actions">
+            <button type="button" class="button" id="heroAddPetBtn">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>Add New Pet</span>
+            </button>
+            <a class="button button-outline" href="#registered-pets">
+              View Registered Pets <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="po-hero-note">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Private owner profiles with quick edit &amp; filters.</span>
+          </div>
+        </div>
+
+        <div class="po-hero-visual">
+          <div class="po-hero-arch">
+            <img
+              src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+              alt="Companion dog and cat relaxing happily together"
+              width="390"
+              height="390"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="po-hero-badge po-hero-badge-top">
+            <span class="po-badge-icon" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div>
+              <b id="heroPetCountBadge">6 Registered Pets</b>
+              <small>Active owner profiles</small>
+            </div>
+          </div>
+
+          <div class="po-hero-badge po-hero-badge-bottom">
+            <span class="po-badge-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+            <div>
+              <b id="heroSpeciesCountBadge">5 Species Covered</b>
+              <small>Dogs, cats, birds &amp; more</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         2. QUICK NAVIGATION & FILTER
+         ======================================================== -->
+    <nav class="guides-nav-strip" aria-label="Search and filter registered pets">
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+      </div>
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
+
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
+          </div>
+          <span class="quick-nav-line"></span>
+        </div>
+        <h2 class="quick-nav-title">
+          Search &amp; Filter <span>Your Registered Pets</span>
+        </h2>
+      </div>
+
+      <search aria-label="Search pets by name, species, or breed">
+        <form id="myPetsFilterForm" class="guides-nav-search-wrap" action="my-pets.html" method="get">
+          <label for="pet-search-input" class="visually-hidden">Search registered pets by name</label>
+          <div class="po-filter-controls-row">
+            <div class="guides-nav-search-bar">
+              <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="pet-search-input"
+                name="q"
+                class="guides-nav-search-input"
+                placeholder="Search pets by name or breed..."
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+              <button
+                type="button"
+                id="clear-pet-search-btn"
+                class="guides-nav-clear-btn"
+                aria-label="Clear search query"
+              >
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="po-breed-select-wrap">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i>
+              <label for="breed-filter-select" class="visually-hidden">Filter pets by breed</label>
+              <select id="breed-filter-select" name="breed" class="po-breed-select">
+                <option value="all">All Breeds</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              id="reset-pet-filters-btn"
+              class="guides-nav-reset-btn"
+              aria-label="Reset search, species, and breed filters"
+            >
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+              <span>Reset Filters</span>
+            </button>
+          </div>
+          <div id="pet-filter-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+        </form>
+      </search>
+
+      <div class="po-species-pills" role="group" aria-label="Filter registered pets by species">
+        <button class="guide-nav-item species-filter-btn active" type="button" data-species="all" aria-pressed="true">
+          <span class="guide-nav-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">All Pets</span>
+          <span class="po-species-count" data-count-for="all">0</span>
+        </button>
+        <button class="guide-nav-item species-filter-btn" type="button" data-species="Dogs" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-dog" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Dogs</span>
+          <span class="po-species-count" data-count-for="Dogs">0</span>
+        </button>
+        <button class="guide-nav-item species-filter-btn" type="button" data-species="Cats" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-cat" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Cats</span>
+          <span class="po-species-count" data-count-for="Cats">0</span>
+        </button>
+        <button class="guide-nav-item species-filter-btn" type="button" data-species="Birds" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-dove" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Birds</span>
+          <span class="po-species-count" data-count-for="Birds">0</span>
+        </button>
+        <button class="guide-nav-item species-filter-btn" type="button" data-species="Fish" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-fish-fins" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Fish</span>
+          <span class="po-species-count" data-count-for="Fish">0</span>
+        </button>
+        <button class="guide-nav-item species-filter-btn" type="button" data-species="Other Pets" aria-pressed="false">
+          <span class="guide-nav-icon"><i class="fa-solid fa-carrot" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Other Pets</span>
+          <span class="po-species-count" data-count-for="Other Pets">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================
+         3. REGISTERED PETS GRID & EMPTY STATES
+         ======================================================== -->
+    <section class="po-section" id="registered-pets" aria-labelledby="registered-pets-heading">
+      <div class="section-wrap">
+        <div class="po-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+              opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+
+          <div class="heading-content">
+            <span class="heading-label">
+              <i class="fa-solid fa-address-card" aria-hidden="true"></i>
+              Your Pet Directory
+            </span>
+            <h2 id="registered-pets-heading">
+              <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+              Registered <span>Pet Profiles</span>
+              <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+            </h2>
+            <p>
+              View full details, keep ages and notes current, or register a new companion whenever your family grows.
+            </p>
+          </div>
+        </div>
+
+        <div class="po-toolbar">
+          <div class="po-toolbar-meta">
+            <div class="po-owner-switcher">
+              <i class="fa-solid fa-user-check" aria-hidden="true" style="color: var(--po-green);"></i>
+              <label for="owner-account-select">Owner:</label>
+              <select id="owner-account-select" aria-describedby="owner-storage-note">
+                <option value="owner_ananya">Ananya Sharma (Demo)</option>
+                <option value="owner_rohan">Rohan Patel (Demo)</option>
+                <option value="owner_meera">Meera Nair (Empty Demo)</option>
+              </select>
+            </div>
+            <span class="po-pet-count-text" id="toolbarPetCount">Showing 0 pets</span>
+          </div>
+
+          <div class="po-toolbar-actions">
+            <button type="button" class="po-toolbar-btn" id="toolbarAddPetBtn">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>Add New Pet</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="petToastBanner" class="po-toast" role="status" aria-live="polite" hidden>
+          <i class="fa-solid fa-circle-check" id="petToastIcon" aria-hidden="true"></i>
+          <span id="petToastText"></span>
+          <button type="button" class="po-toast-close" id="petToastCloseBtn" aria-label="Dismiss message">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <!-- Pet Cards Grid (Populated safely via DOM methods) -->
+        <div class="po-pet-grid" id="petCardsGrid" aria-live="polite"></div>
+
+        <!-- Friendly Empty State (Owner has zero registered pets) -->
+        <div class="po-empty-state" id="ownerEmptyState" hidden>
+          <div class="po-empty-icon" aria-hidden="true">
+            <i class="fa-solid fa-paw"></i>
+          </div>
+          <h3>You haven&apos;t registered any pets yet</h3>
+          <p>
+            Add your first companion&apos;s photo, breed, age, and care notes to unlock quick walker bookings
+            and personalized health tracking.
+          </p>
+          <button type="button" class="button" id="addFirstPetBtn">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            <span>Add Your First Pet</span>
+          </button>
+        </div>
+
+        <!-- Filter Empty State (Owner has pets, none match current search/filters) -->
+        <div class="po-empty-state" id="filterEmptyState" hidden>
+          <div class="po-empty-icon" aria-hidden="true">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <h3>No matching pets found</h3>
+          <p>
+            No pets match your current search or species/breed filter. Try resetting filters to view
+            all registered pets for this account.
+          </p>
+          <button type="button" class="button button-outline" id="emptyResetFiltersBtn">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+
+        <aside class="po-storage-note" id="owner-storage-note" aria-label="Demo owner isolation notice">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <span>
+            Each owner account only displays its own registered pets. In this frontend preview, changes are
+            saved in your browser&apos;s local storage so your pets persist across refreshes. Switch the demo owner
+            above to test isolated owner accounts and the empty state.
+          </span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         4. FINAL CTA (PetSathi Pink/Warm-Blush Theme)
+         ======================================================== -->
+    <section class="cta section-wrap" id="my-pets-cta" aria-labelledby="my-pets-cta-heading">
+      <div>
+        <div class="eyebrow">READY FOR CARE &amp; WALKING SUPPORT</div>
+        <h2 id="my-pets-cta-heading">Keep Every Companion Ready for <em>PetSathi Services.</em></h2>
+        <p>
+          Register all your pets in one place, then browse trusted dog walkers, health reminders,
+          and tailored PetSathi services.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <button type="button" class="button button-light" id="ctaAddPetBtn">
+          Add New Pet <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        </button>
+        <a class="button button-outline" href="../services/index.html">
+          Explore Services
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================
+       5. ADD / EDIT PET MODAL (Native Dialog)
+       ======================================================== -->
+  <dialog id="petFormDialog" class="po-dialog" closedby="none" aria-labelledby="petFormTitle">
+    <div class="po-dialog-header">
+      <h1 id="petFormTitle">Add New Pet</h1>
+      <button type="button" class="po-dialog-close" id="petFormCloseBtn" aria-label="Close pet form">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="po-dialog-body">
+      <form id="petRegistrationForm" action="my-pets.html" method="post" novalidate aria-labelledby="petFormTitle">
+        <input type="hidden" id="editingPetId" value="" />
+
+        <div class="po-form-grid">
+          <div class="po-field">
+            <label for="petNameInput">Pet Name <span class="po-req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="petNameInput"
+              name="name"
+              required
+              maxlength="50"
+              placeholder="e.g., Bruno"
+              aria-describedby="petNameError"
+              enterkeyhint="next"
+              autofocus
+            />
+            <span class="po-field-error" id="petNameError" aria-live="polite"></span>
+          </div>
+
+          <div class="po-field">
+            <label for="petSpeciesInput">Species <span class="po-req" aria-hidden="true">*</span></label>
+            <select id="petSpeciesInput" name="species" required aria-describedby="petSpeciesError">
+              <option value="">Select species</option>
+              <option value="Dogs">Dogs</option>
+              <option value="Cats">Cats</option>
+              <option value="Birds">Birds</option>
+              <option value="Fish">Fish</option>
+              <option value="Other Pets">Other Pets</option>
+            </select>
+            <span class="po-field-error" id="petSpeciesError" aria-live="polite"></span>
+          </div>
+
+          <div class="po-field">
+            <label for="petBreedInput">Breed / Variety <span class="po-req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="petBreedInput"
+              name="breed"
+              list="breedSuggestionsList"
+              required
+              maxlength="60"
+              placeholder="e.g., Golden Retriever"
+              aria-describedby="petBreedHint petBreedError"
+              enterkeyhint="next"
+            />
+            <datalist id="breedSuggestionsList"></datalist>
+            <span class="po-hint" id="petBreedHint">Pick a suggestion or enter a custom breed.</span>
+            <span class="po-field-error" id="petBreedError" aria-live="polite"></span>
+          </div>
+
+          <div class="po-field">
+            <label for="petWeightInput">Weight (optional)</label>
+            <div class="po-weight-row">
+              <input
+                type="number"
+                id="petWeightInput"
+                name="weightValue"
+                step="0.1"
+                min="0.01"
+                max="500"
+                inputmode="decimal"
+                placeholder="e.g., 14.5"
+                aria-describedby="petWeightError"
+              />
+              <select id="petWeightUnitInput" name="weightUnit" aria-label="Weight unit">
+                <option value="kg">kg</option>
+                <option value="lbs">lbs</option>
+                <option value="g">g</option>
+              </select>
+            </div>
+            <span class="po-field-error" id="petWeightError" aria-live="polite"></span>
+          </div>
+
+          <fieldset class="po-field-fieldset po-field-full">
+            <legend>Age or Date of Birth <span class="po-req" aria-hidden="true">*</span></legend>
+            <div class="po-radio-row" style="margin-bottom: 10px;">
+              <label class="po-radio-opt">
+                <input type="radio" name="ageMode" value="dob" checked />
+                <span>Date of Birth</span>
+              </label>
+              <label class="po-radio-opt">
+                <input type="radio" name="ageMode" value="age" />
+                <span>Approximate Age</span>
+              </label>
+            </div>
+
+            <div class="po-field" id="dobFieldWrap">
+              <label for="petDobInput">Date of Birth</label>
+              <input
+                type="date"
+                id="petDobInput"
+                name="dob"
+                aria-describedby="petAgeError"
+              />
+            </div>
+
+            <div class="po-field" id="approxAgeFieldWrap" hidden>
+              <label for="petApproxAgeInput">Approximate Age</label>
+              <input
+                type="text"
+                id="petApproxAgeInput"
+                name="approxAge"
+                maxlength="32"
+                placeholder="e.g., 2 years, 8 months"
+                aria-describedby="petAgeError"
+              />
+            </div>
+            <span class="po-field-error" id="petAgeError" aria-live="polite"></span>
+          </fieldset>
+
+          <fieldset class="po-field-fieldset po-field-full">
+            <legend>Gender <span class="po-req" aria-hidden="true">*</span></legend>
+            <div class="po-radio-row">
+              <label class="po-radio-opt">
+                <input type="radio" name="gender" value="Male" required />
+                <span>Male</span>
+              </label>
+              <label class="po-radio-opt">
+                <input type="radio" name="gender" value="Female" />
+                <span>Female</span>
+              </label>
+              <label class="po-radio-opt">
+                <input type="radio" name="gender" value="Unknown" />
+                <span>Unknown</span>
+              </label>
+            </div>
+            <span class="po-field-error" id="petGenderError" aria-live="polite"></span>
+          </fieldset>
+
+          <div class="po-field po-field-full">
+            <label for="petImageUrlInput">Pet Image (Upload, URL, or Species Default)</label>
+            <div class="po-image-picker">
+              <div class="po-image-preview" id="petImagePreview">
+                <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              </div>
+              <div class="po-image-controls">
+                <input
+                  type="file"
+                  id="petImageFileInput"
+                  name="imageFile"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  aria-describedby="petImageHint petImageError"
+                />
+                <input
+                  type="url"
+                  id="petImageUrlInput"
+                  name="imageUrl"
+                  placeholder="https://... (optional image URL)"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  aria-describedby="petImageHint petImageError"
+                />
+                <div class="po-preset-row" aria-label="Use a default species photo">
+                  <span class="po-hint">Quick photo:</span>
+                  <button type="button" class="po-preset-btn" data-preset-species="Dogs">Dog</button>
+                  <button type="button" class="po-preset-btn" data-preset-species="Cats">Cat</button>
+                  <button type="button" class="po-preset-btn" data-preset-species="Birds">Bird</button>
+                  <button type="button" class="po-preset-btn" data-preset-species="Fish">Fish</button>
+                  <button type="button" class="po-preset-btn" data-preset-species="Other Pets">Rabbit</button>
+                </div>
+                <span class="po-hint" id="petImageHint">Upload PNG, JPG, WEBP, or GIF (max 1.5 MB), paste an HTTPS URL, or choose a quick species photo.</span>
+                <span class="po-field-error" id="petImageError" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="po-field po-field-full">
+            <div class="po-label-row">
+              <label for="petDescriptionInput">Description / Special Notes <span class="po-req" aria-hidden="true">*</span></label>
+              <span class="po-char-count" id="petDescCount">0 / 320</span>
+            </div>
+            <textarea
+              id="petDescriptionInput"
+              name="description"
+              required
+              maxlength="320"
+              placeholder="Share temperament, favorite routines, allergies, or walking preferences..."
+              aria-describedby="petDescError"
+            ></textarea>
+            <span class="po-field-error" id="petDescError" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="po-dirty-bar" id="dirtyDiscardBar" role="status" aria-live="polite">
+          <span id="dirtyDiscardMsg">You have unsaved changes. Discard them?</span>
+        </div>
+
+        <div class="po-dialog-footer">
+          <button
+            type="button"
+            class="po-btn-discard"
+            id="discardChangesBtn"
+            aria-describedby="dirtyDiscardMsg"
+            hidden
+          >
+            Discard Changes
+          </button>
+          <button type="button" class="button button-outline" id="cancelPetFormBtn">
+            Cancel
+          </button>
+          <button type="submit" class="button" id="savePetBtn">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <span id="savePetBtnLabel">Register Pet</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ========================================================
+       6. DELETE CONFIRMATION MODAL (Native Dialog, Light-Dismiss)
+       ======================================================== -->
+  <dialog id="deletePetDialog" class="po-dialog po-dialog-sm" closedby="any" aria-labelledby="deletePetTitle">
+    <div class="po-dialog-header">
+      <h1 id="deletePetTitle">Remove Pet Profile?</h1>
+      <button type="button" class="po-dialog-close" id="deleteDialogCloseBtn" aria-label="Close confirmation dialog">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="po-dialog-body">
+      <p id="deletePetMessage" style="margin: 0 0 20px; line-height: 1.65; color: var(--po-body);">
+        Are you sure you want to remove this pet from your registered list? This action cannot be undone.
+      </p>
+      <form method="dialog" class="po-dialog-footer" style="margin-top: 0;">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Cancel</button>
+        <button type="submit" value="delete" class="po-btn-danger-solid">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+          <span>Delete Pet</span>
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Shared PetSathi Footer -->
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const PETS_STORAGE_KEY = "petsathi_owner_pets_v1";
+      const ACTIVE_OWNER_KEY = "petsathi_active_owner_v1";
+      const SELECTED_PET_KEY = "petsathi_selected_pet_v1";
+      const MAX_UPLOAD_BYTES = 1.5 * 1024 * 1024;
+
+      const OWNERS = {
+        owner_ananya: { id: "owner_ananya", name: "Ananya Sharma" },
+        owner_rohan: { id: "owner_rohan", name: "Rohan Patel" },
+        owner_meera: { id: "owner_meera", name: "Meera Nair" },
+      };
+
+      const SPECIES_META = {
+        Dogs: { singular: "Dog", icon: "fa-dog", img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85" },
+        Cats: { singular: "Cat", icon: "fa-cat", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85" },
+        Birds: { singular: "Bird", icon: "fa-dove", img: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85" },
+        Fish: { singular: "Fish", icon: "fa-fish-fins", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85" },
+        "Other Pets": { singular: "Other Pet", icon: "fa-carrot", img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85" },
+      };
+
+      const BREED_SUGGESTIONS = {
+        Dogs: ["Border Collie", "Golden Retriever", "Beagle", "Labrador Retriever", "Indian Pariah", "Pug", "German Shepherd", "Shih Tzu"],
+        Cats: ["Domestic Shorthair", "Persian", "Siamese", "Maine Coon", "Bengal", "British Shorthair"],
+        Birds: ["Budgerigar", "Cockatiel", "Lovebird", "Conure", "African Grey Parrot"],
+        Fish: ["Goldfish", "Betta", "Guppy", "Neon Tetra", "Angelfish"],
+        "Other Pets": ["Holland Lop Rabbit", "Dutch Rabbit", "Syrian Hamster", "Guinea Pig", "Red-Eared Slider"],
+      };
+
+      const SEED_PETS = [
+        {
+          id: "pet_bruno_1",
+          ownerId: "owner_ananya",
+          name: "Bruno",
+          species: "Dogs",
+          breed: "Border Collie",
+          ageMode: "dob",
+          dob: "2023-05-14",
+          approxAge: "",
+          gender: "Male",
+          weightValue: "28",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85",
+          description: "Friendly, loves morning park walks and fetching tennis balls. Prefers harnesses over collars and avoids poultry treats.",
+        },
+        {
+          id: "pet_miso_2",
+          ownerId: "owner_ananya",
+          name: "Miso",
+          species: "Cats",
+          breed: "Domestic Shorthair",
+          ageMode: "dob",
+          dob: "2024-02-10",
+          approxAge: "",
+          gender: "Female",
+          weightValue: "4.2",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85",
+          description: "Calm indoor cat who enjoys sunny windowsills and quiet feather-wand play. Uses stainless bowls for fresh water.",
+        },
+        {
+          id: "pet_kiwi_3",
+          ownerId: "owner_ananya",
+          name: "Kiwi",
+          species: "Birds",
+          breed: "Budgerigar",
+          ageMode: "age",
+          dob: "",
+          approxAge: "1 yr 6 mos",
+          gender: "Male",
+          weightValue: "34",
+          weightUnit: "g",
+          image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85",
+          description: "Playful morning singer who enjoys millet sprays and leafy greens. Keep cage away from kitchen fumes and open fans.",
+        },
+        {
+          id: "pet_coral_4",
+          ownerId: "owner_ananya",
+          name: "Coral",
+          species: "Fish",
+          breed: "Goldfish",
+          ageMode: "age",
+          dob: "",
+          approxAge: "1 yr",
+          gender: "Unknown",
+          weightValue: "",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85",
+          description: "Bright orange fantail thriving in a filtered 60L freshwater tank. Fed sinking pellets twice daily in small pinches.",
+        },
+        {
+          id: "pet_snowbell_5",
+          ownerId: "owner_ananya",
+          name: "Snowbell",
+          species: "Other Pets",
+          breed: "Holland Lop Rabbit",
+          ageMode: "dob",
+          dob: "2024-09-02",
+          approxAge: "",
+          gender: "Female",
+          weightValue: "1.6",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85",
+          description: "Gentle lop-eared bunny with unlimited timothy hay, fresh herbs, and supervised indoor floor time every evening.",
+        },
+        {
+          id: "pet_pepper_6",
+          ownerId: "owner_ananya",
+          name: "Pepper",
+          species: "Dogs",
+          breed: "Golden Retriever",
+          ageMode: "dob",
+          dob: "2025-11-18",
+          approxAge: "",
+          gender: "Female",
+          weightValue: "11.5",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=85",
+          description: "Curious puppy working on leash manners and recall. Responds wonderfully to small carrot bites and gentle praise.",
+        },
+        {
+          id: "pet_rocky_7",
+          ownerId: "owner_rohan",
+          name: "Rocky",
+          species: "Dogs",
+          breed: "Beagle",
+          ageMode: "dob",
+          dob: "2022-07-04",
+          approxAge: "",
+          gender: "Male",
+          weightValue: "12.8",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85",
+          description: "Cheerful scent-hound who loves sniff walks around quiet lanes. Keep snacks sealed out of reach during visits.",
+        },
+        {
+          id: "pet_amber_8",
+          ownerId: "owner_rohan",
+          name: "Amber",
+          species: "Cats",
+          breed: "Persian",
+          ageMode: "age",
+          dob: "",
+          approxAge: "3 yrs",
+          gender: "Female",
+          weightValue: "3.9",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85",
+          description: "Sweet affectionate cat who enjoys gentle daily brushing around the ears and cozy afternoon naps.",
+        },
+      ];
+
+      // Safe DOM references
+      const ownerSelect = document.getElementById("owner-account-select");
+      const searchInput = document.getElementById("pet-search-input");
+      const clearSearchBtn = document.getElementById("clear-pet-search-btn");
+      const breedFilterSelect = document.getElementById("breed-filter-select");
+      const resetFiltersBtn = document.getElementById("reset-pet-filters-btn");
+      const emptyResetFiltersBtn = document.getElementById("emptyResetFiltersBtn");
+      const filterForm = document.getElementById("myPetsFilterForm");
+      const filterFeedback = document.getElementById("pet-filter-feedback");
+      const speciesButtons = Array.from(document.querySelectorAll(".species-filter-btn"));
+      const petGrid = document.getElementById("petCardsGrid");
+      const ownerEmptyState = document.getElementById("ownerEmptyState");
+      const filterEmptyState = document.getElementById("filterEmptyState");
+      const toolbarPetCount = document.getElementById("toolbarPetCount");
+      const heroPetCountBadge = document.getElementById("heroPetCountBadge");
+      const heroSpeciesCountBadge = document.getElementById("heroSpeciesCountBadge");
+
+      const toastBanner = document.getElementById("petToastBanner");
+      const toastIcon = document.getElementById("petToastIcon");
+      const toastText = document.getElementById("petToastText");
+      const toastCloseBtn = document.getElementById("petToastCloseBtn");
+
+      // Add/Edit Dialog Elements
+      const formDialog = document.getElementById("petFormDialog");
+      const formTitle = document.getElementById("petFormTitle");
+      const formCloseBtn = document.getElementById("petFormCloseBtn");
+      const petForm = document.getElementById("petRegistrationForm");
+      const editingPetIdInput = document.getElementById("editingPetId");
+      const nameInput = document.getElementById("petNameInput");
+      const speciesInput = document.getElementById("petSpeciesInput");
+      const breedInput = document.getElementById("petBreedInput");
+      const breedSuggestionsList = document.getElementById("breedSuggestionsList");
+      const weightInput = document.getElementById("petWeightInput");
+      const weightUnitInput = document.getElementById("petWeightUnitInput");
+      const ageModeRadios = Array.from(document.querySelectorAll('input[name="ageMode"]'));
+      const dobFieldWrap = document.getElementById("dobFieldWrap");
+      const approxAgeFieldWrap = document.getElementById("approxAgeFieldWrap");
+      const dobInput = document.getElementById("petDobInput");
+      const approxAgeInput = document.getElementById("petApproxAgeInput");
+      const genderRadios = Array.from(document.querySelectorAll('input[name="gender"]'));
+      const imageFileInput = document.getElementById("petImageFileInput");
+      const imageUrlInput = document.getElementById("petImageUrlInput");
+      const imagePreview = document.getElementById("petImagePreview");
+      const descInput = document.getElementById("petDescriptionInput");
+      const descCount = document.getElementById("petDescCount");
+      const dirtyDiscardBar = document.getElementById("dirtyDiscardBar");
+      const discardChangesBtn = document.getElementById("discardChangesBtn");
+      const cancelPetFormBtn = document.getElementById("cancelPetFormBtn");
+      const savePetBtnLabel = document.getElementById("savePetBtnLabel");
+      const presetBtns = Array.from(document.querySelectorAll(".po-preset-btn"));
+
+      // Delete Dialog Elements
+      const deleteDialog = document.getElementById("deletePetDialog");
+      const deleteDialogCloseBtn = document.getElementById("deleteDialogCloseBtn");
+      const deletePetMessage = document.getElementById("deletePetMessage");
+
+      // Set max DOB to today
+      const todayISO = new Date().toISOString().split("T")[0];
+      dobInput.max = todayISO;
+
+      // State
+      let allPets = loadPets();
+      let activeOwnerId = loadActiveOwnerId();
+      let activeSpecies = "all";
+      let activeBreed = "all";
+      let pendingDeleteId = null;
+      let uploadedDataUrl = "";
+      let initialSnapshot = "";
+      let dirtyGuardActive = false;
+      let touchedFields = new Set();
+      let toastTimer = null;
+
+      function isSafeImageSrc(src) {
+        if (typeof src !== "string") return false;
+        const trimmed = src.trim();
+        if (!trimmed) return false;
+        if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(trimmed)) {
+          return true;
+        }
+        try {
+          const parsed = new URL(trimmed);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      }
+
+      function loadPets() {
+        try {
+          const raw = window.localStorage.getItem(PETS_STORAGE_KEY);
+          if (!raw) {
+            window.localStorage.setItem(PETS_STORAGE_KEY, JSON.stringify(SEED_PETS));
+            return SEED_PETS.slice();
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return SEED_PETS.slice();
+          return parsed;
+        } catch {
+          return SEED_PETS.slice();
+        }
+      }
+
+      function savePets() {
+        try {
+          window.localStorage.setItem(PETS_STORAGE_KEY, JSON.stringify(allPets));
+          return true;
+        } catch {
+          showToast("Browser storage is full. Please upload a smaller pet photo or use an image URL.", true);
+          return false;
+        }
+      }
+
+      function loadActiveOwnerId() {
+        try {
+          const authRaw = window.localStorage.getItem("petsathi_current_user");
+          if (authRaw) {
+            const authObj = JSON.parse(authRaw);
+            const authId = authObj && (authObj.id || authObj.email);
+            if (authId && OWNERS[authId]) return authId;
+          }
+          const saved = window.localStorage.getItem(ACTIVE_OWNER_KEY);
+          if (saved && OWNERS[saved]) return saved;
+        } catch {
+          // Ignore storage read errors
+        }
+        return "owner_ananya";
+      }
+
+      function getOwnerPets() {
+        return allPets.filter(function (pet) {
+          return pet && pet.ownerId === activeOwnerId;
+        });
+      }
+
+      function formatAge(pet) {
+        if (pet.ageMode === "dob" && pet.dob) {
+          const birth = new Date(pet.dob + "T00:00:00");
+          const now = new Date();
+          if (!Number.isNaN(birth.getTime()) && birth <= now) {
+            let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+            if (now.getDate() < birth.getDate()) months -= 1;
+            months = Math.max(0, months);
+            const yrs = Math.floor(months / 12);
+            const remMos = months % 12;
+            if (yrs === 0) return remMos <= 1 ? (remMos === 0 ? "< 1 mo" : "1 mo") : remMos + " mos";
+            if (remMos === 0) return yrs === 1 ? "1 yr" : yrs + " yrs";
+            return yrs + (yrs === 1 ? " yr " : " yrs ") + remMos + (remMos === 1 ? " mo" : " mos");
+          }
+        }
+        return (pet.approxAge || "Age N/A").trim();
+      }
+
+      function showToast(message, isError) {
+        if (!toastBanner || !toastText || !toastIcon) return;
+        window.clearTimeout(toastTimer);
+        toastText.textContent = message;
+        toastBanner.classList.toggle("is-error", Boolean(isError));
+        toastIcon.className = isError ? "fa-solid fa-circle-exclamation" : "fa-solid fa-circle-check";
+        toastBanner.hidden = false;
+        toastTimer = window.setTimeout(function () {
+          toastBanner.hidden = true;
+        }, 5500);
+      }
+
+      function getSpeciesFallbackImage(species) {
+        return (SPECIES_META[species] && SPECIES_META[species].img) || SPECIES_META.Dogs.img;
+      }
+
+      function syncHeroBadges(ownerPets) {
+        const count = ownerPets.length;
+        const speciesCount = new Set(ownerPets.map(function (p) { return p.species; })).size;
+        heroPetCountBadge.textContent = count + " Registered Pet" + (count === 1 ? "" : "s");
+        heroSpeciesCountBadge.textContent = speciesCount + " Species Covered";
+      }
+
+      function syncSpeciesCounts(ownerPets) {
+        const counts = { all: ownerPets.length, Dogs: 0, Cats: 0, Birds: 0, Fish: 0, "Other Pets": 0 };
+        ownerPets.forEach(function (pet) {
+          if (Object.hasOwn(counts, pet.species)) counts[pet.species] += 1;
+        });
+        Object.keys(counts).forEach(function (key) {
+          const el = document.querySelector('[data-count-for="' + key + '"]');
+          if (el) el.textContent = String(counts[key]);
+        });
+      }
+
+      function syncBreedFilterOptions(ownerPets) {
+        const pool = activeSpecies === "all"
+          ? ownerPets
+          : ownerPets.filter(function (p) { return p.species === activeSpecies; });
+
+        const uniqueBreeds = Array.from(new Set(pool.map(function (p) { return (p.breed || "").trim(); }).filter(Boolean)))
+          .sort(function (a, b) { return a.localeCompare(b); });
+
+        if (activeBreed !== "all" && !uniqueBreeds.includes(activeBreed)) {
+          activeBreed = "all";
+        }
+
+        while (breedFilterSelect.firstChild) breedFilterSelect.removeChild(breedFilterSelect.firstChild);
+        const allOpt = document.createElement("option");
+        allOpt.value = "all";
+        allOpt.textContent = "All Breeds";
+        breedFilterSelect.appendChild(allOpt);
+
+        uniqueBreeds.forEach(function (breed) {
+          const opt = document.createElement("option");
+          opt.value = breed;
+          opt.textContent = breed;
+          breedFilterSelect.appendChild(opt);
+        });
+        breedFilterSelect.value = activeBreed;
+      }
+
+      function buildPetCard(pet) {
+        const meta = SPECIES_META[pet.species] || SPECIES_META["Other Pets"];
+        const card = document.createElement("article");
+        card.className = "po-pet-card";
+        card.dataset.petId = pet.id;
+
+        // 1. Media Region
+        const media = document.createElement("div");
+        media.className = "po-card-media";
+
+        const badge = document.createElement("span");
+        badge.className = "po-species-badge";
+        const badgeIcon = document.createElement("i");
+        badgeIcon.className = "fa-solid " + meta.icon;
+        badgeIcon.setAttribute("aria-hidden", "true");
+        const badgeLabel = document.createTextNode(" " + meta.singular);
+        badge.append(badgeIcon, badgeLabel);
+
+        const img = document.createElement("img");
+        const safeSrc = isSafeImageSrc(pet.image) ? pet.image : getSpeciesFallbackImage(pet.species);
+        img.src = safeSrc;
+        img.alt = pet.name + ", " + pet.breed + " (" + meta.singular + ")";
+        img.loading = "lazy";
+        img.addEventListener("error", function handleImgErr() {
+          img.removeEventListener("error", handleImgErr);
+          img.src = getSpeciesFallbackImage(pet.species);
+        });
+
+        media.append(badge, img);
+
+        // 2. Header Region
+        const header = document.createElement("header");
+        header.className = "po-card-header";
+        const title = document.createElement("h3");
+        title.textContent = pet.name;
+        const subtitle = document.createElement("p");
+        subtitle.className = "po-card-subtitle";
+        subtitle.textContent = meta.singular + " • " + pet.breed;
+        header.append(title, subtitle);
+
+        // 3. Content Region
+        const content = document.createElement("div");
+        content.className = "po-card-content";
+
+        const metaList = document.createElement("ul");
+        metaList.className = "po-card-meta-row";
+
+        const ageItem = document.createElement("li");
+        ageItem.className = "po-meta-chip";
+        const ageIcon = document.createElement("i");
+        ageIcon.className = "fa-regular fa-calendar";
+        ageIcon.setAttribute("aria-hidden", "true");
+        ageItem.append(ageIcon, document.createTextNode(" " + formatAge(pet)));
+        metaList.appendChild(ageItem);
+
+        const genderItem = document.createElement("li");
+        genderItem.className = "po-meta-chip";
+        const genderIcon = document.createElement("i");
+        genderIcon.className = pet.gender === "Female" ? "fa-solid fa-venus" : (pet.gender === "Male" ? "fa-solid fa-mars" : "fa-solid fa-circle-question");
+        genderIcon.setAttribute("aria-hidden", "true");
+        genderItem.append(genderIcon, document.createTextNode(" " + pet.gender));
+        metaList.appendChild(genderItem);
+
+        if (pet.weightValue && String(pet.weightValue).trim() !== "") {
+          const weightItem = document.createElement("li");
+          weightItem.className = "po-meta-chip";
+          const weightIcon = document.createElement("i");
+          weightIcon.className = "fa-solid fa-weight-scale";
+          weightIcon.setAttribute("aria-hidden", "true");
+          weightItem.append(weightIcon, document.createTextNode(" " + pet.weightValue + " " + (pet.weightUnit || "kg")));
+          metaList.appendChild(weightItem);
+        }
+
+        const desc = document.createElement("p");
+        desc.className = "po-card-desc";
+        desc.textContent = pet.description;
+
+        content.append(metaList, desc);
+
+        // 4. Footer Region (Independent Native Controls)
+        const footer = document.createElement("footer");
+        footer.className = "po-card-footer";
+
+        const viewLink = document.createElement("a");
+        viewLink.className = "po-card-btn po-btn-view";
+        viewLink.href = "pet-details.html?id=" + encodeURIComponent(pet.id);
+        viewLink.setAttribute("aria-label", "View details for " + pet.name);
+        const viewIcon = document.createElement("i");
+        viewIcon.className = "fa-regular fa-eye";
+        viewIcon.setAttribute("aria-hidden", "true");
+        viewLink.append(viewIcon, document.createTextNode(" View Details"));
+        viewLink.addEventListener("click", function () {
+          try {
+            window.localStorage.setItem(SELECTED_PET_KEY, JSON.stringify(pet));
+          } catch {
+            // Non-blocking
+          }
+        });
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "po-card-btn po-btn-edit";
+        editBtn.setAttribute("aria-label", "Edit " + pet.name);
+        const editIcon = document.createElement("i");
+        editIcon.className = "fa-regular fa-pen-to-square";
+        editIcon.setAttribute("aria-hidden", "true");
+        editBtn.append(editIcon, document.createTextNode(" Edit"));
+        editBtn.addEventListener("click", function () {
+          openPetFormModal(pet);
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "po-card-btn po-btn-delete";
+        deleteBtn.setAttribute("aria-label", "Delete " + pet.name);
+        const delIcon = document.createElement("i");
+        delIcon.className = "fa-regular fa-trash-can";
+        delIcon.setAttribute("aria-hidden", "true");
+        deleteBtn.append(delIcon, document.createTextNode(" Delete"));
+        deleteBtn.addEventListener("click", function () {
+          openDeleteModal(pet);
+        });
+
+        footer.append(viewLink, editBtn, deleteBtn);
+
+        card.append(media, header, content, footer);
+        return card;
+      }
+
+      function renderPets() {
+        const ownerPets = getOwnerPets();
+        const ownerName = (OWNERS[activeOwnerId] && OWNERS[activeOwnerId].name) || "Owner";
+        const query = searchInput.value.trim().toLowerCase();
+
+        clearSearchBtn.classList.toggle("visible", query.length > 0);
+        resetFiltersBtn.classList.toggle("has-filters", query.length > 0 || activeSpecies !== "all" || activeBreed !== "all");
+
+        syncHeroBadges(ownerPets);
+        syncSpeciesCounts(ownerPets);
+        syncBreedFilterOptions(ownerPets);
+
+        speciesButtons.forEach(function (btn) {
+          const isMatch = btn.dataset.species === activeSpecies;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+
+        const filtered = ownerPets.filter(function (pet) {
+          const speciesMatch = activeSpecies === "all" || pet.species === activeSpecies;
+          const breedMatch = activeBreed === "all" || pet.breed === activeBreed;
+          const haystack = (pet.name + " " + pet.breed + " " + pet.species + " " + pet.description).toLowerCase();
+          const queryMatch = !query || haystack.includes(query);
+          return speciesMatch && breedMatch && queryMatch;
+        });
+
+        while (petGrid.firstChild) petGrid.removeChild(petGrid.firstChild);
+
+        if (ownerPets.length === 0) {
+          petGrid.hidden = true;
+          filterEmptyState.hidden = true;
+          ownerEmptyState.hidden = false;
+          toolbarPetCount.textContent = "0 registered pets for " + ownerName;
+          filterFeedback.style.display = "none";
+          filterFeedback.textContent = "";
+          return;
+        }
+
+        ownerEmptyState.hidden = true;
+
+        if (filtered.length === 0) {
+          petGrid.hidden = true;
+          filterEmptyState.hidden = false;
+          toolbarPetCount.textContent = "Showing 0 of " + ownerPets.length + " pets for " + ownerName;
+          filterFeedback.style.display = "block";
+          filterFeedback.textContent = "No pets matched your current search or filter selection.";
+          return;
+        }
+
+        filterEmptyState.hidden = true;
+        petGrid.hidden = false;
+
+        const frag = document.createDocumentFragment();
+        filtered.forEach(function (pet) {
+          frag.appendChild(buildPetCard(pet));
+        });
+        petGrid.appendChild(frag);
+
+        toolbarPetCount.textContent =
+          filtered.length === ownerPets.length
+            ? "Showing " + ownerPets.length + " pet" + (ownerPets.length === 1 ? "" : "s") + " for " + ownerName
+            : "Showing " + filtered.length + " of " + ownerPets.length + " pets for " + ownerName;
+
+        if (query || activeSpecies !== "all" || activeBreed !== "all") {
+          filterFeedback.style.display = "block";
+          filterFeedback.textContent =
+            "Found " + filtered.length + " matching pet" + (filtered.length === 1 ? "" : "s") + ".";
+        } else {
+          filterFeedback.style.display = "none";
+          filterFeedback.textContent = "";
+        }
+      }
+
+      function resetAllFilters() {
+        searchInput.value = "";
+        activeSpecies = "all";
+        activeBreed = "all";
+        renderPets();
+      }
+
+      /* --------------------------------------------------------
+         Add / Edit Pet Modal Helpers & Validation
+         -------------------------------------------------------- */
+      function populateBreedSuggestions(species) {
+        while (breedSuggestionsList.firstChild) breedSuggestionsList.removeChild(breedSuggestionsList.firstChild);
+        const list = BREED_SUGGESTIONS[species] || [];
+        list.forEach(function (item) {
+          const opt = document.createElement("option");
+          opt.value = item;
+          breedSuggestionsList.appendChild(opt);
+        });
+      }
+
+      function getCurrentAgeMode() {
+        const checked = ageModeRadios.find(function (r) { return r.checked; });
+        return checked ? checked.value : "dob";
+      }
+
+      function syncAgeModeFields() {
+        const mode = getCurrentAgeMode();
+        dobFieldWrap.hidden = mode !== "dob";
+        approxAgeFieldWrap.hidden = mode !== "age";
+      }
+
+      function getSelectedGender() {
+        const checked = genderRadios.find(function (r) { return r.checked; });
+        return checked ? checked.value : "";
+      }
+
+      function renderImagePreview(src) {
+        while (imagePreview.firstChild) imagePreview.removeChild(imagePreview.firstChild);
+        if (isSafeImageSrc(src)) {
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = "Pet preview";
+          img.addEventListener("error", function () {
+            while (imagePreview.firstChild) imagePreview.removeChild(imagePreview.firstChild);
+            const fallbackIcon = document.createElement("i");
+            fallbackIcon.className = "fa-solid fa-paw";
+            fallbackIcon.setAttribute("aria-hidden", "true");
+            imagePreview.appendChild(fallbackIcon);
+          });
+          imagePreview.appendChild(img);
+        } else {
+          const icon = document.createElement("i");
+          icon.className = "fa-solid fa-paw";
+          icon.setAttribute("aria-hidden", "true");
+          imagePreview.appendChild(icon);
+        }
+      }
+
+      function updateDescCount() {
+        descCount.textContent = descInput.value.length + " / 320";
+      }
+
+      function clearFieldError(inputEl, errorId) {
+        if (inputEl) inputEl.removeAttribute("aria-invalid");
+        const err = document.getElementById(errorId);
+        if (err) err.textContent = "";
+      }
+
+      function setFieldError(inputEl, errorId, message) {
+        if (inputEl) inputEl.setAttribute("aria-invalid", "true");
+        const err = document.getElementById(errorId);
+        if (err) err.textContent = message;
+      }
+
+      function clearAllFormErrors() {
+        clearFieldError(nameInput, "petNameError");
+        clearFieldError(speciesInput, "petSpeciesError");
+        clearFieldError(breedInput, "petBreedError");
+        clearFieldError(weightInput, "petWeightError");
+        clearFieldError(dobInput, "petAgeError");
+        clearFieldError(approxAgeInput, "petAgeError");
+        clearFieldError(genderRadios[0], "petGenderError");
+        clearFieldError(imageUrlInput, "petImageError");
+        clearFieldError(descInput, "petDescError");
+      }
+
+      function getFormSnapshot() {
+        return JSON.stringify({
+          name: nameInput.value,
+          species: speciesInput.value,
+          breed: breedInput.value,
+          weightValue: weightInput.value,
+          weightUnit: weightUnitInput.value,
+          ageMode: getCurrentAgeMode(),
+          dob: dobInput.value,
+          approxAge: approxAgeInput.value,
+          gender: getSelectedGender(),
+          imageUrl: imageUrlInput.value,
+          uploadedDataUrl: uploadedDataUrl ? "data" : "",
+          description: descInput.value,
+        });
+      }
+
+      function isFormDirty() {
+        return getFormSnapshot() !== initialSnapshot;
+      }
+
+      function setDirtyPromptVisible(show) {
+        dirtyGuardActive = show;
+        dirtyDiscardBar.classList.toggle("is-visible", show);
+        discardChangesBtn.hidden = !show;
+        cancelPetFormBtn.textContent = show ? "Keep Editing" : "Cancel";
+      }
+
+      function validateSingleField(key) {
+        if (key === "name") {
+          const val = nameInput.value.trim();
+          if (!val) { setFieldError(nameInput, "petNameError", "Please enter your pet's name."); return nameInput; }
+          clearFieldError(nameInput, "petNameError");
+        } else if (key === "species") {
+          if (!speciesInput.value) { setFieldError(speciesInput, "petSpeciesError", "Please choose a species."); return speciesInput; }
+          clearFieldError(speciesInput, "petSpeciesError");
+        } else if (key === "breed") {
+          if (!breedInput.value.trim()) { setFieldError(breedInput, "petBreedError", "Please enter a breed or variety."); return breedInput; }
+          clearFieldError(breedInput, "petBreedError");
+        } else if (key === "weight") {
+          const raw = weightInput.value.trim();
+          if (raw !== "") {
+            const num = Number(raw);
+            if (!Number.isFinite(num) || num <= 0 || num > 500) {
+              setFieldError(weightInput, "petWeightError", "Enter a valid positive weight (up to 500).");
+              return weightInput;
+            }
+          }
+          clearFieldError(weightInput, "petWeightError");
+        } else if (key === "age") {
+          const mode = getCurrentAgeMode();
+          if (mode === "dob") {
+            const dob = dobInput.value.trim();
+            if (!dob) {
+              setFieldError(dobInput, "petAgeError", "Please select a date of birth or switch to Approximate Age.");
+              return dobInput;
+            }
+            if (dob > todayISO) {
+              setFieldError(dobInput, "petAgeError", "Date of birth cannot be in the future.");
+              return dobInput;
+            }
+            clearFieldError(dobInput, "petAgeError");
+          } else {
+            if (!approxAgeInput.value.trim()) {
+              setFieldError(approxAgeInput, "petAgeError", "Please enter an approximate age (for example, 2 years).");
+              return approxAgeInput;
+            }
+            clearFieldError(approxAgeInput, "petAgeError");
+          }
+        } else if (key === "gender") {
+          if (!getSelectedGender()) {
+            setFieldError(genderRadios[0], "petGenderError", "Please select your pet's gender.");
+            return genderRadios[0];
+          }
+          clearFieldError(genderRadios[0], "petGenderError");
+        } else if (key === "image") {
+          const urlVal = imageUrlInput.value.trim();
+          if (!uploadedDataUrl && urlVal && !isSafeImageSrc(urlVal)) {
+            setFieldError(imageUrlInput, "petImageError", "Enter a valid https:// image URL or upload an image file.");
+            return imageUrlInput;
+          }
+          clearFieldError(imageUrlInput, "petImageError");
+        } else if (key === "description") {
+          if (!descInput.value.trim()) {
+            setFieldError(descInput, "petDescError", "Please add a short description or care note.");
+            return descInput;
+          }
+          clearFieldError(descInput, "petDescError");
+        }
+        return null;
+      }
+
+      function validateWholeForm() {
+        const keys = ["name", "species", "breed", "weight", "age", "gender", "image", "description"];
+        let firstInvalid = null;
+        keys.forEach(function (k) {
+          const el = validateSingleField(k);
+          if (el && !firstInvalid) firstInvalid = el;
+        });
+        return firstInvalid;
+      }
+
+      function openPetFormModal(petToEdit) {
+        petForm.reset();
+        clearAllFormErrors();
+        touchedFields.clear();
+        setDirtyPromptVisible(false);
+        uploadedDataUrl = "";
+        imageFileInput.value = "";
+
+        if (petToEdit) {
+          formTitle.textContent = "Edit " + petToEdit.name;
+          savePetBtnLabel.textContent = "Save Changes";
+          editingPetIdInput.value = petToEdit.id;
+          nameInput.value = petToEdit.name || "";
+          speciesInput.value = petToEdit.species || "";
+          populateBreedSuggestions(petToEdit.species);
+          breedInput.value = petToEdit.breed || "";
+          weightInput.value = petToEdit.weightValue || "";
+          weightUnitInput.value = petToEdit.weightUnit || "kg";
+          ageModeRadios.forEach(function (r) { r.checked = r.value === (petToEdit.ageMode || "dob"); });
+          dobInput.value = petToEdit.dob || "";
+          approxAgeInput.value = petToEdit.approxAge || "";
+          genderRadios.forEach(function (r) { r.checked = r.value === petToEdit.gender; });
+          if (petToEdit.image && petToEdit.image.startsWith("data:image/")) {
+            uploadedDataUrl = petToEdit.image;
+            imageUrlInput.value = "";
+            renderImagePreview(uploadedDataUrl);
+          } else {
+            imageUrlInput.value = petToEdit.image || "";
+            renderImagePreview(petToEdit.image || "");
+          }
+          descInput.value = petToEdit.description || "";
+        } else {
+          formTitle.textContent = "Add New Pet";
+          savePetBtnLabel.textContent = "Register Pet";
+          editingPetIdInput.value = "";
+          ageModeRadios.forEach(function (r) { r.checked = r.value === "dob"; });
+          genderRadios.forEach(function (r) { r.checked = false; });
+          populateBreedSuggestions("");
+          renderImagePreview("");
+        }
+
+        syncAgeModeFields();
+        updateDescCount();
+        initialSnapshot = getFormSnapshot();
+        formDialog.showModal();
+      }
+
+      function attemptCloseFormDialog() {
+        if (isFormDirty()) {
+          setDirtyPromptVisible(true);
+          discardChangesBtn.focus();
+          return;
+        }
+        formDialog.close("cancel");
+      }
+
+      /* --------------------------------------------------------
+         Delete Confirmation Modal
+         -------------------------------------------------------- */
+      function openDeleteModal(pet) {
+        pendingDeleteId = pet.id;
+        deletePetMessage.textContent =
+          'Are you sure you want to remove "' + pet.name + '" (' + pet.breed + ") from your registered pets? This cannot be undone.";
+        deleteDialog.showModal();
+      }
+
+      deleteDialog.addEventListener("close", function () {
+        const result = deleteDialog.returnValue;
+        deleteDialog.returnValue = "";
+        if (result === "delete" && pendingDeleteId) {
+          const target = allPets.find(function (p) { return p.id === pendingDeleteId && p.ownerId === activeOwnerId; });
+          if (target) {
+            allPets = allPets.filter(function (p) { return !(p.id === pendingDeleteId && p.ownerId === activeOwnerId); });
+            if (savePets()) {
+              renderPets();
+              showToast('Removed "' + target.name + '" from your registered pets.', false);
+            }
+          }
+        }
+        pendingDeleteId = null;
+      });
+
+      deleteDialogCloseBtn.addEventListener("click", function () {
+        deleteDialog.close("cancel");
+      });
+
+      // Fallback light-dismiss for browsers without native closedby="any" support
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const isOutside = function (e, dlg) {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        deleteDialog.addEventListener("pointerdown", function (e) {
+          pressedOutside = isOutside(e, deleteDialog);
+        });
+        deleteDialog.addEventListener("pointerup", function (e) {
+          if (pressedOutside && isOutside(e, deleteDialog)) deleteDialog.close("cancel");
+          pressedOutside = false;
+        });
+      }
+
+      /* --------------------------------------------------------
+         Event Listeners
+         -------------------------------------------------------- */
+      ["heroAddPetBtn", "toolbarAddPetBtn", "addFirstPetBtn", "ctaAddPetBtn"].forEach(function (id) {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener("click", function () { openPetFormModal(null); });
+      });
+
+      formCloseBtn.addEventListener("click", attemptCloseFormDialog);
+      cancelPetFormBtn.addEventListener("click", function () {
+        if (dirtyGuardActive) {
+          setDirtyPromptVisible(false);
+          nameInput.focus();
+        } else {
+          attemptCloseFormDialog();
+        }
+      });
+
+      discardChangesBtn.addEventListener("click", function () {
+        setDirtyPromptVisible(false);
+        formDialog.close("discard");
+      });
+
+      formDialog.addEventListener("cancel", function (e) {
+        if (isFormDirty()) {
+          e.preventDefault();
+          setDirtyPromptVisible(true);
+          discardChangesBtn.focus();
+        }
+      });
+
+      formDialog.addEventListener("close", function () {
+        formDialog.returnValue = "";
+        setDirtyPromptVisible(false);
+      });
+
+      speciesInput.addEventListener("change", function () {
+        populateBreedSuggestions(speciesInput.value);
+        if (!uploadedDataUrl && !imageUrlInput.value.trim() && speciesInput.value) {
+          renderImagePreview(getSpeciesFallbackImage(speciesInput.value));
+        }
+        clearFieldError(speciesInput, "petSpeciesError");
+      });
+
+      ageModeRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          syncAgeModeFields();
+          clearFieldError(dobInput, "petAgeError");
+        });
+      });
+
+      genderRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          clearFieldError(genderRadios[0], "petGenderError");
+        });
+      });
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const sp = btn.dataset.presetSpecies;
+          uploadedDataUrl = "";
+          imageFileInput.value = "";
+          const url = getSpeciesFallbackImage(sp);
+          imageUrlInput.value = url;
+          renderImagePreview(url);
+          clearFieldError(imageUrlInput, "petImageError");
+        });
+      });
+
+      imageFileInput.addEventListener("change", function () {
+        const file = imageFileInput.files && imageFileInput.files[0];
+        if (!file) return;
+        const allowed = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+        if (!allowed.includes(file.type)) {
+          setFieldError(imageUrlInput, "petImageError", "Unsupported format. Please choose PNG, JPG, WEBP, or GIF.");
+          imageFileInput.value = "";
+          return;
+        }
+        if (file.size > MAX_UPLOAD_BYTES) {
+          setFieldError(imageUrlInput, "petImageError", "Image is larger than 1.5 MB. Please choose a smaller photo.");
+          imageFileInput.value = "";
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          const dataUrl = typeof reader.result === "string" ? reader.result : "";
+          if (isSafeImageSrc(dataUrl)) {
+            uploadedDataUrl = dataUrl;
+            imageUrlInput.value = "";
+            renderImagePreview(dataUrl);
+            clearFieldError(imageUrlInput, "petImageError");
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      imageUrlInput.addEventListener("input", function () {
+        uploadedDataUrl = "";
+        clearFieldError(imageUrlInput, "petImageError");
+        renderImagePreview(imageUrlInput.value.trim());
+      });
+
+      descInput.addEventListener("input", function () {
+        updateDescCount();
+        clearFieldError(descInput, "petDescError");
+      });
+
+      // Blur validation once edited, clear errors immediately on input
+      [
+        [nameInput, "name", "petNameError"],
+        [breedInput, "breed", "petBreedError"],
+        [weightInput, "weight", "petWeightError"],
+        [dobInput, "age", "petAgeError"],
+        [approxAgeInput, "age", "petAgeError"],
+        [imageUrlInput, "image", "petImageError"],
+        [descInput, "description", "petDescError"],
+      ].forEach(function (cfg) {
+        const el = cfg[0];
+        const key = cfg[1];
+        const errId = cfg[2];
+        el.addEventListener("input", function () {
+          touchedFields.add(key);
+          clearFieldError(el, errId);
+        });
+        el.addEventListener("blur", function () {
+          if (touchedFields.has(key)) validateSingleField(key);
+        });
+      });
+
+      petForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const firstInvalid = validateWholeForm();
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const existingId = editingPetIdInput.value.trim();
+        const speciesVal = speciesInput.value;
+        const chosenImage = uploadedDataUrl
+          || (imageUrlInput.value.trim() && isSafeImageSrc(imageUrlInput.value.trim()) ? imageUrlInput.value.trim() : "")
+          || getSpeciesFallbackImage(speciesVal);
+
+        const record = {
+          id: existingId || ("pet_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+          ownerId: activeOwnerId,
+          name: nameInput.value.trim(),
+          species: speciesVal,
+          breed: breedInput.value.trim(),
+          ageMode: getCurrentAgeMode(),
+          dob: getCurrentAgeMode() === "dob" ? dobInput.value.trim() : "",
+          approxAge: getCurrentAgeMode() === "age" ? approxAgeInput.value.trim() : "",
+          gender: getSelectedGender(),
+          weightValue: weightInput.value.trim(),
+          weightUnit: weightUnitInput.value,
+          image: chosenImage,
+          description: descInput.value.trim(),
+        };
+
+        if (existingId) {
+          const idx = allPets.findIndex(function (p) { return p.id === existingId && p.ownerId === activeOwnerId; });
+          if (idx === -1) {
+            showToast("Unable to update this pet because it does not belong to the active owner account.", true);
+            formDialog.close("error");
+            return;
+          }
+          allPets[idx] = record;
+        } else {
+          allPets.unshift(record);
+        }
+
+        if (!savePets()) return;
+
+        formDialog.close("saved");
+        renderPets();
+        showToast(
+          existingId
+            ? 'Changes saved for "' + record.name + '".'
+            : '"' + record.name + '" has been added to your registered pets.',
+          false
+        );
+      });
+
+      // Filters & Search
+      ownerSelect.value = activeOwnerId;
+      ownerSelect.addEventListener("change", function () {
+        if (!OWNERS[ownerSelect.value]) return;
+        activeOwnerId = ownerSelect.value;
+        try {
+          window.localStorage.setItem(ACTIVE_OWNER_KEY, activeOwnerId);
+        } catch {
+          // Non-blocking
+        }
+        resetAllFilters();
+        showToast("Switched to " + OWNERS[activeOwnerId].name + "'s pet list.", false);
+      });
+
+      speciesButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeSpecies = btn.dataset.species || "all";
+          renderPets();
+        });
+      });
+
+      breedFilterSelect.addEventListener("change", function () {
+        activeBreed = breedFilterSelect.value || "all";
+        renderPets();
+      });
+
+      searchInput.addEventListener("input", function () {
+        renderPets();
+      });
+
+      filterForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        renderPets();
+      });
+
+      clearSearchBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        searchInput.focus();
+        renderPets();
+      });
+
+      resetFiltersBtn.addEventListener("click", resetAllFilters);
+      emptyResetFiltersBtn.addEventListener("click", resetAllFilters);
+
+      toastCloseBtn.addEventListener("click", function () {
+        toastBanner.hidden = true;
+      });
+
+      renderPets();
+    })();
+  </script>
+</body>
+
+</html>
