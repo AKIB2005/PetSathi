@@ -27,20 +27,20 @@
 
   <style>
     :root {
-      --art-ink: #1a2e22;
-      --art-body: #36483d;
-      --art-muted: #586a5e;
-      --art-green: #286849;
-      --art-green-dark: #1d5039;
-      --art-sage: #eaf4e7;
+      --art-ink: var(--ink, #1a2e22);
+      --art-body: #4c5d52;
+      --art-muted: var(--muted, #5d6e63);
+      --art-green: var(--green, #286849);
+      --art-green-dark: var(--dark, #1d5039);
+      --art-sage: #edf6eb;
       --art-sage-soft: #f5faf2;
-      --art-border: #d5e4cf;
-      --art-cream: #faf8f2;
+      --art-line: #d7e6d1;
+      --art-border: #dfeadb;
       --art-amber-bg: #fff8e7;
       --art-amber-border: #edd393;
       --art-amber-ink: #6a4c08;
-      --art-cta-pink: #f2e8d9;
-      --art-shadow: 0 12px 32px rgba(29, 80, 57, 0.08);
+      --art-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --art-shadow-hover: 0 18px 38px rgba(29, 80, 57, 0.13);
     }
 
     html {
@@ -54,11 +54,22 @@
       overflow-x: clip;
     }
 
+    html body.blog-article-page main {
+      background-color: #ffffff !important;
+      background-image: none !important;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Safeguard Font Awesome 6 Free icons against global serif font overrides */
     body.blog-article-page .fa-solid,
     body.blog-article-page .fa-solid::before {
       font-family: "Font Awesome 6 Free" !important;
       font-weight: 900 !important;
       font-style: normal !important;
+      font-variant: normal !important;
       line-height: 1 !important;
     }
 
@@ -70,88 +81,175 @@
       line-height: 1 !important;
     }
 
+    body.blog-article-page .fa-brands,
+    body.blog-article-page .fa-brands::before {
+      font-family: "Font Awesome 6 Brands" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--art-green-dark);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 14px;
+      outline: 3px solid #f4c79f;
+      outline-offset: 2px;
+    }
+
+    :where(a, button, input, [role="button"]):focus-visible {
+      outline: 3px solid var(--art-green);
+      outline-offset: 3px;
+    }
+
+    /* Reset global.css white-box overrides on inner layout wrappers */
+    html body.blog-article-page main .article-hero-inner,
+    html body.blog-article-page main .hero-grid,
+    html body.blog-article-page main .hero-copy,
+    html body.blog-article-page main .hero-lead,
+    html body.blog-article-page main .hero-visual,
+    html body.blog-article-page main .hero-actions,
+    html body.blog-article-page main .hero-badge > div,
+    html body.blog-article-page main .heading-content,
+    html body.blog-article-page main .section-wrap {
+      background: transparent !important;
+      background-image: none !important;
+    }
+
     /* ============================================================
-       1. ARTICLE HERO
+       1. MAIN / ARTICLE HERO (100vh desktop height, clean white canvas)
        ============================================================ */
-    .article-hero {
-      padding: clamp(38px, 5vw, 62px) 24px clamp(32px, 4vw, 48px);
-      background: linear-gradient(180deg, #ffffff 0%, #f1f7ed 100%);
-      border-bottom: 1px solid #dfeadc;
+    html body.blog-article-page main > section.article-hero {
+      min-height: calc(100vh - 84px);
+      display: flex;
+      align-items: center;
+      padding: 44px 24px 52px;
+      background: #ffffff !important;
+      box-sizing: border-box;
+      overflow-x: clip;
     }
 
     .article-hero-inner {
-      width: min(1040px, 100%);
+      width: min(1160px, 100%);
       margin: 0 auto;
-    }
-
-    .article-breadcrumbs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.86rem;
-      color: var(--art-muted);
-      margin-bottom: 18px;
-    }
-
-    .article-breadcrumbs a {
-      color: var(--art-green);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .article-breadcrumbs a:hover {
-      text-decoration: underline;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(24px, 4vw, 46px);
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 4.5vw, 56px);
       align-items: center;
     }
 
-    .article-eyebrow {
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      min-inline-size: 0;
+    }
+
+    html body.blog-article-page main .article-eyebrow {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      max-width: 100%;
       padding: 7px 16px;
       border-radius: 999px;
-      background: var(--art-sage);
-      border: 1px solid #cce0c6;
+      background: #e4f1df !important;
+      border: 1px solid #c5ddc0;
       color: var(--art-green);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      box-sizing: border-box;
     }
 
     .article-hero h1 {
-      margin: 0 0 14px;
-      font-size: clamp(2.05rem, 3.8vw, 3rem);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      font-size: clamp(2.2rem, 4.2vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       color: var(--art-ink);
       text-wrap: balance;
     }
 
-    .article-hero h1 span {
+    .article-hero h1 em {
+      font-style: normal;
       color: var(--art-green);
     }
 
-    .article-lead {
-      margin: 0 0 20px;
-      font-size: clamp(1rem, 1.35vw, 1.1rem);
-      line-height: 1.72;
+    .hero-lead {
+      margin: 0 0 26px;
+      max-width: 560px;
+      font-size: clamp(1rem, 1.25vw, 1.08rem);
+      line-height: 1.74;
       color: var(--art-body);
+      text-wrap: pretty;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      margin-top: 0;
+    }
+
+    html body.blog-article-page main .hero-actions .button.button-outline {
+      background: #ffffff !important;
+      color: var(--art-green) !important;
+      border: 1px solid var(--art-green) !important;
+    }
+
+    html body.blog-article-page main .hero-actions .button.button-outline:hover {
+      background: var(--art-green) !important;
+      color: #ffffff !important;
+      border-color: var(--art-green) !important;
     }
 
     .article-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
-      font-size: 0.88rem;
+      gap: 8px 18px;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--art-muted);
     }
@@ -166,182 +264,290 @@
       color: var(--art-green);
     }
 
-    .hero-image-card {
-      margin: 0;
-      border-radius: 26px;
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    html body.blog-article-page main .hero-arch {
+      position: relative;
+      width: min(460px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 52% 48% 12% 12% / 56% 54% 12% 12%;
       overflow: hidden;
-      border: 1px solid var(--art-border);
-      background: #e9f2e4;
-      box-shadow: var(--art-shadow);
+      background: linear-gradient(145deg, #dff0db 0%, #c8e3c3 100%) !important;
+      border: 6px solid #ffffff;
+      box-shadow: 0 22px 44px rgba(29, 80, 57, 0.14);
     }
 
-    .hero-image-card img {
-      display: block;
+    .hero-arch img {
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
+      height: 100%;
       object-fit: cover;
+      object-position: center 40%;
+      display: block;
     }
 
-    .hero-image-card figcaption {
-      padding: 10px 16px;
-      font-size: 0.8rem;
+    html body.blog-article-page main .hero-badge {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: #ffffff !important;
+      border: 1px solid #d9e7d6;
+      box-shadow: 0 12px 28px rgba(29, 80, 57, 0.12);
+      z-index: 2;
+      max-width: 230px;
+    }
+
+    .hero-badge-top {
+      top: 28px;
+      right: -8px;
+    }
+
+    .hero-badge-bottom {
+      bottom: 26px;
+      left: -10px;
+    }
+
+    html body.blog-article-page main .hero-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #edf6ec !important;
+      color: var(--art-green);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 0.96rem;
+    }
+
+    .hero-badge b {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--art-ink);
+      line-height: 1.2;
+    }
+
+    .hero-badge small {
+      display: block;
+      font-size: 0.76rem;
       color: var(--art-muted);
-      background: #fbfdf9;
-      border-top: 1px solid #e4efe0;
+      line-height: 1.3;
     }
 
     /* ============================================================
-       2. QUICK NAVIGATION
+       2. QUICK NAVIGATION & SEARCH (Shared PetSathi .guides-nav-strip)
        ============================================================ */
-    .quick-nav-section {
-      width: min(1040px, calc(100% - 40px));
-      margin: 28px auto 0;
+    body.blog-article-page .guides-nav-strip {
+      width: min(1160px, calc(100% - 48px));
+      margin: 24px auto 40px;
     }
 
-    .quick-nav-card {
-      padding: 20px 24px;
-      border-radius: 22px;
-      background: var(--art-sage-soft);
-      border: 1px solid var(--art-border);
-      box-shadow: 0 6px 20px rgba(29, 80, 57, 0.04);
+    body.blog-article-page .guides-nav-search-input {
+      font: inherit;
+      font-size: max(1rem, 1em);
     }
 
-    .quick-nav-heading {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 0 0 14px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--art-green);
+    .guides-nav-search-input::-webkit-search-cancel-button {
+      display: none;
     }
 
-    .quick-nav-links {
+    body.blog-article-page .guides-nav-clear-btn {
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    body.blog-article-page .guides-nav-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 9px;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .quick-nav-links a {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1px solid var(--art-border);
-      color: var(--art-ink);
-      font-size: 0.86rem;
-      font-weight: 600;
+    body.blog-article-page .guide-nav-item {
       text-decoration: none;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
     }
 
-    .quick-nav-links a:hover,
-    .quick-nav-links a.is-active {
-      background: var(--art-green);
-      border-color: var(--art-green);
-      color: #ffffff;
-      transform: translateY(-1px);
+    @media (pointer: coarse) {
+      body.blog-article-page .guides-nav-clear-btn {
+        min-width: 44px;
+        min-height: 44px;
+      }
+
+      body.blog-article-page .guide-nav-item,
+      body.blog-article-page .guides-nav-reset-btn {
+        min-height: 48px;
+      }
     }
 
     /* ============================================================
-       3. MAIN ARTICLE BODY
+       3. ARTICLE SECTIONS (Clean White Canvas + Corner-Wave Banners)
        ============================================================ */
     .article-wrap {
-      width: min(1040px, calc(100% - 40px));
+      width: min(1160px, calc(100% - 48px));
       margin: 0 auto;
-      padding: 20px 0 56px;
+      padding: 8px 0 24px;
     }
 
-    .article-section {
-      padding: 34px 0;
-      border-bottom: 1px solid #e7eee3;
-      scroll-margin-top: 90px;
+    html body.blog-article-page main .article-section {
+      padding: 40px 0;
+      background-color: #ffffff !important;
+      scroll-margin-top: 96px;
     }
 
-    .article-section:last-of-type {
-      border-bottom: none;
+    /* Two-Paw Corner-Wave Heading Banner (PetSathi Standard) */
+    html body.blog-article-page main .pfl-heading-banner {
+      position: relative;
+      background: #ffffff !important;
+      border: 1px solid var(--art-line);
+      border-radius: 26px;
+      padding: 34px 28px;
+      margin: 0 auto 30px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(29, 80, 57, 0.05);
     }
 
-    .section-tag {
+    .corner-wave {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      width: 210px;
+      height: 120px;
+    }
+
+    .wave-tl { top: 0; left: 0; }
+    .wave-br { bottom: 0; right: 0; }
+
+    .heading-paw {
+      position: absolute;
+      z-index: 0;
+      color: #dcebc9;
+      pointer-events: none;
+    }
+
+    .paw-left-1 { left: 32px; top: 34px; font-size: 38px; transform: rotate(-16deg); }
+    .paw-right-1 { right: 32px; top: 32px; font-size: 38px; transform: rotate(18deg); }
+
+    .heading-content {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .heading-label {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      margin-bottom: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #edf6df;
+      border: 1px solid #d5e8bf;
+      color: var(--art-green);
       font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .pfl-heading-banner h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--art-ink);
+      text-wrap: balance;
+    }
+
+    .pfl-heading-banner h2 span {
       color: var(--art-green);
     }
 
-    .article-section h2 {
-      margin: 0 0 12px;
-      font-size: clamp(1.5rem, 2.6vw, 2rem);
-      line-height: 1.2;
-      color: var(--art-green-dark);
-      letter-spacing: -0.015em;
-    }
-
-    .article-section h3 {
-      margin: 22px 0 10px;
-      font-size: 1.15rem;
-      color: var(--art-ink);
-    }
-
-    .article-section > p,
-    .prose-text {
-      margin: 0 0 15px;
-      font-size: 1.02rem;
-      line-height: 1.78;
+    .pfl-heading-banner p {
+      margin: 0 auto;
+      max-width: 660px;
+      font-size: 1rem;
+      line-height: 1.68;
       color: var(--art-body);
-      max-width: 78ch;
+      text-wrap: pretty;
+    }
+
+    .sub-heading {
+      margin: 30px 0 14px;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--art-green-dark);
+      text-align: left;
+    }
+
+    .prose-text {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      line-height: 1.76;
+      color: var(--art-body);
+      max-width: 82ch;
+      text-align: left;
     }
 
     .prose-list {
       margin: 0 0 16px;
-      padding-left: 22px;
-      max-width: 78ch;
+      padding: 20px 26px 20px 42px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--art-border);
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+      text-align: left;
     }
 
     .prose-list li {
-      margin-bottom: 9px;
+      margin-bottom: 10px;
       line-height: 1.68;
       color: var(--art-body);
+      font-size: 0.96rem;
+    }
+
+    .prose-list li:last-child {
+      margin-bottom: 0;
     }
 
     /* Callouts */
     .callout {
-      margin: 20px 0 0;
-      padding: 18px 22px;
+      margin: 22px 0 0;
+      padding: 20px 24px;
       border-radius: 18px;
       display: flex;
       gap: 14px;
       align-items: flex-start;
       line-height: 1.65;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
+      text-align: left;
     }
 
     .callout > i {
       flex: 0 0 auto;
       margin-top: 3px;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
     }
 
-    .callout strong {
+    .callout > div > strong:first-child {
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 4px;
       color: var(--art-ink);
+      font-size: 1.02rem;
     }
 
     .callout-tip {
       background: var(--art-sage-soft);
       border: 1px solid #cce0c6;
-      border-left: 4px solid var(--art-green);
+      border-left: 5px solid var(--art-green);
       color: var(--art-body);
     }
 
@@ -352,7 +558,7 @@
     .callout-note {
       background: var(--art-amber-bg);
       border: 1px solid var(--art-amber-border);
-      border-left: 4px solid #c58b17;
+      border-left: 5px solid #c58b17;
       color: var(--art-amber-ink);
     }
 
@@ -364,88 +570,80 @@
     .two-col-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 18px;
+      gap: 20px;
     }
 
     .three-col-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .four-col-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 18px;
+      gap: 22px;
     }
 
     .info-card {
-      padding: 22px;
-      border-radius: 20px;
+      padding: 24px 22px;
+      border-radius: 22px;
       background: #ffffff;
       border: 1px solid var(--art-border);
-      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+      box-shadow: 0 6px 20px rgba(29, 80, 57, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: flex-start;
       text-align: left;
+      gap: 10px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
-    .info-card h3,
-    .info-card p,
-    .info-card li,
-    .claim-card,
-    .claim-card p,
-    .mock-label {
-      text-align: left !important;
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--art-shadow-hover);
+      border-color: #b7d2bb;
     }
 
-    .info-card-soft {
-      background: var(--art-sage-soft);
+    .info-card.info-card-centered {
+      align-items: center;
+      text-align: center;
     }
 
     .info-card-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
       background: var(--art-sage);
+      border: 1px solid #d4e8cf;
       color: var(--art-green);
       display: grid;
       place-items: center;
-      font-size: 1.08rem;
-      margin-bottom: 4px;
+      font-size: 1.25rem;
+      margin-bottom: 2px;
     }
 
     .info-card h3 {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.18rem;
+      line-height: 1.3;
       color: var(--art-ink);
+      text-align: inherit !important;
     }
 
-    .info-card p,
-    .info-card li {
+    .info-card p {
       margin: 0;
       font-size: 0.94rem;
       line-height: 1.64;
       color: var(--art-body);
+      text-align: inherit !important;
     }
 
-    .info-card ul {
-      margin: 4px 0 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 6px;
-    }
+    /* Macro accent top border */
+    .macro-protein { border-top: 4px solid #286849; }
+    .macro-fat { border-top: 4px solid #c98a1c; }
+    .macro-carb { border-top: 4px solid #3f7d8c; }
 
     /* Comparison table */
     .table-scroll {
       overflow-x: auto;
-      margin-top: 18px;
-      border-radius: 18px;
+      border-radius: 20px;
       border: 1px solid var(--art-border);
+      box-shadow: 0 6px 20px rgba(29, 80, 57, 0.04);
     }
 
     .nutrient-table {
@@ -453,24 +651,24 @@
       border-collapse: collapse;
       min-width: 580px;
       background: #ffffff;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
     }
 
     .nutrient-table th,
     .nutrient-table td {
-      padding: 13px 16px;
+      padding: 14px 18px;
       text-align: left;
       border-bottom: 1px solid #e7eee3;
       vertical-align: top;
-      line-height: 1.55;
+      line-height: 1.56;
     }
 
     .nutrient-table thead th {
       background: var(--art-sage);
       color: var(--art-green-dark);
       font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
@@ -482,37 +680,36 @@
       background: #f9fcf7;
     }
 
-    /* Macro accent top border */
-    .macro-protein { border-top: 4px solid #286849; }
-    .macro-fat { border-top: 4px solid #c98a1c; }
-    .macro-carb { border-top: 4px solid #3f7d8c; }
-
     /* Diet Transition Bar */
     .transition-strip {
-      margin-top: 18px;
-      padding: 20px 22px;
-      border-radius: 20px;
+      margin-top: 22px;
+      padding: 24px;
+      border-radius: 22px;
       background: var(--art-sage-soft);
       border: 1px solid var(--art-border);
+      text-align: left;
     }
 
     .transition-strip h3 {
-      margin: 0 0 14px;
-      font-size: 1.05rem;
+      margin: 0 0 16px;
+      font-size: 1.12rem;
       color: var(--art-green-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .transition-steps {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .transition-step {
       background: #ffffff;
       border: 1px solid var(--art-border);
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 16px;
+      padding: 14px 14px;
       text-align: center;
     }
 
@@ -522,7 +719,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--art-green);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .transition-bar {
@@ -538,36 +735,45 @@
     .bar-new { background: #286849; }
 
     .transition-step span {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--art-body);
     }
 
     /* Packaging Claim Badges */
     .claim-card {
-      padding: 18px 20px;
-      border-radius: 18px;
+      padding: 22px;
+      border-radius: 20px;
       background: #ffffff;
       border: 1px solid var(--art-border);
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .claim-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--art-shadow);
     }
 
     .claim-pill {
       display: inline-block;
-      margin-bottom: 8px;
-      padding: 4px 12px;
+      margin-bottom: 10px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: #eef5ea;
       border: 1px solid #cfe0c7;
       color: var(--art-green-dark);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
     }
 
     .claim-card p {
       margin: 0;
-      font-size: 0.93rem;
-      line-height: 1.6;
+      font-size: 0.94rem;
+      line-height: 1.62;
       color: var(--art-body);
+      text-align: left !important;
     }
 
     /* ============================================================
@@ -578,27 +784,26 @@
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 24px;
       align-items: start;
-      margin-top: 20px;
     }
 
     .mock-label {
       background: #fffdf7;
       border: 2px solid #2b4e38;
       border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 14px 32px rgba(29, 80, 57, 0.1);
-      font-family: "DM Sans", system-ui, sans-serif;
+      padding: 24px;
+      box-shadow: 0 14px 32px rgba(29, 80, 57, 0.09);
+      text-align: left;
     }
 
     .mock-label-disclaimer {
       display: inline-block;
-      margin-bottom: 12px;
-      padding: 4px 11px;
+      margin-bottom: 14px;
+      padding: 5px 12px;
       border-radius: 10px;
       background: var(--art-amber-bg);
       border: 1px solid var(--art-amber-border);
       color: var(--art-amber-ink);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -606,7 +811,7 @@
 
     .label-part {
       position: relative;
-      padding: 10px 12px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 2px solid transparent;
       cursor: pointer;
@@ -631,12 +836,12 @@
     .label-badge-num {
       display: inline-grid;
       place-items: center;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: var(--art-green);
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 800;
       margin-right: 8px;
       vertical-align: middle;
@@ -644,35 +849,37 @@
     }
 
     .mock-product-title {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: var(--art-green-dark);
-      margin: 4px 0 2px;
+      margin: 6px 0 3px;
+      text-align: left !important;
     }
 
     .mock-small {
       margin: 0;
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: 0.9rem;
+      line-height: 1.54;
       color: var(--art-body);
+      text-align: left !important;
     }
 
     .mock-ga-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 6px;
-      font-size: 0.84rem;
+      margin-top: 8px;
+      font-size: 0.88rem;
     }
 
     .mock-ga-table td,
     .mock-ga-table th {
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-bottom: 1px solid #e1e8dc;
       text-align: left;
     }
 
     .mock-ga-table th {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       color: var(--art-green-dark);
       background: #f0f6ec;
@@ -691,10 +898,11 @@
     .legend-item {
       width: 100%;
       text-align: left;
-      padding: 12px 15px;
-      border-radius: 15px;
+      padding: 14px 16px;
+      border-radius: 16px;
       background: #ffffff;
       border: 1px solid var(--art-border);
+      box-shadow: 0 4px 14px rgba(29, 80, 57, 0.04);
       display: flex;
       gap: 10px;
       align-items: flex-start;
@@ -712,14 +920,14 @@
 
     .legend-item strong {
       display: block;
-      font-size: 0.94rem;
+      font-size: 0.96rem;
       color: var(--art-ink);
       margin-bottom: 2px;
     }
 
     .legend-item span.legend-desc {
       display: block;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       line-height: 1.5;
       color: var(--art-body);
     }
@@ -728,11 +936,11 @@
        5. PET OWNER CHECKLIST
        ============================================================ */
     .checklist-card {
-      margin-top: 18px;
-      padding: 24px 26px;
+      padding: 26px 28px;
       border-radius: 24px;
       background: var(--art-sage-soft);
       border: 1px solid var(--art-border);
+      box-shadow: 0 6px 20px rgba(29, 80, 57, 0.04);
     }
 
     .checklist-header {
@@ -741,29 +949,29 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .checklist-progress {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
       background: #ffffff;
       border: 1px solid var(--art-border);
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--art-green-dark);
     }
 
     .checklist-reset {
-      padding: 6px 14px;
+      padding: 7px 16px;
       border-radius: 999px;
       border: 1px solid var(--art-green);
-      background: transparent;
+      background: #ffffff;
       color: var(--art-green);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.16s ease, color 0.16s ease;
@@ -777,21 +985,22 @@
     .checklist-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
 
     .check-item {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
-      padding: 12px 14px;
+      gap: 12px;
+      padding: 14px 16px;
       border-radius: 14px;
       background: #ffffff;
       border: 1px solid #d9e6d3;
       cursor: pointer;
-      font-size: 0.93rem;
+      font-size: 0.94rem;
       line-height: 1.5;
       color: var(--art-body);
+      text-align: left;
       transition: border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -810,32 +1019,58 @@
       cursor: pointer;
     }
 
+    /* Empty search state */
+    html body.blog-article-page main .pfl-empty-state {
+      width: min(1160px, calc(100% - 48px));
+      margin: 24px auto 40px;
+      padding: 36px 24px;
+      border: 1px dashed #c8dcc2;
+      border-radius: 22px;
+      background-color: #fafcf7 !important;
+      text-align: center;
+      box-sizing: border-box;
+    }
+
+    .pfl-empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      color: var(--art-ink);
+    }
+
+    .pfl-empty-state p {
+      margin: 0 auto 18px;
+      max-width: 520px;
+      color: var(--art-body);
+    }
+
     /* ============================================================
-       6. RELATED ARTICLES
+       6. RELATED ARTICLES (4 Cards)
        ============================================================ */
     .related-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 18px;
+      gap: 20px;
     }
 
     .related-card {
       display: flex;
       flex-direction: column;
-      padding: 20px;
-      border-radius: 20px;
+      align-items: flex-start;
+      text-align: left;
+      padding: 22px;
+      border-radius: 22px;
       background: #ffffff;
       border: 1px solid var(--art-border);
+      box-shadow: 0 6px 20px rgba(29, 80, 57, 0.05);
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .related-card:hover {
       transform: translateY(-4px);
-      box-shadow: var(--art-shadow);
-      border-color: #b7d2b0;
+      box-shadow: var(--art-shadow-hover);
+      border-color: #b7d2bb;
     }
 
     .related-badge {
@@ -843,9 +1078,10 @@
       align-items: center;
       gap: 6px;
       align-self: flex-start;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--art-sage);
+      border: 1px solid #d2e4cf;
       color: var(--art-green);
       font-size: 0.72rem;
       font-weight: 800;
@@ -856,83 +1092,129 @@
 
     .related-card h3 {
       margin: 0 0 8px;
-      font-size: 1.02rem;
+      font-size: 1.12rem;
       line-height: 1.32;
       color: var(--art-ink);
+      text-align: left !important;
     }
 
     .related-card p {
-      margin: 0 0 14px;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--art-muted);
+      margin: 0 0 16px;
+      font-size: 0.91rem;
+      line-height: 1.56;
+      color: var(--art-body);
       flex: 1;
+      text-align: left !important;
     }
 
     .related-link {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--art-green);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding-top: 10px;
+      width: 100%;
+      border-top: 1px solid #eff3ec;
     }
 
     /* ============================================================
-       7. FINAL CTA (PetSathi Pink-Themed Shared Section)
+       7. FINAL CTA (Exact Website #f2e8d9 / #e6d7c3, Flush 1160px Rail)
        ============================================================ */
-    body.blog-article-page main > section.cta {
-      width: min(1040px, calc(100% - 40px)) !important;
-      background: var(--art-cta-pink) !important;
+    html body.blog-article-page main > section.cta {
+      width: min(1160px, calc(100% - 48px)) !important;
+      background: #f2e8d9 !important;
+      background-color: #f2e8d9 !important;
       border: 1px solid #e6d7c3 !important;
       border-radius: 30px !important;
-      margin-top: 8px !important;
-      margin-bottom: 72px !important;
+      margin-top: 40px !important;
+      margin-bottom: 75px !important;
     }
 
     /* ============================================================
        RESPONSIVE
        ============================================================ */
-    @media (max-width: 920px) {
-      .hero-grid,
-      .label-demo-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .three-col-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .related-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
+    @media (max-width: 1024px) {
+      .three-col-grid,
+      .related-grid,
       .transition-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 640px) {
-      .article-hero {
-        padding: 28px 18px 26px;
+    @media (max-width: 900px) {
+      html body.blog-article-page main > section.article-hero {
+        min-height: auto;
+        padding: 36px 20px 44px;
       }
 
-      .quick-nav-section,
-      .article-wrap {
-        width: calc(100% - 28px);
+      .hero-grid,
+      .label-demo-grid {
+        grid-template-columns: 1fr;
       }
 
-      .quick-nav-card {
-        padding: 16px;
+      .hero-copy {
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-actions,
+      .article-meta {
+        justify-content: center;
+      }
+
+      html body.blog-article-page main .hero-arch {
+        width: min(360px, 100%);
+      }
+
+      html body.blog-article-page main .hero-badge {
+        display: none;
+      }
+
+      .heading-paw {
+        display: none;
+      }
+
+      .corner-wave {
+        width: 145px;
+        height: 85px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .article-wrap,
+      body.blog-article-page .guides-nav-strip,
+      html body.blog-article-page main .pfl-empty-state,
+      html body.blog-article-page main > section.cta {
+        width: calc(100% - 34px) !important;
+      }
+
+      html body.blog-article-page main .article-section {
+        padding: 32px 0;
+      }
+
+      html body.blog-article-page main .pfl-heading-banner {
+        padding: 26px 18px;
+        border-radius: 20px;
       }
 
       .two-col-grid,
       .three-col-grid,
-      .four-col-grid,
       .checklist-grid,
       .related-grid,
       .transition-steps {
         grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+        box-sizing: border-box;
       }
 
       .mock-label {
@@ -943,10 +1225,10 @@
         padding: 18px 16px;
       }
 
-      body.blog-article-page main > section.cta {
-        width: calc(100% - 28px) !important;
-        padding: 30px 22px !important;
-        margin-bottom: 52px !important;
+      html body.blog-article-page main .article-eyebrow {
+        font-size: 0.72rem;
+        padding: 6px 12px;
+        letter-spacing: 0.05em;
       }
     }
 
@@ -964,88 +1246,205 @@
 </head>
 
 <body class="blog-article-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <div id="header" data-root="../../../../"></div>
 
-  <main>
-    <!-- 1. MAIN / ARTICLE HERO -->
+  <main id="main-content" tabindex="-1">
+    <!-- ========================================================
+         1. MAIN / ARTICLE HERO (100vh desktop height, no breadcrumb)
+         ======================================================== -->
     <section class="article-hero" id="article-hero" aria-labelledby="article-heading">
       <div class="article-hero-inner">
-        <nav class="article-breadcrumbs" aria-label="Breadcrumb">
-          <a href="../../../../index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <a href="../../pets/index.html">Pet Nutrition</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Understanding Pet Food Labels</span>
-        </nav>
-
         <div class="hero-grid">
-          <div>
+          <div class="hero-copy">
             <div class="article-eyebrow">
               <i class="fa-solid fa-bowl-food" aria-hidden="true"></i>
               <span>Pet Nutrition &bull; 8 min read</span>
             </div>
-            <h1 id="article-heading">Understanding <span>Pet Food Labels</span></h1>
-            <p class="article-lead">
+
+            <h1 id="article-heading">Understanding <em>Pet Food Labels</em></h1>
+
+            <p class="hero-lead">
               Standing in front of a wall of pet food bags can feel overwhelming. This beginner-friendly guide breaks
-              down every part of a pet food label—from ingredient lists and nutrient percentages to expiry dates and
-              front-of-pack claims—so you can compare options calmly and confidently.
+              down every part of a pet food label&mdash;from ingredient lists and nutrient percentages to expiry dates
+              and front-of-pack claims&mdash;so you can compare options calmly and confidently.
             </p>
+
+            <div class="hero-actions">
+              <a class="button" href="#label-example">
+                Try Label Example <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+              </a>
+              <a class="button button-outline" href="#why-labels-matter">
+                Read the Guide
+              </a>
+            </div>
+
             <div class="article-meta">
-              <span><i class="fa-solid fa-tag" aria-hidden="true"></i> Category: Pet Nutrition</span>
+              <span><i class="fa-solid fa-tag" aria-hidden="true"></i> Pet Nutrition</span>
               <span><i class="fa-solid fa-book-open" aria-hidden="true"></i> Beginner Guide</span>
               <span><i class="fa-solid fa-paw" aria-hidden="true"></i> Dogs, Cats &amp; Companions</span>
             </div>
           </div>
 
-          <figure class="hero-image-card">
-            <img
-              src="../../../assets/images/blog/pet-food-labels-hero.jpg"
-              alt="Neutral sage-green and kraft pet food packaging bag beside a ceramic bowl of kibble and measuring scoop on a sunlit wooden counter"
-              width="800"
-              height="500"
-              fetchpriority="high"
-            />
-            <figcaption>Reading the back panel matters more than the marketing claims on the front of the bag.</figcaption>
-          </figure>
+          <div class="hero-visual">
+            <div class="hero-arch">
+              <img
+                src="../../../assets/images/blog/pet-food-labels-hero.jpg"
+                alt="Neutral sage-green and kraft pet food packaging bag beside a ceramic bowl of kibble and measuring scoop on a sunlit wooden counter"
+                width="460"
+                height="460"
+                fetchpriority="high"
+              />
+            </div>
+
+            <div class="hero-badge hero-badge-top">
+              <span class="hero-badge-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+              <div>
+                <b>Back-Panel Guide</b>
+                <small>Read past front claims</small>
+              </div>
+            </div>
+
+            <div class="hero-badge hero-badge-bottom">
+              <span class="hero-badge-icon" aria-hidden="true"><i class="fa-solid fa-clipboard-check"></i></span>
+              <div>
+                <b>Interactive Label</b>
+                <small>Click parts 1–7 to learn</small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. QUICK NAVIGATION -->
-    <section class="quick-nav-section" aria-label="Article quick navigation">
-      <div class="quick-nav-card">
-        <p class="quick-nav-heading">
-          <i class="fa-regular fa-compass" aria-hidden="true"></i>
-          Quick Navigation
-        </p>
-        <nav class="quick-nav-links" aria-label="Jump to section">
-          <a href="#why-labels-matter">Why Food Labels Matter</a>
-          <a href="#ingredient-lists">Ingredient Lists</a>
-          <a href="#nutritional-information">Nutritional Information</a>
-          <a href="#macronutrients">Protein, Fats and Carbohydrates</a>
-          <a href="#feeding-instructions">Feeding Instructions</a>
-          <a href="#expiry-dates">Expiry Dates</a>
-          <a href="#packaging-claims">Understanding Packaging Claims</a>
-          <a href="#label-example">Label Reading Example</a>
-          <a href="#owner-checklist">Pet Owner Checklist</a>
-        </nav>
+    <!-- ========================================================
+         2. QUICK NAVIGATION & SEARCH (Shared PetSathi Component)
+         ======================================================== -->
+    <nav class="guides-nav-strip" aria-label="Pet food label quick navigation and search">
+      <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
       </div>
-    </section>
+      <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+        <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+        <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+      </div>
 
-    <!-- 3. MAIN ARTICLE CONTENT -->
+      <div class="quick-nav-header">
+        <div class="quick-nav-eyebrow-wrap">
+          <span class="quick-nav-line"></span>
+          <div class="quick-nav-badge">
+            <i class="fa-regular fa-compass" aria-hidden="true"></i>
+            <span>QUICK NAVIGATION &amp; FILTER</span>
+          </div>
+          <span class="quick-nav-line"></span>
+        </div>
+        <h2 class="quick-nav-title">Explore <span>Pet Food Label</span> Sections</h2>
+      </div>
+
+      <form id="labelSearchForm" class="guides-nav-search-wrap" role="search">
+        <label class="sr-only" for="label-search">Search sections in Understanding Pet Food Labels</label>
+        <div class="guides-nav-search-row">
+          <div class="guides-nav-search-bar">
+            <i class="fa-solid fa-magnifying-glass guides-nav-search-icon" aria-hidden="true"></i>
+            <input
+              id="label-search"
+              name="q"
+              type="search"
+              class="guides-nav-search-input"
+              placeholder="Search protein, taurine, expiry, grain-free, transition, checklist..."
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+            <button
+              id="label-clear"
+              class="guides-nav-clear-btn"
+              type="button"
+              aria-label="Clear search input"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <button id="label-reset" class="guides-nav-reset-btn" type="reset">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+            <span>Reset Filters</span>
+          </button>
+        </div>
+        <div id="label-search-feedback" class="search-feedback-text" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="guides-nav-grid" role="navigation" aria-label="Jump to article section">
+        <a class="guide-nav-item" href="#why-labels-matter">
+          <span class="guide-nav-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Why Food Labels Matter</span>
+        </a>
+        <a class="guide-nav-item" href="#ingredient-lists">
+          <span class="guide-nav-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Ingredient Lists</span>
+        </a>
+        <a class="guide-nav-item" href="#nutritional-information">
+          <span class="guide-nav-icon"><i class="fa-solid fa-table-list" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Nutritional Information</span>
+        </a>
+        <a class="guide-nav-item" href="#macronutrients">
+          <span class="guide-nav-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Protein, Fats &amp; Carbs</span>
+        </a>
+        <a class="guide-nav-item" href="#feeding-instructions">
+          <span class="guide-nav-icon"><i class="fa-solid fa-utensils" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Feeding Instructions</span>
+        </a>
+        <a class="guide-nav-item" href="#expiry-dates">
+          <span class="guide-nav-icon"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Expiry Dates</span>
+        </a>
+        <a class="guide-nav-item" href="#packaging-claims">
+          <span class="guide-nav-icon"><i class="fa-solid fa-tags" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Packaging Claims</span>
+        </a>
+        <a class="guide-nav-item" href="#label-example">
+          <span class="guide-nav-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Label Reading Example</span>
+        </a>
+        <a class="guide-nav-item" href="#owner-checklist">
+          <span class="guide-nav-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></span>
+          <span class="guide-nav-label">Pet Owner Checklist</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- ========================================================
+         3. MAIN ARTICLE BODY
+         ======================================================== -->
     <article class="article-wrap">
       <!-- Why Food Labels Matter -->
-      <section class="article-section" id="why-labels-matter">
-        <span class="section-tag"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Getting Started</span>
-        <h2>Why Food Labels Matter</h2>
-        <p>
-          Front-of-pack photos and taglines are designed to catch your eye, but the real information lives on the back
-          and side panels. Learning to read those details takes only a few minutes and helps you make consistent,
-          informed choices for your pet.
-        </p>
+      <section class="article-section searchable-section" id="why-labels-matter" data-search="why labels matter compare diets species age sensitivities allergies">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Getting Started</span>
+            <h2>Why Food <span>Labels Matter</span></h2>
+            <p>
+              Front-of-pack photos and taglines are designed to catch your eye, but the real information lives on the
+              back and side panels. Learning to read those details helps you make calm, informed choices.
+            </p>
+          </div>
+        </div>
 
         <div class="three-col-grid">
-          <div class="info-card info-card-soft">
+          <div class="info-card info-card-centered">
             <div class="info-card-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
             <h3>Compare Diets Fairly</h3>
             <p>
@@ -1053,15 +1452,15 @@
               side.
             </p>
           </div>
-          <div class="info-card info-card-soft">
+          <div class="info-card info-card-centered">
             <div class="info-card-icon"><i class="fa-solid fa-shield-heart" aria-hidden="true"></i></div>
             <h3>Match Species &amp; Age</h3>
             <p>
-              Confirm whether the formula is intended for dogs, cats, or another species—and whether it fits growth,
-              adult, or senior needs.
+              Confirm whether the formula is intended for dogs, cats, or another species&mdash;and whether it fits
+              growth, adult, or senior needs.
             </p>
           </div>
-          <div class="info-card info-card-soft">
+          <div class="info-card info-card-centered">
             <div class="info-card-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></div>
             <h3>Spot Sensitivities</h3>
             <p>
@@ -1074,7 +1473,7 @@
           <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
           <div>
             <strong>Educational Note</strong>
-            This guide covers general label-reading concepts for healthy pets. It does not replace veterinary advice—if
+            This guide covers general label-reading concepts for healthy pets. It does not replace veterinary advice&mdash;if
             your pet has allergies, kidney issues, digestive sensitivities, or weight concerns, consult your
             veterinarian before changing diets.
           </div>
@@ -1082,14 +1481,28 @@
       </section>
 
       <!-- Ingredient Lists -->
-      <section class="article-section" id="ingredient-lists">
-        <span class="section-tag"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Ingredients</span>
-        <h2>How to Read Ingredient Lists</h2>
-        <p>
-          In most regions, ingredients are listed in <strong>descending order by weight before processing</strong>.
-          That means the first few ingredients generally make up a large share of the recipe, while items near the end
-          (such as vitamins, minerals, and preservatives) are included in smaller amounts.
-        </p>
+      <section class="article-section searchable-section" id="ingredient-lists" data-search="ingredients weight meat meal splitting named animal sources vitamins minerals taurine preservatives tocopherols by-products">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Ingredients</span>
+            <h2>How to Read <span>Ingredient Lists</span></h2>
+            <p>
+              In most regions, ingredients are listed in <strong>descending order by weight before processing</strong>.
+              The first few items make up a large share of the recipe, while vitamins and minerals appear in smaller
+              amounts near the end.
+            </p>
+          </div>
+        </div>
 
         <div class="two-col-grid">
           <div class="info-card">
@@ -1103,14 +1516,14 @@
           <div class="info-card">
             <h3>Watch for Ingredient Splitting</h3>
             <p>
-              Sometimes a single crop is listed in several forms—such as <em>peas</em>, <em>pea flour</em>, and
+              Sometimes a single crop is listed in several forms&mdash;such as <em>peas</em>, <em>pea flour</em>, and
               <em>pea protein</em>. Each form weighs less on its own, which can spread them further down the list even
               though they add up to a substantial portion of the recipe.
             </p>
           </div>
         </div>
 
-        <h3>Common Terms You Will Often See</h3>
+        <h3 class="sub-heading">Common Terms You Will Often See</h3>
         <ul class="prose-list">
           <li>
             <strong>Named Animal Sources:</strong> Terms like <em>chicken</em>, <em>salmon</em>, or <em>lamb meal</em>
@@ -1119,7 +1532,7 @@
           </li>
           <li>
             <strong>Vitamins, Minerals &amp; Amino Acids:</strong> Scientific-sounding names near the bottom of the
-            list—like <em>taurine</em>, <em>riboflavin</em>, or <em>zinc sulfate</em>—are typically essential
+            list&mdash;like <em>taurine</em>, <em>riboflavin</em>, or <em>zinc sulfate</em>&mdash;are typically essential
             micronutrients added to balance the formula.
           </li>
           <li>
@@ -1128,21 +1541,34 @@
           </li>
           <li>
             <strong>By-Products:</strong> In regulated pet foods, named by-products generally refer to edible organ
-            tissues (like liver or heart) rather than hooves, hair, or feathers—definitions vary by country, so check
-            your local standard if curious.
+            tissues (like liver or heart) rather than hooves, hair, or feathers&mdash;definitions vary by country, so
+            check your local standard if curious.
           </li>
         </ul>
       </section>
 
       <!-- Nutritional Information -->
-      <section class="article-section" id="nutritional-information">
-        <span class="section-tag"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Nutrition Panel</span>
-        <h2>Understanding Nutritional Information</h2>
-        <p>
-          The <strong>Guaranteed Analysis</strong> (or analytical constituents panel) shows the minimum or maximum
-          percentages of key nutrients in the food. Look alongside it for the <strong>calorie content</strong> and the
-          <strong>nutritional adequacy statement</strong>.
-        </p>
+      <section class="article-section searchable-section" id="nutritional-information" data-search="guaranteed analysis nutrient table crude protein fat fiber moisture ash omega calorie adequacy aafco fediaf dry matter wet food">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-table-list" aria-hidden="true"></i> Nutrition Panel</span>
+            <h2>Understanding <span>Nutritional Information</span></h2>
+            <p>
+              The <strong>Guaranteed Analysis</strong> (or analytical constituents panel) shows the minimum or maximum
+              percentages of key nutrients alongside calorie content and nutritional adequacy.
+            </p>
+          </div>
+        </div>
 
         <div class="table-scroll">
           <table class="nutrient-table" aria-label="Common pet food label nutrient terms">
@@ -1177,7 +1603,7 @@
               <tr>
                 <td><strong>Crude Ash</strong></td>
                 <td>Maximum %</td>
-                <td>Not actual fireplace ash—this measures total inorganic minerals like calcium and phosphorus left after lab testing.</td>
+                <td>Not actual fireplace ash&mdash;this measures total inorganic minerals like calcium and phosphorus left after lab testing.</td>
               </tr>
               <tr>
                 <td><strong>Omega-3 &amp; Omega-6</strong></td>
@@ -1204,7 +1630,7 @@
           </div>
         </div>
 
-        <h3>Check the Nutritional Adequacy Statement</h3>
+        <h3 class="sub-heading">Check the Nutritional Adequacy Statement</h3>
         <p class="prose-text">
           Look for a line stating whether the product is <strong>&ldquo;complete and balanced&rdquo;</strong> for a
           specific species and life stage (for example, adult maintenance or growth) according to recognized standards
@@ -1215,14 +1641,27 @@
       </section>
 
       <!-- Protein, Fats and Carbohydrates -->
-      <section class="article-section" id="macronutrients">
-        <span class="section-tag"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Macronutrients</span>
-        <h2>Protein, Fats and Carbohydrates</h2>
-        <p>
-          These three macronutrients provide energy and building blocks for daily body functions. The right balance
-          depends on your pet&rsquo;s species (dogs and cats have very different nutritional needs), age, and activity
-          level.
-        </p>
+      <section class="article-section searchable-section" id="macronutrients" data-search="protein fats carbohydrates fiber amino acids taurine fatty acids energy">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Macronutrients</span>
+            <h2>Protein, Fats and <span>Carbohydrates</span></h2>
+            <p>
+              These three macronutrients provide energy and building blocks for daily body functions. The right
+              balance depends on species, age, and everyday activity level.
+            </p>
+          </div>
+        </div>
 
         <div class="three-col-grid">
           <div class="info-card macro-protein">
@@ -1253,14 +1692,27 @@
       </section>
 
       <!-- Feeding Instructions -->
-      <section class="article-section" id="feeding-instructions">
-        <span class="section-tag"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Portions</span>
-        <h2>Reading Feeding Instructions</h2>
-        <p>
-          Feeding charts printed on pet food packages are <strong>helpful starting guidelines</strong>, not rigid rules.
-          Every pet has a slightly different metabolism depending on age, breed size, spay/neuter status, indoor vs.
-          outdoor lifestyle, and daily activity.
-        </p>
+      <section class="article-section searchable-section" id="feeding-instructions" data-search="feeding instructions portions weight measure cup treats water transition 7-day">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-utensils" aria-hidden="true"></i> Portions</span>
+            <h2>Reading <span>Feeding Instructions</span></h2>
+            <p>
+              Feeding charts printed on pet food packages are <strong>helpful starting guidelines</strong>, not rigid
+              rules. Every pet has a slightly different metabolism based on age, size, and activity.
+            </p>
+          </div>
+        </div>
 
         <ul class="prose-list">
           <li>
@@ -1273,8 +1725,8 @@
             overfeeding over time.
           </li>
           <li>
-            <strong>Count Treats &amp; Toppers:</strong> Extras add calories quickly—many veterinarians suggest keeping
-            treats to a small fraction of your pet&rsquo;s total daily calories.
+            <strong>Count Treats &amp; Toppers:</strong> Extras add calories quickly&mdash;many veterinarians suggest
+            keeping treats to a small fraction of your pet&rsquo;s total daily calories.
           </li>
           <li>
             <strong>Always Offer Fresh Water:</strong> Clean drinking water should be available alongside every meal,
@@ -1322,16 +1774,30 @@
       </section>
 
       <!-- Expiry Dates & Storage -->
-      <section class="article-section" id="expiry-dates">
-        <span class="section-tag"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Freshness</span>
-        <h2>Expiry Dates &amp; Safe Storage</h2>
-        <p>
-          Even well-formulated food loses aroma, texture, and vitamin potency if it sits past its date or is stored in
-          heat and humidity. Check the stamped panel carefully before buying and again at home.
-        </p>
+      <section class="article-section searchable-section" id="expiry-dates" data-search="expiry dates best by before batch lot code recall storage freshness airtight">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Freshness</span>
+            <h2>Expiry Dates &amp; <span>Safe Storage</span></h2>
+            <p>
+              Even well-formulated food loses aroma, texture, and vitamin potency past its date or in heat and
+              humidity. Check the stamped panel before buying and again at home.
+            </p>
+          </div>
+        </div>
 
         <div class="three-col-grid">
-          <div class="info-card">
+          <div class="info-card info-card-centered">
             <div class="info-card-icon"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
             <h3>Best By / Best Before</h3>
             <p>
@@ -1339,7 +1805,7 @@
               stored unopened as directed.
             </p>
           </div>
-          <div class="info-card">
+          <div class="info-card info-card-centered">
             <div class="info-card-icon"><i class="fa-solid fa-barcode" aria-hidden="true"></i></div>
             <h3>Batch / Lot Code</h3>
             <p>
@@ -1347,7 +1813,7 @@
               a recall notice or contact the maker.
             </p>
           </div>
-          <div class="info-card">
+          <div class="info-card info-card-centered">
             <div class="info-card-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></div>
             <h3>Everyday Storage</h3>
             <p>
@@ -1359,13 +1825,27 @@
       </section>
 
       <!-- Understanding Packaging Claims -->
-      <section class="article-section" id="packaging-claims">
-        <span class="section-tag"><i class="fa-solid fa-tags" aria-hidden="true"></i> Decoding Claims</span>
-        <h2>Understanding Common Packaging Claims</h2>
-        <p>
-          Front-of-bag phrases sound reassuring, but some are tightly regulated while others are broad marketing terms.
-          Here is what common claims generally mean in everyday terms:
-        </p>
+      <section class="article-section searchable-section" id="packaging-claims" data-search="claims natural grain-free premium holistic limited ingredient flavor human-grade life stages puppies kittens adult senior">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-tags" aria-hidden="true"></i> Decoding Claims</span>
+            <h2>Understanding Common <span>Packaging Claims</span></h2>
+            <p>
+              Front-of-bag phrases sound reassuring, but some are tightly regulated while others are broad marketing
+              terms. Here is what common claims generally mean in everyday terms:
+            </p>
+          </div>
+        </div>
 
         <div class="three-col-grid">
           <div class="claim-card">
@@ -1379,7 +1859,7 @@
             <span class="claim-pill">&ldquo;Grain-Free&rdquo;</span>
             <p>
               Replaces grains (like rice or wheat) with alternatives such as potatoes, peas, or lentils. It is useful
-              only if a pet has a diagnosed grain sensitivity—not automatically better for every pet.
+              only if a pet has a diagnosed grain sensitivity&mdash;not automatically better for every pet.
             </p>
           </div>
           <div class="claim-card">
@@ -1413,30 +1893,30 @@
           </div>
         </div>
 
-        <h3 id="life-stages">Choosing Suitable Food for Different Life Stages</h3>
-        <div class="four-col-grid">
-          <div class="info-card info-card-soft">
+        <h3 class="sub-heading" id="life-stages">Choosing Suitable Food for Different Life Stages</h3>
+        <div class="two-col-grid">
+          <div class="info-card">
             <h3>Puppies &amp; Kittens (Growth)</h3>
             <p>
               Growing pets generally need higher energy and specific mineral balances to support developing bones and
               muscles. Large-breed puppy formulas are tailored for steadier growth rates.
             </p>
           </div>
-          <div class="info-card info-card-soft">
+          <div class="info-card">
             <h3>Adult Maintenance</h3>
             <p>
-              Formulated to support steady energy and weight once full size is reached—often matching everyday walking,
-              play, and indoor activity levels.
+              Formulated to support steady energy and weight once full size is reached&mdash;often matching everyday
+              walking, play, and indoor activity levels.
             </p>
           </div>
-          <div class="info-card info-card-soft">
+          <div class="info-card">
             <h3>Senior Pets</h3>
             <p>
               Nutrient levels vary widely by brand for older pets. Choose based on your pet&rsquo;s individual body
               condition, dental comfort, and veterinarian guidance rather than age alone.
             </p>
           </div>
-          <div class="info-card info-card-soft">
+          <div class="info-card">
             <h3>&ldquo;All Life Stages&rdquo;</h3>
             <p>
               Tested to meet growth and reproduction needs as well as adult maintenance. Because it is often richer,
@@ -1446,14 +1926,28 @@
         </div>
       </section>
 
-      <!-- 4. INTERACTIVE EXAMPLE LABEL SECTION -->
-      <section class="article-section" id="label-example">
-        <span class="section-tag"><i class="fa-solid fa-eye" aria-hidden="true"></i> Interactive Walkthrough</span>
-        <h2>Example Pet Food Label Explained</h2>
-        <p>
-          Click any numbered section on the sample label—or its matching card on the right—to see how all the pieces
-          work together on a typical back-of-bag panel.
-        </p>
+      <!-- 4. INTERACTIVE EXAMPLE PET FOOD LABEL -->
+      <section class="article-section searchable-section" id="label-example" data-search="example meadowpaws interactive label demo product name adequacy net weight ingredients guaranteed analysis feeding lot">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-eye" aria-hidden="true"></i> Interactive Walkthrough</span>
+            <h2>Example Pet Food <span>Label Explained</span></h2>
+            <p>
+              Click any numbered section on the sample label&mdash;or its matching card on the right&mdash;to see how
+              all the pieces work together on a typical back-of-bag panel.
+            </p>
+          </div>
+        </div>
 
         <div class="label-demo-grid">
           <div class="mock-label" role="region" aria-label="Illustrative example pet food label">
@@ -1541,7 +2035,7 @@
               <span class="label-badge-num">2</span>
               <span>
                 <strong>Adequacy &amp; Life Stage</strong>
-                <span class="legend-desc">Tells you whether this is a complete everyday meal—or only a topper/treat—and which life stage it supports.</span>
+                <span class="legend-desc">Tells you whether this is a complete everyday meal&mdash;or only a topper/treat&mdash;and which life stage it supports.</span>
               </span>
             </button>
             <button type="button" class="legend-item" data-part="3">
@@ -1569,7 +2063,7 @@
               <span class="label-badge-num">6</span>
               <span>
                 <strong>Feeding Instructions</strong>
-                <span class="legend-desc">A starting daily range based on body weight—adjust calmly for activity level and consult your vet if unsure.</span>
+                <span class="legend-desc">A starting daily range based on body weight&mdash;adjust calmly for activity level and consult your vet if unsure.</span>
               </span>
             </button>
             <button type="button" class="legend-item" data-part="7">
@@ -1584,12 +2078,26 @@
       </section>
 
       <!-- 5. PET OWNER CHECKLIST -->
-      <section class="article-section" id="owner-checklist">
-        <span class="section-tag"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Quick Review</span>
-        <h2>Pet Owner Label-Review Checklist</h2>
-        <p>
-          Next time you pick up a new bag or can, run through these quick checks before adding it to your basket:
-        </p>
+      <section class="article-section searchable-section" id="owner-checklist" data-search="checklist review bag can check species complete balanced allergens calories feeding chart best-by seal transition">
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Quick Review</span>
+            <h2>Pet Owner <span>Label-Review Checklist</span></h2>
+            <p>
+              Next time you pick up a new bag or can, run through these quick checks before adding it to your basket:
+            </p>
+          </div>
+        </div>
 
         <div class="checklist-card">
           <div class="checklist-header">
@@ -1637,13 +2145,34 @@
         </div>
       </section>
 
+      <div id="label-empty-state" class="pfl-empty-state" hidden>
+        <h3>No matching sections found</h3>
+        <p>Try another search term or reset the filters to view the full pet food label guide.</p>
+        <button class="button" type="button" id="empty-reset-btn">Reset Filters</button>
+      </div>
+
       <!-- 6. RELATED ARTICLES -->
       <section class="article-section" id="related-articles">
-        <span class="section-tag"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Keep Reading</span>
-        <h2>Related Nutrition &amp; Wellness Guides</h2>
-        <p>
-          Explore more practical PetSathi guides tailored to feeding routines, species needs, and everyday healthy habits.
-        </p>
+        <div class="pfl-heading-banner">
+          <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+            <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6" opacity="0.95" />
+          </svg>
+          <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+          <div class="heading-content">
+            <span class="heading-label"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i> Keep Reading</span>
+            <h2>Related Nutrition &amp; <span>Wellness Guides</span></h2>
+            <p>
+              Explore more practical PetSathi guides tailored to feeding routines, species needs, and everyday healthy
+              habits.
+            </p>
+          </div>
+        </div>
 
         <div class="related-grid">
           <a class="related-card" href="../../pets/dogs/food.html">
@@ -1677,7 +2206,9 @@
       </section>
     </article>
 
-    <!-- 7. FINAL CTA (Existing Pink-Themed PetSathi CTA Section) -->
+    <!-- ========================================================
+         7. FINAL CTA (Exact Website #f2e8d9 / #e6d7c3, Flush 1160px Rail)
+         ======================================================== -->
     <section class="cta section-wrap" aria-labelledby="article-cta-heading">
       <div>
         <div class="eyebrow">CONTINUE YOUR PET NUTRITION JOURNEY</div>
@@ -1696,12 +2227,84 @@
     </section>
   </main>
 
-  <!-- 8. REUSED SHARED FOOTER -->
+  <!-- 8. SHARED FOOTER -->
   <div id="footer"></div>
 
   <script src="../../../js/main.js"></script>
   <script>
     (() => {
+      // Quick Navigation search & reset
+      const searchForm = document.getElementById("labelSearchForm");
+      const searchInput = document.getElementById("label-search");
+      const clearBtn = document.getElementById("label-clear");
+      const resetBtn = document.getElementById("label-reset");
+      const emptyResetBtn = document.getElementById("empty-reset-btn");
+      const feedbackEl = document.getElementById("label-search-feedback");
+      const emptyState = document.getElementById("label-empty-state");
+      const searchableSections = Array.from(document.querySelectorAll(".searchable-section"));
+
+      function applySearch() {
+        const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        const isFiltered = query.length > 0;
+
+        if (clearBtn) clearBtn.classList.toggle("visible", isFiltered);
+        if (resetBtn) resetBtn.classList.toggle("has-filters", isFiltered);
+
+        let visibleCount = 0;
+        searchableSections.forEach((section) => {
+          const haystack = `${section.textContent} ${section.dataset.search || ""}`.toLowerCase();
+          const show = !isFiltered || haystack.includes(query);
+          section.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) emptyState.hidden = visibleCount > 0;
+
+        if (feedbackEl) {
+          if (isFiltered) {
+            feedbackEl.style.display = "block";
+            feedbackEl.textContent = visibleCount === 0
+              ? `No matching sections found for "${query}".`
+              : `Showing ${visibleCount} matching ${visibleCount === 1 ? "section" : "sections"}.`;
+          } else {
+            feedbackEl.style.display = "none";
+            feedbackEl.textContent = "";
+          }
+        }
+      }
+
+      function resetSearch() {
+        if (searchInput) searchInput.value = "";
+        applySearch();
+      }
+
+      if (searchInput) searchInput.addEventListener("input", applySearch);
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          if (searchInput) {
+            searchInput.value = "";
+            searchInput.focus();
+          }
+          applySearch();
+        });
+      }
+      if (searchForm) {
+        searchForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          applySearch();
+        });
+        searchForm.addEventListener("reset", (event) => {
+          event.preventDefault();
+          resetSearch();
+        });
+      }
+      if (emptyResetBtn) {
+        emptyResetBtn.addEventListener("click", () => {
+          resetSearch();
+          if (searchInput) searchInput.focus();
+        });
+      }
+
       // Interactive example pet-food label highlighter
       const labelParts = document.querySelectorAll(".label-part[data-part]");
       const legendItems = document.querySelectorAll(".legend-item[data-part]");
@@ -1747,8 +2350,8 @@
         updateChecklist();
       });
 
-      // Subtle active state in Quick Navigation while scrolling
-      const navLinks = Array.from(document.querySelectorAll(".quick-nav-links a[href^='#']"));
+      // Active state in Quick Navigation while scrolling
+      const navLinks = Array.from(document.querySelectorAll(".guides-nav-grid a[href^='#']"));
       const sections = navLinks
         .map((link) => document.querySelector(link.getAttribute("href")))
         .filter(Boolean);
@@ -1762,12 +2365,19 @@
             if (!visible.length) return;
             const id = `#${visible[0].target.id}`;
             navLinks.forEach((link) => {
-              link.classList.toggle("is-active", link.getAttribute("href") === id);
+              link.classList.toggle("active", link.getAttribute("href") === id);
             });
           },
           { rootMargin: "-15% 0px -65% 0px", threshold: 0.05 }
         );
         sections.forEach((section) => observer.observe(section));
+      }
+
+      // Support ?q= URL parameter
+      const qParam = new URLSearchParams(window.location.search).get("q");
+      if (qParam && searchInput) {
+        searchInput.value = qParam;
+        applySearch();
       }
     })();
   </script>
