@@ -1,1 +1,2984 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Track vaccination records, medical history, allergies, medications, and daily care observations for each registered pet on PetSathi." />
+  <title>Pet Health Records &amp; Care Tracker | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+
+  <style>
+    :root {
+      --hr-green: var(--green, #286849);
+      --hr-dark: var(--dark, #1d5039);
+      --hr-ink: var(--ink, #1a2e22);
+      --hr-body: #4c5d52;
+      --hr-muted: var(--muted, #5d6e63);
+      --hr-soft: #eef6ec;
+      --hr-sage: #f6faf4;
+      --hr-line: #dcebc9;
+      --hr-border: #e1e9de;
+      --hr-warn-bg: #fff7e6;
+      --hr-warn-border: #f2d497;
+      --hr-warn-ink: #7a5209;
+      --hr-danger: #b42318;
+      --hr-danger-bg: #fef3f2;
+      --hr-danger-border: #fecdca;
+      --hr-info-bg: #e8f3ff;
+      --hr-info-border: #bed9f7;
+      --hr-info-ink: #18518b;
+      --hr-cta-pink: #f2e8d9;
+      --hr-cta-border: #e6d7c3;
+      --hr-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --hr-shadow-hover: 0 18px 36px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.health-records-page {
+      background: #ffffff;
+      color: var(--hr-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Protect Font Awesome 6 icons from global serif overrides */
+    body.health-records-page .fa-solid,
+    body.health-records-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      font-variant: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.health-records-page .fa-regular,
+    body.health-records-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 20px;
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--hr-dark);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 14px;
+      outline: 3px solid #f4c79f;
+      outline-offset: 2px;
+    }
+
+    :where(a:any-link, button, input, select, textarea, [tabindex="0"], [tabindex="-1"]):focus-visible {
+      outline: 3px solid var(--hr-green);
+      outline-offset: 2px;
+    }
+
+    main:focus:not(:focus-visible),
+    h1:focus:not(:focus-visible),
+    h2:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    body.health-records-page main {
+      background: #ffffff;
+    }
+
+    /* ========================================================
+       1. HERO SECTION (Full 100vh minus 84px sticky header)
+       ======================================================== */
+    html body.health-records-page main section.hr-hero,
+    .hr-hero {
+      min-height: calc(100vh - 84px);
+      min-height: calc(100svh - 84px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      padding: 40px 24px;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      scroll-margin-top: 84px;
+    }
+
+    html body.health-records-page main .hr-hero-inner,
+    html body.health-records-page main .hr-hero-copy,
+    html body.health-records-page main .hr-hero-visual,
+    html body.health-records-page main .hr-hero-desc,
+    html body.health-records-page main .hr-hero h1,
+    html body.health-records-page main .hr-hero-actions {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    .hr-hero-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hr-hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-inline-size: 0;
+      text-align: left;
+    }
+
+    .hr-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: #eaf3e8;
+      border: 1px solid #cfe2ca;
+      color: var(--hr-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hr-hero-copy h1 {
+      margin: 0 0 14px;
+      font-family: Georgia, serif;
+      font-size: clamp(2.8rem, 4.8vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--hr-ink);
+      text-wrap: balance;
+    }
+
+    .hr-hero-copy h1 em {
+      font-style: normal;
+      color: var(--hr-green);
+    }
+
+    .hr-hero-desc {
+      margin: 0 0 22px;
+      max-width: 570px;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--hr-body);
+    }
+
+    .hr-selector-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      border-radius: 18px;
+      background: #f6faf4;
+      border: 1px solid #d7e7d2;
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+    }
+
+    .hr-select-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--hr-ink);
+    }
+
+    .hr-select-inline i {
+      color: var(--hr-green);
+    }
+
+    .hr-select-inline select {
+      min-height: 42px;
+      padding: 6px 34px 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #c5dac0;
+      background: #ffffff;
+      color: var(--hr-dark);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--hr-green) 50%),
+        linear-gradient(135deg, var(--hr-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 17px) 50%,
+        calc(100% - 11px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .hr-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hr-hero-actions .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .hr-hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 10px 16px 16px;
+    }
+
+    .hr-hero-arch {
+      width: min(420px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 48% 48% 28px 28px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #dff0db 0%, #c8e3c3 100%);
+      border: 6px solid #ffffff;
+      box-shadow: 0 22px 44px rgba(29, 80, 57, 0.14);
+    }
+
+    .hr-hero-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+
+    .hr-hero-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e1ece0;
+      box-shadow: 0 12px 28px rgba(29, 80, 57, 0.12);
+    }
+
+    .hr-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #edf6ec;
+      color: var(--hr-green);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hr-hero-badge b {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--hr-ink);
+      line-height: 1.2;
+    }
+
+    .hr-hero-badge small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--hr-muted);
+    }
+
+    /* Toast Feedback */
+    .hr-toast {
+      width: min(1160px, calc(100% - 48px));
+      margin: 14px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid #b8d8b2;
+      background: #edf7ea;
+      color: var(--hr-dark);
+    }
+
+    .hr-toast.is-error {
+      border-color: var(--hr-danger-border);
+      background: var(--hr-danger-bg);
+      color: var(--hr-danger);
+    }
+
+    .hr-toast-close {
+      margin-inline-start: auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       2. QUICK NAVIGATION & CATEGORY FILTER
+       ======================================================== */
+    body.health-records-page .guides-nav-strip {
+      max-width: 1160px;
+      width: min(1160px, calc(100% - 48px));
+      margin: 36px auto 12px;
+      background: #ffffff !important;
+    }
+
+    .hr-anchor-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hr-anchor-link {
+      text-decoration: none;
+      padding: 8px 13px !important;
+      gap: 7px !important;
+      font-size: 0.84rem !important;
+      white-space: nowrap;
+    }
+
+    .hr-anchor-link.is-active {
+      background: var(--hr-green);
+      border-color: var(--hr-green);
+      color: #ffffff;
+    }
+
+    .hr-anchor-link.is-active .guide-nav-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .hr-filter-bar {
+      padding-top: 14px;
+      border-top: 1px solid #e7efe4;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hr-filter-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--hr-muted);
+      margin-right: 4px;
+    }
+
+    .hr-cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #cfe0cb;
+      background: #ffffff;
+      color: var(--hr-dark);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .hr-cat-btn:hover {
+      background: #edf6ec;
+      border-color: var(--hr-green);
+    }
+
+    .hr-cat-btn.active {
+      background: var(--hr-dark);
+      border-color: var(--hr-dark);
+      color: #ffffff;
+    }
+
+    .hr-cat-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #e6f2e2;
+      color: var(--hr-dark);
+    }
+
+    .hr-cat-btn.active .hr-cat-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    @media (pointer: coarse) {
+      .hr-anchor-link,
+      .hr-cat-btn {
+        min-height: 44px;
+      }
+    }
+
+    /* ========================================================
+       3. CONTENT SECTIONS & SIGNATURE HEADING BANNERS
+       ======================================================== */
+    .hr-section {
+      padding: 46px 0;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      border-top: none !important;
+      border-bottom: none !important;
+      scroll-margin-top: 90px;
+    }
+
+    .hr-section .section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .hr-heading-banner {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto 28px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-tl { top: 0; left: 0; }
+    .wave-br { bottom: 0; right: 0; }
+
+    .heading-paw {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      color: rgba(115, 173, 91, 0.28);
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hr-heading-banner h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      color: #263b30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hr-heading-banner h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .hr-heading-banner p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .hr-section-action-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: -8px 0 16px;
+    }
+
+    .hr-section-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--hr-green);
+      background: #ffffff;
+      color: var(--hr-green);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .hr-section-add-btn:hover {
+      background: var(--hr-green);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Overview Summary */
+    .hr-overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .hr-pet-summary-card {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 24px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid #d9e7d4;
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
+    }
+
+    .hr-pet-thumb {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--hr-line);
+      background: #eef6ec;
+    }
+
+    .hr-pet-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .hr-pet-summary-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hr-pet-summary-body h3 {
+      margin: 0 0 4px;
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      color: var(--hr-ink);
+    }
+
+    .hr-pet-summary-sub {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--hr-green);
+    }
+
+    .hr-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+
+    .hr-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f2f7f0;
+      border: 1px solid #dce9d8;
+      color: var(--hr-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .hr-chip i {
+      color: var(--hr-green);
+      font-size: 0.74rem;
+    }
+
+    .hr-profile-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--hr-green);
+      text-decoration: none;
+    }
+
+    .hr-profile-link:hover {
+      text-decoration: underline;
+    }
+
+    .hr-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .hr-stat-tile {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #f6faf4;
+      border: 1px solid var(--hr-line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hr-stat-tile b {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      color: var(--hr-dark);
+    }
+
+    .hr-stat-tile span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--hr-muted);
+    }
+
+    .hr-vet-disclaimer {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #f3f9f1 0%, #eaf4e7 100%);
+      border: 1px solid #cde2c7;
+      border-left: 5px solid var(--hr-green);
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: var(--hr-body);
+      font-size: 0.92rem;
+      line-height: 1.62;
+    }
+
+    .hr-vet-disclaimer i {
+      color: var(--hr-green);
+      font-size: 1.1rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .hr-vet-disclaimer strong {
+      color: var(--hr-ink);
+    }
+
+    /* Record Cards Grid */
+    .hr-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .hr-record-card {
+      background: #ffffff;
+      border: 1px solid #d9e7d4;
+      border-radius: 20px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
+    }
+
+    .hr-record-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hr-record-card h3 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 1.16rem;
+      color: var(--hr-ink);
+    }
+
+    .hr-record-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--hr-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hr-record-card p {
+      margin: 0;
+      color: var(--hr-body);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .hr-record-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #edf2ea;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hr-btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .hr-btn-edit {
+      background: #f2f7f0;
+      border-color: #cfe0cb;
+      color: var(--hr-dark);
+    }
+
+    .hr-btn-edit:hover {
+      background: #e3f0df;
+      border-color: var(--hr-green);
+    }
+
+    .hr-btn-delete {
+      background: #fff8f7;
+      border-color: var(--hr-danger-border);
+      color: var(--hr-danger);
+    }
+
+    .hr-btn-delete:hover {
+      background: var(--hr-danger-bg);
+      border-color: #f0928a;
+    }
+
+    /* Status / Severity Pills */
+    .hr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .hr-badge-green {
+      background: #edf7ea;
+      border: 1px solid #c3dfc0;
+      color: var(--hr-dark);
+    }
+
+    .hr-badge-info {
+      background: var(--hr-info-bg);
+      border: 1px solid var(--hr-info-border);
+      color: var(--hr-info-ink);
+    }
+
+    .hr-badge-warn {
+      background: var(--hr-warn-bg);
+      border: 1px solid var(--hr-warn-border);
+      color: var(--hr-warn-ink);
+    }
+
+    .hr-badge-danger {
+      background: var(--hr-danger-bg);
+      border: 1px solid var(--hr-danger-border);
+      color: var(--hr-danger);
+    }
+
+    /* Responsive @container Data Tables (Vaccinations & Medications) */
+    .hr-table-card {
+      background: #ffffff;
+      border: 1px solid #d9e7d4;
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(29, 80, 57, 0.05);
+    }
+
+    .hr-table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border-radius: 16px;
+    }
+
+    .hr-data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .hr-vax-table {
+      --label-2: "Date Given";
+      --label-3: "Next Due";
+      --label-4: "Notes";
+      --label-5: "Actions";
+    }
+
+    .hr-med-table {
+      --label-2: "Dosage Instructions";
+      --label-3: "Start Date";
+      --label-4: "End Date";
+      --label-5: "Actions";
+    }
+
+    .hr-data-table caption {
+      text-align: left;
+      padding: 12px 16px 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--hr-ink);
+    }
+
+    .hr-data-table thead {
+      background: #f2f7f0;
+    }
+
+    .hr-data-table thead th {
+      padding: 12px 16px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--hr-dark);
+      border-bottom: 1px solid #d5e4cf;
+      white-space: nowrap;
+    }
+
+    .hr-data-table tbody th,
+    .hr-data-table tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #edf2ea;
+      vertical-align: middle;
+    }
+
+    .hr-data-table tbody th {
+      font-weight: 700;
+      color: var(--hr-ink);
+    }
+
+    .hr-data-table tbody tr:last-child th,
+    .hr-data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hr-table-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    @container (width < 660px) {
+      .hr-data-table,
+      .hr-data-table caption,
+      .hr-data-table thead,
+      .hr-data-table tbody,
+      .hr-data-table tr,
+      .hr-data-table th,
+      .hr-data-table td {
+        display: block;
+      }
+
+      .hr-data-table caption {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .hr-data-table thead {
+        display: none;
+      }
+
+      .hr-data-table tbody tr {
+        margin: 0 6px 12px;
+        border: 1px solid #dce6d9;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .hr-data-table tbody th {
+        background: #f2f7f0;
+        border-bottom: 1px solid #dce6d9;
+      }
+
+      .hr-data-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: right;
+        gap: 12px;
+        padding: 10px 14px;
+      }
+
+      .hr-data-table tbody td::before {
+        font-weight: 700;
+        color: var(--hr-muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .hr-data-table tbody td:nth-child(2)::before { content: var(--label-2) ": "; }
+      .hr-data-table tbody td:nth-child(3)::before { content: var(--label-3) ": "; }
+      .hr-data-table tbody td:nth-child(4)::before { content: var(--label-4) ": "; }
+      .hr-data-table tbody td:nth-child(5)::before { content: var(--label-5) ": "; }
+    }
+
+    /* Inline Empty States */
+    .hr-empty-inline {
+      padding: 32px 22px;
+      text-align: center;
+      border-radius: 20px;
+      background: #fafcf9;
+      border: 1.5px dashed #c4dac0;
+      color: var(--hr-body);
+    }
+
+    .hr-empty-inline i {
+      font-size: 1.7rem;
+      color: var(--hr-green);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hr-empty-inline h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      color: var(--hr-ink);
+    }
+
+    .hr-empty-inline p {
+      margin: 0 auto 16px;
+      max-width: 420px;
+      font-size: 0.92rem;
+    }
+
+    /* Restricted / No Pets State */
+    .hr-state-card {
+      width: min(680px, calc(100% - 48px));
+      margin: 34px auto 60px;
+      padding: 46px 32px;
+      text-align: center;
+      border-radius: 28px;
+      background: #ffffff;
+      border: 1.5px dashed #b9d4b4;
+      box-shadow: var(--hr-shadow);
+    }
+
+    .hr-state-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: #eef6ec;
+      color: var(--hr-green);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .hr-state-card.is-restricted .hr-state-icon {
+      background: var(--hr-danger-bg);
+      color: var(--hr-danger);
+    }
+
+    .hr-state-card h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 2.8vw, 2rem);
+      color: var(--hr-ink);
+    }
+
+    .hr-state-card p {
+      margin: 0 auto 24px;
+      max-width: 480px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--hr-body);
+    }
+
+    /* ========================================================
+       4. FINAL CTA (PetSathi Pink/Warm-Blush Theme)
+       ======================================================== */
+    body.health-records-page main > section.cta {
+      width: min(1160px, calc(100% - 48px)) !important;
+      margin: 18px auto 76px !important;
+      padding: 46px 52px !important;
+      background: var(--hr-cta-pink) !important;
+      border: 1px solid var(--hr-cta-border) !important;
+      border-radius: 30px !important;
+    }
+
+    body.health-records-page main > section.cta[hidden] {
+      display: none !important;
+    }
+
+    /* ========================================================
+       5. NATIVE MODAL DIALOGS
+       ======================================================== */
+    dialog.hr-dialog {
+      width: min(640px, calc(100% - 28px));
+      max-height: calc(100dvh - 36px);
+      padding: 0;
+      margin: auto;
+      border: 1px solid var(--hr-line);
+      border-radius: 26px;
+      background: #ffffff;
+      color: var(--hr-ink);
+      box-shadow: 0 28px 64px rgba(19, 54, 38, 0.24);
+      overflow: auto;
+    }
+
+    dialog.hr-dialog-sm {
+      width: min(460px, calc(100% - 28px));
+    }
+
+    dialog.hr-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.hr-dialog::backdrop {
+      background: rgba(19, 44, 31, 0.56);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .hr-dialog-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e7efe4;
+    }
+
+    .hr-dialog-header h1 {
+      margin: 0;
+      font-size: 1.42rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      word-spacing: 0.04em;
+      color: var(--hr-ink);
+    }
+
+    .hr-dialog-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #dce5d9;
+      background: #ffffff;
+      color: var(--hr-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hr-dialog-close:hover {
+      background: #edf6ec;
+      border-color: var(--hr-green);
+    }
+
+    .hr-dialog-body {
+      padding: 20px 24px 24px;
+    }
+
+    .hr-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+    }
+
+    .hr-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .hr-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .hr-field label,
+    .hr-field legend {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--hr-ink);
+    }
+
+    .hr-req {
+      color: var(--hr-danger);
+    }
+
+    .hr-field input[type="text"],
+    .hr-field input[type="date"],
+    .hr-field select,
+    .hr-field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #c5d6c0;
+      background: #ffffff;
+      color: var(--hr-ink);
+      font: inherit;
+      font-size: max(1rem, 1em);
+      box-sizing: border-box;
+    }
+
+    .hr-field select {
+      appearance: none;
+      padding-right: 36px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--hr-green) 50%),
+        linear-gradient(135deg, var(--hr-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 19px) 50%,
+        calc(100% - 13px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .hr-field textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.52;
+    }
+
+    .hr-field input:user-invalid,
+    .hr-field select:user-invalid,
+    .hr-field textarea:user-invalid,
+    .hr-field [aria-invalid="true"] {
+      border-color: var(--hr-danger);
+      background: #fffafa;
+    }
+
+    .hr-fieldset {
+      border: 1px solid #e1e9de;
+      border-radius: 14px;
+      padding: 10px 14px 12px;
+      margin: 0;
+      background: #fafcf9;
+    }
+
+    .hr-fieldset legend {
+      padding: 0 6px;
+    }
+
+    .hr-radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 4px;
+    }
+
+    .hr-radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hr-radio-opt input[type="radio"] {
+      accent-color: var(--hr-green);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .hr-field-error {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--hr-danger);
+      min-height: 1em;
+    }
+
+    .hr-dirty-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--hr-warn-bg);
+      border: 1px solid var(--hr-warn-border);
+      color: var(--hr-warn-ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      visibility: hidden;
+    }
+
+    .hr-dirty-bar.is-visible {
+      visibility: visible;
+    }
+
+    .hr-dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e7efe4;
+    }
+
+    .hr-btn-discard {
+      background: var(--hr-danger-bg);
+      color: var(--hr-danger);
+      border: 1px solid var(--hr-danger-border);
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hr-btn-danger-solid {
+      background: var(--hr-danger);
+      color: #ffffff;
+      border: 1px solid var(--hr-danger);
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hr-dialog-footer .button {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1024px) {
+      .hr-hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
+      }
+
+      .hr-hero-copy {
+        align-items: center;
+        text-align: center;
+      }
+
+      .hr-selector-panel,
+      .hr-hero-actions {
+        justify-content: center;
+      }
+
+      .hr-hero-desc {
+        margin-inline: auto;
+      }
+
+      .hr-hero-badge {
+        display: none;
+      }
+
+      .heading-paw {
+        display: none;
+      }
+
+      .hr-overview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body.health-records-page .guides-nav-strip,
+      .hr-section .section-wrap,
+      .hr-toast,
+      .hr-state-card,
+      body.health-records-page main > section.cta {
+        width: calc(100% - 28px) !important;
+      }
+
+      html body.health-records-page main section.hr-hero,
+      .hr-hero {
+        min-height: auto;
+        padding: 32px 16px 24px;
+      }
+
+      .hr-selector-panel {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hr-select-inline {
+        justify-content: space-between;
+      }
+
+      .hr-select-inline select {
+        flex: 1 1 auto;
+        max-width: 220px;
+      }
+
+      .hr-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hr-pet-summary-card {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hr-chip-row {
+        justify-content: center;
+      }
+
+      .hr-cards-grid,
+      .hr-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hr-heading-banner {
+        padding: 30px 18px 26px;
+        border-radius: 22px;
+      }
+
+      .hr-heading-banner h2 {
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .hr-heading-banner p {
+        font-size: 14px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      .hr-section-action-row {
+        justify-content: center;
+        margin-top: 0;
+      }
+
+      body.health-records-page main > section.cta {
+        padding: 30px 22px !important;
+        margin-bottom: 52px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="health-records-page">
+  <a class="skip-link" href="#main-content">Skip to Health Records</a>
+
+  <!-- Shared PetSathi Header -->
+  <div id="header" data-root="../../../"></div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- ========================================================
+         1. MAIN / HERO SECTION (Full 100vh)
+         ======================================================== -->
+    <section class="hr-hero" aria-labelledby="health-records-heading">
+      <div class="hr-hero-inner">
+        <div class="hr-hero-copy">
+          <div class="hr-eyebrow">
+            <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+            <span>Pet Owner Hub &bull; Wellness Tracker</span>
+          </div>
+
+          <h1 id="health-records-heading">Pet <em>Health Records</em></h1>
+
+          <p class="hr-hero-desc">
+            Keep vaccinations, veterinary visits, known allergies, medications, and daily care
+            observations organized for every registered pet in one calm, easy-to-scan tracker.
+          </p>
+
+          <div class="hr-selector-panel">
+            <div class="hr-select-inline">
+              <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+              <label for="ownerAccountSelect">Owner:</label>
+              <select id="ownerAccountSelect">
+                <option value="owner_ananya">Ananya Sharma (Demo)</option>
+                <option value="owner_rohan">Rohan Patel (Demo)</option>
+                <option value="owner_meera">Meera Nair (Empty Demo)</option>
+              </select>
+            </div>
+
+            <div class="hr-select-inline" id="petSelectorWrap">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              <label for="petSelect">Pet:</label>
+              <select id="petSelect"></select>
+            </div>
+          </div>
+
+          <div class="hr-hero-actions">
+            <button type="button" class="button" id="heroAddRecordBtn">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+              <span>Add Health Record</span>
+            </button>
+            <a class="button button-outline" href="#health-overview">
+              View Tracker <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="hr-hero-visual">
+          <div class="hr-hero-arch">
+            <img
+              src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+              alt="Veterinarian gently examining a healthy cat during a routine wellness checkup"
+              width="390"
+              height="390"
+              fetchpriority="high"
+            />
+          </div>
+
+          <div class="hr-hero-badge">
+            <span class="hr-badge-icon" aria-hidden="true"><i class="fa-solid fa-notes-medical"></i></span>
+            <div>
+              <b id="heroTotalRecordsBadge">0 Health Records</b>
+              <small>Saved locally per pet</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="hrToastBanner" class="hr-toast" role="status" aria-live="polite" hidden>
+      <i class="fa-solid fa-circle-check" id="hrToastIcon" aria-hidden="true"></i>
+      <span id="hrToastText"></span>
+      <button type="button" class="hr-toast-close" id="hrToastCloseBtn" aria-label="Dismiss notification">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Restricted / No Pets State -->
+    <section class="hr-state-card" id="hrStateCard" hidden aria-labelledby="hrStateHeading">
+      <div class="hr-state-icon" aria-hidden="true">
+        <i class="fa-solid fa-paw" id="hrStateIcon"></i>
+      </div>
+      <h2 id="hrStateHeading">No pets registered yet</h2>
+      <p id="hrStateMessage">Register a pet on My Pets to start organizing vaccinations, allergies, medications, and care notes.</p>
+      <a class="button" href="my-pets.html">
+        <i class="fa-solid fa-paw" aria-hidden="true"></i> Go to My Pets
+      </a>
+    </section>
+
+    <!-- Main Records Workspace -->
+    <div id="recordsWorkspace">
+      <!-- 2. QUICK NAVIGATION & CATEGORY FILTER -->
+      <nav class="guides-nav-strip" aria-label="Health records quick navigation and filter">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION &amp; FILTER</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Navigate &amp; Filter <span>Health Records</span>
+          </h2>
+        </div>
+
+        <div class="hr-anchor-grid">
+          <a class="guide-nav-item hr-anchor-link is-active" href="#health-overview">
+            <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Health Overview</span>
+          </a>
+          <a class="guide-nav-item hr-anchor-link" href="#vaccination-records">
+            <span class="guide-nav-icon"><i class="fa-solid fa-syringe" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Vaccination Records</span>
+          </a>
+          <a class="guide-nav-item hr-anchor-link" href="#medical-history">
+            <span class="guide-nav-icon"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Medical History</span>
+          </a>
+          <a class="guide-nav-item hr-anchor-link" href="#allergies">
+            <span class="guide-nav-icon"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Allergies</span>
+          </a>
+          <a class="guide-nav-item hr-anchor-link" href="#medication-records">
+            <span class="guide-nav-icon"><i class="fa-solid fa-pills" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Medication Records</span>
+          </a>
+          <a class="guide-nav-item hr-anchor-link" href="#care-notes">
+            <span class="guide-nav-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Care Notes</span>
+          </a>
+        </div>
+
+        <div class="hr-filter-bar" role="group" aria-label="Filter health records by category">
+          <span class="hr-filter-label">Filter:</span>
+          <button type="button" class="hr-cat-btn active" data-cat-filter="all" aria-pressed="true">
+            All Categories <span class="hr-cat-count" data-cat-count="all">0</span>
+          </button>
+          <button type="button" class="hr-cat-btn" data-cat-filter="vaccination" aria-pressed="false">
+            Vaccinations <span class="hr-cat-count" data-cat-count="vaccination">0</span>
+          </button>
+          <button type="button" class="hr-cat-btn" data-cat-filter="medical" aria-pressed="false">
+            Medical History <span class="hr-cat-count" data-cat-count="medical">0</span>
+          </button>
+          <button type="button" class="hr-cat-btn" data-cat-filter="allergy" aria-pressed="false">
+            Allergies <span class="hr-cat-count" data-cat-count="allergy">0</span>
+          </button>
+          <button type="button" class="hr-cat-btn" data-cat-filter="medication" aria-pressed="false">
+            Medications <span class="hr-cat-count" data-cat-count="medication">0</span>
+          </button>
+          <button type="button" class="hr-cat-btn" data-cat-filter="care" aria-pressed="false">
+            Care Notes <span class="hr-cat-count" data-cat-count="care">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- 3.1 HEALTH OVERVIEW -->
+      <section class="hr-section" id="health-overview" aria-labelledby="overview-heading">
+        <div class="section-wrap">
+          <div class="hr-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Snapshot</span>
+              <h2 id="overview-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Health <span>Overview</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Selected companion summary and live count of records saved for this pet.</p>
+            </div>
+          </div>
+
+          <div class="hr-overview-grid">
+            <article class="hr-pet-summary-card">
+              <div class="hr-pet-thumb">
+                <img id="ovPetImg" src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="Selected pet" />
+              </div>
+              <div class="hr-pet-summary-body">
+                <h3 id="ovPetName">Bruno</h3>
+                <p class="hr-pet-summary-sub" id="ovPetSub">Dog &bull; Border Collie</p>
+                <ul class="hr-chip-row" id="ovPetChips"></ul>
+                <a class="hr-profile-link" id="ovProfileLink" href="pet-details.html">
+                  View Full Pet Profile <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+
+            <div class="hr-stats-grid" aria-label="Health record counts">
+              <div class="hr-stat-tile"><b id="statVax">0</b><span>Vaccinations</span></div>
+              <div class="hr-stat-tile"><b id="statMedHist">0</b><span>Medical Entries</span></div>
+              <div class="hr-stat-tile"><b id="statAllergy">0</b><span>Known Allergies</span></div>
+              <div class="hr-stat-tile"><b id="statMedication">0</b><span>Medications</span></div>
+            </div>
+          </div>
+
+          <aside class="hr-vet-disclaimer" aria-label="Veterinary advice disclaimer">
+            <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
+            <div>
+              <strong>Educational Tracker Only — Not Veterinary Advice:</strong>
+              This page helps pet owners organize personal logs and reminders in browser storage. It is not a
+              substitute for professional veterinary diagnosis, prescriptions, or emergency medical care. Always
+              consult a licensed veterinarian for health decisions or urgent symptoms.
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3.2 VACCINATION RECORDS -->
+      <section class="hr-section" id="vaccination-records" data-section-cat="vaccination" aria-labelledby="vax-heading">
+        <div class="section-wrap">
+          <div class="hr-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-syringe" aria-hidden="true"></i> Immunization Log</span>
+              <h2 id="vax-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Vaccination <span>Records</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Keep vaccine names, administration dates, booster due dates, and clinic notes handy.</p>
+            </div>
+          </div>
+
+          <div class="hr-section-action-row">
+            <button type="button" class="hr-section-add-btn" data-open-cat="vaccination">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Vaccination
+            </button>
+          </div>
+
+          <div id="vaxTableCard" class="hr-table-card">
+            <div tabindex="0" role="region" aria-labelledby="vaxCaption" class="hr-table-wrapper">
+              <table class="hr-data-table hr-vax-table">
+                <caption id="vaxCaption">Vaccination log</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Vaccine Name</th>
+                    <th scope="col">Vaccination Date</th>
+                    <th scope="col">Next Due Date</th>
+                    <th scope="col">Notes</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="vaxTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="vaxEmptyState" class="hr-empty-inline" hidden>
+            <i class="fa-solid fa-syringe" aria-hidden="true"></i>
+            <h3>No vaccination records logged</h3>
+            <p>Add your pet&apos;s vaccine dates and next booster reminders here.</p>
+            <button type="button" class="hr-section-add-btn" data-open-cat="vaccination">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add First Vaccination
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.3 MEDICAL HISTORY -->
+      <section class="hr-section" id="medical-history" data-section-cat="medical" aria-labelledby="medical-heading">
+        <div class="section-wrap">
+          <div class="hr-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> Vet &amp; Clinic Log</span>
+              <h2 id="medical-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Medical <span>History</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Record previous illnesses, medical procedures, routine vet visit dates, and follow-up notes.</p>
+            </div>
+          </div>
+
+          <div class="hr-section-action-row">
+            <button type="button" class="hr-section-add-btn" data-open-cat="medical">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Medical Entry
+            </button>
+          </div>
+
+          <div id="medicalGrid" class="hr-cards-grid"></div>
+          <div id="medicalEmptyState" class="hr-empty-inline" hidden>
+            <i class="fa-solid fa-stethoscope" aria-hidden="true"></i>
+            <h3>No medical history entries yet</h3>
+            <p>Track vet visits, illnesses, or procedures so you always have past dates ready.</p>
+            <button type="button" class="hr-section-add-btn" data-open-cat="medical">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Medical Entry
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.4 ALLERGIES -->
+      <section class="hr-section" id="allergies" data-section-cat="allergy" aria-labelledby="allergies-heading">
+        <div class="section-wrap">
+          <div class="hr-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Safety Watchlist</span>
+              <h2 id="allergies-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Known <span>Allergies</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Keep food sensitivities, environmental triggers, and avoidance instructions visible for caregivers.</p>
+            </div>
+          </div>
+
+          <div class="hr-section-action-row">
+            <button type="button" class="hr-section-add-btn" data-open-cat="allergy">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Allergy
+            </button>
+          </div>
+
+          <div id="allergyGrid" class="hr-cards-grid"></div>
+          <div id="allergyEmptyState" class="hr-empty-inline" hidden>
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <h3>No allergies recorded</h3>
+            <p>Add any known food or environmental sensitivities along with handling instructions.</p>
+            <button type="button" class="hr-section-add-btn" data-open-cat="allergy">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Allergy
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.5 MEDICATION RECORDS -->
+      <section class="hr-section" id="medication-records" data-section-cat="medication" aria-labelledby="meds-heading">
+        <div class="section-wrap">
+          <div class="hr-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-pills" aria-hidden="true"></i> Prescriptions &amp; Preventives</span>
+              <h2 id="meds-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Medication <span>Records</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Track medication names, dosage instructions, start dates, and end dates.</p>
+            </div>
+          </div>
+
+          <div class="hr-section-action-row">
+            <button type="button" class="hr-section-add-btn" data-open-cat="medication">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Medication
+            </button>
+          </div>
+
+          <div id="medTableCard" class="hr-table-card">
+            <div tabindex="0" role="region" aria-labelledby="medCaption" class="hr-table-wrapper">
+              <table class="hr-data-table hr-med-table">
+                <caption id="medCaption">Medication log</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Medication Name</th>
+                    <th scope="col">Dosage Instructions</th>
+                    <th scope="col">Start Date</th>
+                    <th scope="col">End Date</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="medTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="medEmptyState" class="hr-empty-inline" hidden>
+            <i class="fa-solid fa-pills" aria-hidden="true"></i>
+            <h3>No medication records added</h3>
+            <p>Log active preventives, supplements, or short-term prescriptions as guided by your vet.</p>
+            <button type="button" class="hr-section-add-btn" data-open-cat="medication">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Medication
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3.6 CARE NOTES -->
+      <section class="hr-section" id="care-notes" data-section-cat="care" aria-labelledby="care-notes-heading">
+        <div class="section-wrap">
+          <div class="hr-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Daily Observations</span>
+              <h2 id="care-notes-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Care <span>Notes</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Keep helpful observations about appetite, grooming comfort, hydration, and routine changes.</p>
+            </div>
+          </div>
+
+          <div class="hr-section-action-row">
+            <button type="button" class="hr-section-add-btn" data-open-cat="care">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Care Note
+            </button>
+          </div>
+
+          <div id="careGrid" class="hr-cards-grid"></div>
+          <div id="careEmptyState" class="hr-empty-inline" hidden>
+            <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+            <h3>No care notes logged yet</h3>
+            <p>Add daily observations to share helpful context during routine vet check-ups or walks.</p>
+            <button type="button" class="hr-section-add-btn" data-open-cat="care">
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Add Care Note
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. FINAL CTA (PetSathi Pink/Warm-Blush Theme) -->
+    <section class="cta section-wrap" id="health-records-cta" aria-labelledby="health-records-cta-heading">
+      <div>
+        <div class="eyebrow">RESPONSIBLE &amp; PROACTIVE PET CARE</div>
+        <h2 id="health-records-cta-heading">Organized Records Support <em>Healthier Days.</em></h2>
+        <p>
+          Keep health notes updated for every companion, pair records with regular veterinary check-ups,
+          and explore trusted PetSathi care resources.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" href="../pets/index.html">
+          Explore Care Guides <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="my-pets.html">
+          Back to My Pets
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ADD / EDIT HEALTH RECORD MODAL -->
+  <dialog id="recordDialog" class="hr-dialog" closedby="none" aria-labelledby="recordDialogTitle">
+    <div class="hr-dialog-header">
+      <h1 id="recordDialogTitle">Add Health Record</h1>
+      <button type="button" class="hr-dialog-close" id="recordCloseBtn" aria-label="Close record form">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="hr-dialog-body">
+      <form id="recordForm" action="health-records.html" method="post" novalidate aria-labelledby="recordDialogTitle">
+        <input type="hidden" id="editingRecordId" value="" />
+
+        <div class="hr-form-grid">
+          <div class="hr-field hr-field-full">
+            <label for="recCategoryInput">Record Category <span class="hr-req" aria-hidden="true">*</span></label>
+            <select id="recCategoryInput" required>
+              <option value="vaccination">Vaccination Record</option>
+              <option value="medical">Medical History</option>
+              <option value="allergy">Allergy</option>
+              <option value="medication">Medication Record</option>
+              <option value="care">Care Note</option>
+            </select>
+          </div>
+
+          <!-- Entry Type (Medical History only) -->
+          <div class="hr-field hr-field-full" id="wrapMedicalType" hidden>
+            <label for="recMedicalTypeInput">Entry Type <span class="hr-req" aria-hidden="true">*</span></label>
+            <select id="recMedicalTypeInput">
+              <option value="Vet Visit">Vet Visit</option>
+              <option value="Previous Illness">Previous Illness</option>
+              <option value="Medical Procedure">Medical Procedure</option>
+            </select>
+          </div>
+
+          <!-- Title / Name -->
+          <div class="hr-field hr-field-full">
+            <label for="recTitleInput" id="recTitleLabel">Vaccine Name <span class="hr-req" aria-hidden="true">*</span></label>
+            <input type="text" id="recTitleInput" required maxlength="80" aria-describedby="recTitleErr" autofocus />
+            <span class="hr-field-error" id="recTitleErr" aria-live="polite"></span>
+          </div>
+
+          <!-- Primary Date (Vaccination / Medical / Medication start / Care note) -->
+          <div class="hr-field" id="wrapPrimaryDate">
+            <label for="recPrimaryDateInput" id="recPrimaryDateLabel">Vaccination Date <span class="hr-req" aria-hidden="true">*</span></label>
+            <input type="date" id="recPrimaryDateInput" aria-describedby="recPrimaryDateErr" />
+            <span class="hr-field-error" id="recPrimaryDateErr" aria-live="polite"></span>
+          </div>
+
+          <!-- Secondary Date (Next Due / End Date) -->
+          <div class="hr-field" id="wrapSecondaryDate">
+            <label for="recSecondaryDateInput" id="recSecondaryDateLabel">Next Due Date (optional)</label>
+            <input type="date" id="recSecondaryDateInput" aria-describedby="recSecondaryDateErr" />
+            <span class="hr-field-error" id="recSecondaryDateErr" aria-live="polite"></span>
+          </div>
+
+          <!-- Dosage (Medication only) -->
+          <div class="hr-field hr-field-full" id="wrapDosage" hidden>
+            <label for="recDosageInput">Dosage Instructions <span class="hr-req" aria-hidden="true">*</span></label>
+            <input type="text" id="recDosageInput" maxlength="120" placeholder="e.g., 1 chewable tablet once monthly with food" aria-describedby="recDosageErr" />
+            <span class="hr-field-error" id="recDosageErr" aria-live="polite"></span>
+          </div>
+
+          <!-- Severity (Allergy only) -->
+          <fieldset class="hr-fieldset hr-field-full" id="wrapSeverity" hidden>
+            <legend>Severity <span class="hr-req" aria-hidden="true">*</span></legend>
+            <div class="hr-radio-row">
+              <label class="hr-radio-opt"><input type="radio" name="recSeverity" value="Mild" checked /><span>Mild</span></label>
+              <label class="hr-radio-opt"><input type="radio" name="recSeverity" value="Moderate" /><span>Moderate</span></label>
+              <label class="hr-radio-opt"><input type="radio" name="recSeverity" value="Severe" /><span>Severe</span></label>
+            </div>
+          </fieldset>
+
+          <!-- Notes / Instructions -->
+          <div class="hr-field hr-field-full">
+            <label for="recNotesInput" id="recNotesLabel">Notes (optional)</label>
+            <textarea id="recNotesInput" maxlength="320" placeholder="Add helpful details, vet guidance, or observations..." aria-describedby="recNotesErr"></textarea>
+            <span class="hr-field-error" id="recNotesErr" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="hr-dirty-bar" id="recordDirtyBar" role="status" aria-live="polite">
+          <span id="recordDirtyMsg">You have unsaved changes. Discard them?</span>
+        </div>
+
+        <div class="hr-dialog-footer">
+          <button type="button" class="hr-btn-discard" id="recordDiscardBtn" aria-describedby="recordDirtyMsg" hidden>
+            Discard Changes
+          </button>
+          <button type="button" class="button button-outline" id="recordCancelBtn">Cancel</button>
+          <button type="submit" class="button">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+            <span id="recordSaveLabel">Save Record</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <dialog id="deleteRecordDialog" class="hr-dialog hr-dialog-sm" closedby="any" aria-labelledby="deleteRecordTitle">
+    <div class="hr-dialog-header">
+      <h1 id="deleteRecordTitle">Delete Health Record?</h1>
+      <button type="button" class="hr-dialog-close" id="deleteRecCloseBtn" aria-label="Close confirmation dialog">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="hr-dialog-body">
+      <p id="deleteRecordMsg" style="margin: 0 0 20px; line-height: 1.65; color: var(--hr-body);">
+        Are you sure you want to permanently remove this health record?
+      </p>
+      <form method="dialog" class="hr-dialog-footer" style="margin-top: 0;">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Cancel</button>
+        <button type="submit" value="delete" class="hr-btn-danger-solid">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete Record
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Shared PetSathi Footer -->
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const PETS_STORAGE_KEY = "petsathi_owner_pets_v1";
+      const ACTIVE_OWNER_KEY = "petsathi_active_owner_v1";
+      const HEALTH_STORAGE_KEY = "petsathi_owner_health_records_v1";
+
+      const OWNERS = {
+        owner_ananya: { id: "owner_ananya", name: "Ananya Sharma" },
+        owner_rohan: { id: "owner_rohan", name: "Rohan Patel" },
+        owner_meera: { id: "owner_meera", name: "Meera Nair" },
+      };
+
+      const SPECIES_META = {
+        Dogs: { singular: "Dog", icon: "fa-dog", img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85" },
+        Cats: { singular: "Cat", icon: "fa-cat", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85" },
+        Birds: { singular: "Bird", icon: "fa-dove", img: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85" },
+        Fish: { singular: "Fish", icon: "fa-fish-fins", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85" },
+        "Other Pets": { singular: "Other Pet", icon: "fa-carrot", img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85" },
+      };
+
+      const SEED_PETS = [
+        {
+          id: "pet_bruno_1", ownerId: "owner_ananya", name: "Bruno", species: "Dogs", breed: "Border Collie",
+          ageMode: "dob", dob: "2023-05-14", approxAge: "", gender: "Male", weightValue: "28", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_miso_2", ownerId: "owner_ananya", name: "Miso", species: "Cats", breed: "Domestic Shorthair",
+          ageMode: "dob", dob: "2024-02-10", approxAge: "", gender: "Female", weightValue: "4.2", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_kiwi_3", ownerId: "owner_ananya", name: "Kiwi", species: "Birds", breed: "Budgerigar",
+          ageMode: "age", dob: "", approxAge: "1 yr 6 mos", gender: "Male", weightValue: "34", weightUnit: "g",
+          image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_coral_4", ownerId: "owner_ananya", name: "Coral", species: "Fish", breed: "Goldfish",
+          ageMode: "age", dob: "", approxAge: "1 yr", gender: "Unknown", weightValue: "", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_snowbell_5", ownerId: "owner_ananya", name: "Snowbell", species: "Other Pets", breed: "Holland Lop Rabbit",
+          ageMode: "dob", dob: "2024-09-02", approxAge: "", gender: "Female", weightValue: "1.6", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_pepper_6", ownerId: "owner_ananya", name: "Pepper", species: "Dogs", breed: "Golden Retriever",
+          ageMode: "dob", dob: "2025-11-18", approxAge: "", gender: "Female", weightValue: "11.5", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_rocky_7", ownerId: "owner_rohan", name: "Rocky", species: "Dogs", breed: "Beagle",
+          ageMode: "dob", dob: "2022-07-04", approxAge: "", gender: "Male", weightValue: "12.8", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85",
+        },
+        {
+          id: "pet_amber_8", ownerId: "owner_rohan", name: "Amber", species: "Cats", breed: "Persian",
+          ageMode: "age", dob: "", approxAge: "3 yrs", gender: "Female", weightValue: "3.9", weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85",
+        },
+      ];
+
+      const SEED_RECORDS = [
+        { id: "hr_1", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "vaccination", title: "Rabies Booster", primaryDate: "2026-03-14", secondaryDate: "2027-03-14", notes: "Administered at GreenPaws Clinic; no post-shot lethargy." },
+        { id: "hr_2", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "vaccination", title: "DHPPi Annual Shot", primaryDate: "2026-04-02", secondaryDate: "2027-04-02", notes: "Record logged from vaccination booklet." },
+        { id: "hr_3", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "medical", medicalType: "Vet Visit", title: "Annual Wellness Check-Up", primaryDate: "2026-09-20", notes: "Healthy weight (28 kg), clean coat, clear eyes, and strong joints." },
+        { id: "hr_4", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "medical", medicalType: "Previous Illness", title: "Minor Paw Pad Scrape", primaryDate: "2026-06-11", notes: "Healed fully after 5 days of vet-guided saline cleaning and rest." },
+        { id: "hr_5", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "allergy", title: "Poultry Treats", severity: "Moderate", notes: "Causes mild paw itching and stomach upset. Offer salmon or carrot treats instead." },
+        { id: "hr_6", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "allergy", title: "Artificially Dyed Biscuits", severity: "Mild", notes: "Avoid brightly colored bakery snacks; stick to single-ingredient treats." },
+        { id: "hr_7", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "medication", title: "Tick & Flea Preventive Chew", dosage: "1 chewable tablet monthly with evening meal", primaryDate: "2026-01-05", secondaryDate: "2027-01-05", notes: "Repeat only on veterinarian's schedule." },
+        { id: "hr_8", ownerId: "owner_ananya", petId: "pet_bruno_1", category: "care", title: "Post-Walk Paw & Water Routine", primaryDate: "2026-12-18", notes: "Wipe paws with damp cloth after park visits and refresh stainless bowl twice daily." },
+        { id: "hr_9", ownerId: "owner_ananya", petId: "pet_miso_2", category: "vaccination", title: "FVRCP Booster", primaryDate: "2026-05-12", secondaryDate: "2027-05-12", notes: "Indoor cat annual booster." },
+        { id: "hr_10", ownerId: "owner_ananya", petId: "pet_miso_2", category: "medical", medicalType: "Vet Visit", title: "Routine Dental Check", primaryDate: "2026-10-08", notes: "Gums pink and clean; keep crunchy dental treats modest." },
+        { id: "hr_11", ownerId: "owner_ananya", petId: "pet_miso_2", category: "care", title: "Weekly Brushing Comfort", primaryDate: "2026-12-14", notes: "Responds calmly to soft silicone brush during afternoon window naps." },
+        { id: "hr_12", ownerId: "owner_ananya", petId: "pet_coral_4", category: "care", title: "Weekly Conditioned Water Change", primaryDate: "2026-12-21", notes: "25% conditioned freshwater swap completed; fins lively and appetite steady." },
+        { id: "hr_13", ownerId: "owner_rohan", petId: "pet_rocky_7", category: "vaccination", title: "Rabies Vaccination", primaryDate: "2026-02-18", secondaryDate: "2027-02-18", notes: "Logged on clinic card." },
+        { id: "hr_14", ownerId: "owner_rohan", petId: "pet_rocky_7", category: "medical", medicalType: "Medical Procedure", title: "Routine Ear Cleaning", primaryDate: "2026-11-03", notes: "Drooping ears checked clear; wipe gently once weekly at home." },
+      ];
+
+      // DOM Elements
+      const ownerSelect = document.getElementById("ownerAccountSelect");
+      const petSelectWrap = document.getElementById("petSelectorWrap");
+      const petSelect = document.getElementById("petSelect");
+      const heroTotalBadge = document.getElementById("heroTotalRecordsBadge");
+      const stateCard = document.getElementById("hrStateCard");
+      const stateIcon = document.getElementById("hrStateIcon");
+      const stateHeading = document.getElementById("hrStateHeading");
+      const stateMsg = document.getElementById("hrStateMessage");
+      const workspace = document.getElementById("recordsWorkspace");
+      const ctaSection = document.getElementById("health-records-cta");
+
+      const toastBanner = document.getElementById("hrToastBanner");
+      const toastIcon = document.getElementById("hrToastIcon");
+      const toastText = document.getElementById("hrToastText");
+      const toastCloseBtn = document.getElementById("hrToastCloseBtn");
+
+      const ovPetImg = document.getElementById("ovPetImg");
+      const ovPetName = document.getElementById("ovPetName");
+      const ovPetSub = document.getElementById("ovPetSub");
+      const ovPetChips = document.getElementById("ovPetChips");
+      const ovProfileLink = document.getElementById("ovProfileLink");
+
+      const filterBtns = Array.from(document.querySelectorAll(".hr-cat-btn"));
+      const catSections = Array.from(document.querySelectorAll("section[data-section-cat]"));
+
+      // Modal Elements
+      const recordDialog = document.getElementById("recordDialog");
+      const recordTitleEl = document.getElementById("recordDialogTitle");
+      const recordCloseBtn = document.getElementById("recordCloseBtn");
+      const recordForm = document.getElementById("recordForm");
+      const editingRecordId = document.getElementById("editingRecordId");
+      const recCategoryInput = document.getElementById("recCategoryInput");
+      const wrapMedicalType = document.getElementById("wrapMedicalType");
+      const recMedicalTypeInput = document.getElementById("recMedicalTypeInput");
+      const recTitleLabel = document.getElementById("recTitleLabel");
+      const recTitleInput = document.getElementById("recTitleInput");
+      const wrapPrimaryDate = document.getElementById("wrapPrimaryDate");
+      const recPrimaryDateLabel = document.getElementById("recPrimaryDateLabel");
+      const recPrimaryDateInput = document.getElementById("recPrimaryDateInput");
+      const wrapSecondaryDate = document.getElementById("wrapSecondaryDate");
+      const recSecondaryDateLabel = document.getElementById("recSecondaryDateLabel");
+      const recSecondaryDateInput = document.getElementById("recSecondaryDateInput");
+      const wrapDosage = document.getElementById("wrapDosage");
+      const recDosageInput = document.getElementById("recDosageInput");
+      const wrapSeverity = document.getElementById("wrapSeverity");
+      const severityRadios = Array.from(document.querySelectorAll('input[name="recSeverity"]'));
+      const recNotesLabel = document.getElementById("recNotesLabel");
+      const recNotesInput = document.getElementById("recNotesInput");
+      const recordDirtyBar = document.getElementById("recordDirtyBar");
+      const recordDiscardBtn = document.getElementById("recordDiscardBtn");
+      const recordCancelBtn = document.getElementById("recordCancelBtn");
+      const recordSaveLabel = document.getElementById("recordSaveLabel");
+
+      const deleteDialog = document.getElementById("deleteRecordDialog");
+      const deleteCloseBtn = document.getElementById("deleteRecCloseBtn");
+      const deleteMsg = document.getElementById("deleteRecordMsg");
+
+      const todayISO = new Date().toISOString().split("T")[0];
+
+      let allPets = loadJson(PETS_STORAGE_KEY, SEED_PETS);
+      let allRecords = loadJson(HEALTH_STORAGE_KEY, SEED_RECORDS);
+      let activeOwnerId = loadActiveOwnerId();
+      let activePet = null;
+      let activeCatFilter = "all";
+      let pendingDeleteId = null;
+      let initialSnapshot = "";
+      let dirtyGuardActive = false;
+      let toastTimer = null;
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) {
+            window.localStorage.setItem(key, JSON.stringify(fallback));
+            return fallback.slice();
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.slice();
+        } catch {
+          return fallback.slice();
+        }
+      }
+
+      function saveRecords() {
+        try {
+          window.localStorage.setItem(HEALTH_STORAGE_KEY, JSON.stringify(allRecords));
+          return true;
+        } catch {
+          showToast("Unable to save record to browser storage.", true);
+          return false;
+        }
+      }
+
+      function loadActiveOwnerId() {
+        try {
+          const authRaw = window.localStorage.getItem("petsathi_current_user");
+          if (authRaw) {
+            const o = JSON.parse(authRaw);
+            const id = o && (o.id || o.email);
+            if (id && OWNERS[id]) return id;
+          }
+          const saved = window.localStorage.getItem(ACTIVE_OWNER_KEY);
+          if (saved && OWNERS[saved]) return saved;
+        } catch {
+          // Ignore storage error
+        }
+        return "owner_ananya";
+      }
+
+      function isSafeImageSrc(src) {
+        if (typeof src !== "string") return false;
+        const t = src.trim();
+        if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(t)) return true;
+        try { const u = new URL(t); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; }
+      }
+
+      function formatAge(pet) {
+        if (pet.ageMode === "dob" && pet.dob) {
+          const birth = new Date(pet.dob + "T00:00:00");
+          const now = new Date();
+          if (!Number.isNaN(birth.getTime()) && birth <= now) {
+            let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+            if (now.getDate() < birth.getDate()) months -= 1;
+            months = Math.max(0, months);
+            const yrs = Math.floor(months / 12);
+            const rem = months % 12;
+            if (yrs === 0) return rem <= 1 ? (rem === 0 ? "< 1 mo" : "1 mo") : rem + " mos";
+            if (rem === 0) return yrs === 1 ? "1 yr" : yrs + " yrs";
+            return yrs + (yrs === 1 ? " yr " : " yrs ") + rem + (rem === 1 ? " mo" : " mos");
+          }
+        }
+        return (pet.approxAge || "Age N/A").trim();
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        const dt = new Date(iso + "T00:00:00");
+        if (Number.isNaN(dt.getTime())) return iso;
+        return dt.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function showToast(msg, isError) {
+        window.clearTimeout(toastTimer);
+        toastText.textContent = msg;
+        toastBanner.classList.toggle("is-error", Boolean(isError));
+        toastIcon.className = isError ? "fa-solid fa-circle-exclamation" : "fa-solid fa-circle-check";
+        toastBanner.hidden = false;
+        toastTimer = window.setTimeout(function () { toastBanner.hidden = true; }, 5500);
+      }
+
+      function clearChildren(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function createActionBtns(record) {
+        const wrap = document.createElement("div");
+        wrap.className = "hr-table-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "hr-btn-sm hr-btn-edit";
+        editBtn.setAttribute("aria-label", "Edit " + record.title);
+        const eIcon = document.createElement("i");
+        eIcon.className = "fa-regular fa-pen-to-square";
+        eIcon.setAttribute("aria-hidden", "true");
+        editBtn.append(eIcon, document.createTextNode(" Edit"));
+        editBtn.addEventListener("click", function () { openRecordModal(record.category, record); });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "hr-btn-sm hr-btn-delete";
+        delBtn.setAttribute("aria-label", "Delete " + record.title);
+        const dIcon = document.createElement("i");
+        dIcon.className = "fa-regular fa-trash-can";
+        dIcon.setAttribute("aria-hidden", "true");
+        delBtn.append(dIcon, document.createTextNode(" Delete"));
+        delBtn.addEventListener("click", function () { openDeleteModal(record); });
+
+        wrap.append(editBtn, delBtn);
+        return wrap;
+      }
+
+      function showState(mode, heading, message) {
+        workspace.hidden = true;
+        ctaSection.hidden = true;
+        stateCard.hidden = false;
+        stateCard.classList.toggle("is-restricted", mode === "restricted");
+        stateIcon.className = mode === "restricted" ? "fa-solid fa-lock" : "fa-solid fa-paw";
+        stateHeading.textContent = heading;
+        stateMsg.textContent = message;
+        heroTotalBadge.textContent = "0 Health Records";
+      }
+
+      function syncPetSelector(ownerPets, selectedId) {
+        clearChildren(petSelect);
+        if (!ownerPets.length) {
+          petSelectWrap.hidden = true;
+          return;
+        }
+        petSelectWrap.hidden = false;
+        ownerPets.forEach(function (pet) {
+          const opt = document.createElement("option");
+          opt.value = pet.id;
+          opt.textContent = pet.name + " (" + ((SPECIES_META[pet.species] && SPECIES_META[pet.species].singular) || pet.species) + ")";
+          petSelect.appendChild(opt);
+        });
+        if (selectedId && ownerPets.some(function (p) { return p.id === selectedId; })) {
+          petSelect.value = selectedId;
+        }
+      }
+
+      function applyCategoryFilter() {
+        filterBtns.forEach(function (btn) {
+          const match = btn.dataset.catFilter === activeCatFilter;
+          btn.classList.toggle("active", match);
+          btn.setAttribute("aria-pressed", String(match));
+        });
+        catSections.forEach(function (sec) {
+          sec.hidden = activeCatFilter !== "all" && sec.dataset.sectionCat !== activeCatFilter;
+        });
+      }
+
+      function renderOverviewAndCounts(pet, petRecords) {
+        const meta = SPECIES_META[pet.species] || SPECIES_META["Other Pets"];
+        ovPetImg.src = isSafeImageSrc(pet.image) ? pet.image : meta.img;
+        ovPetImg.alt = pet.name + ", " + pet.breed;
+        ovPetName.textContent = pet.name;
+        ovPetSub.textContent = meta.singular + " • " + pet.breed;
+        ovProfileLink.href = "pet-details.html?id=" + encodeURIComponent(pet.id);
+
+        clearChildren(ovPetChips);
+        [
+          ["fa-regular fa-calendar", formatAge(pet)],
+          [pet.gender === "Female" ? "fa-solid fa-venus" : (pet.gender === "Male" ? "fa-solid fa-mars" : "fa-solid fa-circle-question"), pet.gender],
+          ["fa-solid fa-weight-scale", pet.weightValue ? (pet.weightValue + " " + (pet.weightUnit || "kg")) : "Weight not set"],
+        ].forEach(function (pair) {
+          const li = document.createElement("li");
+          li.className = "hr-chip";
+          const i = document.createElement("i");
+          i.className = pair[0];
+          i.setAttribute("aria-hidden", "true");
+          li.append(i, document.createTextNode(" " + pair[1]));
+          ovPetChips.appendChild(li);
+        });
+
+        const counts = { all: petRecords.length, vaccination: 0, medical: 0, allergy: 0, medication: 0, care: 0 };
+        petRecords.forEach(function (r) { if (Object.hasOwn(counts, r.category)) counts[r.category] += 1; });
+
+        document.getElementById("statVax").textContent = String(counts.vaccination);
+        document.getElementById("statMedHist").textContent = String(counts.medical);
+        document.getElementById("statAllergy").textContent = String(counts.allergy);
+        document.getElementById("statMedication").textContent = String(counts.medication);
+        heroTotalBadge.textContent = counts.all + " Health Record" + (counts.all === 1 ? "" : "s");
+
+        Object.keys(counts).forEach(function (k) {
+          const el = document.querySelector('[data-cat-count="' + k + '"]');
+          if (el) el.textContent = String(counts[k]);
+        });
+      }
+
+      function renderPetRecords() {
+        if (!activePet) return;
+        const petRecords = allRecords
+          .filter(function (r) { return r.ownerId === activeOwnerId && r.petId === activePet.id; })
+          .sort(function (a, b) { return (b.primaryDate || "").localeCompare(a.primaryDate || ""); });
+
+        renderOverviewAndCounts(activePet, petRecords);
+
+        // 1. Vaccinations Table
+        const vax = petRecords.filter(function (r) { return r.category === "vaccination"; });
+        const vaxBody = document.getElementById("vaxTableBody");
+        clearChildren(vaxBody);
+        document.getElementById("vaxCaption").textContent = "Vaccination records for " + activePet.name;
+        document.getElementById("vaxTableCard").hidden = vax.length === 0;
+        document.getElementById("vaxEmptyState").hidden = vax.length > 0;
+        vax.forEach(function (rec) {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th"); th.scope = "row"; th.textContent = rec.title;
+          const td1 = document.createElement("td"); td1.textContent = fmtDate(rec.primaryDate);
+          const td2 = document.createElement("td");
+          if (rec.secondaryDate) {
+            const pill = document.createElement("span");
+            pill.className = rec.secondaryDate < todayISO ? "hr-badge hr-badge-danger" : "hr-badge hr-badge-green";
+            pill.textContent = fmtDate(rec.secondaryDate) + (rec.secondaryDate < todayISO ? " (Due)" : "");
+            td2.appendChild(pill);
+          } else {
+            td2.textContent = "Not set";
+          }
+          const td3 = document.createElement("td"); td3.textContent = rec.notes || "—";
+          const td4 = document.createElement("td"); td4.appendChild(createActionBtns(rec));
+          tr.append(th, td1, td2, td3, td4);
+          vaxBody.appendChild(tr);
+        });
+
+        // 2. Medical History Cards
+        const med = petRecords.filter(function (r) { return r.category === "medical"; });
+        const medGrid = document.getElementById("medicalGrid");
+        clearChildren(medGrid);
+        medGrid.hidden = med.length === 0;
+        document.getElementById("medicalEmptyState").hidden = med.length > 0;
+        med.forEach(function (rec) {
+          const card = document.createElement("article"); card.className = "hr-record-card";
+          const top = document.createElement("div"); top.className = "hr-record-top";
+          const badge = document.createElement("span"); badge.className = "hr-badge hr-badge-green"; badge.textContent = rec.medicalType || "Vet Visit";
+          const dateEl = document.createElement("span"); dateEl.className = "hr-record-meta"; dateEl.textContent = fmtDate(rec.primaryDate);
+          top.append(badge, dateEl);
+          const h3 = document.createElement("h3"); h3.textContent = rec.title;
+          const p = document.createElement("p"); p.textContent = rec.notes || "No additional notes.";
+          const acts = document.createElement("div"); acts.className = "hr-record-actions"; acts.appendChild(createActionBtns(rec));
+          card.append(top, h3, p, acts);
+          medGrid.appendChild(card);
+        });
+
+        // 3. Allergies Cards
+        const allergies = petRecords.filter(function (r) { return r.category === "allergy"; });
+        const aGrid = document.getElementById("allergyGrid");
+        clearChildren(aGrid);
+        aGrid.hidden = allergies.length === 0;
+        document.getElementById("allergyEmptyState").hidden = allergies.length > 0;
+        allergies.forEach(function (rec) {
+          const card = document.createElement("article"); card.className = "hr-record-card";
+          const top = document.createElement("div"); top.className = "hr-record-top";
+          const sev = rec.severity || "Moderate";
+          const badge = document.createElement("span");
+          badge.className = "hr-badge " + (sev === "Severe" ? "hr-badge-danger" : (sev === "Mild" ? "hr-badge-green" : "hr-badge-warn"));
+          const sIcon = document.createElement("i");
+          sIcon.className = sev === "Severe" ? "fa-solid fa-circle-exclamation" : "fa-solid fa-triangle-exclamation";
+          sIcon.setAttribute("aria-hidden", "true");
+          badge.append(sIcon, document.createTextNode(" " + sev));
+          top.append(badge);
+          const h3 = document.createElement("h3"); h3.textContent = rec.title;
+          const p = document.createElement("p"); p.textContent = rec.notes || "Keep away from this trigger.";
+          const acts = document.createElement("div"); acts.className = "hr-record-actions"; acts.appendChild(createActionBtns(rec));
+          card.append(top, h3, p, acts);
+          aGrid.appendChild(card);
+        });
+
+        // 4. Medications Table
+        const meds = petRecords.filter(function (r) { return r.category === "medication"; });
+        const medBody = document.getElementById("medTableBody");
+        clearChildren(medBody);
+        document.getElementById("medCaption").textContent = "Medication records for " + activePet.name;
+        document.getElementById("medTableCard").hidden = meds.length === 0;
+        document.getElementById("medEmptyState").hidden = meds.length > 0;
+        meds.forEach(function (rec) {
+          const tr = document.createElement("tr");
+          const th = document.createElement("th"); th.scope = "row"; th.textContent = rec.title;
+          const td1 = document.createElement("td"); td1.textContent = rec.dosage || "—";
+          const td2 = document.createElement("td"); td2.textContent = fmtDate(rec.primaryDate);
+          const td3 = document.createElement("td"); td3.textContent = rec.secondaryDate ? fmtDate(rec.secondaryDate) : "Ongoing";
+          const td4 = document.createElement("td"); td4.appendChild(createActionBtns(rec));
+          tr.append(th, td1, td2, td3, td4);
+          medBody.appendChild(tr);
+        });
+
+        // 5. Care Notes Cards
+        const care = petRecords.filter(function (r) { return r.category === "care"; });
+        const careGrid = document.getElementById("careGrid");
+        clearChildren(careGrid);
+        careGrid.hidden = care.length === 0;
+        document.getElementById("careEmptyState").hidden = care.length > 0;
+        care.forEach(function (rec) {
+          const card = document.createElement("article"); card.className = "hr-record-card";
+          const top = document.createElement("div"); top.className = "hr-record-top";
+          const badge = document.createElement("span"); badge.className = "hr-badge hr-badge-green"; badge.textContent = "Care Note";
+          const dateEl = document.createElement("span"); dateEl.className = "hr-record-meta"; dateEl.textContent = fmtDate(rec.primaryDate);
+          top.append(badge, dateEl);
+          const h3 = document.createElement("h3"); h3.textContent = rec.title;
+          const p = document.createElement("p"); p.textContent = rec.notes || "—";
+          const acts = document.createElement("div"); acts.className = "hr-record-actions"; acts.appendChild(createActionBtns(rec));
+          card.append(top, h3, p, acts);
+          careGrid.appendChild(card);
+        });
+
+        applyCategoryFilter();
+      }
+
+      function resolveOwnerAndPet() {
+        ownerSelect.value = activeOwnerId;
+        const ownerPets = allPets.filter(function (p) { return p && p.ownerId === activeOwnerId; });
+        const params = new URLSearchParams(window.location.search);
+        const requestedPetId = params.get("petId") || params.get("id");
+
+        if (requestedPetId) {
+          const match = ownerPets.find(function (p) { return p.id === requestedPetId; });
+          if (match) {
+            activePet = match;
+            stateCard.hidden = true; workspace.hidden = false; ctaSection.hidden = false;
+            syncPetSelector(ownerPets, match.id);
+            renderPetRecords();
+            return;
+          }
+          const existsElsewhere = allPets.some(function (p) { return p.id === requestedPetId; });
+          syncPetSelector(ownerPets, null);
+          activePet = null;
+          if (existsElsewhere) {
+            showState("restricted", "Private Pet Health Records", "You can only view and manage health records for pets registered under your active owner account.");
+          } else {
+            showState("empty", "Pet Not Found", "No registered pet matched this ID. Select a registered pet on My Pets to manage health records.");
+          }
+          return;
+        }
+
+        if (!ownerPets.length) {
+          syncPetSelector([], null);
+          activePet = null;
+          showState("empty", "No Pets Registered Yet", "Register your first pet on My Pets to start tracking vaccinations, medical history, allergies, medications, and care notes.");
+          return;
+        }
+
+        activePet = ownerPets[0];
+        stateCard.hidden = true; workspace.hidden = false; ctaSection.hidden = false;
+        syncPetSelector(ownerPets, activePet.id);
+        renderPetRecords();
+      }
+
+      /* --------------------------------------------------------
+         Modal Field Configuration & Validation
+         -------------------------------------------------------- */
+      function setReqLabel(el, text, isRequired) {
+        clearChildren(el);
+        el.appendChild(document.createTextNode(text + " "));
+        if (isRequired) {
+          const star = document.createElement("span");
+          star.className = "hr-req";
+          star.setAttribute("aria-hidden", "true");
+          star.textContent = "*";
+          el.appendChild(star);
+        }
+      }
+
+      function syncCategoryFields() {
+        const cat = recCategoryInput.value;
+        wrapMedicalType.hidden = cat !== "medical";
+        wrapDosage.hidden = cat !== "medication";
+        wrapSeverity.hidden = cat !== "allergy";
+        wrapPrimaryDate.hidden = cat === "allergy";
+        wrapSecondaryDate.hidden = !(cat === "vaccination" || cat === "medication");
+
+        if (cat === "vaccination") {
+          setReqLabel(recTitleLabel, "Vaccine Name", true);
+          recTitleInput.placeholder = "e.g., Rabies Booster";
+          setReqLabel(recPrimaryDateLabel, "Vaccination Date", true);
+          setReqLabel(recSecondaryDateLabel, "Next Due Date (optional)", false);
+          setReqLabel(recNotesLabel, "Notes (optional)", false);
+        } else if (cat === "medical") {
+          setReqLabel(recTitleLabel, "Illness, Procedure, or Visit Title", true);
+          recTitleInput.placeholder = "e.g., Annual Wellness Check-Up";
+          setReqLabel(recPrimaryDateLabel, "Date", true);
+          setReqLabel(recNotesLabel, "Additional Notes", true);
+        } else if (cat === "allergy") {
+          setReqLabel(recTitleLabel, "Allergen / Trigger", true);
+          recTitleInput.placeholder = "e.g., Poultry treats";
+          setReqLabel(recNotesLabel, "Care & Avoidance Instructions", true);
+        } else if (cat === "medication") {
+          setReqLabel(recTitleLabel, "Medication Name", true);
+          recTitleInput.placeholder = "e.g., Tick & Flea Chew";
+          setReqLabel(recPrimaryDateLabel, "Start Date", true);
+          setReqLabel(recSecondaryDateLabel, "End Date (optional)", false);
+          setReqLabel(recNotesLabel, "Notes (optional)", false);
+        } else {
+          setReqLabel(recTitleLabel, "Observation Title", true);
+          recTitleInput.placeholder = "e.g., Summer Hydration Check";
+          setReqLabel(recPrimaryDateLabel, "Date Logged", true);
+          setReqLabel(recNotesLabel, "Care & Health Observations", true);
+        }
+      }
+
+      function clearModalErrors() {
+        ["recTitleErr", "recPrimaryDateErr", "recSecondaryDateErr", "recDosageErr", "recNotesErr"].forEach(function (id) {
+          document.getElementById(id).textContent = "";
+        });
+        [recTitleInput, recPrimaryDateInput, recSecondaryDateInput, recDosageInput, recNotesInput].forEach(function (el) {
+          el.removeAttribute("aria-invalid");
+        });
+      }
+
+      function getFormSnap() {
+        const s = severityRadios.find(function (r) { return r.checked; });
+        return JSON.stringify([
+          recCategoryInput.value, recMedicalTypeInput.value, recTitleInput.value,
+          recPrimaryDateInput.value, recSecondaryDateInput.value, recDosageInput.value,
+          s ? s.value : "", recNotesInput.value,
+        ]);
+      }
+
+      function setDirtyBar(show) {
+        dirtyGuardActive = show;
+        recordDirtyBar.classList.toggle("is-visible", show);
+        recordDiscardBtn.hidden = !show;
+        recordCancelBtn.textContent = show ? "Keep Editing" : "Cancel";
+      }
+
+      function openRecordModal(category, recToEdit) {
+        if (!activePet) {
+          showToast("Please select or register a pet before adding health records.", true);
+          return;
+        }
+        recordForm.reset();
+        clearModalErrors();
+        setDirtyBar(false);
+
+        const cat = (recToEdit && recToEdit.category) || category || "vaccination";
+        recCategoryInput.value = cat;
+        recCategoryInput.disabled = Boolean(recToEdit);
+        syncCategoryFields();
+
+        if (recToEdit) {
+          editingRecordId.value = recToEdit.id;
+          recordTitleEl.textContent = "Edit " + recToEdit.title;
+          recordSaveLabel.textContent = "Save Changes";
+          recMedicalTypeInput.value = recToEdit.medicalType || "Vet Visit";
+          recTitleInput.value = recToEdit.title || "";
+          recPrimaryDateInput.value = recToEdit.primaryDate || "";
+          recSecondaryDateInput.value = recToEdit.secondaryDate || "";
+          recDosageInput.value = recToEdit.dosage || "";
+          severityRadios.forEach(function (r) { r.checked = r.value === (recToEdit.severity || "Moderate"); });
+          recNotesInput.value = recToEdit.notes || "";
+        } else {
+          editingRecordId.value = "";
+          recordTitleEl.textContent = "Add Health Record for " + activePet.name;
+          recordSaveLabel.textContent = "Save Record";
+          recPrimaryDateInput.value = todayISO;
+        }
+
+        initialSnapshot = getFormSnap();
+        recordDialog.showModal();
+      }
+
+      function attemptCloseModal() {
+        if (getFormSnap() !== initialSnapshot) {
+          setDirtyBar(true);
+          recordDiscardBtn.focus();
+          return;
+        }
+        recordDialog.close("cancel");
+      }
+
+      function openDeleteModal(record) {
+        pendingDeleteId = record.id;
+        deleteMsg.textContent = 'Remove "' + record.title + '" from ' + activePet.name + "'s health records? This cannot be undone.";
+        deleteDialog.showModal();
+      }
+
+      // Modal Events
+      recCategoryInput.addEventListener("change", function () {
+        syncCategoryFields();
+        clearModalErrors();
+      });
+
+      recordCloseBtn.addEventListener("click", attemptCloseModal);
+      recordCancelBtn.addEventListener("click", function () {
+        if (dirtyGuardActive) { setDirtyBar(false); recTitleInput.focus(); }
+        else attemptCloseModal();
+      });
+      recordDiscardBtn.addEventListener("click", function () { setDirtyBar(false); recordDialog.close("discard"); });
+      recordDialog.addEventListener("cancel", function (e) {
+        if (getFormSnap() !== initialSnapshot) { e.preventDefault(); setDirtyBar(true); recordDiscardBtn.focus(); }
+      });
+      recordDialog.addEventListener("close", function () { recordDialog.returnValue = ""; setDirtyBar(false); });
+
+      recordForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearModalErrors();
+        const cat = recCategoryInput.value;
+        let firstInvalid = null;
+        const fail = function (inputEl, errId, msg) {
+          inputEl.setAttribute("aria-invalid", "true");
+          document.getElementById(errId).textContent = msg;
+          firstInvalid = firstInvalid || inputEl;
+        };
+
+        if (!recTitleInput.value.trim()) fail(recTitleInput, "recTitleErr", "Please enter a name or title.");
+        if (cat !== "allergy" && !recPrimaryDateInput.value) fail(recPrimaryDateInput, "recPrimaryDateErr", "Please select a date.");
+        if ((cat === "vaccination" || cat === "medication") && recPrimaryDateInput.value && recSecondaryDateInput.value && recSecondaryDateInput.value < recPrimaryDateInput.value) {
+          fail(recSecondaryDateInput, "recSecondaryDateErr", "This date cannot be earlier than the start/given date.");
+        }
+        if (cat === "medication" && !recDosageInput.value.trim()) fail(recDosageInput, "recDosageErr", "Please enter dosage instructions.");
+        if ((cat === "medical" || cat === "allergy" || cat === "care") && !recNotesInput.value.trim()) {
+          fail(recNotesInput, "recNotesErr", "Please add brief notes or instructions.");
+        }
+
+        if (firstInvalid) { firstInvalid.focus(); return; }
+
+        const editId = editingRecordId.value;
+        const sevRadio = severityRadios.find(function (r) { return r.checked; });
+        const payload = {
+          id: editId || ("hr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          ownerId: activeOwnerId,
+          petId: activePet.id,
+          category: cat,
+          title: recTitleInput.value.trim(),
+          primaryDate: cat === "allergy" ? todayISO : recPrimaryDateInput.value,
+          secondaryDate: (cat === "vaccination" || cat === "medication") ? recSecondaryDateInput.value : "",
+          medicalType: cat === "medical" ? recMedicalTypeInput.value : "",
+          dosage: cat === "medication" ? recDosageInput.value.trim() : "",
+          severity: cat === "allergy" ? (sevRadio ? sevRadio.value : "Moderate") : "",
+          notes: recNotesInput.value.trim(),
+        };
+
+        if (editId) {
+          const idx = allRecords.findIndex(function (r) { return r.id === editId && r.ownerId === activeOwnerId && r.petId === activePet.id; });
+          if (idx === -1) { showToast("Unable to edit this record under the active account.", true); recordDialog.close("error"); return; }
+          allRecords[idx] = payload;
+        } else {
+          allRecords.unshift(payload);
+        }
+
+        if (!saveRecords()) return;
+        recordDialog.close("saved");
+        renderPetRecords();
+        showToast(editId ? ('Updated "' + payload.title + '".') : ('Added "' + payload.title + '" to ' + activePet.name + "'s records."), false);
+      });
+
+      deleteDialog.addEventListener("close", function () {
+        const res = deleteDialog.returnValue;
+        deleteDialog.returnValue = "";
+        if (res === "delete" && pendingDeleteId) {
+          const target = allRecords.find(function (r) { return r.id === pendingDeleteId && r.ownerId === activeOwnerId; });
+          if (target) {
+            allRecords = allRecords.filter(function (r) { return !(r.id === pendingDeleteId && r.ownerId === activeOwnerId); });
+            if (saveRecords()) {
+              renderPetRecords();
+              showToast('Deleted "' + target.title + '".', false);
+            }
+          }
+        }
+        pendingDeleteId = null;
+      });
+      deleteCloseBtn.addEventListener("click", function () { deleteDialog.close("cancel"); });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = function (e, d) { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+        deleteDialog.addEventListener("pointerdown", function (e) { pressedOutside = outside(e, deleteDialog); });
+        deleteDialog.addEventListener("pointerup", function (e) { if (pressedOutside && outside(e, deleteDialog)) deleteDialog.close("cancel"); pressedOutside = false; });
+      }
+
+      // Page Controls
+      document.getElementById("heroAddRecordBtn").addEventListener("click", function () { openRecordModal(activeCatFilter === "all" ? "vaccination" : activeCatFilter, null); });
+      document.querySelectorAll("[data-open-cat]").forEach(function (btn) {
+        btn.addEventListener("click", function () { openRecordModal(btn.dataset.openCat, null); });
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCatFilter = btn.dataset.catFilter || "all";
+          applyCategoryFilter();
+        });
+      });
+
+      ownerSelect.addEventListener("change", function () {
+        if (!OWNERS[ownerSelect.value]) return;
+        activeOwnerId = ownerSelect.value;
+        try { window.localStorage.setItem(ACTIVE_OWNER_KEY, activeOwnerId); } catch {}
+        activeCatFilter = "all";
+        resolveOwnerAndPet();
+      });
+
+      petSelect.addEventListener("change", function () {
+        if (!petSelect.value) return;
+        const u = new URL(window.location.href);
+        u.searchParams.set("petId", petSelect.value);
+        window.history.replaceState({}, "", u);
+        activeCatFilter = "all";
+        resolveOwnerAndPet();
+      });
+
+      toastCloseBtn.addEventListener("click", function () { toastBanner.hidden = true; });
+
+      // Clear input errors immediately when typing
+      [
+        [recTitleInput, "recTitleErr"],
+        [recPrimaryDateInput, "recPrimaryDateErr"],
+        [recSecondaryDateInput, "recSecondaryDateErr"],
+        [recDosageInput, "recDosageErr"],
+        [recNotesInput, "recNotesErr"],
+      ].forEach(function (pair) {
+        pair[0].addEventListener("input", function () {
+          pair[0].removeAttribute("aria-invalid");
+          document.getElementById(pair[1]).textContent = "";
+        });
+      });
+
+      // Highlight active anchor link on scroll
+      const anchorLinks = Array.from(document.querySelectorAll(".hr-anchor-link"));
+      const setActiveAnchor = function (id) {
+        anchorLinks.forEach(function (a) {
+          const match = a.getAttribute("href") === "#" + id;
+          a.classList.toggle("is-active", match);
+          if (match) a.setAttribute("aria-current", "location");
+          else a.removeAttribute("aria-current");
+        });
+      };
+      anchorLinks.forEach(function (a) {
+        a.addEventListener("click", function () {
+          const h = a.getAttribute("href") || "";
+          if (h.startsWith("#")) setActiveAnchor(h.slice(1));
+        });
+      });
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { if (entry.isIntersecting) setActiveAnchor(entry.target.id); });
+        }, { rootMargin: "-25% 0px -60% 0px" });
+        ["health-overview", "vaccination-records", "medical-history", "allergies", "medication-records", "care-notes"].forEach(function (id) {
+          const el = document.getElementById(id); if (el) io.observe(el);
+        });
+      }
+
+      resolveOwnerAndPet();
+    })();
+  </script>
+</body>
+
+</html>
