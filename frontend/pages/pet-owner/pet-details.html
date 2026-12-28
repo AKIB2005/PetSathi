@@ -1,1 +1,3357 @@
+<!doctype html>
+<html lang="en">
 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="View and manage an individual registered pet's complete profile on PetSathi—including basic info, personality, care routines, health notes, and booking history." />
+  <title>Pet Details – Individual Pet Profile | PetSathi</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <link rel="stylesheet" href="../../css/global.css" />
+  <link rel="stylesheet" href="../../css/home.css" />
+  <link rel="stylesheet" href="../../css/inner.css" />
+
+  <style>
+    :root {
+      --pd-green: var(--green, #286849);
+      --pd-dark: var(--dark, #1d5039);
+      --pd-ink: var(--ink, #1a2e22);
+      --pd-body: #4c5d52;
+      --pd-muted: var(--muted, #5d6e63);
+      --pd-soft: #eef6ec;
+      --pd-sage: #f6faf4;
+      --pd-line: #dcebc9;
+      --pd-border: #e1e9de;
+      --pd-warn-bg: #fff7e6;
+      --pd-warn-border: #f2d497;
+      --pd-warn-ink: #7a5209;
+      --pd-danger: #b42318;
+      --pd-danger-bg: #fef3f2;
+      --pd-danger-border: #fecdca;
+      --pd-cta-pink: #f2e8d9;
+      --pd-cta-border: #e6d7c3;
+      --pd-shadow: 0 12px 30px rgba(29, 80, 57, 0.08);
+      --pd-shadow-hover: 0 18px 36px rgba(29, 80, 57, 0.13);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.pet-details-page {
+      background: #ffffff;
+      color: var(--pd-ink);
+      overflow-wrap: break-word;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Protect Font Awesome 6 icons from global serif overrides */
+    body.pet-details-page .fa-solid,
+    body.pet-details-page .fa-solid::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 900 !important;
+      font-style: normal !important;
+      font-variant: normal !important;
+      line-height: 1 !important;
+    }
+
+    body.pet-details-page .fa-regular,
+    body.pet-details-page .fa-regular::before {
+      font-family: "Font Awesome 6 Free" !important;
+      font-weight: 400 !important;
+      font-style: normal !important;
+      line-height: 1 !important;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -80px;
+      left: 20px;
+      z-index: 9999;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--pd-dark);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 14px;
+      outline: 3px solid #f4c79f;
+      outline-offset: 2px;
+    }
+
+    :where(a:any-link, button, input, select, textarea, [tabindex="0"], [tabindex="-1"]):focus-visible {
+      outline: 3px solid var(--pd-green);
+      outline-offset: 2px;
+    }
+
+    main:focus:not(:focus-visible),
+    h1:focus:not(:focus-visible),
+    h2:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    body.pet-details-page main {
+      background: #ffffff;
+    }
+
+    /* ========================================================
+       OWNER / PET CONTEXT SWITCHER BAR (Below Quick Navigation)
+       ======================================================== */
+    .pd-top-bar {
+      width: min(1160px, calc(100% - 48px));
+      margin: 26px auto 0;
+    }
+
+    .pd-switcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #f6faf4;
+      border: 1px solid #d7e7d2;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(29, 80, 57, 0.04);
+    }
+
+    .pd-switcher-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+    }
+
+    .pd-select-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--pd-ink);
+    }
+
+    .pd-select-inline i {
+      color: var(--pd-green);
+    }
+
+    .pd-select-inline select {
+      min-height: 40px;
+      padding: 6px 34px 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #c5dac0;
+      background: #ffffff;
+      color: var(--pd-dark);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--pd-green) 50%),
+        linear-gradient(135deg, var(--pd-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 17px) 50%,
+        calc(100% - 11px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .pd-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--pd-green);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      min-height: 36px;
+    }
+
+    .pd-back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast Feedback */
+    .pd-toast {
+      width: min(1160px, calc(100% - 48px));
+      margin: 16px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid #b8d8b2;
+      background: #edf7ea;
+      color: var(--pd-dark);
+    }
+
+    .pd-toast.is-error {
+      border-color: var(--pd-danger-border);
+      background: var(--pd-danger-bg);
+      color: var(--pd-danger);
+    }
+
+    .pd-toast-close {
+      margin-inline-start: auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: inherit;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       1. MAIN / HERO OVERVIEW SECTION (Full 100vh minus 84px header)
+       ======================================================== */
+    html body.pet-details-page main section#overview.pd-hero,
+    .pd-hero {
+      min-height: calc(100vh - 84px);
+      min-height: calc(100svh - 84px);
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      padding: 40px 24px;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      scroll-margin-top: 84px;
+    }
+
+    html body.pet-details-page main .pd-hero-inner,
+    html body.pet-details-page main .pd-hero-copy,
+    html body.pet-details-page main .pd-hero-visual,
+    html body.pet-details-page main .pd-hero-intro,
+    html body.pet-details-page main .pd-hero h1,
+    html body.pet-details-page main .pd-hero-actions,
+    html body.pet-details-page main .pd-hero-subtitle {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    .pd-hero-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pd-hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-inline-size: 0;
+      text-align: left;
+    }
+
+    .pd-hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 8px 14px 14px;
+    }
+
+    .pd-hero-arch {
+      width: min(420px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 48% 48% 28px 28px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #dff0db 0%, #c8e3c3 100%);
+      border: 6px solid #ffffff;
+      box-shadow: 0 22px 44px rgba(29, 80, 57, 0.14);
+    }
+
+    .pd-hero-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .pd-hero-badge {
+      position: absolute;
+      bottom: 22px;
+      left: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e1ece0;
+      box-shadow: 0 12px 28px rgba(29, 80, 57, 0.12);
+    }
+
+    .pd-badge-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #edf6ec;
+      color: var(--pd-green);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pd-hero-badge b {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--pd-ink);
+      line-height: 1.2;
+    }
+
+    .pd-hero-badge small {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--pd-muted);
+    }
+
+    .pd-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: #eaf3e8;
+      border: 1px solid #cfe2ca;
+      color: var(--pd-green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .pd-hero-copy h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--pd-ink);
+      text-wrap: balance;
+    }
+
+    .pd-hero-subtitle {
+      margin: 0 0 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--pd-green);
+    }
+
+    .pd-hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+    }
+
+    .pd-hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #f2f7f0;
+      border: 1px solid #dce9d8;
+      color: var(--pd-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .pd-hero-chip i {
+      color: var(--pd-green);
+      font-size: 0.8rem;
+    }
+
+    .pd-hero-intro {
+      margin: 0 0 26px;
+      max-width: 580px;
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--pd-body);
+    }
+
+    .pd-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pd-hero-actions .button,
+    .pd-btn-delete-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pd-btn-delete-outline {
+      background: #fff8f7;
+      border: 1.5px solid var(--pd-danger-border);
+      color: var(--pd-danger);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .pd-btn-delete-outline:hover {
+      background: var(--pd-danger-bg);
+      border-color: #f0928a;
+    }
+
+    body.pet-details-page main > section.cta[hidden] {
+      display: none !important;
+    }
+
+    /* ========================================================
+       2. ANCHOR-BASED QUICK NAVIGATION
+       ======================================================== */
+    body.pet-details-page .guides-nav-strip {
+      max-width: 1160px;
+      width: min(1160px, calc(100% - 48px));
+      margin: 36px auto 12px;
+      background: #ffffff !important;
+    }
+
+    .pd-anchor-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pd-anchor-link {
+      text-decoration: none;
+      padding: 8px 13px !important;
+      gap: 7px !important;
+      font-size: 0.84rem !important;
+      white-space: nowrap;
+    }
+
+    .pd-anchor-link.is-active {
+      background: var(--pd-green);
+      border-color: var(--pd-green);
+      color: #ffffff;
+    }
+
+    .pd-anchor-link.is-active .guide-nav-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    @media (pointer: coarse) {
+      .pd-anchor-link {
+        min-height: 48px;
+      }
+    }
+
+    /* ========================================================
+       3. PROFILE SECTIONS & CARDS
+       ======================================================== */
+    .pd-section {
+      padding: 46px 0;
+      background-color: #ffffff !important;
+      background-image: none !important;
+      border-top: none !important;
+      border-bottom: none !important;
+      scroll-margin-top: 90px;
+    }
+
+    .pd-section .section-wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .pd-heading-banner {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto 32px;
+      padding: 44px 35px 38px;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 35px;
+      border: 1px solid #dcebc9;
+      background: #fafcf7;
+      box-shadow: 0 4px 24px rgba(35, 75, 45, 0.04);
+    }
+
+    .corner-wave {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      width: 220px;
+      height: 130px;
+    }
+
+    .wave-tl { top: 0; left: 0; }
+    .wave-br { bottom: 0; right: 0; }
+
+    .heading-paw {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      color: rgba(115, 173, 91, 0.28);
+    }
+
+    .paw-left-1 { top: 66px; left: 108px; font-size: 58px; transform: rotate(20deg); }
+    .paw-left-2 { bottom: 24px; left: 82px; font-size: 38px; transform: rotate(-15deg); }
+    .paw-right-1 { top: 60px; right: 75px; font-size: 56px; transform: rotate(18deg); }
+    .paw-right-2 { bottom: 35px; right: 140px; font-size: 38px; transform: rotate(-15deg); }
+
+    .heading-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .heading-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      border-radius: 50px;
+      background: #edf6df;
+      border: 1px solid #dcebc9;
+      color: #246b43;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .pd-heading-banner h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      color: #263b30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pd-heading-banner h2 span {
+      color: #28764a;
+    }
+
+    .heading-burst {
+      display: inline-block;
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      vertical-align: middle;
+    }
+
+    .heading-burst span {
+      position: absolute;
+      background: #60a872;
+      border-radius: 9999px;
+    }
+
+    .heading-burst.left span {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .heading-burst.left span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+    .heading-burst.left span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.left span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+
+    .heading-burst.right span {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .heading-burst.right span:nth-child(1) { top: 3px; width: 14px; height: 2.8px; transform: rotate(-35deg); }
+    .heading-burst.right span:nth-child(2) { top: 11px; width: 18px; height: 2.8px; }
+    .heading-burst.right span:nth-child(3) { bottom: 3px; width: 14px; height: 2.8px; transform: rotate(35deg); }
+
+    .pd-heading-banner p {
+      margin: 0 auto;
+      max-width: 720px;
+      color: #64736a;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* Basic Information Grid (<dl>) */
+    .pd-basic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 0;
+    }
+
+    .pd-fact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 22px 24px;
+      background: #ffffff;
+      border: 1px solid #d9e7d4;
+      border-radius: 20px;
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pd-fact-card:hover {
+      transform: translateY(-2px);
+      border-color: #b7d2bb;
+      box-shadow: var(--pd-shadow);
+    }
+
+    .pd-fact-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #eef6ec;
+      border: 1px solid #d5e7d0;
+      color: var(--pd-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .pd-fact-card dt {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--pd-muted);
+      margin-bottom: 4px;
+    }
+
+    .pd-fact-card dd {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--pd-ink);
+      line-height: 1.3;
+    }
+
+    .pd-fact-sub {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--pd-muted);
+      margin-top: 3px;
+    }
+
+    /* Split Panel / Info Cards */
+    .pd-split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pd-info-panel {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border: 1px solid #d9e7d4;
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 8px 22px rgba(29, 80, 57, 0.05);
+    }
+
+    .pd-info-panel h3 {
+      margin: 0 0 12px;
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--pd-ink);
+    }
+
+    .pd-info-panel h3 i {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #eef6ec;
+      color: var(--pd-green);
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .pd-info-panel p {
+      margin: 0;
+      color: var(--pd-body);
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .pd-info-panel.is-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .pd-activity-meter-wrap {
+      margin-top: 14px;
+    }
+
+    .pd-meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--pd-dark);
+      margin-bottom: 8px;
+    }
+
+    .pd-meter-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e4efe0;
+      overflow: hidden;
+    }
+
+    .pd-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #286849, #3b8d63);
+      transition: width 0.3s ease;
+    }
+
+    .pd-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .pd-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #f2f7f0;
+      border: 1px solid #d9e8d5;
+      color: var(--pd-dark);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .pd-tag i {
+      color: var(--pd-green);
+      font-size: 0.78rem;
+    }
+
+    .pd-allergy-tag {
+      background: var(--pd-warn-bg);
+      border-color: var(--pd-warn-border);
+      color: var(--pd-warn-ink);
+    }
+
+    .pd-allergy-tag i {
+      color: #b7791f;
+    }
+
+    .pd-note-callout {
+      margin-top: 18px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: #f6faf4;
+      border: 1px solid #d4e4cf;
+      border-left: 4px solid var(--pd-green);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      color: var(--pd-body);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .pd-note-callout i {
+      color: var(--pd-green);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .pd-note-callout.is-warn {
+      background: var(--pd-warn-bg);
+      border-color: var(--pd-warn-border);
+      border-left-color: #c27803;
+      color: var(--pd-warn-ink);
+    }
+
+    .pd-note-callout.is-warn i {
+      color: #c27803;
+    }
+
+    /* Care 4-Card Grid */
+    .pd-care-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Health Footer Action */
+    .pd-inline-link-row {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ========================================================
+       4. BOOKING HISTORY (Responsive @container Table)
+       ======================================================== */
+    .pd-table-card {
+      background: #ffffff;
+      border: 1px solid #d9e7d4;
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 10px 26px rgba(29, 80, 57, 0.05);
+    }
+
+    .pd-table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(460px, 75vh);
+      container-type: inline-size;
+      border-radius: 16px;
+    }
+
+    .pd-bookings-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.94rem;
+      --label-1: "Booking Date";
+      --label-2: "Service & Slot";
+      --label-3: "Walker Name";
+      --label-4: "Status";
+    }
+
+    .pd-bookings-table caption {
+      text-align: left;
+      padding: 14px 18px 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--pd-ink);
+    }
+
+    .pd-bookings-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: #f2f7f0;
+    }
+
+    .pd-bookings-table thead th {
+      padding: 13px 18px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--pd-dark);
+      border-bottom: 1px solid #d5e4cf;
+      white-space: nowrap;
+    }
+
+    .pd-bookings-table tbody th,
+    .pd-bookings-table tbody td {
+      padding: 15px 18px;
+      border-bottom: 1px solid #edf2ea;
+      vertical-align: middle;
+    }
+
+    .pd-bookings-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: #ffffff;
+      font-weight: 700;
+      color: var(--pd-ink);
+      white-space: nowrap;
+    }
+
+    .pd-bookings-table tbody tr:last-child th,
+    .pd-bookings-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pd-bookings-table tbody tr:hover th,
+    .pd-bookings-table tbody tr:hover td {
+      background: #fafcf9;
+    }
+
+    .pd-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pd-status-upcoming {
+      background: #e8f3ff;
+      color: #18518b;
+      border: 1px solid #bed9f7;
+    }
+
+    .pd-status-completed {
+      background: #edf7ea;
+      color: var(--pd-dark);
+      border: 1px solid #c3dfc0;
+    }
+
+    .pd-status-cancelled {
+      background: var(--pd-danger-bg);
+      color: var(--pd-danger);
+      border: 1px solid var(--pd-danger-border);
+    }
+
+    @container (width < 600px) {
+      .pd-bookings-table,
+      .pd-bookings-table caption,
+      .pd-bookings-table thead,
+      .pd-bookings-table tbody,
+      .pd-bookings-table tr,
+      .pd-bookings-table th,
+      .pd-bookings-table td {
+        display: block;
+      }
+
+      .pd-bookings-table caption {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 12px 14px;
+      }
+
+      .pd-bookings-table thead {
+        display: none;
+      }
+
+      .pd-bookings-table tbody tr {
+        margin: 0 8px 14px;
+        border: 1px solid #dce6d9;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      .pd-bookings-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: #f2f7f0;
+        border-bottom: 1px solid #dce6d9;
+      }
+
+      .pd-bookings-table tbody td {
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-align: right;
+        gap: 12px;
+      }
+
+      .pd-bookings-table tbody td::before {
+        text-align: left;
+        flex-shrink: 0;
+      }
+
+      .pd-bookings-table tbody td:nth-child(2)::before {
+        content: var(--label-2) ": ";
+        font-weight: 700;
+        color: var(--pd-muted);
+      }
+
+      .pd-bookings-table tbody td:nth-child(3)::before {
+        content: var(--label-3) ": ";
+        font-weight: 700;
+        color: var(--pd-muted);
+      }
+
+      .pd-bookings-table tbody td:nth-child(4)::before {
+        content: var(--label-4) ": ";
+        font-weight: 700;
+        color: var(--pd-muted);
+      }
+    }
+
+    .pd-empty-inline {
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--pd-body);
+    }
+
+    .pd-empty-inline i {
+      font-size: 2rem;
+      color: var(--pd-green);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .pd-empty-inline h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--pd-ink);
+    }
+
+    .pd-empty-inline p {
+      margin: 0 auto 18px;
+      max-width: 440px;
+    }
+
+    /* ========================================================
+       5. QUICK ACTIONS GRID
+       ======================================================== */
+    .pd-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pd-action-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 22px 20px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid var(--pd-border);
+      box-shadow: 0 8px 20px rgba(29, 80, 57, 0.04);
+      text-decoration: none;
+      text-align: left;
+      font: inherit;
+      color: var(--pd-ink);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pd-action-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--pd-green);
+      box-shadow: var(--pd-shadow-hover);
+    }
+
+    .pd-action-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #eef6ec;
+      color: var(--pd-green);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+    }
+
+    .pd-action-tile b {
+      font-size: 1.02rem;
+      color: var(--pd-ink);
+    }
+
+    .pd-action-tile span {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--pd-muted);
+    }
+
+    /* Access Denied / Not Found / Deleted State */
+    .pd-state-card {
+      width: min(680px, calc(100% - 48px));
+      margin: 48px auto 64px;
+      padding: 48px 32px;
+      text-align: center;
+      border-radius: 28px;
+      background: #ffffff;
+      border: 1.5px dashed #b9d4b4;
+      box-shadow: var(--pd-shadow);
+    }
+
+    .pd-state-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: #eef6ec;
+      color: var(--pd-green);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .pd-state-card.is-restricted .pd-state-icon {
+      background: var(--pd-danger-bg);
+      color: var(--pd-danger);
+    }
+
+    .pd-state-card h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      color: var(--pd-ink);
+    }
+
+    .pd-state-card p {
+      margin: 0 auto 24px;
+      max-width: 480px;
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--pd-body);
+    }
+
+    .pd-state-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* ========================================================
+       6. FINAL CTA (PetSathi Blush/Warm-Pink Theme)
+       ======================================================== */
+    body.pet-details-page main > section.cta {
+      width: min(1160px, calc(100% - 48px)) !important;
+      margin: 18px auto 76px !important;
+      padding: 46px 52px !important;
+      background: var(--pd-cta-pink) !important;
+      border: 1px solid var(--pd-cta-border) !important;
+      border-radius: 30px !important;
+    }
+
+    /* ========================================================
+       7. NATIVE MODAL DIALOGS (Edit Profile & Delete Confirm)
+       ======================================================== */
+    dialog.pd-dialog {
+      width: min(720px, calc(100% - 28px));
+      max-height: calc(100dvh - 36px);
+      padding: 0;
+      margin: auto;
+      border: 1px solid var(--pd-line);
+      border-radius: 26px;
+      background: #ffffff;
+      color: var(--pd-ink);
+      box-shadow: 0 28px 64px rgba(19, 54, 38, 0.24);
+      overflow: auto;
+    }
+
+    dialog.pd-dialog-sm {
+      width: min(460px, calc(100% - 28px));
+    }
+
+    dialog.pd-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.pd-dialog::backdrop {
+      background: rgba(19, 44, 31, 0.56);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .pd-dialog-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 24px 16px;
+      background: #ffffff;
+      border-bottom: 1px solid #e7efe4;
+    }
+
+    .pd-dialog-header h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      word-spacing: 0.04em;
+      color: var(--pd-ink);
+    }
+
+    .pd-dialog-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #dce5d9;
+      background: #ffffff;
+      color: var(--pd-dark);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pd-dialog-close:hover {
+      background: #edf6ec;
+      border-color: var(--pd-green);
+    }
+
+    .pd-dialog-body {
+      padding: 20px 24px 24px;
+    }
+
+    .pd-form-section-title {
+      grid-column: 1 / -1;
+      margin: 12px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid #e9f0e6;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--pd-green);
+    }
+
+    .pd-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 18px;
+    }
+
+    .pd-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .pd-field-full {
+      grid-column: 1 / -1;
+    }
+
+    .pd-field label,
+    .pd-field legend {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--pd-ink);
+    }
+
+    .pd-req {
+      color: var(--pd-danger);
+    }
+
+    .pd-field input[type="text"],
+    .pd-field input[type="url"],
+    .pd-field input[type="date"],
+    .pd-field input[type="number"],
+    .pd-field select,
+    .pd-field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #c5d6c0;
+      background: #ffffff;
+      color: var(--pd-ink);
+      font: inherit;
+      font-size: max(1rem, 1em);
+      box-sizing: border-box;
+    }
+
+    .pd-field select {
+      appearance: none;
+      padding-right: 36px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--pd-green) 50%),
+        linear-gradient(135deg, var(--pd-green) 50%, transparent 50%);
+      background-position:
+        calc(100% - 19px) 50%,
+        calc(100% - 13px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .pd-field textarea {
+      min-height: 82px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .pd-field input:user-invalid,
+    .pd-field select:user-invalid,
+    .pd-field textarea:user-invalid,
+    .pd-field [aria-invalid="true"] {
+      border-color: var(--pd-danger);
+      background: #fffafa;
+    }
+
+    .pd-field-fieldset {
+      border: 1px solid #e1e9de;
+      border-radius: 14px;
+      padding: 12px 14px 14px;
+      margin: 0;
+      background: #fafcf9;
+    }
+
+    .pd-field-fieldset legend {
+      padding: 0 6px;
+    }
+
+    .pd-radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 4px;
+    }
+
+    .pd-radio-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pd-radio-opt input[type="radio"] {
+      accent-color: var(--pd-green);
+      width: 18px;
+      height: 18px;
+      margin: 0;
+    }
+
+    .pd-weight-row {
+      display: grid;
+      grid-template-columns: 1fr 92px;
+      gap: 8px;
+    }
+
+    .pd-field-error {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pd-danger);
+      min-height: 1em;
+    }
+
+    .pd-dirty-bar {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--pd-warn-bg);
+      border: 1px solid var(--pd-warn-border);
+      color: var(--pd-warn-ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      visibility: hidden;
+    }
+
+    .pd-dirty-bar.is-visible {
+      visibility: visible;
+    }
+
+    .pd-dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e7efe4;
+    }
+
+    .pd-btn-discard {
+      background: var(--pd-danger-bg);
+      color: var(--pd-danger);
+      border: 1px solid var(--pd-danger-border);
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pd-btn-danger-solid {
+      background: var(--pd-danger);
+      color: #ffffff;
+      border: 1px solid var(--pd-danger);
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pd-btn-danger-solid:hover {
+      background: #912018;
+    }
+
+    .pd-dialog-footer .button {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1024px) {
+      .pd-hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 28px;
+      }
+
+      .pd-hero-copy {
+        align-items: center;
+        text-align: center;
+      }
+
+      .pd-hero-chips,
+      .pd-hero-actions {
+        justify-content: center;
+      }
+
+      .pd-hero-intro {
+        margin-inline: auto;
+      }
+
+      .pd-hero-badge {
+        display: none;
+      }
+
+      .heading-paw {
+        display: none;
+      }
+
+      .pd-basic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pd-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pd-top-bar,
+      body.pet-details-page .guides-nav-strip,
+      .pd-section .section-wrap,
+      .pd-toast,
+      .pd-state-card,
+      body.pet-details-page main > section.cta {
+        width: calc(100% - 28px) !important;
+      }
+
+      .pd-switcher-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pd-select-inline {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .pd-select-inline select {
+        flex: 1 1 auto;
+        max-width: 220px;
+      }
+
+      html body.pet-details-page main section#overview.pd-hero,
+      .pd-hero {
+        min-height: auto;
+        padding: 32px 16px 26px;
+      }
+
+      .pd-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .pd-basic-grid,
+      .pd-split-grid,
+      .pd-care-grid,
+      .pd-actions-grid,
+      .pd-form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pd-heading-banner {
+        padding: 30px 18px 26px;
+        border-radius: 22px;
+      }
+
+      .pd-heading-banner h2 {
+        font-size: clamp(20px, 5vw, 26px);
+      }
+
+      .heading-burst {
+        width: 16px;
+        height: 18px;
+      }
+
+      .heading-label {
+        font-size: 11px;
+        padding: 6px 14px;
+        margin-bottom: 12px;
+      }
+
+      .pd-heading-banner p {
+        font-size: 14px;
+      }
+
+      .corner-wave {
+        width: 170px;
+        height: 110px;
+      }
+
+      body.pet-details-page main > section.cta {
+        padding: 30px 22px !important;
+        margin-bottom: 52px !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="pet-details-page">
+  <a class="skip-link" href="#main-content">Skip to Pet Profile</a>
+
+  <!-- Shared PetSathi Header -->
+  <div id="header" data-root="../../../"></div>
+
+  <main id="main-content" tabindex="-1">
+    <div id="pdToastBanner" class="pd-toast" role="status" aria-live="polite" hidden>
+      <i class="fa-solid fa-circle-check" id="pdToastIcon" aria-hidden="true"></i>
+      <span id="pdToastText"></span>
+      <button type="button" class="pd-toast-close" id="pdToastCloseBtn" aria-label="Dismiss message">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Restricted / Not Found / Deleted State Panel -->
+    <section class="pd-state-card" id="pdStateCard" hidden aria-labelledby="pdStateHeading">
+      <div class="pd-state-icon" aria-hidden="true">
+        <i class="fa-solid fa-lock" id="pdStateIcon"></i>
+      </div>
+      <h1 id="pdStateHeading">Pet profile unavailable</h1>
+      <p id="pdStateMessage">We could not load this pet profile for the active owner account.</p>
+      <div class="pd-state-actions">
+        <a class="button" href="my-pets.html">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i> Go to My Pets
+        </a>
+        <a class="button button-outline" href="find-walker.html">
+          Find a Walker
+        </a>
+      </div>
+    </section>
+
+    <!-- Full Individual Pet Profile Content -->
+    <div id="petProfileContainer">
+      <!-- 1. OVERVIEW / HERO SECTION (Copy Left, Photo Right, Full 100vh) -->
+      <section class="pd-hero" id="overview" aria-labelledby="petHeroName">
+        <div class="pd-hero-inner">
+          <div class="pd-hero-copy">
+            <div class="pd-eyebrow">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              <span id="heroEyebrow">Registered Dog Profile</span>
+            </div>
+
+            <h1 id="petHeroName">Bruno</h1>
+            <p class="pd-hero-subtitle" id="petHeroSubtitle">Dog &bull; Border Collie</p>
+
+            <ul class="pd-hero-chips" id="petHeroChips"></ul>
+
+            <p class="pd-hero-intro" id="petHeroIntro">
+              Friendly, loves morning park walks and fetching tennis balls.
+            </p>
+
+            <div class="pd-hero-actions">
+              <button type="button" class="button" id="heroEditBtn">
+                <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+                <span>Edit Profile</span>
+              </button>
+              <button type="button" class="pd-btn-delete-outline" id="heroDeleteBtn">
+                <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+                <span>Delete Pet</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pd-hero-visual">
+            <div class="pd-hero-arch">
+              <img
+                id="petHeroImage"
+                src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&amp;fit=crop&amp;w=800&amp;q=85"
+                alt="Registered pet profile photo"
+                width="420"
+                height="420"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="pd-hero-badge">
+              <span class="pd-badge-icon" aria-hidden="true"><i class="fa-solid fa-shield-dog" id="heroSpeciesIcon"></i></span>
+              <div>
+                <b id="heroOwnerBadge">Owner: Ananya Sharma</b>
+                <small id="heroPetIdBadge">Profile ID: pet_bruno_1</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ANCHOR-BASED QUICK NAVIGATION -->
+      <nav class="guides-nav-strip" aria-label="Pet profile quick navigation">
+        <div class="quick-nav-decor decor-top-left" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-1"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-2"></i>
+        </div>
+        <div class="quick-nav-decor decor-bottom-right" aria-hidden="true">
+          <i class="fa-solid fa-paw decor-paw decor-paw-3"></i>
+          <i class="fa-solid fa-paw decor-paw decor-paw-4"></i>
+        </div>
+
+        <div class="quick-nav-header">
+          <div class="quick-nav-eyebrow-wrap">
+            <span class="quick-nav-line"></span>
+            <div class="quick-nav-badge">
+              <i class="fa-regular fa-compass" aria-hidden="true"></i>
+              <span>QUICK NAVIGATION</span>
+            </div>
+            <span class="quick-nav-line"></span>
+          </div>
+          <h2 class="quick-nav-title">
+            Jump to Any <span>Profile Section</span>
+          </h2>
+        </div>
+
+        <div class="pd-anchor-grid">
+          <a class="guide-nav-item pd-anchor-link is-active" href="#overview">
+            <span class="guide-nav-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Overview</span>
+          </a>
+          <a class="guide-nav-item pd-anchor-link" href="#basic-information">
+            <span class="guide-nav-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Basic Information</span>
+          </a>
+          <a class="guide-nav-item pd-anchor-link" href="#personality-behaviour">
+            <span class="guide-nav-icon"><i class="fa-solid fa-face-smile" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Personality &amp; Behaviour</span>
+          </a>
+          <a class="guide-nav-item pd-anchor-link" href="#care-information">
+            <span class="guide-nav-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Care Information</span>
+          </a>
+          <a class="guide-nav-item pd-anchor-link" href="#health-information">
+            <span class="guide-nav-icon"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Health Information</span>
+          </a>
+          <a class="guide-nav-item pd-anchor-link" href="#booking-history">
+            <span class="guide-nav-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+            <span class="guide-nav-label">Booking History</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Active Owner & Pet Switcher Strip -->
+      <div class="pd-top-bar">
+        <div class="pd-switcher-bar">
+          <div class="pd-switcher-group">
+            <div class="pd-select-inline">
+              <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+              <label for="ownerAccountSelect">Owner:</label>
+              <select id="ownerAccountSelect">
+                <option value="owner_ananya">Ananya Sharma (Demo)</option>
+                <option value="owner_rohan">Rohan Patel (Demo)</option>
+                <option value="owner_meera">Meera Nair (Empty Demo)</option>
+              </select>
+            </div>
+            <div class="pd-select-inline" id="petSelectorWrap">
+              <i class="fa-solid fa-paw" aria-hidden="true"></i>
+              <label for="petProfileSelect">Pet:</label>
+              <select id="petProfileSelect"></select>
+            </div>
+          </div>
+          <a class="pd-back-link" href="my-pets.html">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to My Pets
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. BASIC INFORMATION -->
+      <section class="pd-section" id="basic-information" aria-labelledby="basic-info-heading">
+        <div class="section-wrap">
+          <div class="pd-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Core Identity</span>
+              <h2 id="basic-info-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Basic <span>Information</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Essential identity details saved on this pet&apos;s owner profile.</p>
+            </div>
+          </div>
+
+          <dl class="pd-basic-grid" id="basicInfoGrid"></dl>
+        </div>
+      </section>
+
+      <!-- 4. PERSONALITY & BEHAVIOUR -->
+      <section class="pd-section" id="personality-behaviour" aria-labelledby="personality-heading">
+        <div class="section-wrap">
+          <div class="pd-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-face-smile" aria-hidden="true"></i> Everyday Traits</span>
+              <h2 id="personality-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Personality &amp; <span>Behaviour</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Temperament, activity rhythm, favourite games, and handling tips for caregivers and walkers.</p>
+            </div>
+          </div>
+
+          <div class="pd-split-grid">
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-heart" aria-hidden="true"></i> Temperament &amp; Activity Level</h3>
+              <p id="temperamentText">Warm, eager to please, and gentle with familiar people.</p>
+              <div class="pd-activity-meter-wrap">
+                <div class="pd-meter-label">
+                  <span>Activity Level</span>
+                  <span id="activityLevelLabel">High</span>
+                </div>
+                <div class="pd-meter-track">
+                  <div class="pd-meter-fill" id="activityMeterFill" style="width: 82%"></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-star" aria-hidden="true"></i> Favourite Activities</h3>
+              <ul class="pd-tag-list" id="favouriteActivitiesList"></ul>
+            </article>
+
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Behaviour Notes</h3>
+              <p id="behaviourNotesText"></p>
+            </article>
+
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Special Instructions</h3>
+              <p id="specialInstructionsText"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CARE INFORMATION -->
+      <section class="pd-section" id="care-information" aria-labelledby="care-heading">
+        <div class="section-wrap">
+          <div class="pd-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Daily Care Guide</span>
+              <h2 id="care-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Care <span>Information</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Meal preferences, routines, grooming upkeep, and everyday handling guidance.</p>
+            </div>
+          </div>
+
+          <div class="pd-care-grid">
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-bowl-food" aria-hidden="true"></i> Feeding Preferences</h3>
+              <p id="feedingPrefsText"></p>
+            </article>
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-clock" aria-hidden="true"></i> Daily Routine</h3>
+              <p id="dailyRoutineText"></p>
+            </article>
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-scissors" aria-hidden="true"></i> Grooming Requirements</h3>
+              <p id="groomingText"></p>
+            </article>
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i> Other Care Instructions</h3>
+              <p id="otherCareText"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HEALTH INFORMATION -->
+      <section class="pd-section" id="health-information" aria-labelledby="health-heading">
+        <div class="section-wrap">
+          <div class="pd-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Wellness &amp; Safety</span>
+              <h2 id="health-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Health <span>Information</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Owner-maintained wellness notes, allergies, and medical reminders for safe care.</p>
+            </div>
+          </div>
+
+          <div class="pd-split-grid">
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-stethoscope" aria-hidden="true"></i> Health Notes</h3>
+              <p id="healthNotesText"></p>
+            </article>
+
+            <article class="pd-info-panel">
+              <h3><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Known Allergies</h3>
+              <ul class="pd-tag-list" id="allergiesList"></ul>
+            </article>
+
+            <article class="pd-info-panel is-span-2">
+              <h3><i class="fa-solid fa-notes-medical" aria-hidden="true"></i> Other Health Information</h3>
+              <p id="otherHealthText"></p>
+              <aside class="pd-note-callout" aria-label="Health record notice">
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                <span>
+                  These details are provided by the owner for everyday reference. For vaccination certificates,
+                  check-up logs, or veterinary prescriptions, visit the full Health Records page.
+                </span>
+              </aside>
+              <div class="pd-inline-link-row">
+                <a class="button button-outline" id="healthSectionRecordsLink" href="health-records.html">
+                  <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> View Health Records
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BOOKING HISTORY (Responsive @container Stacked Table) -->
+      <section class="pd-section" id="booking-history" aria-labelledby="booking-history-heading">
+        <div class="section-wrap">
+          <div class="pd-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Walker Schedule</span>
+              <h2 id="booking-history-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Booking <span>History</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Upcoming and previous walker bookings associated with this pet.</p>
+            </div>
+          </div>
+
+          <div class="pd-table-card">
+            <div id="bookingTableRegion" tabindex="0" role="region" aria-labelledby="bookingTableCaption" class="pd-table-wrapper">
+              <table class="pd-bookings-table">
+                <caption id="bookingTableCaption">Walker bookings for this pet</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Booking Date</th>
+                    <th scope="col">Service &amp; Slot</th>
+                    <th scope="col">Walker Name</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="bookingHistoryBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pd-empty-inline" id="bookingEmptyState" hidden>
+              <i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i>
+              <h3>No walker bookings yet</h3>
+              <p>When you book a walk or care visit for this pet, upcoming and past appointments will appear here.</p>
+              <a class="button" id="emptyFindWalkerLink" href="find-walker.html">
+                Find a Walker for This Pet
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. QUICK ACTIONS -->
+      <section class="pd-section" id="quick-actions" aria-labelledby="quick-actions-heading">
+        <div class="section-wrap">
+          <div class="pd-heading-banner">
+            <svg class="corner-wave wave-tl" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M0 0 L220 0 C175 12 130 22 95 20 C60 18 30 32 0 60 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M0 0 L220 0 C165 24 120 40 85 46 C50 52 22 82 6 104 C2 114 0 122 0 130 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <svg class="corner-wave wave-br" viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true">
+              <path d="M220 130 L0 130 C45 118 90 108 125 110 C160 112 190 98 220 70 Z" fill="#d8e8ce" opacity="0.7" />
+              <path d="M220 130 L0 130 C55 106 100 90 135 84 C170 78 198 48 214 26 C218 16 220 8 220 0 Z" fill="#edf6e6"
+                opacity="0.95" />
+            </svg>
+            <span class="heading-paw paw-left-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-left-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-1" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <span class="heading-paw paw-right-2" aria-hidden="true"><i class="fa-solid fa-paw"></i></span>
+            <div class="heading-content">
+              <span class="heading-label"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Shortcuts</span>
+              <h2 id="quick-actions-heading">
+                <span class="heading-burst left" aria-hidden="true"><span></span><span></span><span></span></span>
+                Quick <span>Actions</span>
+                <span class="heading-burst right" aria-hidden="true"><span></span><span></span><span></span></span>
+              </h2>
+              <p>Jump straight to editing this profile, checking health records, or scheduling a trusted walker.</p>
+            </div>
+          </div>
+
+          <div class="pd-actions-grid">
+            <button type="button" class="pd-action-tile" id="quickEditBtn">
+              <span class="pd-action-icon" aria-hidden="true"><i class="fa-regular fa-pen-to-square"></i></span>
+              <b>Edit Pet Details</b>
+              <span>Update age, weight, personality notes, care instructions, or allergies.</span>
+            </button>
+
+            <a class="pd-action-tile" id="quickHealthLink" href="health-records.html">
+              <span class="pd-action-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
+              <b>View Health Records</b>
+              <span>Check vaccinations, vet visits, and medical history logs.</span>
+            </a>
+
+            <a class="pd-action-tile" id="quickWalkerLink" href="find-walker.html">
+              <span class="pd-action-icon" aria-hidden="true"><i class="fa-solid fa-person-walking-with-cane"></i></span>
+              <b>Find a Walker for This Pet</b>
+              <span>Browse verified local walkers suited to your pet&apos;s pace.</span>
+            </a>
+
+            <a class="pd-action-tile" id="quickBookingsLink" href="my-bookings.html">
+              <span class="pd-action-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+              <b>View Booking History</b>
+              <span>Manage upcoming schedules and past appointments in My Bookings.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 9. FINAL CTA (PetSathi Pink/Warm-Blush Theme) -->
+    <section class="cta section-wrap" id="pet-details-cta" aria-labelledby="pet-details-cta-heading">
+      <div>
+        <div class="eyebrow">GIVE YOUR COMPANION THE BEST CARE</div>
+        <h2 id="pet-details-cta-heading">Every Thoughtful Detail Helps <em>Your Pet Thrive.</em></h2>
+        <p>
+          Keep care notes, allergy updates, and routines current so walkers and caregivers always know
+          how to make your companion feel safe and loved.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a class="button button-light" id="ctaFindWalkerLink" href="find-walker.html">
+          Find a Walker <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="button button-outline" href="my-pets.html">
+          All My Pets
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- EDIT PET PROFILE MODAL (Native Dialog) -->
+  <dialog id="editPetDialog" class="pd-dialog" closedby="none" aria-labelledby="editPetTitle">
+    <div class="pd-dialog-header">
+      <h1 id="editPetTitle">Edit Pet Profile</h1>
+      <button type="button" class="pd-dialog-close" id="editCloseBtn" aria-label="Close edit dialog">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="pd-dialog-body">
+      <form id="editPetForm" action="pet-details.html" method="post" novalidate aria-labelledby="editPetTitle">
+        <div class="pd-form-grid">
+          <div class="pd-field">
+            <label for="editNameInput">Pet Name <span class="pd-req" aria-hidden="true">*</span></label>
+            <input type="text" id="editNameInput" required maxlength="50" aria-describedby="editNameErr" autofocus />
+            <span class="pd-field-error" id="editNameErr" aria-live="polite"></span>
+          </div>
+
+          <div class="pd-field">
+            <label for="editSpeciesInput">Species <span class="pd-req" aria-hidden="true">*</span></label>
+            <select id="editSpeciesInput" required>
+              <option value="Dogs">Dogs</option>
+              <option value="Cats">Cats</option>
+              <option value="Birds">Birds</option>
+              <option value="Fish">Fish</option>
+              <option value="Other Pets">Other Pets</option>
+            </select>
+            <span class="pd-field-error" id="editSpeciesErr"></span>
+          </div>
+
+          <div class="pd-field">
+            <label for="editBreedInput">Breed / Variety <span class="pd-req" aria-hidden="true">*</span></label>
+            <input type="text" id="editBreedInput" required maxlength="60" aria-describedby="editBreedErr" />
+            <span class="pd-field-error" id="editBreedErr" aria-live="polite"></span>
+          </div>
+
+          <div class="pd-field">
+            <label for="editWeightInput">Weight (optional)</label>
+            <div class="pd-weight-row">
+              <input type="number" id="editWeightInput" step="0.1" min="0.01" max="500" inputmode="decimal" />
+              <select id="editWeightUnitInput" aria-label="Weight unit">
+                <option value="kg">kg</option>
+                <option value="lbs">lbs</option>
+                <option value="g">g</option>
+              </select>
+            </div>
+            <span class="pd-field-error" id="editWeightErr"></span>
+          </div>
+
+          <fieldset class="pd-field-fieldset pd-field-full">
+            <legend>Age or Date of Birth <span class="pd-req" aria-hidden="true">*</span></legend>
+            <div class="pd-radio-row" style="margin-bottom: 10px;">
+              <label class="pd-radio-opt">
+                <input type="radio" name="editAgeMode" value="dob" checked />
+                <span>Date of Birth</span>
+              </label>
+              <label class="pd-radio-opt">
+                <input type="radio" name="editAgeMode" value="age" />
+                <span>Approximate Age</span>
+              </label>
+            </div>
+            <div class="pd-field" id="editDobWrap">
+              <label for="editDobInput">Date of Birth</label>
+              <input type="date" id="editDobInput" />
+            </div>
+            <div class="pd-field" id="editApproxAgeWrap" hidden>
+              <label for="editApproxAgeInput">Approximate Age</label>
+              <input type="text" id="editApproxAgeInput" maxlength="32" placeholder="e.g., 2 yrs 4 mos" />
+            </div>
+            <span class="pd-field-error" id="editAgeErr" aria-live="polite"></span>
+          </fieldset>
+
+          <fieldset class="pd-field-fieldset pd-field-full">
+            <legend>Gender <span class="pd-req" aria-hidden="true">*</span></legend>
+            <div class="pd-radio-row">
+              <label class="pd-radio-opt"><input type="radio" name="editGender" value="Male" /><span>Male</span></label>
+              <label class="pd-radio-opt"><input type="radio" name="editGender" value="Female" /><span>Female</span></label>
+              <label class="pd-radio-opt"><input type="radio" name="editGender" value="Unknown" /><span>Unknown</span></label>
+            </div>
+          </fieldset>
+
+          <div class="pd-field pd-field-full">
+            <label for="editDescInput">Short Introduction <span class="pd-req" aria-hidden="true">*</span></label>
+            <textarea id="editDescInput" required maxlength="320" aria-describedby="editDescErr"></textarea>
+            <span class="pd-field-error" id="editDescErr" aria-live="polite"></span>
+          </div>
+
+          <h2 class="pd-form-section-title">Personality &amp; Behaviour</h2>
+
+          <div class="pd-field">
+            <label for="editTemperamentInput">Temperament</label>
+            <input type="text" id="editTemperamentInput" maxlength="160" placeholder="e.g., Gentle, sociable, curious" />
+          </div>
+
+          <div class="pd-field">
+            <label for="editActivityInput">Activity Level</label>
+            <select id="editActivityInput">
+              <option value="Low">Low (Calm &amp; Relaxed)</option>
+              <option value="Moderate">Moderate (Balanced)</option>
+              <option value="High">High (Energetic)</option>
+              <option value="Very High">Very High (Athletic)</option>
+            </select>
+          </div>
+
+          <div class="pd-field pd-field-full">
+            <label for="editActivitiesInput">Favourite Activities (comma-separated)</label>
+            <input type="text" id="editActivitiesInput" maxlength="220" placeholder="e.g., Morning walks, Fetch, Puzzle toys" />
+          </div>
+
+          <div class="pd-field">
+            <label for="editBehaviourInput">Behaviour Notes</label>
+            <textarea id="editBehaviourInput" maxlength="320"></textarea>
+          </div>
+
+          <div class="pd-field">
+            <label for="editSpecialInput">Special Instructions</label>
+            <textarea id="editSpecialInput" maxlength="320"></textarea>
+          </div>
+
+          <h2 class="pd-form-section-title">Care &amp; Health Notes</h2>
+
+          <div class="pd-field">
+            <label for="editFeedingInput">Feeding Preferences</label>
+            <textarea id="editFeedingInput" maxlength="280"></textarea>
+          </div>
+
+          <div class="pd-field">
+            <label for="editRoutineInput">Daily Routine</label>
+            <textarea id="editRoutineInput" maxlength="280"></textarea>
+          </div>
+
+          <div class="pd-field">
+            <label for="editGroomingInput">Grooming Requirements</label>
+            <textarea id="editGroomingInput" maxlength="280"></textarea>
+          </div>
+
+          <div class="pd-field">
+            <label for="editOtherCareInput">Other Care Instructions</label>
+            <textarea id="editOtherCareInput" maxlength="280"></textarea>
+          </div>
+
+          <div class="pd-field">
+            <label for="editHealthNotesInput">Health Notes</label>
+            <textarea id="editHealthNotesInput" maxlength="320"></textarea>
+          </div>
+
+          <div class="pd-field">
+            <label for="editAllergiesInput">Allergies (comma-separated)</label>
+            <input type="text" id="editAllergiesInput" maxlength="200" placeholder="e.g., Poultry treats, Dust" />
+          </div>
+
+          <div class="pd-field pd-field-full">
+            <label for="editOtherHealthInput">Other Health Information</label>
+            <textarea id="editOtherHealthInput" maxlength="320"></textarea>
+          </div>
+        </div>
+
+        <div class="pd-dirty-bar" id="editDirtyBar" role="status" aria-live="polite">
+          <span id="editDirtyMsg">You have unsaved edits. Discard changes?</span>
+        </div>
+
+        <div class="pd-dialog-footer">
+          <button type="button" class="pd-btn-discard" id="editDiscardBtn" aria-describedby="editDirtyMsg" hidden>
+            Discard Changes
+          </button>
+          <button type="button" class="button button-outline" id="editCancelBtn">Cancel</button>
+          <button type="submit" class="button">
+            <i class="fa-solid fa-check" aria-hidden="true"></i> Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- DELETE CONFIRMATION MODAL -->
+  <dialog id="deletePetDialog" class="pd-dialog pd-dialog-sm" closedby="any" aria-labelledby="deletePetTitle">
+    <div class="pd-dialog-header">
+      <h1 id="deletePetTitle">Delete Pet Profile?</h1>
+      <button type="button" class="pd-dialog-close" id="deleteCloseBtn" aria-label="Close confirmation dialog">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="pd-dialog-body">
+      <p id="deletePetMsg" style="margin: 0 0 20px; line-height: 1.65; color: var(--pd-body);">
+        Are you sure you want to permanently remove this pet?
+      </p>
+      <form method="dialog" class="pd-dialog-footer" style="margin-top: 0;">
+        <button type="submit" value="cancel" class="button button-outline" autofocus>Cancel</button>
+        <button type="submit" value="delete" class="pd-btn-danger-solid">
+          <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Delete Pet
+        </button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Shared PetSathi Footer -->
+  <div id="footer"></div>
+
+  <script src="../../js/main.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      // Exact keys shared with my-pets.html for seamless integration
+      const PETS_STORAGE_KEY = "petsathi_owner_pets_v1";
+      const ACTIVE_OWNER_KEY = "petsathi_active_owner_v1";
+      const SELECTED_PET_KEY = "petsathi_selected_pet_v1";
+      const BOOKINGS_STORAGE_KEY = "petsathi_owner_bookings_v1";
+
+      const OWNERS = {
+        owner_ananya: { id: "owner_ananya", name: "Ananya Sharma" },
+        owner_rohan: { id: "owner_rohan", name: "Rohan Patel" },
+        owner_meera: { id: "owner_meera", name: "Meera Nair" },
+      };
+
+      const SPECIES_META = {
+        Dogs: { singular: "Dog", icon: "fa-dog", img: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85" },
+        Cats: { singular: "Cat", icon: "fa-cat", img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85" },
+        Birds: { singular: "Bird", icon: "fa-dove", img: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85" },
+        Fish: { singular: "Fish", icon: "fa-fish-fins", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85" },
+        "Other Pets": { singular: "Other Pet", icon: "fa-carrot", img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85" },
+      };
+
+      const ACTIVITY_PCT = {
+        Low: 28,
+        Moderate: 56,
+        High: 80,
+        "Very High": 96,
+      };
+
+      const SEED_PETS = [
+        {
+          id: "pet_bruno_1",
+          ownerId: "owner_ananya",
+          name: "Bruno",
+          species: "Dogs",
+          breed: "Border Collie",
+          ageMode: "dob",
+          dob: "2023-05-14",
+          approxAge: "",
+          gender: "Male",
+          weightValue: "28",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=85",
+          description: "Friendly, loves morning park walks and fetching tennis balls. Prefers harnesses over collars and avoids poultry treats.",
+        },
+        {
+          id: "pet_miso_2",
+          ownerId: "owner_ananya",
+          name: "Miso",
+          species: "Cats",
+          breed: "Domestic Shorthair",
+          ageMode: "dob",
+          dob: "2024-02-10",
+          approxAge: "",
+          gender: "Female",
+          weightValue: "4.2",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=85",
+          description: "Calm indoor cat who enjoys sunny windowsills and quiet feather-wand play. Uses stainless bowls for fresh water.",
+        },
+        {
+          id: "pet_kiwi_3",
+          ownerId: "owner_ananya",
+          name: "Kiwi",
+          species: "Birds",
+          breed: "Budgerigar",
+          ageMode: "age",
+          dob: "",
+          approxAge: "1 yr 6 mos",
+          gender: "Male",
+          weightValue: "34",
+          weightUnit: "g",
+          image: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=800&q=85",
+          description: "Playful morning singer who enjoys millet sprays and leafy greens. Keep cage away from kitchen fumes and open fans.",
+        },
+        {
+          id: "pet_coral_4",
+          ownerId: "owner_ananya",
+          name: "Coral",
+          species: "Fish",
+          breed: "Goldfish",
+          ageMode: "age",
+          dob: "",
+          approxAge: "1 yr",
+          gender: "Unknown",
+          weightValue: "",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=800&q=85",
+          description: "Bright orange fantail thriving in a filtered 60L freshwater tank. Fed sinking pellets twice daily in small pinches.",
+        },
+        {
+          id: "pet_snowbell_5",
+          ownerId: "owner_ananya",
+          name: "Snowbell",
+          species: "Other Pets",
+          breed: "Holland Lop Rabbit",
+          ageMode: "dob",
+          dob: "2024-09-02",
+          approxAge: "",
+          gender: "Female",
+          weightValue: "1.6",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=800&q=85",
+          description: "Gentle lop-eared bunny with unlimited timothy hay, fresh herbs, and supervised indoor floor time every evening.",
+        },
+        {
+          id: "pet_pepper_6",
+          ownerId: "owner_ananya",
+          name: "Pepper",
+          species: "Dogs",
+          breed: "Golden Retriever",
+          ageMode: "dob",
+          dob: "2025-11-18",
+          approxAge: "",
+          gender: "Female",
+          weightValue: "11.5",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=85",
+          description: "Curious puppy working on leash manners and recall. Responds wonderfully to small carrot bites and gentle praise.",
+        },
+        {
+          id: "pet_rocky_7",
+          ownerId: "owner_rohan",
+          name: "Rocky",
+          species: "Dogs",
+          breed: "Beagle",
+          ageMode: "dob",
+          dob: "2022-07-04",
+          approxAge: "",
+          gender: "Male",
+          weightValue: "12.8",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=85",
+          description: "Cheerful scent-hound who loves sniff walks around quiet lanes. Keep snacks sealed out of reach during visits.",
+        },
+        {
+          id: "pet_amber_8",
+          ownerId: "owner_rohan",
+          name: "Amber",
+          species: "Cats",
+          breed: "Persian",
+          ageMode: "age",
+          dob: "",
+          approxAge: "3 yrs",
+          gender: "Female",
+          weightValue: "3.9",
+          weightUnit: "kg",
+          image: "https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85",
+          description: "Sweet affectionate cat who enjoys gentle daily brushing around the ears and cozy afternoon naps.",
+        },
+      ];
+
+      const PROFILE_EXTRAS = {
+        pet_bruno_1: {
+          temperament: "Eager, intelligent, affectionate, and responsive to calm verbal cues.",
+          activityLevel: "Very High",
+          favouriteActivities: ["Morning park walks", "Tennis ball fetch", "Sniff trails", "Basic agility"],
+          behaviourNotes: "Greets familiar walkers warmly. May pull slightly when spotting squirrels during the first five minutes of a walk.",
+          specialInstructions: "Always clip leash to the front chest D-ring on his teal harness. Pause for shaded water breaks on warm days.",
+          feedingPreferences: "Salmon & brown rice kibble twice daily (1.5 level cups per meal). Avoid chicken-based snacks.",
+          dailyRoutine: "7:00 AM walk (40 min), 8:00 AM breakfast, 5:30 PM play session & walk, 7:30 PM dinner.",
+          groomingRequirements: "Brush coat 3 times weekly with slicker brush; wipe paws after damp park outings.",
+          otherCare: "Keep fresh water bowl beside the balcony door and dry ears gently after bathing.",
+          healthNotes: "Up to date on annual wellness check-ups; energetic joints and healthy dental score.",
+          allergies: ["Poultry treats", "Artificially dyed biscuits"],
+          otherHealth: "Last general check-up completed 3 months ago. Next routine wellness reminder scheduled in 9 months.",
+        },
+        pet_miso_2: {
+          temperament: "Calm, observant, gently affectionate once comfortable.",
+          activityLevel: "Moderate",
+          favouriteActivities: ["Sunbathing on windowsill", "Feather-wand chase", "Cardboard box naps"],
+          behaviourNotes: "Prefers slow introductions with soft voices. Dislikes sudden loud knocks at the door.",
+          specialInstructions: "Keep balcony sliding mesh latched securely. Offer treats on the floor rather than reaching overhead.",
+          feedingPreferences: "Moisture-rich wet pate morning and evening paired with measured dental kibble.",
+          dailyRoutine: "7:30 AM wet meal, afternoon nap on window perch, 6:30 PM wand play (15 min), 8:00 PM dinner.",
+          groomingRequirements: "Weekly gentle brushing and nail tip trims every 3–4 weeks.",
+          otherCare: "Wash stainless water fountain weekly and scoop litter box twice daily.",
+          healthNotes: "Indoor-only healthy weight with consistent appetite and clear bright eyes.",
+          allergies: ["None listed"],
+          otherHealth: "Monitor hydration levels closely during dry summer months.",
+        },
+        pet_kiwi_3: {
+          temperament: "Cheerful, vocal in the morning, curious around shiny toys.",
+          activityLevel: "High",
+          favouriteActivities: ["Morning singing", "Bell swings", "Shredding safe paper toys"],
+          behaviourNotes: "Enjoys soft talking beside the cage and steps up gently on a wooden perch.",
+          specialInstructions: "Never use non-stick sprays, candles, or incense nearby. Ensure ceiling fans are off before supervised perch time.",
+          feedingPreferences: "Formulated budgie pellets mixed with fresh spinach, coriander, and occasional millet spray.",
+          dailyRoutine: "7:00 AM uncover cage & refresh water, 10:00 AM leafy greens, 8:00 PM quiet sleep cover.",
+          groomingRequirements: "Provide shallow bathing dish twice weekly; keep natural wooden perches varied for nail wear.",
+          otherCare: "Replace cage liner paper every morning to monitor droppings and cleanliness.",
+          healthNotes: "Clear nostrils, glossy plumage, and steady active posture on perches.",
+          allergies: ["Avocado", "Aerosol sprays"],
+          otherHealth: "Schedule annual avian wellness check to inspect beak alignment and weight.",
+        },
+        pet_coral_4: {
+          temperament: "Peaceful, curious swimmer who rises calmly near feeding time.",
+          activityLevel: "Moderate",
+          favouriteActivities: ["Exploring live plants", "Swimming through tank arches", "Foraging gravel"],
+          behaviourNotes: "Recognizes feeding times near the front-right glass corner.",
+          specialInstructions: "Feed tiny pinches that vanish within 2 minutes. Never turn off the aquarium filter during visits.",
+          feedingPreferences: "Sinking goldfish pellets twice daily plus blanched deshelled peas once a week.",
+          dailyRoutine: "8:00 AM light on & pinch feed, 7:00 PM light meal, 9:00 PM tank light off.",
+          groomingRequirements: "25% conditioned water change every weekend and gentle glass wipe.",
+          otherCare: "Test ammonia/nitrite levels fortnightly and rinse filter sponge only in old tank water.",
+          healthNotes: "Vibrant scales, intact flowing fins, and steady upright buoyancy.",
+          allergies: ["Unconditioned tap water"],
+          otherHealth: "Maintain stable room-temperature freshwater (20–23 °C).",
+        },
+        pet_snowbell_5: {
+          temperament: "Gentle, shy at first, deeply fond of quiet floor petting.",
+          activityLevel: "Moderate",
+          favouriteActivities: ["Hay foraging boxes", "Evening zoomies", "Cardboard tunnel play"],
+          behaviourNotes: "Relaxes with chin scratches; prefers all four paws supported when approached.",
+          specialInstructions: "Secure phone chargers and low wires before supervised floor play. Never lift by ears or scruff.",
+          feedingPreferences: "Unlimited fresh timothy hay, daily leafy herbs (coriander/romaine), and measured pellets.",
+          dailyRoutine: "7:30 AM fresh hay & water, 6:00 PM supervised room roam, 9:00 PM veggie snack.",
+          groomingRequirements: "Brush lightly twice weekly, especially during seasonal shedding; trim nails every 6 weeks.",
+          otherCare: "Provide a heavy ceramic water bowl alongside clean paper litter pellets.",
+          healthNotes: "Bright eyes, healthy tooth wear from steady hay chewing, and regular appetite.",
+          allergies: ["Cedar/pine shavings", "High-sugar fruit treats"],
+          otherHealth: "Monitor daily eating and droppings closely—any sudden pause needs prompt vet attention.",
+        },
+        pet_pepper_6: {
+          temperament: "Playful, trusting, eager to learn and socialize safely.",
+          activityLevel: "High",
+          favouriteActivities: ["Recall games", "Soft squeaky plushies", "Short sniff walks"],
+          behaviourNotes: "Still perfecting loose-leash walking; gets excited around new puppies.",
+          specialInstructions: "Reward calm four-paws-on-floor greetings with tiny carrot pieces. Keep walk duration gentle (20–25 min).",
+          feedingPreferences: "Puppy large-breed growth kibble split into 3 measured meals daily.",
+          dailyRoutine: "7:00 AM potty & breakfast, 1:00 PM lunch & nap, 5:30 PM gentle walk & training, 7:30 PM dinner.",
+          groomingRequirements: "Quick soft-brush session twice weekly to build calm grooming habits early.",
+          otherCare: "Offer frozen damp washcloth or rubber chew ring during teething moments.",
+          healthNotes: "Steady puppy growth curve on controlled-calcium diet.",
+          allergies: ["None listed"],
+          otherHealth: "Follow veterinarian schedule for puppy booster checks and deworming.",
+        },
+        pet_rocky_7: {
+          temperament: "Merry, nose-driven, sociable with people and calm dogs.",
+          activityLevel: "High",
+          favouriteActivities: ["Sniff walks", "Hide-and-seek treats", "Park strolling"],
+          behaviourNotes: "Follows scent trails persistently; always keep securely on leash near roads.",
+          specialInstructions: "Avoid letting him forage ground litter during walks. Keep pantry snacks closed tightly.",
+          feedingPreferences: "Measured adult dry kibble with a splash of warm water twice daily.",
+          dailyRoutine: "7:15 AM sniff walk, 8:00 AM meal, 6:00 PM evening lane walk, 7:45 PM dinner.",
+          groomingRequirements: "Check drooping ears weekly for moisture and wipe gently with pet-safe wipes.",
+          otherCare: "Use stainless slow-feeder bowl to pace enthusiastic meals.",
+          healthNotes: "Trim athletic body condition maintained via daily measured portions.",
+          allergies: ["None listed"],
+          otherHealth: "Routine check-up cleared heart, coat, and ears.",
+        },
+        pet_amber_8: {
+          temperament: "Sweet, serene, enjoys predictable calm companionship.",
+          activityLevel: "Low",
+          favouriteActivities: ["Window bird-watching", "Quiet grooming time", "Cozy pillow naps"],
+          behaviourNotes: "Responds gently to calm voices and unhurried brushing sessions.",
+          specialInstructions: "Wipe inner eye corners softly with a damp warm cotton pad before meals.",
+          feedingPreferences: "Hairball-control dry kibble plus small evening portion of wet mousse.",
+          dailyRoutine: "8:00 AM eye wipe & breakfast, afternoon quiet rest, 7:00 PM brush & wet dinner.",
+          groomingRequirements: "Daily gentle wide-tooth combing to prevent undercoat mats.",
+          otherCare: "Keep indoor air cool and clean litter box twice daily.",
+          healthNotes: "Consistent indoor wellness check-up; calm breathing and healthy coat sheen.",
+          allergies: ["Strong perfumed litter"],
+          otherHealth: "Use unscented dust-free litter and wide shallow ceramic feeding dishes.",
+        },
+      };
+
+      const SEED_BOOKINGS = [
+        { id: "bk_101", petId: "pet_bruno_1", ownerId: "owner_ananya", date: "2026-12-28", service: "Morning Park Walk (45 min) • 7:00 AM", walker: "Kabir Verma", status: "Upcoming" },
+        { id: "bk_102", petId: "pet_bruno_1", ownerId: "owner_ananya", date: "2026-12-20", service: "Evening Park Walk (45 min) • 5:30 PM", walker: "Kabir Verma", status: "Completed" },
+        { id: "bk_103", petId: "pet_bruno_1", ownerId: "owner_ananya", date: "2026-12-12", service: "Midday Relief Walk (30 min) • 1:00 PM", walker: "Priya Deshmukh", status: "Completed" },
+        { id: "bk_104", petId: "pet_miso_2", ownerId: "owner_ananya", date: "2026-12-30", service: "Home Drop-In Visit (30 min) • 11:00 AM", walker: "Sneha Kulkarni", status: "Upcoming" },
+        { id: "bk_105", petId: "pet_miso_2", ownerId: "owner_ananya", date: "2026-12-09", service: "Evening Play & Feed Visit • 6:30 PM", walker: "Sneha Kulkarni", status: "Completed" },
+        { id: "bk_106", petId: "pet_pepper_6", ownerId: "owner_ananya", date: "2026-12-29", service: "Gentle Puppy Walk (25 min) • 5:30 PM", walker: "Arjun Mehta", status: "Upcoming" },
+        { id: "bk_107", petId: "pet_pepper_6", ownerId: "owner_ananya", date: "2026-12-15", service: "Puppy Social Walk (25 min) • 5:30 PM", walker: "Arjun Mehta", status: "Cancelled" },
+        { id: "bk_108", petId: "pet_rocky_7", ownerId: "owner_rohan", date: "2026-12-27", service: "Sniff Walk (40 min) • 7:15 AM", walker: "Vikram Joshi", status: "Upcoming" },
+        { id: "bk_109", petId: "pet_rocky_7", ownerId: "owner_rohan", date: "2026-12-18", service: "Evening Lane Walk (40 min) • 6:00 PM", walker: "Vikram Joshi", status: "Completed" },
+      ];
+
+      // DOM References
+      const ownerSelect = document.getElementById("ownerAccountSelect");
+      const petSelectWrap = document.getElementById("petSelectorWrap");
+      const petSelect = document.getElementById("petProfileSelect");
+      const stateCard = document.getElementById("pdStateCard");
+      const stateIcon = document.getElementById("pdStateIcon");
+      const stateHeading = document.getElementById("pdStateHeading");
+      const stateMsg = document.getElementById("pdStateMessage");
+      const profileContainer = document.getElementById("petProfileContainer");
+      const ctaSection = document.getElementById("pet-details-cta");
+
+      const toastBanner = document.getElementById("pdToastBanner");
+      const toastIcon = document.getElementById("pdToastIcon");
+      const toastText = document.getElementById("pdToastText");
+      const toastCloseBtn = document.getElementById("pdToastCloseBtn");
+
+      // Hero Elements
+      const petHeroImage = document.getElementById("petHeroImage");
+      const heroSpeciesIcon = document.getElementById("heroSpeciesIcon");
+      const heroOwnerBadge = document.getElementById("heroOwnerBadge");
+      const heroPetIdBadge = document.getElementById("heroPetIdBadge");
+      const heroEyebrow = document.getElementById("heroEyebrow");
+      const petHeroName = document.getElementById("petHeroName");
+      const petHeroSubtitle = document.getElementById("petHeroSubtitle");
+      const petHeroChips = document.getElementById("petHeroChips");
+      const petHeroIntro = document.getElementById("petHeroIntro");
+
+      // Content Elements
+      const basicInfoGrid = document.getElementById("basicInfoGrid");
+      const temperamentText = document.getElementById("temperamentText");
+      const activityLevelLabel = document.getElementById("activityLevelLabel");
+      const activityMeterFill = document.getElementById("activityMeterFill");
+      const favouriteActivitiesList = document.getElementById("favouriteActivitiesList");
+      const behaviourNotesText = document.getElementById("behaviourNotesText");
+      const specialInstructionsText = document.getElementById("specialInstructionsText");
+      const feedingPrefsText = document.getElementById("feedingPrefsText");
+      const dailyRoutineText = document.getElementById("dailyRoutineText");
+      const groomingText = document.getElementById("groomingText");
+      const otherCareText = document.getElementById("otherCareText");
+      const healthNotesText = document.getElementById("healthNotesText");
+      const allergiesList = document.getElementById("allergiesList");
+      const otherHealthText = document.getElementById("otherHealthText");
+
+      const bookingTableRegion = document.getElementById("bookingTableRegion");
+      const bookingTableCaption = document.getElementById("bookingTableCaption");
+      const bookingHistoryBody = document.getElementById("bookingHistoryBody");
+      const bookingEmptyState = document.getElementById("bookingEmptyState");
+
+      // Edit Modal
+      const editDialog = document.getElementById("editPetDialog");
+      const editTitle = document.getElementById("editPetTitle");
+      const editCloseBtn = document.getElementById("editCloseBtn");
+      const editCancelBtn = document.getElementById("editCancelBtn");
+      const editDiscardBtn = document.getElementById("editDiscardBtn");
+      const editDirtyBar = document.getElementById("editDirtyBar");
+      const editForm = document.getElementById("editPetForm");
+      const editNameInput = document.getElementById("editNameInput");
+      const editSpeciesInput = document.getElementById("editSpeciesInput");
+      const editBreedInput = document.getElementById("editBreedInput");
+      const editWeightInput = document.getElementById("editWeightInput");
+      const editWeightUnitInput = document.getElementById("editWeightUnitInput");
+      const editAgeModeRadios = Array.from(document.querySelectorAll('input[name="editAgeMode"]'));
+      const editDobWrap = document.getElementById("editDobWrap");
+      const editApproxAgeWrap = document.getElementById("editApproxAgeWrap");
+      const editDobInput = document.getElementById("editDobInput");
+      const editApproxAgeInput = document.getElementById("editApproxAgeInput");
+      const editGenderRadios = Array.from(document.querySelectorAll('input[name="editGender"]'));
+      const editDescInput = document.getElementById("editDescInput");
+      const editTemperamentInput = document.getElementById("editTemperamentInput");
+      const editActivityInput = document.getElementById("editActivityInput");
+      const editActivitiesInput = document.getElementById("editActivitiesInput");
+      const editBehaviourInput = document.getElementById("editBehaviourInput");
+      const editSpecialInput = document.getElementById("editSpecialInput");
+      const editFeedingInput = document.getElementById("editFeedingInput");
+      const editRoutineInput = document.getElementById("editRoutineInput");
+      const editGroomingInput = document.getElementById("editGroomingInput");
+      const editOtherCareInput = document.getElementById("editOtherCareInput");
+      const editHealthNotesInput = document.getElementById("editHealthNotesInput");
+      const editAllergiesInput = document.getElementById("editAllergiesInput");
+      const editOtherHealthInput = document.getElementById("editOtherHealthInput");
+
+      // Delete Modal
+      const deleteDialog = document.getElementById("deletePetDialog");
+      const deleteCloseBtn = document.getElementById("deleteCloseBtn");
+      const deletePetMsg = document.getElementById("deletePetMsg");
+
+      const todayISO = new Date().toISOString().split("T")[0];
+      editDobInput.max = todayISO;
+
+      let allPets = loadJson(PETS_STORAGE_KEY, SEED_PETS);
+      let allBookings = loadJson(BOOKINGS_STORAGE_KEY, SEED_BOOKINGS);
+      let activeOwnerId = loadActiveOwnerId();
+      let currentPet = null;
+      let initialSnapshot = "";
+      let dirtyGuardActive = false;
+      let toastTimer = null;
+
+      function isSafeImageSrc(src) {
+        if (typeof src !== "string") return false;
+        const t = src.trim();
+        if (!t) return false;
+        if (/^data:image\/(?:png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(t)) return true;
+        try {
+          const u = new URL(t);
+          return u.protocol === "https:" || u.protocol === "http:";
+        } catch {
+          return false;
+        }
+      }
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) {
+            window.localStorage.setItem(key, JSON.stringify(fallback));
+            return fallback.slice();
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback.slice();
+        } catch {
+          return fallback.slice();
+        }
+      }
+
+      function savePets() {
+        try {
+          window.localStorage.setItem(PETS_STORAGE_KEY, JSON.stringify(allPets));
+          return true;
+        } catch {
+          showToast("Unable to save changes to browser storage.", true);
+          return false;
+        }
+      }
+
+      function loadActiveOwnerId() {
+        try {
+          const authRaw = window.localStorage.getItem("petsathi_current_user");
+          if (authRaw) {
+            const authObj = JSON.parse(authRaw);
+            const authId = authObj && (authObj.id || authObj.email);
+            if (authId && OWNERS[authId]) return authId;
+          }
+          const saved = window.localStorage.getItem(ACTIVE_OWNER_KEY);
+          if (saved && OWNERS[saved]) return saved;
+        } catch {
+          // Ignore storage errors
+        }
+        return "owner_ananya";
+      }
+
+      function formatAge(pet) {
+        if (pet.ageMode === "dob" && pet.dob) {
+          const birth = new Date(pet.dob + "T00:00:00");
+          const now = new Date();
+          if (!Number.isNaN(birth.getTime()) && birth <= now) {
+            let months = (now.getFullYear() - birth.getFullYear()) * 12 + (now.getMonth() - birth.getMonth());
+            if (now.getDate() < birth.getDate()) months -= 1;
+            months = Math.max(0, months);
+            const yrs = Math.floor(months / 12);
+            const rem = months % 12;
+            if (yrs === 0) return rem <= 1 ? (rem === 0 ? "< 1 mo" : "1 mo") : rem + " mos";
+            if (rem === 0) return yrs === 1 ? "1 yr" : yrs + " yrs";
+            return yrs + (yrs === 1 ? " yr " : " yrs ") + rem + (rem === 1 ? " mo" : " mos");
+          }
+        }
+        return (pet.approxAge || "Age N/A").trim();
+      }
+
+      function getExtendedProfile(pet) {
+        const seedExtra = PROFILE_EXTRAS[pet.id] || {};
+        const fallbackNote = "No custom notes added yet. Click Edit Profile to add details for " + pet.name + ".";
+        return {
+          temperament: pet.temperament || seedExtra.temperament || "Friendly companion—add temperament notes via Edit Profile.",
+          activityLevel: pet.activityLevel || seedExtra.activityLevel || "Moderate",
+          favouriteActivities: Array.isArray(pet.favouriteActivities) && pet.favouriteActivities.length
+            ? pet.favouriteActivities
+            : (seedExtra.favouriteActivities || ["Daily enrichment", "Quality bonding time"]),
+          behaviourNotes: pet.behaviourNotes || seedExtra.behaviourNotes || fallbackNote,
+          specialInstructions: pet.specialInstructions || seedExtra.specialInstructions || fallbackNote,
+          feedingPreferences: pet.feedingPreferences || seedExtra.feedingPreferences || fallbackNote,
+          dailyRoutine: pet.dailyRoutine || seedExtra.dailyRoutine || fallbackNote,
+          groomingRequirements: pet.groomingRequirements || seedExtra.groomingRequirements || fallbackNote,
+          otherCare: pet.otherCare || seedExtra.otherCare || fallbackNote,
+          healthNotes: pet.healthNotes || seedExtra.healthNotes || fallbackNote,
+          allergies: Array.isArray(pet.allergies) && pet.allergies.length
+            ? pet.allergies
+            : (seedExtra.allergies || ["None listed"]),
+          otherHealth: pet.otherHealth || seedExtra.otherHealth || "Record vaccination logs and vet visit dates in Health Records.",
+        };
+      }
+
+      function showToast(msg, isError) {
+        window.clearTimeout(toastTimer);
+        toastText.textContent = msg;
+        toastBanner.classList.toggle("is-error", Boolean(isError));
+        toastIcon.className = isError ? "fa-solid fa-circle-exclamation" : "fa-solid fa-circle-check";
+        toastBanner.hidden = false;
+        toastTimer = window.setTimeout(function () {
+          toastBanner.hidden = true;
+        }, 5500);
+      }
+
+      function clearChildren(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function createChip(iconClass, text) {
+        const li = document.createElement("li");
+        li.className = "pd-hero-chip";
+        const icon = document.createElement("i");
+        icon.className = iconClass;
+        icon.setAttribute("aria-hidden", "true");
+        li.append(icon, document.createTextNode(" " + text));
+        return li;
+      }
+
+      function createFactCard(iconClass, label, value, sub) {
+        const wrap = document.createElement("div");
+        wrap.className = "pd-fact-card";
+        const iconBox = document.createElement("span");
+        iconBox.className = "pd-fact-icon";
+        iconBox.setAttribute("aria-hidden", "true");
+        const icon = document.createElement("i");
+        icon.className = iconClass;
+        iconBox.appendChild(icon);
+
+        const body = document.createElement("div");
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        if (sub) {
+          const small = document.createElement("span");
+          small.className = "pd-fact-sub";
+          small.textContent = sub;
+          dd.appendChild(small);
+        }
+        body.append(dt, dd);
+        wrap.append(iconBox, body);
+        return wrap;
+      }
+
+      function showState(mode, heading, message) {
+        profileContainer.hidden = true;
+        ctaSection.hidden = true;
+        stateCard.hidden = false;
+        stateCard.classList.toggle("is-restricted", mode === "restricted");
+        stateIcon.className = mode === "restricted" ? "fa-solid fa-lock" : "fa-solid fa-paw";
+        stateHeading.textContent = heading;
+        stateMsg.textContent = message;
+        document.title = heading + " | PetSathi";
+      }
+
+      function syncPetSelector(ownerPets, selectedId) {
+        clearChildren(petSelect);
+        if (!ownerPets.length) {
+          petSelectWrap.hidden = true;
+          return;
+        }
+        petSelectWrap.hidden = false;
+        ownerPets.forEach(function (pet) {
+          const opt = document.createElement("option");
+          opt.value = pet.id;
+          opt.textContent = pet.name + " (" + ((SPECIES_META[pet.species] && SPECIES_META[pet.species].singular) || pet.species) + ")";
+          petSelect.appendChild(opt);
+        });
+        if (selectedId && ownerPets.some(function (p) { return p.id === selectedId; })) {
+          petSelect.value = selectedId;
+        }
+      }
+
+      function renderBookingHistory(pet) {
+        const bookings = allBookings
+          .filter(function (b) { return b.petId === pet.id && b.ownerId === activeOwnerId; })
+          .sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+        clearChildren(bookingHistoryBody);
+        bookingTableCaption.textContent = "Walker bookings for " + pet.name;
+
+        if (!bookings.length) {
+          bookingTableRegion.hidden = true;
+          bookingEmptyState.hidden = false;
+          return;
+        }
+
+        bookingTableRegion.hidden = false;
+        bookingEmptyState.hidden = true;
+
+        bookings.forEach(function (b) {
+          const tr = document.createElement("tr");
+
+          const thDate = document.createElement("th");
+          thDate.scope = "row";
+          const dt = new Date(b.date + "T00:00:00");
+          thDate.textContent = Number.isNaN(dt.getTime())
+            ? b.date
+            : dt.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+          const tdService = document.createElement("td");
+          tdService.textContent = b.service;
+
+          const tdWalker = document.createElement("td");
+          tdWalker.textContent = b.walker;
+
+          const tdStatus = document.createElement("td");
+          const pill = document.createElement("span");
+          const statusClass = b.status === "Upcoming"
+            ? "pd-status-upcoming"
+            : (b.status === "Cancelled" ? "pd-status-cancelled" : "pd-status-completed");
+          pill.className = "pd-status-pill " + statusClass;
+          pill.textContent = b.status;
+          tdStatus.appendChild(pill);
+
+          tr.append(thDate, tdService, tdWalker, tdStatus);
+          bookingHistoryBody.appendChild(tr);
+        });
+      }
+
+      function renderPet(pet) {
+        currentPet = pet;
+        const meta = SPECIES_META[pet.species] || SPECIES_META["Other Pets"];
+        const extra = getExtendedProfile(pet);
+        const ownerName = (OWNERS[activeOwnerId] && OWNERS[activeOwnerId].name) || "Owner";
+        const ageText = formatAge(pet);
+        const weightText = pet.weightValue ? (pet.weightValue + " " + (pet.weightUnit || "kg")) : "Not listed";
+
+        stateCard.hidden = true;
+        profileContainer.hidden = false;
+        ctaSection.hidden = false;
+
+        document.title = pet.name + " – Pet Profile | PetSathi";
+        try {
+          window.localStorage.setItem(SELECTED_PET_KEY, JSON.stringify(pet));
+        } catch {
+          // Non-blocking
+        }
+
+        // Hero
+        const safeImg = isSafeImageSrc(pet.image) ? pet.image : meta.img;
+        petHeroImage.src = safeImg;
+        petHeroImage.alt = pet.name + ", " + pet.breed + " (" + meta.singular + ")";
+        petHeroImage.onerror = function () {
+          petHeroImage.onerror = null;
+          petHeroImage.src = meta.img;
+        };
+        heroSpeciesIcon.className = "fa-solid " + meta.icon;
+        heroOwnerBadge.textContent = "Owner: " + ownerName;
+        heroPetIdBadge.textContent = "Profile ID: " + pet.id;
+        heroEyebrow.textContent = "Registered " + meta.singular + " Profile";
+        petHeroName.textContent = pet.name;
+        petHeroSubtitle.textContent = meta.singular + " • " + pet.breed;
+        petHeroIntro.textContent = pet.description;
+
+        clearChildren(petHeroChips);
+        petHeroChips.append(
+          createChip("fa-regular fa-calendar", ageText),
+          createChip(pet.gender === "Female" ? "fa-solid fa-venus" : (pet.gender === "Male" ? "fa-solid fa-mars" : "fa-solid fa-circle-question"), pet.gender),
+          createChip("fa-solid fa-weight-scale", weightText === "Not listed" ? "Weight not set" : weightText)
+        );
+
+        // Basic Info Grid
+        clearChildren(basicInfoGrid);
+        basicInfoGrid.append(
+          createFactCard("fa-solid fa-paw", "Pet Name", pet.name, ""),
+          createFactCard("fa-solid " + meta.icon, "Species", meta.singular, ""),
+          createFactCard("fa-solid fa-tags", "Breed / Variety", pet.breed, ""),
+          createFactCard("fa-regular fa-calendar", "Age", ageText, pet.dob ? ("Born " + pet.dob) : "Approximate age"),
+          createFactCard(pet.gender === "Female" ? "fa-solid fa-venus" : (pet.gender === "Male" ? "fa-solid fa-mars" : "fa-solid fa-circle-question"), "Gender", pet.gender, ""),
+          createFactCard("fa-solid fa-weight-scale", "Weight", weightText, "")
+        );
+
+        // Personality & Behaviour
+        temperamentText.textContent = extra.temperament;
+        activityLevelLabel.textContent = extra.activityLevel;
+        activityMeterFill.style.width = (ACTIVITY_PCT[extra.activityLevel] || 56) + "%";
+
+        clearChildren(favouriteActivitiesList);
+        extra.favouriteActivities.forEach(function (act) {
+          const li = document.createElement("li");
+          li.className = "pd-tag";
+          const i = document.createElement("i");
+          i.className = "fa-solid fa-star";
+          i.setAttribute("aria-hidden", "true");
+          li.append(i, document.createTextNode(" " + act));
+          favouriteActivitiesList.appendChild(li);
+        });
+
+        behaviourNotesText.textContent = extra.behaviourNotes;
+        specialInstructionsText.textContent = extra.specialInstructions;
+
+        // Care Info
+        feedingPrefsText.textContent = extra.feedingPreferences;
+        dailyRoutineText.textContent = extra.dailyRoutine;
+        groomingText.textContent = extra.groomingRequirements;
+        otherCareText.textContent = extra.otherCare;
+
+        // Health Info
+        healthNotesText.textContent = extra.healthNotes;
+        clearChildren(allergiesList);
+        extra.allergies.forEach(function (allergy) {
+          const li = document.createElement("li");
+          const isNone = /none listed/i.test(allergy);
+          li.className = isNone ? "pd-tag" : "pd-tag pd-allergy-tag";
+          const i = document.createElement("i");
+          i.className = isNone ? "fa-solid fa-check" : "fa-solid fa-triangle-exclamation";
+          i.setAttribute("aria-hidden", "true");
+          li.append(i, document.createTextNode(" " + allergy));
+          allergiesList.appendChild(li);
+        });
+        otherHealthText.textContent = extra.otherHealth;
+
+        // Action & Navigation links carrying petId
+        const encoded = encodeURIComponent(pet.id);
+        document.getElementById("healthSectionRecordsLink").href = "health-records.html?petId=" + encoded;
+        document.getElementById("quickHealthLink").href = "health-records.html?petId=" + encoded;
+        document.getElementById("quickWalkerLink").href = "find-walker.html?petId=" + encoded;
+        document.getElementById("quickBookingsLink").href = "my-bookings.html?petId=" + encoded;
+        document.getElementById("emptyFindWalkerLink").href = "find-walker.html?petId=" + encoded;
+        document.getElementById("ctaFindWalkerLink").href = "find-walker.html?petId=" + encoded;
+
+        renderBookingHistory(pet);
+      }
+
+      function resolveAndRender() {
+        ownerSelect.value = activeOwnerId;
+        const ownerPets = allPets.filter(function (p) { return p && p.ownerId === activeOwnerId; });
+        const params = new URLSearchParams(window.location.search);
+        const requestedId = params.get("id");
+
+        if (requestedId) {
+          const ownedMatch = ownerPets.find(function (p) { return p.id === requestedId; });
+          if (ownedMatch) {
+            syncPetSelector(ownerPets, ownedMatch.id);
+            renderPet(ownedMatch);
+            return;
+          }
+          const existsElsewhere = allPets.some(function (p) { return p.id === requestedId; });
+          syncPetSelector(ownerPets, null);
+          if (existsElsewhere) {
+            showState(
+              "restricted",
+              "Private Pet Profile",
+              "You can only view and manage pets registered under your active owner account. Switch back to the owning account or open My Pets to view your own companions."
+            );
+          } else {
+            showState(
+              "missing",
+              "Pet Profile Not Found",
+              "No registered pet matched this profile ID. It may have been removed—return to My Pets to select another companion."
+            );
+          }
+          return;
+        }
+
+        if (!ownerPets.length) {
+          syncPetSelector([], null);
+          showState(
+            "empty",
+            "No Pets Registered Yet",
+            "This owner account has no registered pets yet. Visit My Pets to register your first companion and view their full profile here."
+          );
+          return;
+        }
+
+        const firstPet = ownerPets[0];
+        syncPetSelector(ownerPets, firstPet.id);
+        renderPet(firstPet);
+      }
+
+      /* --------------------------------------------------------
+         Edit Profile Modal & Validation
+         -------------------------------------------------------- */
+      function getEditAgeMode() {
+        const c = editAgeModeRadios.find(function (r) { return r.checked; });
+        return c ? c.value : "dob";
+      }
+
+      function syncEditAgeFields() {
+        const mode = getEditAgeMode();
+        editDobWrap.hidden = mode !== "dob";
+        editApproxAgeWrap.hidden = mode !== "age";
+      }
+
+      function setDirtyBar(show) {
+        dirtyGuardActive = show;
+        editDirtyBar.classList.toggle("is-visible", show);
+        editDiscardBtn.hidden = !show;
+        editCancelBtn.textContent = show ? "Keep Editing" : "Cancel";
+      }
+
+      function getFormSnapshot() {
+        const g = editGenderRadios.find(function (r) { return r.checked; });
+        return JSON.stringify([
+          editNameInput.value, editSpeciesInput.value, editBreedInput.value,
+          editWeightInput.value, editWeightUnitInput.value, getEditAgeMode(),
+          editDobInput.value, editApproxAgeInput.value, g ? g.value : "",
+          editDescInput.value, editTemperamentInput.value, editActivityInput.value,
+          editActivitiesInput.value, editBehaviourInput.value, editSpecialInput.value,
+          editFeedingInput.value, editRoutineInput.value, editGroomingInput.value,
+          editOtherCareInput.value, editHealthNotesInput.value, editAllergiesInput.value,
+          editOtherHealthInput.value,
+        ]);
+      }
+
+      function clearEditErrors() {
+        ["editNameErr", "editBreedErr", "editWeightErr", "editAgeErr", "editDescErr"].forEach(function (id) {
+          document.getElementById(id).textContent = "";
+        });
+        [editNameInput, editBreedInput, editWeightInput, editDobInput, editApproxAgeInput, editDescInput].forEach(function (el) {
+          el.removeAttribute("aria-invalid");
+        });
+      }
+
+      function openEditModal() {
+        if (!currentPet || currentPet.ownerId !== activeOwnerId) return;
+        clearEditErrors();
+        setDirtyBar(false);
+        const extra = getExtendedProfile(currentPet);
+
+        editTitle.textContent = "Edit " + currentPet.name + "'s Profile";
+        editNameInput.value = currentPet.name || "";
+        editSpeciesInput.value = currentPet.species || "Dogs";
+        editBreedInput.value = currentPet.breed || "";
+        editWeightInput.value = currentPet.weightValue || "";
+        editWeightUnitInput.value = currentPet.weightUnit || "kg";
+        editAgeModeRadios.forEach(function (r) { r.checked = r.value === (currentPet.ageMode || "dob"); });
+        editDobInput.value = currentPet.dob || "";
+        editApproxAgeInput.value = currentPet.approxAge || "";
+        editGenderRadios.forEach(function (r) { r.checked = r.value === currentPet.gender; });
+        editDescInput.value = currentPet.description || "";
+        editTemperamentInput.value = extra.temperament;
+        editActivityInput.value = extra.activityLevel;
+        editActivitiesInput.value = extra.favouriteActivities.join(", ");
+        editBehaviourInput.value = extra.behaviourNotes;
+        editSpecialInput.value = extra.specialInstructions;
+        editFeedingInput.value = extra.feedingPreferences;
+        editRoutineInput.value = extra.dailyRoutine;
+        editGroomingInput.value = extra.groomingRequirements;
+        editOtherCareInput.value = extra.otherCare;
+        editHealthNotesInput.value = extra.healthNotes;
+        editAllergiesInput.value = extra.allergies.join(", ");
+        editOtherHealthInput.value = extra.otherHealth;
+
+        syncEditAgeFields();
+        initialSnapshot = getFormSnapshot();
+        editDialog.showModal();
+      }
+
+      function attemptCloseEdit() {
+        if (getFormSnapshot() !== initialSnapshot) {
+          setDirtyBar(true);
+          editDiscardBtn.focus();
+          return;
+        }
+        editDialog.close("cancel");
+      }
+
+      editAgeModeRadios.forEach(function (r) {
+        r.addEventListener("change", syncEditAgeFields);
+      });
+
+      editCloseBtn.addEventListener("click", attemptCloseEdit);
+      editCancelBtn.addEventListener("click", function () {
+        if (dirtyGuardActive) {
+          setDirtyBar(false);
+          editNameInput.focus();
+        } else {
+          attemptCloseEdit();
+        }
+      });
+      editDiscardBtn.addEventListener("click", function () {
+        setDirtyBar(false);
+        editDialog.close("discard");
+      });
+      editDialog.addEventListener("cancel", function (e) {
+        if (getFormSnapshot() !== initialSnapshot) {
+          e.preventDefault();
+          setDirtyBar(true);
+          editDiscardBtn.focus();
+        }
+      });
+      editDialog.addEventListener("close", function () {
+        editDialog.returnValue = "";
+        setDirtyBar(false);
+      });
+
+      editForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        clearEditErrors();
+        let firstInvalid = null;
+
+        if (!editNameInput.value.trim()) {
+          document.getElementById("editNameErr").textContent = "Please enter the pet's name.";
+          editNameInput.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || editNameInput;
+        }
+        if (!editBreedInput.value.trim()) {
+          document.getElementById("editBreedErr").textContent = "Please enter a breed or variety.";
+          editBreedInput.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || editBreedInput;
+        }
+        if (editWeightInput.value.trim() !== "") {
+          const n = Number(editWeightInput.value);
+          if (!Number.isFinite(n) || n <= 0 || n > 500) {
+            document.getElementById("editWeightErr").textContent = "Enter a valid positive weight.";
+            editWeightInput.setAttribute("aria-invalid", "true");
+            firstInvalid = firstInvalid || editWeightInput;
+          }
+        }
+        const ageMode = getEditAgeMode();
+        if (ageMode === "dob") {
+          if (!editDobInput.value || editDobInput.value > todayISO) {
+            document.getElementById("editAgeErr").textContent = "Select a valid date of birth (not in the future).";
+            editDobInput.setAttribute("aria-invalid", "true");
+            firstInvalid = firstInvalid || editDobInput;
+          }
+        } else if (!editApproxAgeInput.value.trim()) {
+          document.getElementById("editAgeErr").textContent = "Please enter an approximate age.";
+          editApproxAgeInput.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || editApproxAgeInput;
+        }
+        if (!editDescInput.value.trim()) {
+          document.getElementById("editDescErr").textContent = "Please add a short introduction.";
+          editDescInput.setAttribute("aria-invalid", "true");
+          firstInvalid = firstInvalid || editDescInput;
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const idx = allPets.findIndex(function (p) { return p.id === currentPet.id && p.ownerId === activeOwnerId; });
+        if (idx === -1) {
+          showToast("Unable to update this pet under the active account.", true);
+          editDialog.close("error");
+          return;
+        }
+
+        const genderRadio = editGenderRadios.find(function (r) { return r.checked; });
+        const splitCsv = function (str) {
+          return str.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        };
+
+        const updated = Object.assign({}, allPets[idx], {
+          name: editNameInput.value.trim(),
+          species: editSpeciesInput.value,
+          breed: editBreedInput.value.trim(),
+          weightValue: editWeightInput.value.trim(),
+          weightUnit: editWeightUnitInput.value,
+          ageMode: ageMode,
+          dob: ageMode === "dob" ? editDobInput.value : "",
+          approxAge: ageMode === "age" ? editApproxAgeInput.value.trim() : "",
+          gender: genderRadio ? genderRadio.value : currentPet.gender,
+          description: editDescInput.value.trim(),
+          temperament: editTemperamentInput.value.trim(),
+          activityLevel: editActivityInput.value,
+          favouriteActivities: splitCsv(editActivitiesInput.value),
+          behaviourNotes: editBehaviourInput.value.trim(),
+          specialInstructions: editSpecialInput.value.trim(),
+          feedingPreferences: editFeedingInput.value.trim(),
+          dailyRoutine: editRoutineInput.value.trim(),
+          groomingRequirements: editGroomingInput.value.trim(),
+          otherCare: editOtherCareInput.value.trim(),
+          healthNotes: editHealthNotesInput.value.trim(),
+          allergies: splitCsv(editAllergiesInput.value),
+          otherHealth: editOtherHealthInput.value.trim(),
+        });
+
+        allPets[idx] = updated;
+        if (!savePets()) return;
+
+        editDialog.close("saved");
+        const ownerPets = allPets.filter(function (p) { return p.ownerId === activeOwnerId; });
+        syncPetSelector(ownerPets, updated.id);
+        renderPet(updated);
+        showToast('Saved profile updates for "' + updated.name + '".', false);
+      });
+
+      /* --------------------------------------------------------
+         Delete Confirmation Modal
+         -------------------------------------------------------- */
+      function openDeleteModal() {
+        if (!currentPet || currentPet.ownerId !== activeOwnerId) return;
+        deletePetMsg.textContent =
+          'Are you sure you want to permanently remove "' + currentPet.name + '" (' + currentPet.breed + ") from your registered pets?";
+        deleteDialog.showModal();
+      }
+
+      deleteDialog.addEventListener("close", function () {
+        const res = deleteDialog.returnValue;
+        deleteDialog.returnValue = "";
+        if (res === "delete" && currentPet) {
+          const deletedName = currentPet.name;
+          allPets = allPets.filter(function (p) { return !(p.id === currentPet.id && p.ownerId === activeOwnerId); });
+          if (savePets()) {
+            currentPet = null;
+            const remaining = allPets.filter(function (p) { return p.ownerId === activeOwnerId; });
+            syncPetSelector(remaining, null);
+            showState(
+              "deleted",
+              '"' + deletedName + '" Was Removed',
+              "This pet profile has been removed from your owner account. Return to My Pets to view or add other companions."
+            );
+            showToast('Removed "' + deletedName + '" from your registered pets.', false);
+          }
+        }
+      });
+
+      deleteCloseBtn.addEventListener("click", function () {
+        deleteDialog.close("cancel");
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = function (e, d) {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        deleteDialog.addEventListener("pointerdown", function (e) { pressedOutside = outside(e, deleteDialog); });
+        deleteDialog.addEventListener("pointerup", function (e) {
+          if (pressedOutside && outside(e, deleteDialog)) deleteDialog.close("cancel");
+          pressedOutside = false;
+        });
+      }
+
+      /* --------------------------------------------------------
+         Buttons, Switchers & Anchor Active Tracking
+         -------------------------------------------------------- */
+      document.getElementById("heroEditBtn").addEventListener("click", openEditModal);
+      document.getElementById("quickEditBtn").addEventListener("click", openEditModal);
+      document.getElementById("heroDeleteBtn").addEventListener("click", openDeleteModal);
+      toastCloseBtn.addEventListener("click", function () { toastBanner.hidden = true; });
+
+      ownerSelect.addEventListener("change", function () {
+        if (!OWNERS[ownerSelect.value]) return;
+        activeOwnerId = ownerSelect.value;
+        try {
+          window.localStorage.setItem(ACTIVE_OWNER_KEY, activeOwnerId);
+        } catch {
+          // Non-blocking
+        }
+        resolveAndRender();
+      });
+
+      petSelect.addEventListener("change", function () {
+        const nextId = petSelect.value;
+        if (!nextId) return;
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.set("id", nextId);
+        window.history.replaceState({}, "", nextUrl);
+        resolveAndRender();
+      });
+
+      // Highlight active quick-navigation anchor link
+      const anchorLinks = Array.from(document.querySelectorAll(".pd-anchor-link"));
+      const setActiveAnchor = function (id) {
+        anchorLinks.forEach(function (link) {
+          const match = link.getAttribute("href") === "#" + id;
+          link.classList.toggle("is-active", match);
+          if (match) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      };
+
+      anchorLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          const href = link.getAttribute("href") || "";
+          if (href.startsWith("#")) setActiveAnchor(href.slice(1));
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        const sectionIds = ["overview", "basic-information", "personality-behaviour", "care-information", "health-information", "booking-history"];
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActiveAnchor(entry.target.id);
+          });
+        }, { rootMargin: "-25% 0px -60% 0px" });
+        sectionIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) io.observe(el);
+        });
+      }
+
+      resolveAndRender();
+    })();
+  </script>
+</body>
+
+</html>
